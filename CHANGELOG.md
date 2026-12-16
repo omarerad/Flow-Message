@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.0.3
+
+- Show update details in the existing modal with a scrollable changelog and fixed Download update and Cancel buttons.
+- Keep Continue visible while scrolling the changelog after an update.
+- Use the collection theme's modal color for sheet and menu backgrounds.
+
 ## 1.0.2
 
 - Keep the update card visible in the inbox while the feature guide is in progress.

@@ -78,9 +78,10 @@ fun ThemedMaterial(
 ) {
     val theme = LocalFlowTheme.current
     val hazeState = LocalHazeState.current
-    val currentStyle = overrideStyle ?: theme.style
+    val collectionModal = variant == MaterialVariant.MODAL && theme.collectionColors != null
+    val currentStyle = if (collectionModal) SurfaceStyle.SOLID else overrideStyle ?: theme.style
     val isDark = theme.isDark
-    val useLiquidGlass = allowLiquidGlass && LocalGlassTier.current != GlassTier.OFF &&
+    val useLiquidGlass = !collectionModal && allowLiquidGlass && LocalGlassTier.current != GlassTier.OFF &&
         currentStyle != SurfaceStyle.RETRO
     val isBlurStyle = when (currentStyle) {
         SurfaceStyle.MICA, SurfaceStyle.BLUR, SurfaceStyle.FROSTED_BLUR -> true
