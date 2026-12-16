@@ -19,6 +19,8 @@ pwsh -File android/tools/prepare-release.ps1 -SignedApk 'C:\path\to\signed-relea
 
 Use `-ExpectedSignerSha256` with the trusted certificate fingerprint from the previous production release to enforce signing continuity during preparation. The script verifies the APK signature, app ID, version, minimum SDK, distribution, and ABIs. The output is written to the ignored `android/app/build/prepared-release/vVERSION/` directory. The script performs local preparation only.
 
+For GitHub device-specific APKs, run `android/gradlew.bat -p android -PflowSplitAbis=true assembleRelease` from the repository root. Sign the ARMv7, ARM64, and universal outputs with the same production key and verify their ABIs before upload. Pass the signed universal APK to the preparation script with `-UniversalSuffix` so the updater metadata points to that asset. Keep the same version code across the three APKs for GitHub distribution. The first public 1.0.0 release uses version code 6 to preserve updates from earlier test builds.
+
 ## Publish the first and subsequent releases
 
 1. Push the reviewed source and tag the commit used to build the signed APK. Replace the example tag with the version being released. Run these commands yourself from the repository root when ready.

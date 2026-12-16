@@ -14,6 +14,22 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GitHubUpdatesTest {
+    @Test fun changelogMatchesExactVersionHeading() {
+        val changelog = """
+            ## 1.0.10
+            - A different release
+
+            ## [1.0.1] - 2026-12-16
+            - The installed release
+
+            ## 1.0.0
+            - The production baseline
+        """.trimIndent()
+        assertEquals("- The installed release", changelogNotes(changelog, "1.0.1"))
+        assertEquals("- The production baseline", changelogNotes(changelog, "1.0.0"))
+        assertEquals("", changelogNotes(changelog, "1.0"))
+    }
+
     private val appId = "com.axeon.flowmessage"
     private val sha = "0".repeat(64)
     private val metadata = UpdateMetadata(1, "1.0.10", 10, appId, 26, "stable", "Flow-Message-v1.0.10.apk", 4000, sha)

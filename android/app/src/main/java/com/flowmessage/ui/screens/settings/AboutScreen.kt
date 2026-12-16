@@ -106,6 +106,7 @@ import com.flowmessage.update.TransferError
 import com.flowmessage.update.UpdateManager
 import com.flowmessage.update.UpdateRelease
 import com.flowmessage.update.UpdateResult
+import com.flowmessage.update.changelogNotes
 import java.util.zip.ZipFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -482,9 +483,7 @@ internal fun UpgradeNotice(updates: UpdateManager) {
         }
     }
     val installedNotes = remember(changes, version.name) {
-        changes.lineSequence().dropWhile {
-            !it.removePrefix("## ").removePrefix("[").startsWith(version.name) || !it.startsWith("## ")
-        }.drop(1).takeWhile { !it.startsWith("## ") }.joinToString("\n").trim()
+        changelogNotes(changes, version.name)
     }
     SettingsSelectionModal(true, stringResource(R.string.about_upgraded),
         stringResource(R.string.about_version, version.name, version.code), onDismiss = updates::dismissUpgrade,
