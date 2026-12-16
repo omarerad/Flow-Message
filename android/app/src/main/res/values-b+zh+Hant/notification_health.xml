@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_test_explanation">此測試會檢查通知顯示和音效。背景簡訊接收需另行測試。</string>
+    <string name="notification_role_needed">請將此應用程式設為預設簡訊應用程式以接收簡訊。</string>
+    <string name="notification_channel_status">%1$s • 音效 %2$s • 震動 %3$s</string>
+    <string name="notification_missing_channel">尚未建立新訊息通知管道。</string>
+    <string name="notification_blocked_channel">新訊息通知管道或群組已關閉。</string>
+    <string name="notification_background_restricted">Android 已限制背景活動。若有延遲，請檢查應用程式電池設定。</string>
+    <string name="notification_xiaomi_help">在 MIUI 或 HyperOS 中，請分別檢查浮動通知和鎖定畫面通知。若有延遲，請檢查背景通知、自動啟動和電池設定。</string>
+    <string name="notification_oppo_help">請檢查橫幅、鎖定畫面和靜音模式。若有延遲，請檢查自動啟動和背景活動。</string>
+    <string name="notification_general_help">請檢查橫幅、音效和鎖定畫面隱私設定。勿擾模式可能會使通知靜音。</string>
+</resources>

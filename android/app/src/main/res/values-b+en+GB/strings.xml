@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_summary">Themes, styles, accent colours, and fonts</string>
+    <string name="chat_bubble_style_summary">Customise message bubbles and conversation colours.</string>
+    <string name="catalog_widget_favorites">Favourite contacts</string>
+    <string name="style_mono_desc">A minimal look with muted colours.</string>
+    <string name="theme_select_desc">Choose the colours and appearance of the app.</string>
+    <string name="theme_starting_palette_desc">Choose a theme to customise.</string>
+    <string name="theme_active_desc">Copy the colours you’re using now.</string>
+    <string name="widget_gallery_desc">See conversations, important messages, and favourite contacts on your home screen.</string>
+    <string name="widget_favorites_desc">Open your favourite conversations with one tap.</string>
+    <string name="widget_default_favorites">Uses favourite conversations if you leave this empty.</string>
+    <string name="theme_soft_gray">Soft grey</string>
+    <string name="theme_soft_gray_desc">A cool grey background with white surfaces.</string>
+    <string name="theme_midnight_blue_desc">Deep blue-grey with softly raised surfaces.</string>
+    <string name="theme_charcoal_desc">Layers of charcoal grey with softer contrast.</string>
+    <string name="retro_gruvbox_desc">Earthy colours inspired by retro terminals.</string>
+    <string name="collection_nordic_desc">Cool white with muted blue-grey.</string>
+    <string name="collection_obsidian_desc">Black with layers of grey.</string>
+</resources>

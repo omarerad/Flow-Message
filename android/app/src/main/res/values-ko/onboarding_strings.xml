@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">메시지를 주고받는 새로운 방법.</string>
+    <string name="onboarding_personalization_title">나만의 스타일로.</string>
+    <string name="onboarding_personalization_description">마음에 드는 디자인을 골라 보세요.</string>
+    <string name="onboarding_messaging_title">메시지를 한곳에서.</string>
+    <string name="onboarding_messaging_description">Flow Message를 기본 SMS 앱으로 설정하면 SMS와 MMS를 주고받을 수 있어요.</string>
+    <string name="onboarding_messaging_action">기본 SMS 앱으로 설정</string>
+    <string name="onboarding_notifications_action">알림 허용</string>
+    <string name="onboarding_contacts">연락처</string>
+    <string name="onboarding_contacts_description">연락처를 찾아 메시지 보내기</string>
+    <string name="onboarding_background_description">메시지를 안정적으로 받는 데 도움이 돼요</string>
+    <string name="onboarding_background_action">백그라운드 활동 허용</string>
+    <string name="onboarding_get_started">시작하기</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_skip">건너뛰기</string>
+    <string name="onboarding_finish">메시지 시작</string>
+    <string name="onboarding_back">뒤로</string>
+    <string name="onboarding_light_mode">라이트 모드로 전환</string>
+    <string name="onboarding_dark_mode">다크 모드로 전환</string>
+    <string name="onboarding_step">%2$d단계 중 %1$d단계</string>
+</resources>

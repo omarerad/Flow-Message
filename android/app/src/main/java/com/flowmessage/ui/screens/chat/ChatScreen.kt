@@ -1,0 +1,2952 @@
+package com.flowmessage.ui.screens.chat
+
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.flowmessage.data.model.Note
+import com.flowmessage.ui.guide.CoachMark
+import com.flowmessage.ui.guide.CoachTargets
+import com.flowmessage.ui.guide.GuideSkipButton
+import com.flowmessage.ui.guide.GuideStep
+import com.flowmessage.ui.guide.GuideTarget
+import com.flowmessage.ui.guide.LocalFeatureGuide
+import com.flowmessage.ui.guide.copyForCoach
+import com.flowmessage.ui.screens.notes.NoteEditorScreen
+import com.flowmessage.ui.screens.notes.NotesViewModel
+
+
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material.icons.outlined.Notifications
+import com.flowmessage.data.local.ReminderSource
+import com.flowmessage.ui.components.ReminderFlow
+import com.flowmessage.ui.components.ReminderPage
+import com.flowmessage.ui.navigation.Route
+
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+
+import com.flowmessage.R
+import com.flowmessage.ui.theme.expandExit
+import com.flowmessage.ui.theme.expandEnter
+import android.net.Uri
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.widthIn
+import com.flowmessage.ui.navigation.LocalAdaptivePaneBounds
+import com.flowmessage.ui.navigation.localAnchor
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import com.flowmessage.ui.theme.catalogGlassSurface
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.NavigateBefore
+import androidx.compose.material.icons.automirrored.outlined.Forward
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Block
+import androidx.compose.material.icons.outlined.CalendarToday
+import androidx.compose.material.icons.outlined.Call
+import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.CheckBox
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material3.HorizontalDivider
+import com.flowmessage.ui.icons.AppIcon as Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.flowmessage.data.model.HapticAction
+import com.flowmessage.ui.components.LocalInteractionFeedback
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.flowmessage.data.model.Message
+import com.flowmessage.data.model.MessageSender
+import com.flowmessage.data.model.MessageStatus
+import com.flowmessage.data.model.MmsAttachment
+import com.flowmessage.data.model.PendingAttachment
+import com.flowmessage.data.model.QuickMessage
+import androidx.compose.ui.text.input.TextFieldValue
+import com.flowmessage.data.model.ReadOutLoudOption
+import com.flowmessage.data.model.SurfaceStyle
+import com.flowmessage.ui.components.ActionConfirmDialog
+import com.flowmessage.ui.components.ConfirmIconType
+import com.flowmessage.ui.components.ContactAvatar
+import com.flowmessage.ui.components.rememberBubbleAvatarColor
+import com.flowmessage.ui.components.HeaderGradientBackdrop
+import com.flowmessage.ui.components.AdaptiveGlassHeader
+import com.flowmessage.ui.components.CHAT_TIMELINE_BACKDROP
+import com.flowmessage.ui.components.ChatHeaderBottomPadding
+import com.flowmessage.ui.components.ChatHeaderContentHeight
+import com.flowmessage.ui.components.ChatHeaderContentOverlap
+import com.flowmessage.ui.components.ChatHeaderEdgeFadeHeight
+import com.flowmessage.ui.components.HeaderFadeExtension
+import com.flowmessage.ui.components.ProgressiveHeaderBackdrop
+import com.flowmessage.ui.components.ChatHeaderTopPadding
+import com.flowmessage.ui.components.fadeTimelineUnderAdaptiveGlass
+import com.flowmessage.ui.components.usesAdaptiveGlassHeader
+import com.flowmessage.ui.components.softTopClipFade
+import com.flowmessage.ui.components.LinkPreviewCard
+import com.flowmessage.ui.components.MaterialVariant
+import com.flowmessage.ui.components.MessageBubble
+import com.flowmessage.ui.components.MmsMediaViewer
+import com.flowmessage.ui.components.PendingAttachmentsStrip
+import com.flowmessage.ui.components.ScheduleSheet
+import com.flowmessage.ui.components.SimSelectDialog
+import com.flowmessage.ui.components.ComposerSimButton
+import com.flowmessage.ui.components.SubjectComposerField
+import com.flowmessage.ui.components.ThemedMaterial
+import com.flowmessage.ui.components.ToastType
+import com.flowmessage.ui.components.formatAttachmentSize
+import com.flowmessage.ui.theme.LocalMotionConfig
+import com.flowmessage.ui.theme.contentEnter
+import com.flowmessage.ui.theme.contentExit
+import com.flowmessage.ui.theme.contentSwap
+import com.flowmessage.ui.theme.LocalFlowTheme
+import com.flowmessage.ui.theme.accentForeground
+import com.flowmessage.ui.theme.LocalHazeState
+import com.flowmessage.ui.theme.ModalMotion
+import com.flowmessage.ui.theme.OverlayScrim
+import com.flowmessage.ui.theme.OverlaySurface
+import com.flowmessage.ui.theme.contextMenuPlacement
+import com.flowmessage.ui.theme.MotionScales
+import com.flowmessage.ui.theme.MotionSprings
+import com.flowmessage.ui.theme.resolveGlassBlurRadius
+import com.flowmessage.ui.theme.resolveGlassBorderColor
+import com.flowmessage.ui.theme.resolveGlassFallbackAlpha
+import com.flowmessage.ui.theme.resolveGlassTintAlpha
+import com.flowmessage.ui.theme.scaledSp
+import com.flowmessage.system.ReplyComposerState
+import com.flowmessage.util.GoogleKeepHelper
+import com.flowmessage.util.KeepNotePayload
+import com.flowmessage.util.RecipientType
+import com.flowmessage.util.RecipientUtils
+import dev.chrisbanes.haze.HazeStyle
+import dev.chrisbanes.haze.HazeTint
+import dev.chrisbanes.haze.ExperimentalHazeApi
+import dev.chrisbanes.haze.hazeEffect
+import com.flowmessage.ui.theme.WALLPAPER_BACKDROP
+import com.flowmessage.ui.theme.glassAwareScrimAlpha
+import com.flowmessage.ui.theme.hazeSourceContent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.roundToInt
+
+private data class ChatConfirmDialogState(
+    val title: String,
+    val description: String,
+    val confirmLabel: String,
+    val icon: ConfirmIconType = ConfirmIconType.TRASH,
+    val isDestructive: Boolean = true,
+    val onConfirm: () -> Unit
+)
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun ChatScreen(
+    onBack: () -> Unit,
+    onBackToHome: () -> Unit,
+    onOpenScheduled: () -> Unit,
+    onOpenQuickMessages: () -> Unit,
+    onForwardMessage: (String) -> Unit,
+    onOpenReminderChat: (Route.Chat) -> Unit,
+    onShowToast: (String, ToastType) -> Unit,
+    guideActive: Boolean = false,
+    onGuideInbox: () -> Unit = onBackToHome,
+    viewModel: ChatViewModel = hiltViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val editorValue by viewModel.editorValue.collectAsStateWithLifecycle()
+    val guide = LocalFeatureGuide.current
+    val guideStep = guide?.step?.takeIf { guideActive }
+    val savedBarMessages = remember(uiState.settings.quickMessages) {
+        uiState.settings.quickMessages.filter { it.showInBar }
+    }
+    val barMessages = if (guideStep == GuideStep.QUICK_MESSAGES && savedBarMessages.isEmpty()) {
+        val example = stringResource(R.string.guide_quick_messages_example)
+        remember(example) { listOf(QuickMessage(id = "guide-example", shortcut = "", message = example)) }
+    } else savedBarMessages
+    val latestGuideStep by rememberUpdatedState(guideStep)
+    val guideTargets = remember { CoachTargets() }
+    var guideNoteDraft by remember { mutableStateOf<Note?>(null) }
+    var exploringSchedule by remember { mutableStateOf(false) }
+    var exploringReminder by remember { mutableStateOf(false) }
+    var messageMenuPresent by remember { mutableStateOf(false) }
+    LaunchedEffect(guideStep, uiState.isLoaded) {
+        if (guideStep == GuideStep.CONVERSATION && uiState.isLoaded) guide?.advance(GuideStep.CONVERSATION)
+    }
+    val motion = LocalMotionConfig.current
+    val theme = LocalFlowTheme.current
+    val context = LocalContext.current
+    val mmsUnavailable = stringResource(R.string.mms_unavailable)
+    val haptic = LocalHapticFeedback.current
+    val interactionFeedback = LocalInteractionFeedback.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val coroutineScope = rememberCoroutineScope()
+    val reminderStream = remember(uiState.threadId) { viewModel.reminders.observeActive(uiState.threadId) }
+    val activeReminders by reminderStream.collectAsStateWithLifecycle(emptyMap())
+    var reminderPage by remember { mutableStateOf<ReminderPage?>(null) }
+    var reminderClosing by remember { mutableStateOf(false) }
+    var pendingReminderPage by remember { mutableStateOf<ReminderPage?>(null) }
+    var highlightedMessageId by remember { mutableStateOf<String?>(null) }
+    var openedFocusedMessage by remember { mutableStateOf(false) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    @Suppress("DEPRECATION")
+    val clipboardManager = LocalClipboardManager.current
+
+    val listState = rememberLazyListState()
+    val latestChatState by rememberUpdatedState(uiState)
+    var followingOutgoing by remember(uiState.threadId) { mutableStateOf(false) }
+    var hasSentInChat by remember(uiState.threadId) { mutableStateOf(false) }
+    val nearBottomOffset = with(LocalDensity.current) { 112.dp.roundToPx() }
+    var preSearchPosition by remember(uiState.threadId) { mutableStateOf<Pair<Int, Int>?>(null) }
+    LaunchedEffect(uiState.isSearchActive, uiState.searchQuery.isBlank()) {
+        if (!uiState.isSearchActive && uiState.searchQuery.isBlank()) {
+            preSearchPosition?.let { (index, offset) ->
+                listState.requestScrollToItem(index, offset)
+                preSearchPosition = null
+            }
+        }
+    }
+
+    // Keep screen awake only while viewing this conversation
+    DisposableEffect(view, lifecycleOwner, uiState.settings.keepScreenAwake) {
+        view.keepScreenOn = uiState.settings.keepScreenAwake
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            when (event) {
+                androidx.lifecycle.Lifecycle.Event.ON_RESUME -> {
+                    view.keepScreenOn = uiState.settings.keepScreenAwake
+                }
+                androidx.lifecycle.Lifecycle.Event.ON_PAUSE -> {
+                    view.keepScreenOn = false
+                }
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            view.keepScreenOn = false
+        }
+    }
+
+    var menuAnchor by remember { mutableStateOf<Rect?>(null) }
+    var showMenu by remember { mutableStateOf(false) }
+    var showSimDialog by remember { mutableStateOf(false) }
+    var showScheduleSheet by remember { mutableStateOf(false) }
+    var rescheduleTarget by remember { mutableStateOf<Message?>(null) }
+    var contextAnchor by remember { mutableStateOf<Rect?>(null) }
+    var contextMsg by remember { mutableStateOf<Message?>(null) }
+    var detailsMsg by remember { mutableStateOf<Message?>(null) }
+    var confirmDialog by remember { mutableStateOf<ChatConfirmDialogState?>(null) }
+    var showAttachmentPicker by remember { mutableStateOf(false) }
+    var openAttachmentsAfterIme by remember { mutableStateOf(false) }
+    val imeInsets = WindowInsets.ime
+    val imeDensity = LocalDensity.current
+    LaunchedEffect(openAttachmentsAfterIme) {
+        if (openAttachmentsAfterIme) {
+            withTimeoutOrNull(700) { snapshotFlow { imeInsets.getBottom(imeDensity) }.first { it == 0 } }
+            showAttachmentPicker = true
+            openAttachmentsAfterIme = false
+        }
+    }
+    LaunchedEffect(uiState.replyComposer.disabled) {
+        if (uiState.replyComposer.disabled) {
+            openAttachmentsAfterIme = false
+            showAttachmentPicker = false
+            focusManager.clearFocus()
+            keyboardController?.hide()
+        }
+    }
+    var pendingCameraUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+    var mediaViewerState by remember { mutableStateOf<Pair<List<MmsAttachment>, Int>?>(null) }
+
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val uri = pendingCameraUri
+        pendingCameraUri = null
+        if (success && uri != null) {
+            showAttachmentPicker = false
+            viewModel.addAttachments(listOf(uri), HapticAction.CAPTURE_PHOTO)
+        }
+    }
+
+    val openCamera: () -> Unit = {
+        runCatching {
+            val uri = viewModel.createCameraCaptureUri()
+            pendingCameraUri = uri
+            cameraLauncher.launch(uri)
+        }.onFailure {
+            pendingCameraUri = null
+            onShowToast("Unable to launch camera", ToastType.ERROR)
+        }
+    }
+
+    val mediaLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickMultipleVisualMedia(10)
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            showAttachmentPicker = false
+            viewModel.addAttachments(uris)
+        }
+    }
+
+    val audioLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetMultipleContents()
+    ) { uris ->
+        if (uris.isNotEmpty()) {
+            showAttachmentPicker = false
+            viewModel.addAttachments(uris)
+        }
+    }
+
+    val fileLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments(),
+        onResult = { uris ->
+            if (uris.isNotEmpty()) {
+                showAttachmentPicker = false
+                viewModel.addAttachments(uris, HapticAction.SELECT_DOCUMENT)
+            }
+        }
+    )
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> viewModel.onScreenResumed()
+                Lifecycle.Event.ON_PAUSE -> viewModel.onScreenPaused()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.onScreenPaused()
+        }
+    }
+
+    LaunchedEffect(viewModel) {
+        var scrollJob: Job? = null
+        viewModel.events.collect { event ->
+            when (event) {
+                is ChatUiEvent.ShowToast -> {
+                    val toastType = when (event.kind) {
+                        ChatToastKind.SEND -> ToastType.SEND
+                        ChatToastKind.DELETE -> ToastType.DELETE
+                        ChatToastKind.CLOCK -> ToastType.CLOCK
+                        ChatToastKind.COPY -> ToastType.COPY
+                        ChatToastKind.NOTE -> ToastType.NOTE
+                        ChatToastKind.ERROR -> ToastType.ERROR
+                        ChatToastKind.INFO -> ToastType.INFO
+                    }
+                    onShowToast(event.message, toastType)
+                }
+                ChatUiEvent.NavigateBackAfterDelete -> {
+                    onBack()
+                }
+                is ChatUiEvent.ScrollToBottom -> {
+                    if (event.localSendId != null && latestChatState.isSearchActive) {
+                        preSearchPosition = null
+                        viewModel.toggleSearch(false)
+                    }
+                    scrollJob?.cancelAndJoin()
+                    followingOutgoing = true
+                    if (event.localSendId != null) hasSentInChat = true
+                    scrollJob = launch {
+                        try {
+                            val index = withTimeoutOrNull(1200) {
+                                snapshotFlow {
+                                    val messages = latestChatState.invertedMessages
+                                    if (event.localSendId != null) {
+                                        messages.indexOfFirst { it.localSendId == event.localSendId }
+                                    } else if (messages.isNotEmpty()) 0 else -1
+                                }.first { it >= 0 }
+                            } ?: return@launch
+                            // Override stable-key anchoring on the next measure so the new row is visible.
+                            listState.requestScrollToItem(index)
+                            withFrameNanos { }
+                        } finally {
+                            followingOutgoing = false
+                        }
+                    }
+                }
+                ChatUiEvent.TtsSpeakFailed -> {
+                    confirmDialog = ChatConfirmDialogState(
+                        title = "Text-to-Speech Error",
+                        description = "Unable to start speech using Android default Text-to-Speech. Would you like to check your voice and language settings?",
+                        confirmLabel = "TTS Settings",
+                        icon = ConfirmIconType.ALERT,
+                        isDestructive = false,
+                        onConfirm = {
+                            confirmDialog = null
+                            viewModel.openTtsSettings()
+                        }
+                    )
+                }
+            }
+        }
+    }
+
+    LaunchedEffect(uiState.threadId, nearBottomOffset) {
+        var previousFirstId: String? = null
+        snapshotFlow {
+            val state = latestChatState
+            val messages = if (state.isSearchActive || state.searchQuery.isNotBlank()) {
+                emptyList()
+            } else state.invertedMessages
+            val index = messages.indexOfFirst { !it.isScheduled }
+            index to messages.getOrNull(index)
+        }.collect { (index, newest) ->
+            val previous = previousFirstId
+            previousFirstId = newest?.id
+            if (previous != null && newest != null && newest.id != previous &&
+                newest.sender == MessageSender.THEM && !followingOutgoing &&
+                listState.firstVisibleItemIndex <= index + 1 &&
+                listState.firstVisibleItemScrollOffset <= nearBottomOffset
+            ) {
+                listState.requestScrollToItem(index)
+            }
+        }
+    }
+
+    val handleNavigateBack = {
+        if (uiState.fromCompose) {
+            onBackToHome()
+        } else {
+            onBack()
+        }
+    }
+
+    var showSelectionMenu by remember { mutableStateOf(false) }
+    var selectionMenuAnchor by remember { mutableStateOf<Rect?>(null) }
+
+    LaunchedEffect(uiState.isSelectionMode) {
+        if (!uiState.isSelectionMode) showSelectionMenu = false
+    }
+
+    BackHandler(
+        enabled = showMenu || showSelectionMenu || contextMsg != null || detailsMsg != null || uiState.isSelectionMode || uiState.isSearchActive || uiState.fromCompose
+    ) {
+        when {
+            showMenu -> showMenu = false
+            showSelectionMenu -> showSelectionMenu = false
+            contextMsg != null -> contextMsg = null
+            detailsMsg != null -> detailsMsg = null
+            uiState.isSelectionMode -> viewModel.exitSelectionMode()
+            uiState.isSearchActive -> viewModel.toggleSearch(false)
+            uiState.fromCompose -> onBackToHome()
+        }
+    }
+
+    val conversation = uiState.conversation
+    val bubbleAppearance = uiState.settings.chatBubbleAppearance
+    val avatarBubbleColor = rememberBubbleAvatarColor(
+        enabled = bubbleAppearance.useAvatarColors && conversation != null,
+        name = conversation?.title,
+        address = conversation?.phoneNumber,
+        photoUri = conversation?.photoUri,
+        avatarBackground = conversation?.avatarBg,
+        style = uiState.settings.contactAvatarStyle,
+        assignGenerated = uiState.settings.assignContactPhotos
+    )
+    val analysis = uiState.recipientAnalysis
+    val safeTitle = conversation?.title ?: analysis?.displayName ?: uiState.threadId
+    val safeSubtitle = analysis?.secondaryText ?: when (analysis?.recipientType) {
+        RecipientType.SERVICE -> "Service SMS"
+        RecipientType.SHORTCODE -> "Shortcode"
+        else -> analysis?.dialableNumber ?: "Mobile"
+    }
+
+    val density = LocalDensity.current
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    var headerHeightPx by remember { mutableIntStateOf(0) }
+    var inputBarHeightPx by remember { mutableIntStateOf(0) }
+    val headerHeightDp = if (headerHeightPx > 0) with(density) { headerHeightPx.toDp() } else statusBarTop + ChatHeaderContentHeight
+    val inputBarHeightDp = if (inputBarHeightPx > 0) with(density) { inputBarHeightPx.toDp() } else 84.dp
+    val headerMode = when {
+        uiState.isSelectionMode -> 1
+        uiState.isSearchActive -> 2
+        else -> 0
+    }
+    val timelineTopInset = (headerHeightDp - ChatHeaderContentOverlap).coerceAtLeast(0.dp)
+    val adaptiveHeader = theme.style.usesAdaptiveGlassHeader()
+    val messagesBehindHeader = !adaptiveHeader || headerMode == 0
+    val timelineViewport = when {
+        !adaptiveHeader -> Modifier.clipToBounds()
+        messagesBehindHeader -> Modifier.clipToBounds().fadeTimelineUnderAdaptiveGlass(headerHeightDp)
+        else -> Modifier.padding(top = timelineTopInset).clipToBounds().softTopClipFade(ChatHeaderEdgeFadeHeight)
+    }
+    val guideCanSchedule = !uiState.replyComposer.disabled && uiState.pendingAttachments.isEmpty() && uiState.subjectText.isBlank()
+    val guideNeedsText = uiState.inputText.isBlank()
+    fun openMessageScheduler(fromAttachments: Boolean) {
+        if (uiState.pendingAttachments.isNotEmpty() || uiState.subjectText.isNotBlank()) {
+            onShowToast("Scheduling is only supported for SMS messages", ToastType.INFO)
+        } else if (uiState.inputText.isBlank()) {
+            onShowToast("Enter a message first before scheduling", ToastType.INFO)
+        } else {
+            if (fromAttachments) showAttachmentPicker = false
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            focusManager.clearFocus()
+            keyboardController?.hide()
+            coroutineScope.launch {
+                delay(120L)
+                showScheduleSheet = true
+                if (latestGuideStep == GuideStep.SCHEDULE) {
+                    exploringSchedule = true
+                    guide?.advance(GuideStep.SCHEDULE)
+                }
+            }
+        }
+    }
+    val guideMessageActions = guideStep == GuideStep.REMINDER || guideStep == GuideStep.NOTE
+    val guideMenuAction = guideStep?.takeIf { step ->
+        val message = contextMsg ?: return@takeIf false
+        when (step) {
+            GuideStep.REMINDER -> message.supportsChatReminder()
+            GuideStep.NOTE -> message.text.isNotBlank()
+            else -> false
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) theme.bg else Color.Transparent)
+    ) {
+        // In normal chat, keep the start spacing inside the list so scrolling items can pass under glass.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(timelineViewport)
+                .hazeSourceContent(key = CHAT_TIMELINE_BACKDROP)
+        ) {
+
+            val visibleMessages = uiState.invertedMessages
+            val latestVisibleMessages by rememberUpdatedState(visibleMessages)
+            val searching by rememberUpdatedState(uiState.isSearchActive)
+
+            // Remember & restore per-conversation scroll position
+            var positionRestored by remember(uiState.threadId) { mutableStateOf(false) }
+            LaunchedEffect(uiState.isLoaded, visibleMessages, positionRestored) {
+                val messageId = viewModel.focusedMessageId ?: return@LaunchedEffect
+                if (openedFocusedMessage || !uiState.isLoaded || (!positionRestored && visibleMessages.isNotEmpty())) return@LaunchedEffect
+                openedFocusedMessage = true
+                val index = visibleMessages.indexOfFirst {
+                    it.id == messageId && it.dateTimestamp == viewModel.focusedMessageTime
+                }
+                if (index < 0) {
+                    val details = if (viewModel.openedFromReminder) " Its saved preview is in Reminders." else ""
+                    onShowToast("The original message is unavailable.$details", ToastType.INFO)
+                } else {
+                    listState.scrollToItem(index)
+                    highlightedMessageId = messageId
+                }
+            }
+            LaunchedEffect(highlightedMessageId) {
+                if (highlightedMessageId != null) {
+                    kotlinx.coroutines.delay(1_800)
+                    highlightedMessageId = null
+                }
+            }
+            LaunchedEffect(uiState.threadId, uiState.invertedMessages.size, uiState.settings.rememberChatPosition, hasSentInChat) {
+                if (!uiState.settings.rememberChatPosition || hasSentInChat) {
+                    positionRestored = true
+                    return@LaunchedEffect
+                }
+                if (positionRestored || uiState.invertedMessages.isEmpty()) return@LaunchedEffect
+                val saved = com.flowmessage.data.local.ChatScrollPositionStore.get(context, uiState.threadId)
+                if (saved != null) {
+                    val targetIndex = saved.anchorMessageId?.let { anchorId ->
+                        uiState.invertedMessages.indexOfFirst { it.id == anchorId }.takeIf { it >= 0 }
+                    } ?: saved.index.coerceIn(0, uiState.invertedMessages.lastIndex)
+
+                    if (targetIndex > 0 || saved.offset > 0) {
+                        listState.scrollToItem(targetIndex, saved.offset)
+                    }
+                }
+                positionRestored = true
+            }
+            LaunchedEffect(listState, uiState.threadId, uiState.settings.rememberChatPosition, positionRestored) {
+                if (!uiState.settings.rememberChatPosition || !positionRestored) return@LaunchedEffect
+                androidx.compose.runtime.snapshotFlow { listState.isScrollInProgress }
+                    .collect { inProgress ->
+                        if (!inProgress && !searching && latestVisibleMessages.isNotEmpty()) {
+                            val idx = listState.firstVisibleItemIndex.coerceIn(0, latestVisibleMessages.lastIndex)
+                            val anchorId = latestVisibleMessages.getOrNull(idx)?.id
+                            com.flowmessage.data.local.ChatScrollPositionStore.save(
+                                context = context,
+                                threadId = uiState.threadId,
+                                anchorMessageId = anchorId,
+                                index = listState.firstVisibleItemIndex,
+                                offset = listState.firstVisibleItemScrollOffset
+                            )
+                        }
+                    }
+            }
+            DisposableEffect(uiState.threadId, uiState.settings.rememberChatPosition) {
+                onDispose {
+                    if (uiState.settings.rememberChatPosition && !searching && latestVisibleMessages.isNotEmpty()) {
+                        val idx = listState.firstVisibleItemIndex.coerceIn(0, latestVisibleMessages.lastIndex)
+                        val anchorId = latestVisibleMessages.getOrNull(idx)?.id
+                        com.flowmessage.data.local.ChatScrollPositionStore.save(
+                            context = context,
+                            threadId = uiState.threadId,
+                            anchorMessageId = anchorId,
+                            index = listState.firstVisibleItemIndex,
+                            offset = listState.firstVisibleItemScrollOffset
+                        )
+                    }
+                }
+            }
+            LazyColumn(
+                state = listState,
+                reverseLayout = true,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(
+                    top = if (messagesBehindHeader) timelineTopInset + 24.dp else 24.dp,
+                    bottom = inputBarHeightDp + 12.dp
+                )
+            ) {
+                itemsIndexed(
+                    items = visibleMessages,
+                    key = { _, item -> item.localSendId ?: item.id },
+                    contentType = { _, _ -> "message" }
+                ) { index, msg ->
+                    val isSameSenderAsPrev = index < visibleMessages.lastIndex &&
+                        visibleMessages[index + 1].sender == msg.sender
+                    val isSelected = msg.id in uiState.selectedMessageIds
+                    val isHighlighted = contextMsg?.id == msg.id || highlightedMessageId == msg.id
+                    val reminderId = activeReminders[msg.id]?.id
+                    val openReminder = remember(reminderId) {
+                        reminderId?.let { id ->
+                            {
+                                interactionFeedback?.feedback(HapticAction.OPEN_MESSAGE_DETAILS)
+                                reminderPage = ReminderPage.Details(id)
+                            }
+                        }
+                    }
+                    val previewUrl = remember(msg.text, uiState.settings.showLinkPreviews) {
+                        if (uiState.settings.showLinkPreviews) viewModel.messagePreviewUrl(msg.text) else null
+                    }
+                    val loadLinkPreview: (suspend () -> Boolean)? = if (previewUrl != null) {
+                        { viewModel.loadMessageLinkPreview(msg.id, previewUrl) }
+                    } else null
+                    MessageBubble(
+                            message = msg,
+                            dateFormat = uiState.settings.dateFormat,
+                            use24HourTime = uiState.settings.use24HourTime,
+                            smartMessaging = uiState.settings.smartMessaging,
+                            showLinkPreviews = uiState.settings.showLinkPreviews,
+                            deliveryReportsEnabled = uiState.settings.deliveryReportsEnabled,
+                            simSlot = uiState.activeSim,
+                            isSelected = isHighlighted,
+                            isBatchSelected = isSelected,
+                            isFavorite = msg.id in uiState.favoriteMessageIds,
+                            isSameSenderAsPrev = isSameSenderAsPrev,
+                            hasFollowingMessageFromSameSender = index > 0 &&
+                                visibleMessages[index - 1].sender == msg.sender,
+                            appearance = bubbleAppearance,
+                            coachTarget = if (guideMessageActions && when (guideStep) {
+                                GuideStep.REMINDER -> msg.supportsChatReminder()
+                                GuideStep.NOTE -> msg.text.isNotBlank()
+                                else -> false
+                            }) guideTargets.target(GuideTarget.MESSAGE, index) else Modifier,
+                            avatarColor = avatarBubbleColor,
+                            emailLinksEnabled = !uiState.isSelectionMode,
+                            linkPreviewClicksEnabled = !uiState.isSelectionMode,
+                            linkPreview = uiState.messageLinkPreviews[msg.id],
+                            onLoadLinkPreview = loadLinkPreview,
+                            onOpenReminder = openReminder.takeUnless { uiState.isSelectionMode },
+                            onClick = { anchor ->
+                                if (uiState.isSelectionMode) {
+                                    viewModel.toggleMessageSelection(msg.id)
+                                } else {
+                                    contextAnchor = anchor
+                                    messageMenuPresent = true
+                                    contextMsg = msg
+                                }
+                            },
+                            onLongPress = { anchor ->
+                                if (uiState.isSelectionMode) {
+                                    viewModel.toggleMessageSelection(msg.id)
+                                } else {
+                                    contextAnchor = anchor
+                                    messageMenuPresent = true
+                                    contextMsg = msg
+                                }
+                            },
+                            onCopyOtp = {
+                                onShowToast("Code copied to clipboard", ToastType.COPY)
+                            },
+                            onOpenMediaViewer = { attachments, idx ->
+                                mediaViewerState = attachments to idx
+                            },
+                            onRetryMmsDownload = viewModel::retryMmsDownload,
+                            onUseFailedContactText = if (msg.localContactText != null) {
+                                { viewModel.addFailedContactAsText(msg) }
+                            } else null,
+                            onShowError = { err ->
+                                onShowToast(err, ToastType.ERROR)
+                            }
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = uiState.isLoaded && uiState.invertedMessages.isEmpty(),
+                enter = motion.contentEnter(scale = 0.98f),
+                exit = motion.contentExit(scale = 0.98f)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(
+                            start = 32.dp,
+                            end = 32.dp,
+                            top = if (messagesBehindHeader) timelineTopInset + 16.dp else 16.dp,
+                            bottom = inputBarHeightDp
+                        ),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = if (uiState.isSearchActive && uiState.searchQuery.isNotBlank()) {
+                            "No matching messages"
+                        } else {
+                            "No messages yet"
+                        },
+                        color = theme.textPrimary,
+                        fontSize = scaledSp(16f),
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = if (uiState.isSearchActive && uiState.searchQuery.isNotBlank()) {
+                            "Try another search phrase."
+                        } else {
+                            "Send a message to start this conversation."
+                        },
+                        color = theme.textSecondary,
+                        fontSize = scaledSp(13f),
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+
+        // Layer 2: Floating Blurred Header & Active TTS Banner
+        if (!adaptiveHeader) {
+            ProgressiveHeaderBackdrop(
+                modifier = Modifier.fillMaxWidth().height(headerHeightDp + HeaderFadeExtension)
+            )
+        }
+        Column(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .zIndex(10f)
+                .onSizeChanged { headerHeightPx = it.height }
+        ) {
+            AnimatedContent(
+                targetState = headerMode,
+                transitionSpec = { motion.contentSwap(scale = 0.98f) },
+                label = "chatHeaderMode"
+            ) { mode ->
+                when (mode) {
+                    1 -> ChatSelectionHeader(
+                        selectedCount = uiState.selectedMessageIds.size,
+                        allSelected = uiState.invertedMessages.isNotEmpty() &&
+                            uiState.selectedMessageIds.size == uiState.invertedMessages.size,
+                        onClose = viewModel::exitSelectionMode,
+                        onSelectAll = viewModel::selectAllMessages,
+                        onDeleteSelected = {
+                            if (uiState.settings.confirmBeforeDeleting) {
+                                val count = uiState.selectedMessageIds.size
+                                confirmDialog = ChatConfirmDialogState(
+                                    title = "Delete messages",
+                                    description = "Delete $count selected message${if (count > 1) "s" else ""}? The selected messages will move to Trash.",
+                                    confirmLabel = "Delete",
+                                    icon = ConfirmIconType.TRASH,
+                                    isDestructive = true,
+                                    onConfirm = {
+                                        confirmDialog = null
+                                        viewModel.deleteSelectedMessages()
+                                    }
+                                )
+                            } else {
+                                viewModel.deleteSelectedMessages()
+                            }
+                        },
+                        onOverflowClick = { rect ->
+                            selectionMenuAnchor = rect
+                            showSelectionMenu = !showSelectionMenu
+                        }
+                    )
+
+                    2 -> ChatSearchHeader(
+                        query = uiState.searchQuery,
+                        resultCount = uiState.invertedMessages.size,
+                        onQueryChange = viewModel::onSearchQueryChange,
+                        onClose = { viewModel.toggleSearch(false) }
+                    )
+
+                    else -> ChatNormalHeader(
+                        title = safeTitle,
+                        subtitle = safeSubtitle,
+                        address = conversation?.subtitle ?: conversation?.phoneNumber ?: uiState.threadId,
+                        photoUri = conversation?.photoUri,
+                        avatarBg = conversation?.avatarBg,
+                        hasOtp = uiState.hasOtp,
+                        smartMessaging = uiState.settings.smartMessaging,
+                        activeSim = uiState.activeSim,
+                        isBlocked = conversation?.isBlocked == true,
+                        onBack = handleNavigateBack,
+                        onSimClick = { showSimDialog = true },
+                        onSearchClick = {
+                            interactionFeedback?.feedback(HapticAction.SEARCH_CONVERSATION)
+                            preSearchPosition = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
+                            viewModel.toggleSearch(true)
+                        },
+                        onOverflowClick = { rect ->
+                            interactionFeedback?.feedback(if (showMenu) HapticAction.MODAL_CLOSE else HapticAction.OPEN_DROPDOWN)
+                            menuAnchor = rect
+                            showMenu = !showMenu
+                        }
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                visible = uiState.isSpeakingTts,
+                enter = motion.expandEnter(),
+                exit = motion.expandExit()
+            ) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(theme.surface)
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
+                                contentDescription = null,
+                                tint = theme.accent,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = "Reading message aloud...",
+                                color = theme.textPrimary,
+                                fontSize = scaledSp(13f),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(theme.hoverBg)
+                                    .clickable { viewModel.openTtsSettings() }
+                                    .padding(7.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Tune,
+                                    contentDescription = "TTS settings",
+                                    tint = theme.textSecondary,
+                                    modifier = Modifier.size(14.dp)
+                                )
+                            }
+                            Row(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color(0xFFEF4444))
+                                    .clickable(onClick = viewModel::stopSpeaking)
+                                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.Stop,
+                                    contentDescription = "Stop reading",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(13.dp)
+                                )
+                                Text(
+                                    text = "Stop",
+                                    color = Color.White,
+                                    fontSize = scaledSp(11f),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                    HorizontalDivider(color = theme.border, thickness = 0.5.dp)
+                }
+            }
+        }
+
+        // Layer 3: Floating Glass Bottom Composer Area
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .widthIn(max = 720.dp)
+                .fillMaxWidth()
+                .zIndex(10f)
+                .then(
+                    if (reminderPage != null || reminderClosing) {
+                        Modifier.graphicsLayer { alpha = 0f }.semantics { hideFromAccessibility() }
+                    } else Modifier
+                )
+                .onSizeChanged { inputBarHeightPx = it.height }
+                .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
+        ) {
+            if (uiState.replyComposer.disabled) OneWayComposer() else ChatInputBar(
+                editorValue = editorValue,
+                sendCoachTarget = if (guideStep == GuideStep.SCHEDULE && guideCanSchedule) {
+                    guideTargets.target(GuideTarget.SEND)
+                } else Modifier,
+                quickMessageCoachTarget = if (guideStep == GuideStep.QUICK_MESSAGES) {
+                    guideTargets.target(GuideTarget.QUICK_MESSAGE_OPTIONS)
+                } else Modifier,
+                onInputTextChange = viewModel::updateEditorValue,
+                onCommitSpace = viewModel::commitQuickMessageSpace,
+                quickMessageBarEnabled = uiState.settings.quickMessageBarEnabled || guideStep == GuideStep.QUICK_MESSAGES,
+                quickMessages = barMessages,
+                onOpenQuickMessages = {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    guide?.advance(GuideStep.QUICK_MESSAGES)
+                    onOpenQuickMessages()
+                },
+                onInsertQuickMessage = viewModel::insertSavedQuickMessage,
+                onUndoQuickMessage = if (viewModel.canUndoQuickMessage) viewModel::undoQuickMessage else null,
+                activeSim = uiState.activeSim,
+                typingLinkPreview = uiState.typingLinkPreview,
+                pendingAttachments = uiState.pendingAttachments,
+                totalMmsBytes = uiState.totalPendingMmsBytes,
+                mmsLimitBytes = uiState.effectiveMmsSizeLimitBytes,
+                isStagingMedia = uiState.isStagingMedia,
+                isSendingMms = uiState.isSendingMms,
+                isMmsSupported = uiState.mmsCapabilities.isSupported,
+                mmsUnsupportedReason = uiState.mmsCapabilities.reasonIfUnsupported,
+                subjectText = uiState.subjectText,
+                isSubjectExpanded = uiState.isSubjectExpanded,
+                showSubjectToggle = !uiState.settings.mmsShowSubjectField,
+                onSubjectChange = viewModel::onSubjectTextChange,
+                onToggleSubject = viewModel::toggleSubjectExpanded,
+                onRemoveAttachment = viewModel::removeAttachment,
+                onUseContactText = viewModel::replaceContactWithText,
+                onAttachClick = {
+                    interactionFeedback?.feedback(HapticAction.ATTACHMENT_BUTTON)
+                    if (showAttachmentPicker || openAttachmentsAfterIme) {
+                        openAttachmentsAfterIme = false
+                        showAttachmentPicker = false
+                    } else {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                        openAttachmentsAfterIme = true
+                    }
+                },
+                onEditorFocused = { showAttachmentPicker = false },
+                onSimClick = { showSimDialog = true },
+                onSendClick = {
+                    if (uiState.inputText.isNotBlank() || uiState.pendingAttachments.isNotEmpty() || uiState.subjectText.isNotBlank()) {
+                        viewModel.sendMessage()
+                    }
+                },
+                onSendLongPress = { openMessageScheduler(fromAttachments = false) }
+            )
+            ChatAttachmentPanel(
+                visible = showAttachmentPicker && !uiState.replyComposer.disabled,
+                recipient = safeTitle,
+                canAttachVCard = uiState.mmsCapabilities.isSupported,
+                onDismiss = { showAttachmentPicker = false },
+                onCamera = {
+                    interactionFeedback?.feedback(HapticAction.OPEN_CAMERA)
+                    if (uiState.mmsCapabilities.isSupported) {
+                        openCamera()
+                    } else {
+                        onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
+                    }
+                },
+                onFiles = {
+                    if (uiState.mmsCapabilities.isSupported) {
+                        runCatching { fileLauncher.launch(arrayOf("*/*")) }.onFailure {
+                            onShowToast("Unable to open files", ToastType.ERROR)
+                        }
+                    } else {
+                        onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
+                    }
+                },
+                onMedia = {
+                    if (uiState.mmsCapabilities.isSupported) {
+                        runCatching {
+                            mediaLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+                        }.onFailure { onShowToast("Unable to open media", ToastType.ERROR) }
+                    } else {
+                        onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
+                    }
+                },
+                onAudio = {
+                    if (uiState.mmsCapabilities.isSupported) {
+                        runCatching { audioLauncher.launch("audio/*") }.onFailure {
+                            onShowToast("Unable to open audio", ToastType.ERROR)
+                        }
+                    } else {
+                        onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
+                    }
+                },
+                loadContacts = viewModel::loadShareContacts,
+                profile = uiState.settings.userProfile,
+                messageFormat = uiState.settings.profileMessageFormat,
+                onSaveMessageFormat = viewModel::saveProfileMessageFormat,
+                onInsertProfileInfo = viewModel::insertProfileInfo,
+                onShowToast = onShowToast,
+                onContact = { contact, asVCard ->
+                    if (viewModel.addSharedContact(contact, asVCard)) {
+                        showAttachmentPicker = false
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                    }
+                },
+                onLocation = { location ->
+                    if (uiState.isSendingMms) {
+                        onShowToast("Wait for the current MMS to finish", ToastType.INFO)
+                    } else {
+                        showAttachmentPicker = false
+                        viewModel.sendMessage(location.mapsUrl())
+                        interactionFeedback?.feedback(HapticAction.SHARE_LOCATION)
+                    }
+                },
+                onKeep = {
+                    showAttachmentPicker = false
+                    val payload = KeepNotePayload(title = safeTitle, body = uiState.inputText)
+                    GoogleKeepHelper.openInGoogleKeepOrShare(context, payload) { onShowToast(it, ToastType.ERROR) }
+                },
+                onSubject = if (uiState.settings.mmsShowSubjectField) null else {
+                    {
+                        showAttachmentPicker = false
+                        viewModel.toggleSubjectExpanded()
+                    }
+                },
+                subjectExpanded = uiState.isSubjectExpanded,
+                onSchedule = { openMessageScheduler(fromAttachments = true) }
+            )
+        }
+
+    // Selection Toolbar Overflow Menu Popup
+    ChatSelectionOverflowMenuPopup(
+        visible = showSelectionMenu && uiState.selectedMessageIds.isNotEmpty(),
+        anchorRect = selectionMenuAnchor,
+        onDismiss = { showSelectionMenu = false },
+        onAddToKeep = {
+            showSelectionMenu = false
+            val selected = uiState.invertedMessages.filter { it.id in uiState.selectedMessageIds }
+            if (selected.isNotEmpty()) {
+                val payload = GoogleKeepHelper.buildKeepNotePayload(
+                    messages = selected,
+                    conversationTitle = safeTitle,
+                    conversationPhone = conversation?.phoneNumber ?: uiState.threadId
+                )
+                GoogleKeepHelper.openInGoogleKeepOrShare(
+                    context = context,
+                    payload = payload,
+                    onError = { err -> onShowToast(err, ToastType.ERROR) }
+                )
+                viewModel.exitSelectionMode()
+            }
+        }
+    )
+
+    // Overflow Menu Popup
+    ChatOverflowMenuPopup(
+        anchorRect = menuAnchor,
+        visible = showMenu,
+        isDialable = analysis?.isDialable == true,
+        isWhatsAppEligible = analysis?.isWhatsAppEligible == true,
+        isBlocked = conversation?.isBlocked == true,
+        isReadOutLoudEnabled = uiState.settings.readOutLoud != ReadOutLoudOption.OFF,
+        replyComposer = uiState.replyComposer,
+        onReplyOverride = { enabled ->
+            showMenu = false
+            viewModel.setManualReplyOverride(enabled)
+        },
+        onDismiss = { showMenu = false },
+        onCall = {
+            showMenu = false
+            if (conversation != null) {
+                RecipientUtils.openDialer(context, conversation) { msg -> onShowToast(msg, ToastType.ERROR) }
+            } else {
+                RecipientUtils.openDialer(context, uiState.threadId) { msg -> onShowToast(msg, ToastType.ERROR) }
+            }
+        },
+        onWhatsApp = {
+            showMenu = false
+            if (conversation != null) {
+                RecipientUtils.openWhatsApp(context, conversation) { msg -> onShowToast(msg, ToastType.ERROR) }
+            } else {
+                RecipientUtils.openWhatsApp(context, uiState.threadId) { msg -> onShowToast(msg, ToastType.ERROR) }
+            }
+        },
+        onScheduled = {
+            showMenu = false
+            onOpenScheduled()
+        },
+        onSelectMessages = {
+            showMenu = false
+            viewModel.enterSelectionMode()
+        },
+        onToggleReadOutLoud = {
+            showMenu = false
+            viewModel.toggleReadOutLoud()
+        },
+        onToggleBlock = {
+            showMenu = false
+            val isCurrentlyBlocked = uiState.conversation?.isBlocked == true
+            if (!isCurrentlyBlocked && uiState.settings.confirmBeforeBlocking) {
+                val numberLabel = uiState.conversation?.phoneNumber?.takeIf { it.isNotBlank() }
+                    ?: uiState.conversation?.title
+                    ?: "this number"
+                confirmDialog = ChatConfirmDialogState(
+                    title = "Block number",
+                    description = "Block $numberLabel? Messages from this number will be quarantined.",
+                    confirmLabel = "Block",
+                    icon = ConfirmIconType.ALERT,
+                    isDestructive = true,
+                    onConfirm = {
+                        confirmDialog = null
+                        viewModel.toggleBlockConversation()
+                    }
+                )
+            } else {
+                viewModel.toggleBlockConversation()
+            }
+        },
+        onClearMessages = {
+            showMenu = false
+            if (uiState.settings.confirmBeforeDeleting) {
+                confirmDialog = ChatConfirmDialogState(
+                    title = "Clear messages",
+                    description = "Move all messages in this conversation to Trash?",
+                    confirmLabel = "Clear messages",
+                    icon = ConfirmIconType.CLEAR,
+                    isDestructive = true,
+                    onConfirm = {
+                        confirmDialog = null
+                        viewModel.clearAllMessages()
+                    }
+                )
+            } else {
+                viewModel.clearAllMessages()
+            }
+        },
+        onDeleteConversation = {
+            showMenu = false
+            if (uiState.settings.confirmBeforeDeleting) {
+                confirmDialog = ChatConfirmDialogState(
+                    title = "Delete conversation",
+                    description = "Delete this entire conversation? The conversation and its messages will move to Trash.",
+                    confirmLabel = "Delete conversation",
+                    icon = ConfirmIconType.TRASH,
+                    isDestructive = true,
+                    onConfirm = {
+                        confirmDialog = null
+                        viewModel.deleteConversation()
+                    }
+                )
+            } else {
+                viewModel.deleteConversation()
+            }
+        }
+    )
+
+    ReminderFlow(
+        selectedPage = reminderPage,
+        manager = viewModel.reminders,
+        onPage = {
+            reminderClosing = it == null
+            reminderPage = it
+        },
+        onOpenChat = onOpenReminderChat,
+        onFlowHidden = {
+            reminderClosing = false
+            exploringReminder = false
+        },
+        onToast = onShowToast
+    )
+
+    // Message Long-Press Context Popup
+    MessageContextPopup(
+        anchorRect = contextAnchor,
+        visible = contextMsg != null,
+        message = contextMsg,
+        hasReminder = contextMsg?.id?.let(activeReminders::containsKey) == true,
+        guideAction = guideMenuAction,
+        guideTarget = guideTargets.target(GuideTarget.MESSAGE_ACTION),
+        onClosed = {
+            messageMenuPresent = false
+            pendingReminderPage?.let {
+                reminderPage = it
+                if (latestGuideStep == GuideStep.REMINDER) {
+                    exploringReminder = true
+                    guide?.advance(GuideStep.REMINDER)
+                }
+            }
+            pendingReminderPage = null
+        },
+        onReminder = {
+            val message = contextMsg ?: return@MessageContextPopup
+            interactionFeedback?.feedback(HapticAction.MODAL_OPEN)
+            val existing = activeReminders[message.id]
+            if (existing != null) {
+                pendingReminderPage = ReminderPage.Details(existing.id)
+                contextMsg = null
+            } else {
+                val outgoing = message.sender == MessageSender.ME
+                val address = message.senderAddress ?: conversation?.phoneNumber
+                val snapshot = listOfNotNull(
+                    message.subject?.takeIf { it.isNotBlank() },
+                    message.text.takeIf { it.isNotBlank() },
+                    message.attachments.takeIf { it.isNotEmpty() }?.joinToString { part ->
+                        part.fileName?.takeIf { it.isNotBlank() } ?: part.mimeType.substringBefore('/').replaceFirstChar { it.uppercase() }
+                    }
+                ).distinct().joinToString("\n").ifBlank {
+                    if (message.isMms) "Multimedia message" else "Empty message"
+                }
+                coroutineScope.launch {
+                    val sender = if (outgoing) "Me" else address?.let {
+                        viewModel.reminders.contactName(it)
+                    } ?: address ?: safeTitle
+                    if (contextMsg?.id == message.id) {
+                        pendingReminderPage = ReminderPage.Add(ReminderSource(
+                            uiState.threadId, message.id, sender, outgoing, snapshot, message.dateTimestamp, address
+                        ))
+                        contextMsg = null
+                    }
+                }
+            }
+        },
+        onDismiss = { contextMsg = null },
+        onSendNow = {
+            val active = contextMsg ?: return@MessageContextPopup
+            val schedId = active.scheduledId ?: active.id
+            contextMsg = null
+            viewModel.sendScheduledNow(schedId)
+        },
+        onReschedule = {
+            val active = contextMsg ?: return@MessageContextPopup
+            rescheduleTarget = active
+            contextMsg = null
+        },
+        onCancelSchedule = {
+            val active = contextMsg ?: return@MessageContextPopup
+            val schedId = active.scheduledId ?: active.id
+            contextMsg = null
+            viewModel.cancelScheduledMessage(schedId)
+        },
+        onAddToKeep = {
+            val active = contextMsg ?: return@MessageContextPopup
+            contextMsg = null
+            val payload = GoogleKeepHelper.buildKeepNotePayload(
+                messages = listOf(active),
+                conversationTitle = safeTitle,
+                conversationPhone = conversation?.phoneNumber ?: uiState.threadId
+            )
+            GoogleKeepHelper.openInGoogleKeepOrShare(
+                context = context,
+                payload = payload,
+                onError = { err -> onShowToast(err, ToastType.ERROR) }
+            )
+        },
+        onReadAloud = {
+            val active = contextMsg ?: return@MessageContextPopup
+            contextMsg = null
+            viewModel.readMessageAloud(active.text)
+        },
+        onAddToNote = {
+            val active = contextMsg ?: return@MessageContextPopup
+            contextMsg = null
+            if (latestGuideStep == GuideStep.NOTE) {
+                viewModel.messageNoteDraft(active)?.let {
+                    guideNoteDraft = it
+                    guide?.advance(GuideStep.NOTE)
+                }
+            } else {
+                viewModel.saveMessageToNote(active)
+            }
+        },
+        onCopy = {
+            val active = contextMsg ?: return@MessageContextPopup
+            clipboardManager.setText(AnnotatedString(active.text))
+            interactionFeedback?.feedback(HapticAction.MESSAGE_COPIED)
+            contextMsg = null
+            onShowToast("Message copied to clipboard", ToastType.COPY)
+        },
+        onForward = {
+            val active = contextMsg ?: return@MessageContextPopup
+            contextMsg = null
+            interactionFeedback?.feedback(HapticAction.FORWARD_MESSAGE)
+            onForwardMessage(active.text)
+        },
+        onViewDetails = {
+            val active = contextMsg ?: return@MessageContextPopup
+            interactionFeedback?.feedback(HapticAction.OPEN_MESSAGE_DETAILS)
+            detailsMsg = active
+            contextMsg = null
+        },
+        onSelect = {
+            val active = contextMsg ?: return@MessageContextPopup
+            viewModel.enterSelectionMode(active.id)
+            contextMsg = null
+        },
+        onDelete = {
+            val active = contextMsg ?: return@MessageContextPopup
+            contextMsg = null
+            if (uiState.settings.confirmBeforeDeleting) {
+                confirmDialog = ChatConfirmDialogState(
+                    title = "Delete message",
+                    description = "Delete this message? This message will move to Trash.",
+                    confirmLabel = "Delete",
+                    icon = ConfirmIconType.TRASH,
+                    isDestructive = true,
+                    onConfirm = {
+                        confirmDialog = null
+                        viewModel.deleteMessage(active)
+                    }
+                )
+            } else {
+                viewModel.deleteMessage(active)
+            }
+        }
+    )
+
+    // View Message Details Dialog
+    MessageDetailsDialog(
+        visible = detailsMsg != null,
+        message = detailsMsg,
+        contactTitle = safeTitle,
+        contactSubtitle = conversation?.subtitle,
+        defaultSim = uiState.activeSim,
+        onDismiss = { detailsMsg = null }
+    )
+
+    // SIM Select Dialog
+    SimSelectDialog(
+        visible = showSimDialog,
+        activeSim = uiState.activeSim,
+        simCards = uiState.simCards,
+        onSelectSim = { slot, rememberChoice ->
+            viewModel.selectSim(slot, rememberChoice)
+        },
+        onDismiss = { showSimDialog = false }
+    )
+
+    // Schedule New Message Sheet
+    ScheduleSheet(
+        visible = showScheduleSheet,
+        onDismiss = { showScheduleSheet = false },
+        onSchedule = { timestampMs ->
+            showScheduleSheet = false
+            viewModel.scheduleMessage(timestampMs)
+        },
+        use24HourTime = uiState.settings.use24HourTime,
+        onHidden = { exploringSchedule = false }
+    )
+
+    // Reschedule Existing Scheduled Message Sheet
+    val activeReschedule = rescheduleTarget
+    ScheduleSheet(
+        visible = activeReschedule != null,
+        onDismiss = { rescheduleTarget = null },
+        onSchedule = { newTimestampMs ->
+            val target = activeReschedule ?: return@ScheduleSheet
+            val schedId = target.scheduledId ?: target.id
+            rescheduleTarget = null
+            viewModel.rescheduleMessage(schedId, newTimestampMs)
+        },
+        use24HourTime = uiState.settings.use24HourTime,
+        initialTimestamp = activeReschedule?.scheduledTime
+    )
+
+    // Confirm Dialog
+    val activeConfirm = confirmDialog
+    ActionConfirmDialog(
+        visible = activeConfirm != null,
+        title = activeConfirm?.title.orEmpty(),
+        description = activeConfirm?.description.orEmpty(),
+        confirmLabel = activeConfirm?.confirmLabel ?: "Confirm",
+        cancelLabel = "Back",
+        isDestructive = activeConfirm?.isDestructive ?: true,
+        icon = activeConfirm?.icon ?: ConfirmIconType.TRASH,
+        onConfirm = { activeConfirm?.onConfirm?.invoke() },
+        onDismiss = { confirmDialog = null }
+    )
+
+
+    // Full-screen Media Viewer
+    mediaViewerState?.let { (attachments, initialIdx) ->
+        MmsMediaViewer(
+            attachments = attachments,
+            initialIndex = initialIdx,
+            onDismiss = { mediaViewerState = null },
+            onShowToast = onShowToast
+        )
+    }
+
+    if (guide != null) {
+        val featureOpen = showScheduleSheet || exploringSchedule || reminderPage != null || reminderClosing ||
+            rescheduleTarget != null || showSimDialog || showAttachmentPicker || guideNoteDraft != null
+        val coachStep = guideStep?.takeIf {
+            uiState.isLoaded && !featureOpen && (!messageMenuPresent || guideMenuAction != null) &&
+                !showMenu && !uiState.isSearchActive && !uiState.isSelectionMode && detailsMsg == null &&
+                mediaViewerState == null && confirmDialog == null && it.number != 1 && it.number != 2 && it.isActive
+        }
+        val coachRole = when (coachStep) {
+            GuideStep.QUICK_MESSAGES -> GuideTarget.QUICK_MESSAGE_OPTIONS.takeUnless { uiState.replyComposer.disabled }
+            GuideStep.SCHEDULE -> GuideTarget.SEND.takeIf { guideCanSchedule }
+            GuideStep.REMINDER, GuideStep.NOTE ->
+                if (guideMenuAction != null) GuideTarget.MESSAGE_ACTION else GuideTarget.MESSAGE
+            else -> null
+        }
+        val reminderAvailable = coachStep == GuideStep.REMINDER && uiState.invertedMessages.any { it.supportsChatReminder() }
+        val noteAvailable = coachStep == GuideStep.NOTE && uiState.invertedMessages.any { it.text.isNotBlank() }
+        val instruction = when (coachStep) {
+            GuideStep.QUICK_MESSAGES -> if (uiState.replyComposer.disabled) {
+                R.string.guide_quick_messages_unavailable
+            } else {
+                R.string.guide_quick_messages_options
+            }
+            GuideStep.SCHEDULE -> when {
+                !guideCanSchedule -> R.string.guide_schedule_unavailable
+                guideNeedsText -> R.string.guide_schedule_type
+                else -> 0
+            }
+            GuideStep.REMINDER -> when {
+                guideMenuAction != null && contextMsg?.id in activeReminders -> R.string.guide_reminder_manage
+                guideMenuAction != null -> R.string.guide_reminder_choose
+                !reminderAvailable -> R.string.guide_reminder_unavailable
+                else -> R.string.guide_reminder_hold
+            }
+            GuideStep.NOTE -> when {
+                guideMenuAction != null -> R.string.guide_note_choose
+                !noteAvailable -> R.string.guide_note_unavailable
+                else -> R.string.guide_note_hold
+            }
+            else -> 0
+        }
+        CoachMark(
+            copy = coachStep?.copyForCoach(instruction),
+            targets = guideTargets,
+            role = coachRole,
+            demonstrateHold = coachRole == GuideTarget.SEND || coachRole == GuideTarget.MESSAGE,
+            allowUnanchored = (coachStep == GuideStep.REMINDER && !reminderAvailable) ||
+                (coachStep == GuideStep.NOTE && !noteAvailable),
+            targetTopInsetPx = if (coachRole == GuideTarget.MESSAGE) headerHeightPx else 0,
+            targetBottomInsetPx = if (coachRole == GuideTarget.MESSAGE) inputBarHeightPx else 0,
+            onBack = coachStep?.let { step ->
+                {
+                    contextMsg = null
+                    guide.back(step)
+                    if (step == GuideStep.QUICK_MESSAGES) onGuideInbox()
+                }
+            },
+            onNext = {
+                contextMsg = null
+                coachStep?.let(guide::advance)
+            },
+            onSkip = guide::skip
+        )
+        if (guideStep?.isActive == true && (exploringSchedule || exploringReminder || messageMenuPresent && coachStep == null)) {
+            GuideSkipButton(guide::skip, Modifier.align(Alignment.TopCenter).statusBarsPadding().zIndex(101f))
+        }
+    }
+    guideNoteDraft?.let { draft ->
+        Dialog(
+            onDismissRequest = { guideNoteDraft = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
+        ) {
+            NoteEditorScreen(
+                noteId = draft.id,
+                onBack = { guideNoteDraft = null },
+                onSendAsMessage = {},
+                viewModel = hiltViewModel<NotesViewModel>(key = "feature-guide-note"),
+                manualDraft = draft,
+                onSkipGuide = guide?.takeIf { it.step?.isActive == true }?.let { it::skip }
+            )
+        }
+    }
+    }
+}
+
+@Composable
+private fun ChatNormalHeader(
+    title: String,
+    subtitle: String?,
+    address: String?,
+    photoUri: String?,
+    avatarBg: String?,
+    hasOtp: Boolean,
+    smartMessaging: Boolean,
+    activeSim: Int,
+    isBlocked: Boolean,
+    onBack: () -> Unit,
+    onSimClick: () -> Unit,
+    onSearchClick: () -> Unit,
+    onOverflowClick: (Rect?) -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    var overflowBounds by remember { mutableStateOf<Rect?>(null) }
+
+    Box(modifier = Modifier.fillMaxWidth()) {
+        if (theme.style.usesAdaptiveGlassHeader()) {
+            AdaptiveGlassHeader(
+                timelineSource = CHAT_TIMELINE_BACKDROP,
+                modifier = Modifier.matchParentSize()
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 8.dp)
+                .padding(top = ChatHeaderTopPadding, bottom = ChatHeaderBottomPadding),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+        IconButton(onClick = onBack) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.NavigateBefore,
+                contentDescription = stringResource(R.string.back),
+                tint = theme.textPrimary
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            ContactAvatar(
+                name = title,
+                address = address,
+                photoUri = photoUri,
+                avatarBg = avatarBg,
+                size = 38.dp,
+                hasOtp = hasOtp,
+                isSmartMessaging = smartMessaging
+            )
+
+            Column(modifier = Modifier.weight(1f)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = title,
+                        color = theme.textPrimary,
+                        fontSize = scaledSp(14.5f),
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(theme.hoverBg)
+                            .clickable(onClick = onSimClick)
+                            .padding(horizontal = 5.dp, vertical = 1.dp)
+                    ) {
+                        Text(
+                            text = "SIM $activeSim",
+                            color = theme.textSecondary,
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                    if (isBlocked) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(0xFFEF4444))
+                                .padding(horizontal = 5.dp, vertical = 1.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.blocked_status),
+                                color = Color.White,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+                val showSubtitle = !subtitle.isNullOrBlank() &&
+                    !subtitle.trim().equals(title.trim(), ignoreCase = true) &&
+                    subtitle.any { it.isDigit() }
+                if (showSubtitle) {
+                    Text(
+                        text = subtitle!!,
+                        color = theme.textMuted,
+                        fontSize = scaledSp(10.5f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+
+        IconButton(onClick = onSearchClick) {
+            Icon(
+                imageVector = Icons.Outlined.Search,
+                contentDescription = stringResource(R.string.search_messages),
+                tint = theme.textPrimary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+
+        IconButton(
+            onClick = { onOverflowClick(overflowBounds) },
+            modifier = Modifier.onGloballyPositioned { overflowBounds = it.boundsInWindow() }
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.MoreVert,
+                contentDescription = stringResource(R.string.conversation_options),
+                tint = theme.textPrimary,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+        }
+    }
+}
+
+@Composable
+private fun ChatSelectionHeader(
+    selectedCount: Int,
+    allSelected: Boolean,
+    onClose: () -> Unit,
+    onSelectAll: () -> Unit,
+    onDeleteSelected: () -> Unit,
+    onOverflowClick: (Rect?) -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    var overflowBounds by remember { mutableStateOf<Rect?>(null) }
+    Box(modifier = Modifier.fillMaxWidth()) {
+        if (theme.style.usesAdaptiveGlassHeader()) {
+            HeaderGradientBackdrop(
+                modifier = Modifier.matchParentSize(),
+                fadeStartFraction = 0.78f
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 10.dp)
+                .padding(top = 10.dp, bottom = 26.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                IconButton(onClick = onClose) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(R.string.cancel_selection),
+                        tint = theme.textPrimary
+                    )
+                }
+                Text(
+                    text = "$selectedCount selected",
+                    color = theme.textPrimary,
+                    fontSize = scaledSp(15f),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0x33969696))
+                        .clickable(onClick = onSelectAll)
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Text(
+                        text = if (allSelected) "Deselect" else "All",
+                        color = theme.textPrimary,
+                        fontSize = scaledSp(11.5f),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                IconButton(
+                    onClick = onDeleteSelected,
+                    enabled = selectedCount > 0
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.DeleteOutline,
+                        contentDescription = stringResource(R.string.delete_selected),
+                        tint = theme.dangerColor
+                    )
+                }
+                if (selectedCount > 0) {
+                    IconButton(
+                        onClick = { onOverflowClick(overflowBounds) },
+                        modifier = Modifier.onGloballyPositioned { coords ->
+                            overflowBounds = coords.boundsInWindow()
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.MoreVert,
+                            contentDescription = stringResource(R.string.selection_options),
+                            tint = theme.textPrimary
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatSearchHeader(
+    query: String,
+    resultCount: Int,
+    onQueryChange: (String) -> Unit,
+    onClose: () -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+    }
+
+    val textColor = theme.textPrimary
+    val hintColor = theme.textMuted
+
+    Box(modifier = Modifier.fillMaxWidth()) {
+        if (theme.style.usesAdaptiveGlassHeader()) {
+            HeaderGradientBackdrop(
+                modifier = Modifier.matchParentSize(),
+                fadeStartFraction = 0.78f
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .padding(horizontal = 14.dp)
+                .padding(top = 12.dp, bottom = 26.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Search,
+                contentDescription = null,
+                tint = hintColor,
+                modifier = Modifier.size(18.dp)
+            )
+            Box(modifier = Modifier.weight(1f)) {
+                if (query.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.search_conversation),
+                        color = hintColor,
+                        fontSize = scaledSp(14f)
+                    )
+                }
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    singleLine = true,
+                    textStyle = TextStyle(color = textColor, fontSize = scaledSp(14f)),
+                    cursorBrush = SolidColor(theme.accentForeground),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                )
+            }
+            if (query.isNotEmpty()) {
+                Text(
+                    text = "$resultCount found",
+                    color = theme.textMuted,
+                    fontSize = scaledSp(11.5f),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            IconButton(
+                onClick = onClose,
+                modifier = Modifier.size(30.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Close,
+                    contentDescription = stringResource(R.string.search_close),
+                    tint = hintColor,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun OneWayComposer() {
+    val theme = LocalFlowTheme.current
+    val caption = "Replies aren't available for this sender"
+    ThemedMaterial(
+        variant = MaterialVariant.SURFACE,
+        allowLiquidGlass = true,
+        shape = RoundedCornerShape(30.dp),
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .clearAndSetSemantics {
+                text = AnnotatedString(caption)
+                disabled()
+            }
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 59.dp).padding(horizontal = 18.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Icon(Icons.Outlined.Lock, contentDescription = null, tint = theme.textMuted, modifier = Modifier.size(18.dp))
+            Text(
+                caption,
+                color = theme.textSecondary,
+                fontSize = scaledSp(14f)
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class, ExperimentalHazeApi::class)
+@Composable
+private fun ChatInputBar(
+    editorValue: TextFieldValue,
+    onInputTextChange: (TextFieldValue) -> Unit,
+    onCommitSpace: () -> Boolean,
+    quickMessageBarEnabled: Boolean,
+    quickMessages: List<QuickMessage>,
+    onOpenQuickMessages: () -> Unit,
+    onInsertQuickMessage: (QuickMessage) -> Unit,
+    onUndoQuickMessage: (() -> Unit)?,
+    activeSim: Int,
+    typingLinkPreview: com.flowmessage.data.model.LinkPreviewData?,
+    pendingAttachments: List<PendingAttachment>,
+    totalMmsBytes: Long,
+    mmsLimitBytes: Int,
+    isStagingMedia: Boolean,
+    isSendingMms: Boolean,
+    isMmsSupported: Boolean,
+    mmsUnsupportedReason: String?,
+    subjectText: String,
+    isSubjectExpanded: Boolean,
+    showSubjectToggle: Boolean,
+    onSubjectChange: (String) -> Unit,
+    onToggleSubject: () -> Unit,
+    onRemoveAttachment: (String) -> Unit,
+    onUseContactText: (String) -> Unit,
+    onAttachClick: () -> Unit,
+    onEditorFocused: () -> Unit,
+    onSimClick: () -> Unit,
+    onSendClick: () -> Unit,
+    onSendLongPress: () -> Unit,
+    sendCoachTarget: Modifier = Modifier,
+    quickMessageCoachTarget: Modifier = Modifier
+) {
+    val motion = LocalMotionConfig.current
+    val theme = LocalFlowTheme.current
+    val hazeState = LocalHazeState.current
+    val inputText = editorValue.text
+    val isMmsActive = pendingAttachments.isNotEmpty() || subjectText.isNotBlank()
+    val canSend = (inputText.isNotBlank() || isMmsActive) && !isSendingMms && !isStagingMedia
+
+    val blurEnabled = theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO && hazeState != null && hazeState.blurEnabled
+    val frostedCapsule = theme.style.usesAdaptiveGlassHeader()
+    val capsuleBlurRadius = resolveGlassBlurRadius(theme.style, theme.isWallpaperActive) +
+        if (frostedCapsule) 8.dp else 0.dp
+    val capsuleNoise = when (theme.style) {
+        SurfaceStyle.FROSTED_BLUR -> 0.055f
+        SurfaceStyle.MONOCHROME -> 0.03f
+        else -> 0.015f
+    }
+    val capsuleTintAlpha = when (theme.style) {
+        SurfaceStyle.FROSTED_BLUR -> 0.56f
+        SurfaceStyle.MICA, SurfaceStyle.BLUR -> 0.44f
+        SurfaceStyle.MONOCHROME -> 0.62f
+        SurfaceStyle.SOLID, SurfaceStyle.RETRO -> 1.0f
+    }
+    val capsuleBg = when (theme.style) {
+        SurfaceStyle.SOLID, SurfaceStyle.RETRO -> theme.searchBg
+        SurfaceStyle.MONOCHROME -> if (theme.isDark) Color(0x9918181B) else Color(0xA6FFFFFF)
+        SurfaceStyle.FROSTED_BLUR, SurfaceStyle.MICA, SurfaceStyle.BLUR ->
+            theme.surfaceSolid.copy(alpha = capsuleTintAlpha)
+    }
+    val capsuleFallbackBg = if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
+        theme.searchBg
+    } else {
+        theme.surfaceSolid.copy(alpha = resolveGlassFallbackAlpha(theme.style))
+    }
+    val capsuleBacking = when {
+        !frostedCapsule -> Color.Transparent
+        theme.wallpaperRenderMode.usesSystemWallpaper ->
+            theme.surfaceSolid.copy(alpha = if (theme.style == SurfaceStyle.FROSTED_BLUR) 0.92f else 0.90f)
+        else -> theme.surfaceSolid
+    }
+    val textColor = theme.collectionColors?.inputText?.takeIf { !theme.isWallpaperActive } ?: theme.textPrimary
+    val placeholderColor = theme.collectionColors?.placeholder?.takeIf { !theme.isWallpaperActive }
+        ?: theme.textSecondary.copy(alpha = 0.78f)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(top = 6.dp, bottom = 10.dp)
+    ) {
+        if (typingLinkPreview != null) {
+            LinkPreviewCard(
+                preview = typingLinkPreview,
+                modifier = Modifier.padding(bottom = 6.dp)
+            )
+        }
+
+        if (!isMmsSupported && !mmsUnsupportedReason.isNullOrBlank() && pendingAttachments.isNotEmpty()) {
+            Text(
+                text = mmsUnsupportedReason,
+                color = theme.dangerColor,
+                fontSize = scaledSp(11.5f),
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.padding(bottom = 4.dp, start = 4.dp)
+            )
+        }
+
+        PendingAttachmentsStrip(
+            attachments = pendingAttachments,
+            totalBytes = totalMmsBytes,
+            limitBytes = mmsLimitBytes,
+            isStaging = isStagingMedia,
+            showSubjectToggle = showSubjectToggle,
+            isSubjectExpanded = isSubjectExpanded,
+            onToggleSubject = onToggleSubject,
+            onRemoveAttachment = onRemoveAttachment
+        )
+        pendingAttachments.firstOrNull { it.contactText != null }?.let { contact ->
+            TextButton(onClick = { onUseContactText(contact.id) }) { Text(stringResource(R.string.use_contact_text)) }
+        }
+
+        val capsuleShape = RoundedCornerShape(30.dp)
+        val clearInputSurface = catalogGlassSurface()
+        val hasActiveBlur = blurEnabled && capsuleBlurRadius > 0.dp
+
+        if (isSubjectExpanded) {
+            SubjectComposerField(
+                subjectText = subjectText,
+                onSubjectChange = onSubjectChange,
+                containerBg = if (hasActiveBlur) capsuleBg else capsuleFallbackBg,
+                textColor = textColor,
+                placeholderColor = placeholderColor
+            )
+        }
+
+        if (onUndoQuickMessage != null) {
+            TextButton(onClick = onUndoQuickMessage, modifier = Modifier.align(Alignment.End)) {
+                Text(stringResource(R.string.undo_shortcut))
+            }
+        }
+        if (quickMessageBarEnabled) {
+            QuickMessageBar(quickMessages, onInsertQuickMessage, onOpenQuickMessages, quickMessageCoachTarget)
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 59.dp)
+                .then(
+                    clearInputSurface ?: if (hasActiveBlur) {
+                        Modifier
+                            .clip(capsuleShape)
+                            .hazeEffect(
+                                state = hazeState!!,
+                                style = HazeStyle(
+                                    backgroundColor = capsuleBacking,
+                                    tint = HazeTint(capsuleBg),
+                                    blurRadius = capsuleBlurRadius,
+                                    noiseFactor = capsuleNoise
+                                )
+                            ) {
+                                if (frostedCapsule) {
+                                    canDrawArea = { it.key == WALLPAPER_BACKDROP || it.key == CHAT_TIMELINE_BACKDROP }
+                                }
+                            }
+                            .border(0.75.dp, theme.border, capsuleShape)
+                    } else {
+                        Modifier.background(capsuleFallbackBg, capsuleShape)
+                    }
+                )
+                .padding(start = 10.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Plain borderless + button on the text input pill
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onAttachClick),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Add,
+                    contentDescription = stringResource(R.string.attach_media),
+                    tint = theme.textSecondary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(4.dp))
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 44.dp, max = 132.dp)
+                    .padding(end = 8.dp),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                val inputStyle = TextStyle(color = textColor, fontSize = scaledSp(15f))
+                if (inputText.isEmpty()) {
+                    Text(
+                        text = if (isMmsActive) "Text message (MMS)" else "Text message (SMS)",
+                        color = placeholderColor,
+                        style = inputStyle
+                    )
+                }
+                QuickMessageTextField(
+                    value = editorValue,
+                    onValueChange = onInputTextChange,
+                    onCommitSpace = onCommitSpace,
+                    textStyle = inputStyle,
+                    cursorBrush = SolidColor(theme.accentForeground),
+                    modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) onEditorFocused() }
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                ComposerSimButton(slot = activeSim, onClick = onSimClick)
+
+                val sendInteraction = remember { MutableInteractionSource() }
+                val sendPressed by sendInteraction.collectIsPressedAsState()
+                val sendBg by animateColorAsState(
+                    targetValue = when {
+                        canSend -> theme.accent
+                        theme.isDark -> Color.White.copy(alpha = 0.18f)
+                        else -> Color.Black.copy(alpha = 0.08f)
+                    },
+                    animationSpec = motion.fastEffects(),
+                    label = "sendBg"
+                )
+                val sendIconTint by animateColorAsState(
+                    targetValue = when {
+                        canSend -> theme.accentText
+                        theme.isDark -> Color(0xFFCBD5E1)
+                        else -> Color(0xFF475569)
+                    },
+                    animationSpec = motion.fastEffects(),
+                    label = "sendTint"
+                )
+                val sendScale by animateFloatAsState(
+                    targetValue = when {
+                        sendPressed -> motion.pressScale(MotionScales.BUTTON_PRESS)
+                        canSend -> 1.0f
+                        else -> motion.pressScale(0.94f)
+                    },
+                    animationSpec = motion.spatial(MotionSprings.interactive()),
+                    label = "sendScale"
+                )
+
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .graphicsLayer {
+                            scaleX = sendScale
+                            scaleY = sendScale
+                        }
+                        .clip(CircleShape)
+                        .then(sendCoachTarget)
+                        .background(sendBg)
+                        .combinedClickable(
+                            interactionSource = sendInteraction,
+                            indication = null,
+                            onClick = { if (canSend) onSendClick() },
+                            onLongClick = onSendLongPress
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.ArrowUpward,
+                        contentDescription = stringResource(R.string.send_hold_schedule),
+                        tint = sendIconTint,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatSelectionOverflowMenuPopup(
+    visible: Boolean,
+    anchorRect: Rect?,
+    onDismiss: () -> Unit,
+    onAddToKeep: () -> Unit
+) {
+    val transitionState = remember { MutableTransitionState(false) }
+    transitionState.targetState = visible
+    val overlayTransition = rememberTransition(transitionState)
+    if (transitionState.isIdle && !transitionState.targetState) return
+
+    val theme = LocalFlowTheme.current
+    val density = LocalDensity.current
+    val config = LocalConfiguration.current
+    val pane = LocalAdaptivePaneBounds.current
+    val anchor = pane.localAnchor(anchorRect)
+    val screenWidthPx = pane?.width?.toFloat() ?: with(density) { config.screenWidthDp.dp.toPx() }
+    val menuWidthPx = with(density) { 210.dp.toPx() }
+    val topPx = if (anchor != null && anchor.top > 0f) {
+        (anchor.top + with(density) { 8.dp.toPx() }).roundToInt().coerceAtLeast(
+            with(density) { 40.dp.toPx() }.roundToInt()
+        )
+    } else {
+        with(density) { 64.dp.toPx() }.roundToInt()
+    }
+    val xPx = if (anchor != null && anchor.width > 0f) {
+        (anchor.right - menuWidthPx).roundToInt().coerceIn(16, (screenWidthPx - menuWidthPx - 16).roundToInt().coerceAtLeast(16))
+    } else {
+        (screenWidthPx - menuWidthPx - with(density) { 16.dp.toPx() }).roundToInt()
+    }
+
+    BackHandler(enabled = transitionState.targetState) { onDismiss() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .zIndex(50f)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            )
+    ) {
+        overlayTransition.OverlaySurface(
+            enter = ModalMotion.menuEnter(TransformOrigin(1f, 0f)),
+            exit = ModalMotion.menuExit(TransformOrigin(1f, 0f)),
+            modifier = Modifier.offset { IntOffset(xPx, topPx) }
+        ) {
+            ThemedMaterial(
+                variant = MaterialVariant.SURFACE,
+                allowLiquidGlass = true,
+                glassModal = true,
+                shape = RoundedCornerShape(24.dp),
+                modifier = Modifier.width(210.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                        .padding(8.dp)
+                ) {
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Lightbulb,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_bulb,
+                        label = "Add to Keep",
+                        labelColor = theme.textPrimary,
+                        onClick = onAddToKeep
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatOverflowMenuPopup(
+    visible: Boolean,
+    anchorRect: Rect?,
+    isDialable: Boolean,
+    isWhatsAppEligible: Boolean,
+    isBlocked: Boolean,
+    isReadOutLoudEnabled: Boolean,
+    replyComposer: ReplyComposerState,
+    onReplyOverride: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
+    onCall: () -> Unit,
+    onWhatsApp: () -> Unit,
+    onScheduled: () -> Unit,
+    onSelectMessages: () -> Unit,
+    onToggleReadOutLoud: () -> Unit,
+    onToggleBlock: () -> Unit,
+    onClearMessages: () -> Unit,
+    onDeleteConversation: () -> Unit
+) {
+    val transitionState = remember { MutableTransitionState(false) }
+    transitionState.targetState = visible
+    val overlayTransition = rememberTransition(transitionState)
+    if (transitionState.isIdle && !transitionState.targetState) return
+
+    val theme = LocalFlowTheme.current
+    val density = LocalDensity.current
+    val config = LocalConfiguration.current
+    val pane = LocalAdaptivePaneBounds.current
+    val anchor = pane.localAnchor(anchorRect)
+    val screenWidthPx = pane?.width?.toFloat() ?: with(density) { config.screenWidthDp.dp.toPx() }
+    val menuWidthPx = with(density) { 222.dp.toPx() }
+    val topPx = if (anchor != null && anchor.top > 0f) {
+        (anchor.top + with(density) { 8.dp.toPx() }).roundToInt().coerceAtLeast(
+            with(density) { 40.dp.toPx() }.roundToInt()
+        )
+    } else {
+        with(density) { 64.dp.toPx() }.roundToInt()
+    }
+    val xPx = if (anchor != null && anchor.width > 0f) {
+        (anchor.right - menuWidthPx).roundToInt().coerceIn(16, (screenWidthPx - menuWidthPx - 16).roundToInt().coerceAtLeast(16))
+    } else {
+        (screenWidthPx - menuWidthPx - with(density) { 16.dp.toPx() }).roundToInt()
+    }
+
+    BackHandler(enabled = transitionState.targetState) { onDismiss() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .zIndex(85f)
+    ) {
+        overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.25f), onDismiss, menu = true)
+        overlayTransition.OverlaySurface(
+            enter = ModalMotion.menuEnter(TransformOrigin(1f, 0f)),
+            exit = ModalMotion.menuExit(TransformOrigin(1f, 0f)),
+            modifier = Modifier.offset { IntOffset(xPx, topPx) }
+        ) {
+            ThemedMaterial(
+                variant = MaterialVariant.SURFACE,
+                allowLiquidGlass = true,
+                glassModal = true,
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.width(222.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                        .padding(vertical = 6.dp, horizontal = 4.dp)
+                ) {
+                    if (isDialable) {
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Call,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_call02,
+                            label = stringResource(R.string.call_contact),
+                            labelColor = theme.textPrimary,
+                            onClick = onCall
+                        )
+                    }
+                    if (isWhatsAppEligible) {
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.ChatBubbleOutline,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_whatsapp,
+                            label = "Open in WhatsApp",
+                            labelColor = theme.textPrimary,
+                            onClick = onWhatsApp
+                        )
+                    }
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Schedule,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_calendar_clock,
+                        label = stringResource(R.string.scheduled_messages),
+                        labelColor = theme.textPrimary,
+                        onClick = onScheduled
+                    )
+                    if (replyComposer.disabled || replyComposer.manuallyEnabled) {
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Lock,
+                            iconColor = theme.accent,
+                            hugeIcon = if (replyComposer.manuallyEnabled) R.drawable.hi_magic_wand01 else R.drawable.hi_square_unlock01,
+                            label = if (replyComposer.manuallyEnabled) "Use automatic detection" else "Enable replies anyway",
+                            labelColor = theme.textPrimary,
+                            onClick = { onReplyOverride(!replyComposer.manuallyEnabled) }
+                        )
+                    }
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.CheckBox,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_checkmark_square02,
+                        label = stringResource(R.string.select_messages),
+                        labelColor = theme.textPrimary,
+                        onClick = onSelectMessages
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                        iconColor = theme.accent,
+                        hugeIcon = if (isReadOutLoudEnabled) R.drawable.hi_volume_high else R.drawable.hi_volume_mute01,
+                        label = if (isReadOutLoudEnabled) "Read aloud: On" else "Read aloud: Off",
+                        labelColor = theme.textPrimary,
+                        onClick = onToggleReadOutLoud
+                    )
+                    ChatMenuItemRow(
+                        icon = if (isBlocked) Icons.Outlined.VerifiedUser else Icons.Outlined.Block,
+                        iconColor = if (isBlocked) theme.accent else theme.dangerColor,
+                        hugeIcon = if (isBlocked) R.drawable.hi_shield_check else R.drawable.hi_unavailable,
+                        label = if (isBlocked) "Unblock this contact" else "Block this contact",
+                        labelColor = if (isBlocked) theme.textPrimary else theme.dangerColor,
+                        onClick = onToggleBlock
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.DeleteOutline,
+                        iconColor = theme.dangerColor,
+                        hugeIcon = R.drawable.hi_clean,
+                        label = "Clear messages",
+                        labelColor = theme.dangerColor,
+                        onClick = onClearMessages
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.DeleteOutline,
+                        iconColor = theme.dangerColor,
+                        hugeIcon = R.drawable.hi_delete02,
+                        label = "Delete conversation",
+                        labelColor = theme.dangerColor,
+                        onClick = onDeleteConversation
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MessageContextPopup(
+    visible: Boolean,
+    message: Message?,
+    anchorRect: Rect?,
+    onDismiss: () -> Unit,
+    hasReminder: Boolean,
+    guideAction: GuideStep?,
+    guideTarget: Modifier,
+    onClosed: () -> Unit,
+    onReminder: () -> Unit,
+    onSendNow: () -> Unit,
+    onReschedule: () -> Unit,
+    onCancelSchedule: () -> Unit,
+    onAddToKeep: () -> Unit,
+    onReadAloud: () -> Unit,
+    onAddToNote: () -> Unit,
+    onCopy: () -> Unit,
+    onForward: () -> Unit,
+    onViewDetails: () -> Unit,
+    onSelect: () -> Unit,
+    onDelete: () -> Unit
+) {
+    var cachedMessage by remember { mutableStateOf(message) }
+    var cachedHasReminder by remember { mutableStateOf(hasReminder) }
+    if (message != null) {
+        cachedMessage = message
+        cachedHasReminder = hasReminder
+    }
+    val activeMessage = message ?: cachedMessage ?: return
+
+    val transitionState = remember { MutableTransitionState(false) }
+    transitionState.targetState = visible && message != null
+    val overlayTransition = rememberTransition(transitionState)
+    val onFullyClosed by rememberUpdatedState(onClosed)
+    val closed = transitionState.isIdle && !transitionState.targetState
+    LaunchedEffect(closed) { if (closed) onFullyClosed() }
+    if (closed) return
+
+    val theme = LocalFlowTheme.current
+    val density = LocalDensity.current
+
+    val imeBottomPx = WindowInsets.ime.getBottom(density)
+    val windowHeightPx = LocalWindowInfo.current.containerSize.height
+    val pane = LocalAdaptivePaneBounds.current
+    val deleteColor = if (theme.isDark) Color(0xFFF87171) else Color(0xFFDC2626)
+
+    BackHandler(enabled = transitionState.targetState) { onDismiss() }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .zIndex(85f)
+    ) {
+        val viewportHeightPx = with(density) { maxHeight.toPx() }
+        val viewportWidthPx = with(density) { maxWidth.toPx() }
+        val marginPx = with(density) { 16.dp.toPx() }
+        val overlapPx = with(density) { 14.dp.toPx() }
+        val visibleBottomPx = if (imeBottomPx > 0 && windowHeightPx > 0) {
+            minOf(viewportHeightPx, (windowHeightPx - imeBottomPx - (pane?.top ?: 0)).toFloat())
+        } else {
+            viewportHeightPx
+        }
+        val minYPx = with(density) { 48.dp.toPx() }
+        val bottomMarginPx = with(density) { (if (imeBottomPx > 0) 8.dp else 32.dp).toPx() }
+        val maxYPx = (visibleBottomPx - bottomMarginPx).coerceAtLeast(minYPx + 1f)
+        val maxMenuHeight = minOf(420.dp, with(density) { (maxYPx - minYPx).toDp() })
+        val menuWidth = minOf(228.dp, (maxWidth - 32.dp).coerceAtLeast(1.dp))
+        val menuWidthPx = with(density) { menuWidth.toPx() }
+        val anchor = pane.localAnchor(anchorRect)?.takeIf { it.width > 0f && it.height > 0f }
+        val isLeftAligned = activeMessage.sender != MessageSender.ME
+        val maxXPx = (viewportWidthPx - menuWidthPx - marginPx).coerceAtLeast(marginPx)
+        val preferredX = when {
+            anchor == null && isLeftAligned -> marginPx
+            anchor == null -> maxXPx
+            isLeftAligned -> anchor.left
+            else -> anchor.right - menuWidthPx
+        }
+        val xOffset = preferredX.coerceIn(marginPx, maxXPx).roundToInt()
+        overlayTransition.OverlayScrim(Color.Black.copy(alpha = glassAwareScrimAlpha(0.44f)), onDismiss, menu = true)
+        overlayTransition.OverlaySurface(
+            enter = EnterTransition.None,
+            exit = ExitTransition.None
+        ) {
+            ThemedMaterial(
+                variant = MaterialVariant.SURFACE,
+                allowLiquidGlass = true,
+                glassModal = true,
+                shape = RoundedCornerShape(24.dp),
+                modifier = contextMenuPlacement(
+                    anchor = anchor,
+                    x = xOffset,
+                    leftAligned = isLeftAligned,
+                    top = minYPx,
+                    bottom = maxYPx,
+                    overlap = overlapPx,
+                    fallbackTop = visibleBottomPx * 0.30f
+                )
+                    .width(menuWidth)
+                    .heightIn(max = maxMenuHeight)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                        .verticalScroll(rememberScrollState())
+                        .padding(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.message_options),
+                        color = theme.textPrimary,
+                        fontSize = scaledSp(14f),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                    )
+
+                    if (activeMessage.isScheduled) {
+                        ChatMenuItemRow(
+                            icon = Icons.AutoMirrored.Outlined.Send,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_sent,
+                            label = stringResource(R.string.send_now),
+                            labelColor = theme.textPrimary,
+                            onClick = onSendNow
+                        )
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.CalendarToday,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_calendar_clock,
+                            label = stringResource(R.string.reschedule),
+                            labelColor = theme.textPrimary,
+                            onClick = onReschedule
+                        )
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Close,
+                            iconColor = deleteColor,
+                            hugeIcon = R.drawable.hi_calendar_remove01,
+                            label = stringResource(R.string.cancel_schedule),
+                            labelColor = deleteColor,
+                            onClick = onCancelSchedule
+                        )
+                    }
+
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Lightbulb,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_bulb,
+                        label = "Add to Keep",
+                        labelColor = theme.textPrimary,
+                        onClick = onAddToKeep
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_volume_high,
+                        label = stringResource(R.string.read_aloud),
+                        labelColor = theme.textPrimary,
+                        onClick = onReadAloud
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Description,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_note_add,
+                        label = stringResource(R.string.add_to_note),
+                        labelColor = theme.textPrimary,
+                        coachTarget = guideTarget.takeIf { guideAction == GuideStep.NOTE },
+                        onClick = onAddToNote
+                    )
+                    if (activeMessage.supportsChatReminder()) {
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Notifications,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_notification01,
+                            label = if (cachedHasReminder) "Manage reminder" else "Add reminder",
+                            labelColor = theme.textPrimary,
+                            coachTarget = guideTarget.takeIf { guideAction == GuideStep.REMINDER },
+                            onClick = onReminder
+                        )
+                    }
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.ContentCopy,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_copy01,
+                        label = stringResource(R.string.copy),
+                        labelColor = theme.textPrimary,
+                        onClick = onCopy
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.AutoMirrored.Outlined.Forward,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_arrow_turn_forward,
+                        label = stringResource(R.string.forward),
+                        labelColor = theme.textPrimary,
+                        onClick = onForward
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Info,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_information_circle,
+                        label = stringResource(R.string.view_details),
+                        labelColor = theme.textPrimary,
+                        onClick = onViewDetails
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.CheckBox,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_checkmark_square02,
+                        label = stringResource(R.string.select),
+                        labelColor = theme.textPrimary,
+                        onClick = onSelect
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.DeleteOutline,
+                        iconColor = deleteColor,
+                        hugeIcon = R.drawable.hi_delete02,
+                        label = stringResource(R.string.delete),
+                        labelColor = deleteColor,
+                        onClick = onDelete
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun Message.supportsChatReminder(): Boolean = !isScheduled && dateTimestamp > 0 &&
+    (id.startsWith("msg_") || id.startsWith("mms_")) &&
+    status != MessageStatus.SENDING && status != MessageStatus.FAILED
+
+@Composable
+private fun ChatMenuItemRow(
+    icon: ImageVector,
+    iconColor: Color,
+    label: String,
+    labelColor: Color,
+    hugeIcon: Int = 0,
+    coachTarget: Modifier? = null,
+    onClick: () -> Unit
+) {
+    val bringIntoView = remember { BringIntoViewRequester() }
+    var placed by remember { mutableStateOf(false) }
+    LaunchedEffect(coachTarget != null, placed) {
+        if (coachTarget != null && placed) bringIntoView.bringIntoView()
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .then(if (coachTarget != null) coachTarget.bringIntoViewRequester(bringIntoView).onPlaced { placed = true } else Modifier)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = iconColor,
+            modifier = Modifier.size(17.dp),
+            hugeIcon = hugeIcon
+        )
+        Text(
+            text = label,
+            color = labelColor,
+            fontSize = scaledSp(13f),
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
+private fun MessageDetailsDialog(
+    visible: Boolean,
+    message: Message?,
+    contactTitle: String,
+    contactSubtitle: String?,
+    defaultSim: Int,
+    onDismiss: () -> Unit
+) {
+    var cachedMessage by remember { mutableStateOf(message) }
+    if (message != null) cachedMessage = message
+    val activeMessage = message ?: cachedMessage ?: return
+
+    val transitionState = remember { MutableTransitionState(false) }
+    transitionState.targetState = visible && message != null
+    val overlayTransition = rememberTransition(transitionState)
+    if (transitionState.isIdle && !transitionState.targetState) return
+
+    val theme = LocalFlowTheme.current
+    val labelColor = if (theme.isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
+    val statusText = when {
+        activeMessage.isScheduled -> "Scheduled (${activeMessage.scheduledStatus?.name?.lowercase() ?: "pending"})"
+        activeMessage.status == MessageStatus.DELIVERED || activeMessage.status == MessageStatus.READ -> "Delivered successfully"
+        activeMessage.status == MessageStatus.FAILED -> activeMessage.lastError ?: "Delivery failed"
+        activeMessage.status == MessageStatus.SENDING -> "Sending..."
+        else -> "Sent"
+    }
+
+    BackHandler(enabled = transitionState.targetState) { onDismiss() }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .zIndex(80f),
+        contentAlignment = Alignment.BottomCenter
+    ) {
+        overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.45f), onDismiss)
+        overlayTransition.OverlaySurface(
+            enter = ModalMotion.sheetEnter(),
+            exit = ModalMotion.sheetExit()
+        ) {
+            ThemedMaterial(
+                variant = MaterialVariant.SURFACE,
+                allowLiquidGlass = true,
+                glassSheet = true,
+                glassModal = true,
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {}
+                    )
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(top = 12.dp, bottom = 24.dp)
+                ) {
+                    // Drag handle
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(width = 36.dp, height = 4.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(theme.textMuted.copy(alpha = 0.40f))
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Column(modifier = Modifier.padding(horizontal = 24.dp)) {
+                        Text(
+                            text = stringResource(R.string.message_details),
+                            color = theme.textPrimary,
+                            fontSize = scaledSp(20f),
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        DetailRow(
+                            label = "From / Contact",
+                            value = if (activeMessage.sender == MessageSender.ME) {
+                                "Me (Outgoing)"
+                            } else if (!contactSubtitle.isNullOrBlank() && contactSubtitle != contactTitle) {
+                                "$contactTitle ($contactSubtitle)"
+                            } else {
+                                contactTitle
+                            },
+                            labelColor = labelColor,
+                            valueColor = theme.textPrimary
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        DetailRow(
+                            label = if (activeMessage.sender == MessageSender.ME) "Sent Time" else "Received Time",
+                            value = activeMessage.dateLabel ?: activeMessage.timestamp,
+                            labelColor = labelColor,
+                            valueColor = theme.textPrimary
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        DetailRow(
+                            label = stringResource(R.string.message_delivery_channel),
+                            value = "${if (activeMessage.isMms) "MMS" else "SMS"} • SIM ${activeMessage.simSlot ?: defaultSim}",
+                            labelColor = labelColor,
+                            valueColor = theme.textPrimary
+                        )
+                        if (activeMessage.isMms) {
+                            if (!activeMessage.subject.isNullOrBlank()) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                DetailRow(
+                                    label = stringResource(R.string.message_subject),
+                                    value = activeMessage.subject,
+                                    labelColor = labelColor,
+                                    valueColor = theme.textPrimary
+                                )
+                            }
+                            if (activeMessage.attachments.isNotEmpty() || (activeMessage.mmsSize ?: 0L) > 0L) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                val sizeLabel = activeMessage.mmsSize?.takeIf { it > 0L }?.let { formatAttachmentSize(it) }
+                                val attLabel = buildString {
+                                    if (activeMessage.attachments.isNotEmpty()) {
+                                        append("${activeMessage.attachments.size} attachment${if (activeMessage.attachments.size == 1) "" else "s"}")
+                                    }
+                                    if (sizeLabel != null) {
+                                        if (isNotEmpty()) append(" • ")
+                                        append(sizeLabel)
+                                    }
+                                }
+                                DetailRow(
+                                    label = stringResource(R.string.message_media_size),
+                                    value = attLabel.ifEmpty { "MMS" },
+                                    labelColor = labelColor,
+                                    valueColor = theme.textPrimary
+                                )
+                            }
+                            if (activeMessage.groupRecipients.size > 1) {
+                                Spacer(modifier = Modifier.height(12.dp))
+                                DetailRow(
+                                    label = "Group Recipients (${activeMessage.groupRecipients.size})",
+                                    value = activeMessage.groupRecipients.joinToString(", "),
+                                    labelColor = labelColor,
+                                    valueColor = theme.textPrimary
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(12.dp))
+                        DetailRow(
+                            label = stringResource(R.string.message_status),
+                            value = statusText,
+                            labelColor = labelColor,
+                            valueColor = if (theme.isMonochrome) theme.textPrimary else theme.accent
+                        )
+
+                        Spacer(modifier = Modifier.height(20.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(40.dp)
+                                .clip(CircleShape)
+                                .background(if (theme.isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.05f))
+                                .border(
+                                    1.dp,
+                                    if (theme.isDark) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.12f),
+                                    CircleShape
+                                )
+                                .clickable(onClick = onDismiss),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.close),
+                                color = theme.textPrimary,
+                                fontSize = scaledSp(14f),
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DetailRow(
+    label: String,
+    value: String,
+    labelColor: Color,
+    valueColor: Color
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(
+            text = label.uppercase(),
+            color = labelColor,
+            fontSize = scaledSp(11.5f),
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp
+        )
+        Text(
+            text = value,
+            color = valueColor,
+            fontSize = scaledSp(15f),
+            fontWeight = FontWeight.Medium
+        )
+    }
+}

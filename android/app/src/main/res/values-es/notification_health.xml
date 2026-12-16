@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_test_explanation">Esta prueba comprueba la visualización y el sonido, pero no la recepción de SMS en segundo plano.</string>
+    <string name="notification_role_needed">Elige esta aplicación como predeterminada para recibir SMS.</string>
+    <string name="notification_channel_status">%1$s • Sonido %2$s • Vibración %3$s</string>
+    <string name="notification_missing_channel">Aún no se ha creado el canal de mensajes entrantes.</string>
+    <string name="notification_blocked_channel">El canal o grupo de mensajes entrantes está desactivado.</string>
+    <string name="notification_background_restricted">Android limita la actividad en segundo plano. Si hay retrasos, revisa la batería de la aplicación.</string>
+    <string name="notification_xiaomi_help">En MIUI o HyperOS, revisa las notificaciones flotantes y de la pantalla de bloqueo. Si hay retrasos, revisa las notificaciones en segundo plano, el inicio automático y la batería.</string>
+    <string name="notification_oppo_help">Revisa los banners, la pantalla de bloqueo y el modo silencioso. Si hay retrasos, revisa el inicio automático y la actividad en segundo plano.</string>
+    <string name="notification_general_help">Revisa los banners, el sonido y la privacidad de la pantalla de bloqueo. No molestar puede silenciar las alertas.</string>
+</resources>

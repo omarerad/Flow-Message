@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="widget_reminders_title">Message Reminder</string>
+    <string name="widget_reminders_description">See and manage reminders for your messages.</string>
+    <string name="widget_reminders_empty">No reminders</string>
+    <string name="widget_reminders_caught_up">You’re all caught up.</string>
+    <string name="widget_reminders_manage">Manage reminders</string>
+    <string name="widget_reminders_contact">Open conversation</string>
+    <string name="widget_reminders_next">Next reminder</string>
+    <string name="widget_reminders_view">View message</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Snooze</string>
+    <string name="widget_reminders_due">Reminder due</string>
+    <string name="widget_reminders_overdue">Overdue</string>
+    <string name="widget_reminders_today">Today, %1$s</string>
+    <string name="widget_reminders_tomorrow">Tomorrow, %1$s</string>
+    <string name="widget_reminders_protected">Open FlowMessage to view reminders</string>
+    <string name="widget_reminders_unavailable">Open FlowMessage to allow message access</string>
+    <string name="widget_reminders_attachment">Attachment</string>
+</resources>

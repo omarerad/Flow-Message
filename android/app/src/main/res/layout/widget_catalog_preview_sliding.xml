@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="12dp"
+    android:background="@drawable/widget_reminders_surface">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Sliding Unread Messages" android:textSize="16sp" android:textColor="#191C2B" android:fontFamily="sans-serif-medium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="See you at the café at 6." android:textSize="13sp" android:textColor="#48546D" />
+</LinearLayout>

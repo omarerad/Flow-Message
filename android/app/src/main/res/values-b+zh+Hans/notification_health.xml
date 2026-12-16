@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_test_explanation">此测试检查通知显示和声音。后台短信接收需另行测试。</string>
+    <string name="notification_role_needed">请将此应用设为默认短信应用以接收短信。</string>
+    <string name="notification_channel_status">%1$s • 声音 %2$s • 振动 %3$s</string>
+    <string name="notification_missing_channel">尚未创建新消息通知渠道。</string>
+    <string name="notification_blocked_channel">新消息通知渠道或分组已关闭。</string>
+    <string name="notification_background_restricted">Android 限制了后台活动。如有延迟，请检查应用电池设置。</string>
+    <string name="notification_xiaomi_help">在 MIUI 或 HyperOS 中，请分别检查悬浮通知和锁屏通知。如有延迟，请检查后台通知、自启动和电池设置。</string>
+    <string name="notification_oppo_help">请检查横幅、锁屏和静音模式。如有延迟，请检查自启动和后台活动。</string>
+    <string name="notification_general_help">请检查横幅、声音和锁屏隐私设置。勿扰模式可能会使通知静音。</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">全新的訊息體驗。</string>
+    <string name="onboarding_personalization_title">打造專屬外觀。</string>
+    <string name="onboarding_personalization_description">選擇適合你的外觀。</string>
+    <string name="onboarding_messaging_title">訊息集中在一處。</string>
+    <string name="onboarding_messaging_description">將 Flow Message 設為預設簡訊應用程式，即可傳送和接收簡訊與多媒體訊息。</string>
+    <string name="onboarding_messaging_action">設為預設簡訊應用程式</string>
+    <string name="onboarding_notifications_action">允許通知</string>
+    <string name="onboarding_contacts">聯絡人</string>
+    <string name="onboarding_contacts_description">尋找聯絡人並傳送訊息給他們</string>
+    <string name="onboarding_background_description">讓訊息順利送達</string>
+    <string name="onboarding_background_action">允許在背景運作</string>
+    <string name="onboarding_get_started">開始設定</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_skip">略過</string>
+    <string name="onboarding_finish">開始收發訊息</string>
+    <string name="onboarding_back">返回</string>
+    <string name="onboarding_light_mode">切換至淺色模式</string>
+    <string name="onboarding_dark_mode">切換至深色模式</string>
+    <string name="onboarding_step">第 %1$d 步，共 %2$d 步</string>
+</resources>

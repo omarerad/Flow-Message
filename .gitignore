@@ -1,0 +1,75 @@
+# Android and Gradle
+**/.gradle/
+**/.kotlin/
+/android/**/build/
+/.release-prep/
+**/.cxx/
+**/.externalNativeBuild/
+**/.gradle-build-cache/
+local.properties
+keystore.properties
+signing.properties
+secrets.properties
+*.apk
+*.aab
+*.apks
+*.apk.idsig
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Environment and IDE files
+.env
+.env.*
+*.env
+!.env.example
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.hprof
+*.jfr
+hs_err_pid*
+*.tmp
+
+# Local tools and Android device captures
+/.agents/
+/AGENTS.md
+/android/AGENTS.md
+/.gemini/
+/.codegraph/
+graphify-out/
+/.graphifyignore
+/app_dump.xml
+/dump*.xml
+/window_dump.xml
+/COMPILATION_LOG.md
+
+# Local web prototype and agent skill inventory
+/prototype/
+/flow-onboarding-prototype/
+/skills-lock.json
+/ADAPTIVE_DISPLAY_REPORT.md
+/ANDROID_SKILLS_AUDIT.md
+/NOTIFICATION_REVIEW.md
+/PRODUCTION_AUDIT.md
+/RELEASE_OPTIMIZATION_FINAL_REPORT.md
+/RELEASE_OPTIMIZATION_REPORT.md
+/FlowMessage Implementation Prompt.txt
+/localization/localization_audit.md
+/android/build-release.ps1
+
+# Local fonts with redistribution restrictions
+/android/app/src/main/assets/fonts/SF-Pro-*.otf
+/android/app/src/main/assets/fonts/MiSans*.ttf
+/android/app/src/main/assets/fonts/DotMatrix-Regular.ttf
+/android/app/src/main/assets/fonts/DotMatrix-README.txt
+
+# Unused variant of the bundled Roboto presets
+/android/app/src/main/assets/fonts/Roboto-VariableFont.ttf

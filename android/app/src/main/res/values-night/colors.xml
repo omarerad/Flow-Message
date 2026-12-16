@@ -1,0 +1,5 @@
+<resources>
+  <color name="splashscreen_background">#0F172A</color>
+  <color name="launcher_splash_background">#152238</color>
+  <color name="ic_launcher_background">#151F35</color>
+</resources>

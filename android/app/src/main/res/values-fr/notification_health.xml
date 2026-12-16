@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_test_explanation">Ce test vérifie l’affichage et le son, mais pas la réception des SMS en arrière-plan.</string>
+    <string name="notification_role_needed">Choisissez cette application par défaut pour recevoir les SMS.</string>
+    <string name="notification_channel_status">%1$s • Son %2$s • Vibreur %3$s</string>
+    <string name="notification_missing_channel">Le canal des messages entrants n’existe pas encore.</string>
+    <string name="notification_blocked_channel">Le canal ou le groupe des messages entrants est désactivé.</string>
+    <string name="notification_background_restricted">Android limite l’activité en arrière-plan. En cas de retard, vérifiez les paramètres de batterie de l’application.</string>
+    <string name="notification_xiaomi_help">Sous MIUI ou HyperOS, vérifiez les notifications flottantes et sur écran verrouillé. En cas de retard, vérifiez les notifications en arrière-plan, le démarrage automatique et la batterie.</string>
+    <string name="notification_oppo_help">Vérifiez les bannières, l’écran verrouillé et le mode silencieux. En cas de retard, vérifiez le démarrage automatique et l’activité en arrière-plan.</string>
+    <string name="notification_general_help">Vérifiez les bannières, le son et la confidentialité sur écran verrouillé. Ne pas déranger peut couper les alertes.</string>
+</resources>

@@ -1,0 +1,5 @@
+<android.widget.FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_layer" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+    <android.widget.ImageView android:id="@+id/widget_element" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" />
+</android.widget.FrameLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">全新的消息体验。</string>
+    <string name="onboarding_personalization_title">打造专属外观。</string>
+    <string name="onboarding_personalization_description">选择适合你的外观。</string>
+    <string name="onboarding_messaging_title">消息集中在一处。</string>
+    <string name="onboarding_messaging_description">将 Flow Message 设为默认短信应用，即可发送和接收短信和彩信。</string>
+    <string name="onboarding_messaging_action">设为默认短信应用</string>
+    <string name="onboarding_notifications_action">允许通知</string>
+    <string name="onboarding_contacts">联系人</string>
+    <string name="onboarding_contacts_description">查找联系人并向他们发送消息</string>
+    <string name="onboarding_background_description">帮助消息可靠送达</string>
+    <string name="onboarding_background_action">允许后台运行</string>
+    <string name="onboarding_get_started">开始设置</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_finish">开始收发消息</string>
+    <string name="onboarding_back">返回</string>
+    <string name="onboarding_light_mode">切换到浅色模式</string>
+    <string name="onboarding_dark_mode">切换到深色模式</string>
+    <string name="onboarding_step">第 %1$d 步，共 %2$d 步</string>
+</resources>

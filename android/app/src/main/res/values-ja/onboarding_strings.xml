@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">メッセージに、新しい体験を。</string>
+    <string name="onboarding_personalization_title">自分らしく。</string>
+    <string name="onboarding_personalization_description">好みの見た目を選びましょう。</string>
+    <string name="onboarding_messaging_title">メッセージをひとつの場所に。</string>
+    <string name="onboarding_messaging_description">Flow Message を既定の SMS アプリに設定すると、SMS と MMS を送受信できます。</string>
+    <string name="onboarding_messaging_action">既定の SMS アプリに設定</string>
+    <string name="onboarding_notifications_action">通知を許可</string>
+    <string name="onboarding_contacts">連絡先</string>
+    <string name="onboarding_contacts_description">連絡先を探してメッセージを送る</string>
+    <string name="onboarding_background_description">メッセージを確実に受け取るため</string>
+    <string name="onboarding_background_action">バックグラウンドでの実行を許可</string>
+    <string name="onboarding_get_started">はじめる</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_finish">メッセージを使う</string>
+    <string name="onboarding_back">戻る</string>
+    <string name="onboarding_light_mode">ライトモードに切り替える</string>
+    <string name="onboarding_dark_mode">ダークモードに切り替える</string>
+    <string name="onboarding_step">ステップ %1$d / %2$d</string>
+</resources>
