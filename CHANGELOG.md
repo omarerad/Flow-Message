@@ -4,6 +4,8 @@
 
 ## 1.2.1
 
+- Loads the profile contact in the background so it stays ready while navigating Settings.
+- Keeps link previews steady when going back from a conversation.
 - Smoothed page transitions, including opening and closing conversations.
 - Slowed down the opening and closing animations for edit dialogs and sheets.
 

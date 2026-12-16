@@ -5,6 +5,7 @@ import com.flowmessage.data.model.Conversation
 import com.flowmessage.data.model.findConversationForRoute
 import com.flowmessage.ui.components.LocalInteractionFeedback
 
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.foundation.layout.fillMaxSize
@@ -522,9 +523,11 @@ fun FlowNavGraph(
                 val threadId = entry.toRoute<Route.Chat>().threadId
                 val privateChat = LocalPrivacyState.current.hasLockedChats
                 val lifecycle by entry.lifecycle.currentStateAsState()
+                val allowPreviewUpdates = transition.targetState == EnterExitState.Visible
                 ProtectedDestination(navController, entry, threadId = threadId,
                     initialGrant = chatGrant?.takeIf { it.first == entry }?.second ?: -1L) {
                     ChatScreen(
+                        allowPreviewUpdates = allowPreviewUpdates,
                         guideActive = currentEntry == entry && lifecycle == Lifecycle.State.RESUMED,
                         onGuideInbox = ::returnToGuideInbox,
                         onBack = {

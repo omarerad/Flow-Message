@@ -17,6 +17,7 @@ import com.flowmessage.system.AppShortcutManager
 import com.flowmessage.system.NotificationHelper
 import com.flowmessage.system.OtpCleanupWorker
 import com.flowmessage.system.SmsForegroundState
+import com.flowmessage.ui.screens.settings.DeviceContactProfileStore
 import com.flowmessage.util.StartupProfiler
 import com.flowmessage.widget.ReminderWidgets
 import com.flowmessage.widget.WidgetKind
@@ -49,6 +50,7 @@ class FlowMessageApp : Application(), Configuration.Provider {
     internal val appShortcuts: AppShortcutManager get() = appShortcutsProvider.get()
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    internal val deviceContactProfile by lazy { DeviceContactProfileStore(this, applicationScope) }
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
