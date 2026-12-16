@@ -32,27 +32,27 @@ Flow Message brings everyday carrier messaging into an inbox you can arrange aro
 
 ## Screenshots
 
-Captured from the published v1.0.0 build on an Android emulator with fictional contacts and conversations. Select any screenshot to open it at full resolution.
+Select any screenshot to open it at full resolution. The conversations shown use fictional data.
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/assets/screenshots/inbox.png"><img src="docs/assets/screenshots/inbox.png" alt="The Flow Message inbox in a standard Android phone layout" width="245"></a>
+      <br><strong>Phone · Home screen</strong>
+      <br>Find and filter conversations.
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/assets/screenshots/conversation.png"><img src="docs/assets/screenshots/conversation.png" alt="An open SMS conversation and composer in a standard Android phone layout" width="245"></a>
+      <br><strong>Phone · Chat</strong>
+      <br>Read messages and use saved replies.
+    </td>
+  </tr>
+</table>
 
 <p align="center">
-  <a href="docs/assets/screenshots/inbox.png"><img src="docs/assets/screenshots/inbox.png" alt="Light inbox showing fictional contact names, message previews, search, and unread filter" width="32%"></a>
-  <a href="docs/assets/screenshots/conversation.png"><img src="docs/assets/screenshots/conversation.png" alt="Conversation with fictional messages about a trip to a bookshop" width="32%"></a>
-  <a href="docs/assets/screenshots/appearance.png"><img src="docs/assets/screenshots/appearance.png" alt="Appearance settings and theme previews" width="32%"></a>
-  <br>Inbox · Conversation · Appearance
-</p>
-
-<p align="center">
-  <a href="docs/assets/screenshots/quick-messages.png"><img src="docs/assets/screenshots/quick-messages.png" alt="Quick Messages settings for saved replies and text shortcuts" width="32%"></a>
-  <a href="docs/assets/screenshots/privacy.png"><img src="docs/assets/screenshots/privacy.png" alt="Privacy settings for App Lock, Chat Lock, and private pages" width="32%"></a>
-  <a href="docs/assets/screenshots/storage.png"><img src="docs/assets/screenshots/storage.png" alt="Storage and Restore showing fictional message totals, backup, and import actions" width="32%"></a>
-  <br>Quick Messages · Privacy · Storage &amp; Restore
-</p>
-
-<p align="center">
-  <a href="docs/assets/screenshots/composer.png"><img src="docs/assets/screenshots/composer.png" alt="Composer attachment panel with shortcuts for media, contacts, location, and personal information" width="32%"></a>
-  <a href="docs/assets/screenshots/inbox-dark.png"><img src="docs/assets/screenshots/inbox-dark.png" alt="The inbox in the Midnight blue theme" width="32%"></a>
-  <a href="docs/assets/screenshots/themes.png"><img src="docs/assets/screenshots/themes.png" alt="Theme picker showing Dark, Midnight blue, Charcoal, and Pure black palettes" width="32%"></a>
-  <br>Attachment picker · Midnight blue inbox · Theme picker
+  <a href="docs/assets/screenshots/foldable.png"><img src="docs/assets/screenshots/foldable.png" alt="Flow Message on an unfolded Android phone, with the inbox on the left and an open chat on the right" width="740"></a>
+  <br><strong>Foldable Android phone · Inner display</strong>
+  <br>Browse the inbox and read the selected conversation side by side.
 </p>
 
 ## Features
