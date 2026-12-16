@@ -80,7 +80,7 @@ try {
 
     $changelog = Get-Content -Raw -LiteralPath (Join-Path $repository 'CHANGELOG.md')
     $escaped = [regex]::Escape($versionName)
-    $section = [regex]::Match($changelog, "(?ms)^## (?:\[$escaped\]|$escaped)(?:\s*[-–—]\s*[^\r\n]*)?[ \t]*\r?\n(.*?)(?=^## |\z)")
+    $section = [regex]::Match($changelog, "(?ms)^## (?:\[$escaped\]|$escaped)(?:[ \t]*[-–—][ \t]*[^\r\n]*)?[ \t]*\r?\n(.*?)(?=^## |\z)")
     if (!$section.Success -or !$section.Groups[1].Value.Trim()) {
         throw "Add a changelog section for $versionName before preparing a release."
     }
