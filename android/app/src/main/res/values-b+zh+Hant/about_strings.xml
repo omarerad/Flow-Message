@@ -15,6 +15,7 @@
     <string name="about_share">分享應用程式</string>
     <string name="about_share_message">Flow Message 是適用於 Android 的簡訊和彩訊應用程式。%1$s</string>
     <string name="about_repository">GitHub 存放庫</string>
+    <string name="about_github_profile">開啟 GitHub 個人資料</string>
     <string name="about_report_issue">回報問題</string>
     <string name="about_suggest_feature">建議功能</string>
     <string name="about_privacy">隱私權政策</string>

@@ -11,7 +11,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 internal object FlowProject {
     const val owner = "omarerad"
     const val repository = "Flow-Message"
-    const val developer = "Omar Erad"
+    const val developer = "AXEON"
     const val copyrightYear = 2026
     const val channel = "stable"
     const val repoUrl = "https://github.com/$owner/$repository"

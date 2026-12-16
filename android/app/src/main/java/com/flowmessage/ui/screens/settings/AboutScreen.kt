@@ -15,6 +15,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +36,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -65,10 +68,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.LinkAnnotation
@@ -148,6 +155,7 @@ internal fun AboutScreen(onBack: () -> Unit, updates: UpdateManager, openUpdates
                             when (page) {
                                 AboutPage.Home -> {
                                     AboutIdentity(installed)
+                                    DeveloperProfileBanner()
                                     AboutSection(R.string.about_application) {
                                         AboutRow(R.string.about_whats_new, Icons.Outlined.History) { page = AboutPage.Changes }
                                         AboutRow(R.string.about_updates, Icons.Outlined.CloudDownload,
@@ -172,7 +180,6 @@ internal fun AboutScreen(onBack: () -> Unit, updates: UpdateManager, openUpdates
                                     AboutSection(R.string.about_acknowledgments) {
                                         AboutRow(R.string.about_credits, Icons.Outlined.PersonOutline, last = true) { page = AboutPage.Credits }
                                     }
-                                    CreditsFooter()
                                 }
                                 AboutPage.Changes -> {
                                     DocumentCard(stringResource(R.string.about_version, installed.name, installed.code))
@@ -196,7 +203,7 @@ internal fun AboutScreen(onBack: () -> Unit, updates: UpdateManager, openUpdates
                                     } else OfflineDocument(notice, markdown = false)
                                 }
                                 AboutPage.Credits -> {
-                                    CreditsFooter()
+                                    DeveloperProfileBanner()
                                     OfflineDocument("about/THIRD_PARTY_NOTICES.md")
                                 }
                             }
@@ -254,14 +261,37 @@ private fun AboutIdentity(installed: InstalledApp) {
 }
 
 @Composable
-private fun CreditsFooter() {
+private fun DeveloperProfileBanner() {
+    val context = LocalContext.current
     val theme = LocalFlowTheme.current
-    Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text(stringResource(R.string.about_credit_label), color = theme.textSecondary, textAlign = TextAlign.Center)
-        Text(FlowProject.developer, color = theme.textPrimary, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.about_copyright, FlowProject.copyrightYear),
-            color = theme.textSecondary, textAlign = TextAlign.Center)
+    val url = "https://github.com/${FlowProject.owner}"
+    val shape = RoundedCornerShape(SettingsDimensions.SectionCardRadius)
+    val linkLabel = stringResource(R.string.about_github_profile)
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .clip(shape)
+            .background(theme.collectionColors?.card ?: theme.surfaceSolid)
+            .border(1.dp, theme.border, shape)
+            .clickable(role = Role.Button, onClickLabel = linkLabel) { openUrl(context, url) }
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Image(
+            painter = painterResource(R.drawable.about_axeon_github_avatar),
+            contentDescription = null,
+            modifier = Modifier.size(54.dp).clip(CircleShape),
+            contentScale = ContentScale.Crop
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(stringResource(R.string.about_credit_label), color = theme.textSecondary, fontSize = scaledSp(12f))
+            Text(FlowProject.developer, color = theme.textPrimary, fontSize = scaledSp(22f), fontWeight = FontWeight.Bold)
+            Text("@${FlowProject.owner}", color = theme.textSecondary, fontSize = scaledSp(14f))
+            Text(stringResource(R.string.about_copyright, FlowProject.copyrightYear),
+                color = theme.textSecondary, fontSize = scaledSp(12f))
+        }
+        AppIcon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = theme.textSecondary, modifier = Modifier.size(18.dp))
     }
 }
 

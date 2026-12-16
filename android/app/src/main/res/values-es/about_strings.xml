@@ -15,6 +15,7 @@
     <string name="about_share">Compartir aplicación</string>
     <string name="about_share_message">Flow Message, una aplicación de SMS y MMS para Android. %1$s</string>
     <string name="about_repository">Repositorio de GitHub</string>
+    <string name="about_github_profile">Abrir perfil de GitHub</string>
     <string name="about_report_issue">Informar de un problema</string>
     <string name="about_suggest_feature">Sugerir una función</string>
     <string name="about_privacy">Política de privacidad</string>
