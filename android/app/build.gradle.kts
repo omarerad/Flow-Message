@@ -9,6 +9,42 @@ plugins {
     alias(libs.plugins.hilt.android)
 }
 
+val distribution = providers.gradleProperty("flowDistribution").orElse("github").get()
+require(distribution in setOf("github", "play")) { "flowDistribution must be github or play" }
+val buildCommit = providers.environmentVariable("FLOW_BUILD_COMMIT").orNull.orEmpty()
+require(buildCommit.isEmpty() || buildCommit.matches(Regex("[a-fA-F0-9]{7,40}"))) {
+    "FLOW_BUILD_COMMIT must be a Git commit identifier"
+}
+
+abstract class BundleAboutDocuments : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val documents: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val assets: DirectoryProperty
+
+    @TaskAction
+    fun bundle() {
+        val directory = assets.get().asFile.resolve("about").apply { mkdirs() }
+        documents.files.forEach { it.copyTo(directory.resolve(it.name), overwrite = true) }
+    }
+}
+
+val bundleAboutDocuments by tasks.registering(BundleAboutDocuments::class) {
+    documents.from(listOf("CHANGELOG.md", "PRIVACY.md", "THIRD_PARTY_NOTICES.md").map {
+        rootProject.layout.projectDirectory.file("../$it")
+    })
+    assets.set(layout.buildDirectory.dir("generated/aboutAssets"))
+}
+
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(bundleAboutDocuments, BundleAboutDocuments::assets)
+    if (distribution == "github") {
+        variant.sources.manifests.addStaticManifestFile("src/github/AndroidManifest.xml")
+    }
+}
+
 android {
     namespace = "com.flowmessage"
     compileSdk = 36
@@ -18,8 +54,10 @@ android {
         providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters.add(it) }
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
+        buildConfigField("String", "DISTRIBUTION", "\"$distribution\"")
+        buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

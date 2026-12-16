@@ -100,4 +100,10 @@ sealed interface Route {
 
     @Serializable
     data object SettingsAdvanced : Route
+
+    @Serializable
+    data object SettingsAbout : Route
+
+    @Serializable
+    data object AppUpdate : Route
 }

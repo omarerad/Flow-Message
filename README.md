@@ -49,6 +49,8 @@ Notification and scheduling behavior can depend on OS permissions, exact-alarm a
 
 ## Contributing and notices
 
-See [contributing](CONTRIBUTING.md) for development and review, [security](SECURITY.md) for private vulnerability reports, and the [changelog](CHANGELOG.md) for version information.
+See [contributing](CONTRIBUTING.md) for development and review, [security](SECURITY.md) for private vulnerability reports, and the [changelog](CHANGELOG.md) for version information. The [privacy policy](PRIVACY.md) is also bundled in Settings → About.
+
+GitHub builds can check for updates from Settings → About. Follow the [release guide](docs/RELEASING.md) to generate the signed APK and matching update metadata.
 
 Flow Message has no project license. Third-party components retain their own terms. See [third-party notices](THIRD_PARTY_NOTICES.md).

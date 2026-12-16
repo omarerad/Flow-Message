@@ -70,7 +70,8 @@ fun SettingsHomeScreen(
     onOpenBlocklist: () -> Unit,
     onOpenStorage: () -> Unit,
     onOpenAdvanced: () -> Unit,
-    onReplayGuide: () -> Unit,
+    onOpenAbout: () -> Unit,
+    aboutUpdateAvailable: Boolean,
     onShowToast: (String, ToastType) -> Unit,
     selectedCategory: Route? = null,
     viewModel: SettingsViewModel = hiltViewModel()
@@ -288,11 +289,13 @@ fun SettingsHomeScreen(
                         )
                         SettingsRow(
                             hugeIcon = R.drawable.hi_information_circle,
-                            title = stringResource(R.string.guide_replay),
-                            icon = Icons.Outlined.Settings,
+                            title = stringResource(R.string.about_title),
+                            subtitle = stringResource(R.string.about_summary),
                             type = SettingsRowType.LINK,
                             showDivider = false,
-                            onClick = onReplayGuide
+                            activeCategory = selectedCategory == Route.SettingsAbout,
+                            onClick = onOpenAbout,
+                            trailingContent = if (aboutUpdateAvailable) ({ AboutUpdateIndicator() }) else null
                         )
                     }
                 }

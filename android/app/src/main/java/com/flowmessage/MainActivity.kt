@@ -179,6 +179,7 @@ class MainViewModel @Inject constructor(
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    @Inject lateinit var updates: com.flowmessage.update.UpdateManager
 
     @Inject lateinit var interactionFeedback: HapticController
     @Inject lateinit var reminders: MessageReminderManager
@@ -354,6 +355,7 @@ class MainActivity : AppCompatActivity() {
                         pendingToast = pendingToast,
                         onConsumePendingToast = { pendingToastState.value = null },
                         viewModel = mainViewModel,
+                        updates = updates,
                         privacy = privacy,
                         onboarding = if (showOnboarding && onboarding != null) {
                             {
@@ -388,6 +390,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         privacy.foreground()
         super.onResume()
+        updates.foreground()
         lifecycleScope.launch(Dispatchers.IO) {
             (application as FlowMessageApp).smsRepository.refreshDefaultSmsStatus()
         }
@@ -689,6 +692,7 @@ fun RootApp(
     pendingToast: String? = null,
     onConsumePendingToast: () -> Unit = {},
     viewModel: MainViewModel,
+    updates: com.flowmessage.update.UpdateManager,
     privacy: PrivacyController,
     onboarding: (@Composable () -> Unit)? = null,
     onExitLocked: () -> Unit
@@ -765,6 +769,7 @@ fun RootApp(
                     } else {
                         FlowNavGraph(
                             navController = navController,
+                            updates = updates,
                             onShowToast = { msg, type -> toastState.show(msg, type) },
                             modifier = Modifier.fillMaxSize(),
                             startDestination = startDestination,

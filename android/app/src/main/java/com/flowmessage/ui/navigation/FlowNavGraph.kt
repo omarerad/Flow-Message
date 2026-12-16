@@ -65,6 +65,10 @@ import com.flowmessage.ui.screens.notes.NotesListScreen
 import com.flowmessage.ui.screens.scheduled.ScheduledScreen
 import com.flowmessage.ui.screens.settings.AdditionalScreen
 import com.flowmessage.ui.screens.settings.AdvancedScreen
+import com.flowmessage.ui.screens.settings.AboutScreen
+import com.flowmessage.ui.screens.settings.UpgradeNotice
+import com.flowmessage.update.UpdateManager
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flowmessage.ui.screens.settings.AppearanceScreen
 import com.flowmessage.ui.screens.settings.ChatBubbleSettingsScreen
 import com.flowmessage.ui.screens.settings.CustomThemeScreen
@@ -100,6 +104,7 @@ private data class ChatChallenge(val request: ChatOpenRequest, val contactName: 
 fun FlowNavGraph(
     navController: NavHostController,
     onShowToast: (String, ToastType) -> Unit,
+    updates: UpdateManager,
     modifier: Modifier = Modifier,
     startDestination: Route = Route.Home,
     pendingRoute: Route? = null,
@@ -290,6 +295,8 @@ fun FlowNavGraph(
 
                 val widgetSearch by entry.savedStateHandle.getStateFlow("widgetSearch", false).collectAsState()
                 val lifecycle by entry.lifecycle.currentStateAsState()
+                val updateState by updates.state.collectAsStateWithLifecycle()
+                val inboxUpdate = updateState.inboxRelease?.metadata
                 HomeScreen(
                     requestSearch = widgetSearch,
                     guideActive = currentEntry == entry && lifecycle == Lifecycle.State.RESUMED,
@@ -334,6 +341,9 @@ fun FlowNavGraph(
                         feedback?.feedback(HapticAction.OPEN_SETTINGS)
                         open(Route.SettingsHome)
                     },
+                    availableUpdateVersion = inboxUpdate?.versionName,
+                    onOpenUpdate = { open(Route.AppUpdate) },
+                    onDismissUpdate = { inboxUpdate?.let { updates.dismissInboxUpdate(it.versionCode) } },
                     onOpenPrivacy = { id -> navController.navigate(Route.SettingsPrivacy(threadIdToLock = id)) },
                     onShowToast = toast
                 )
@@ -352,10 +362,6 @@ fun FlowNavGraph(
                     }
                 }
                 SettingsHomeScreen(
-                    onReplayGuide = {
-                        featureGuide?.replay()
-                        returnToGuideInbox()
-                    },
                     onBack = {
                         if (paneMaster == entry) navController.popBackStack<Route.SettingsHome>(inclusive = false)
                         if (!navController.popBackStack()) {
@@ -376,6 +382,8 @@ fun FlowNavGraph(
                     onOpenBlocklist = { open(Route.SettingsBlocklist) },
                     onOpenStorage = { open(Route.SettingsStorage) },
                     onOpenAdvanced = { open(Route.SettingsAdvanced) },
+                    onOpenAbout = { open(Route.SettingsAbout) },
+                    aboutUpdateAvailable = updates.state.collectAsStateWithLifecycle().value.release != null,
                     onShowToast = toast,
                     selectedCategory = if (paneMaster == entry) selectedCategory else null
                 )
@@ -717,11 +725,29 @@ fun FlowNavGraph(
             }
 
             composable<Route.SettingsAdvanced> {
-                AdvancedScreen(onBack = { navController.popBackStack() })
+                AdvancedScreen(
+                    onBack = { navController.popBackStack() },
+                    onReplayGuide = {
+                        featureGuide?.replay()
+                        returnToGuideInbox()
+                    }
+                )
+            }
+
+            composable<Route.SettingsAbout> {
+                AboutScreen(onBack = { navController.popBackStack() }, updates = updates)
+            }
+
+            composable<Route.AppUpdate> {
+                AboutScreen(onBack = { navController.popBackStack() }, updates = updates, openUpdates = true)
             }
         }
     }
     val challenge = chatChallenge
+    if (currentEntry?.destination?.hasRoute<Route.Home>() == true && challenge == null &&
+        notificationRoute == null && pendingRoute == null && updates.state.collectAsStateWithLifecycle().value.upgraded) {
+        UpgradeNotice(updates)
+    }
     if (challenge != null && challenge.request.origin == currentEntry && privacyController != null) {
         key(challenge, privacy.epoch) {
             PrivacyPinModal(
@@ -758,6 +784,7 @@ private fun NavBackStackEntry.settingsCategory(previous: NavBackStackEntry?): Ro
     destination.hasRoute<Route.SettingsBlocklist>() -> Route.SettingsBlocklist
     destination.hasRoute<Route.SettingsStorage>() -> Route.SettingsStorage
     destination.hasRoute<Route.SettingsAdvanced>() -> Route.SettingsAdvanced
+    destination.hasRoute<Route.SettingsAbout>() -> Route.SettingsAbout
     destination.hasRoute<Route.Scheduled>() && previous?.destination?.hasRoute<Route.SettingsHome>() == true -> Route.Scheduled
     else -> null
 }
