@@ -74,7 +74,7 @@ enum class ComposeToastKind {
 
 sealed interface ComposeUiEvent {
     data class ShowToast(val message: String, val kind: ComposeToastKind = ComposeToastKind.INFO) : ComposeUiEvent
-    data class NavigateToChat(val threadId: String) : ComposeUiEvent
+    data class NavigateToChat(val threadId: String, val sentMessageId: String? = null) : ComposeUiEvent
     data object NavigateBack : ComposeUiEvent
 }
 
@@ -598,7 +598,7 @@ class ComposeViewModel @Inject constructor(
                     subId = subId,
                     threadId = null
                 )
-                res.onSuccess {
+                res.onSuccess { sent ->
                     pendingAttachments.value = emptyList()
                     subjectText.value = ""
                     inputText.value = ""
@@ -608,7 +608,7 @@ class ComposeViewModel @Inject constructor(
                         }.getOrNull()
                         if (!singleTid.isNullOrBlank()) {
                             _events.tryEmit(ComposeUiEvent.ShowToast("MMS sending...", ComposeToastKind.SEND))
-                            _events.tryEmit(ComposeUiEvent.NavigateToChat(singleTid))
+                            _events.tryEmit(ComposeUiEvent.NavigateToChat(singleTid, sent.id))
                             return@onSuccess
                         }
                     }
@@ -625,6 +625,7 @@ class ComposeViewModel @Inject constructor(
             var successCount = 0
             var failCount = 0
             var singleThreadId: String? = null
+            var sentMessageId: String? = null
 
             val batchId = UUID.randomUUID().toString()
             for ((index, target) in targets.withIndex()) {
@@ -641,6 +642,7 @@ class ComposeViewModel @Inject constructor(
                 if (sendRes.isSuccess) {
                     successCount++
                     if (threadId != null) singleThreadId = threadId
+                    if (targets.size == 1) sentMessageId = sendRes.getOrNull()?.id
                 } else {
                     failCount++
                 }
@@ -649,7 +651,7 @@ class ComposeViewModel @Inject constructor(
             if (successCount > 0 && failCount == 0) {
                 if (targets.size == 1 && !singleThreadId.isNullOrBlank()) {
                     _events.tryEmit(ComposeUiEvent.ShowToast("Message sent", ComposeToastKind.SEND))
-                    _events.tryEmit(ComposeUiEvent.NavigateToChat(singleThreadId))
+                    _events.tryEmit(ComposeUiEvent.NavigateToChat(singleThreadId, sentMessageId))
                 } else {
                     _events.tryEmit(
                         ComposeUiEvent.ShowToast("Messages sent to $successCount recipients", ComposeToastKind.SEND)

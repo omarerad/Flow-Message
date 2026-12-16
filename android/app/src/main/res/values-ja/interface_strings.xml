@@ -207,6 +207,8 @@
     <string name="appearance_retro_icons_description">FlowMessage内でレトロアイコンを使います。</string>
     <string name="appearance_text_size_summary">プリセットを選ぶか、サイズを調整します。</string>
     <string name="appearance_chat_bubbles">メッセージの吹き出し</string>
+    <string name="appearance_message_send_animation">メッセージ送信アニメーション</string>
+    <string name="appearance_message_send_animation_description">送信したメッセージが入力欄から会話へ移動するときにアニメーションを表示します。</string>
     <string name="appearance_home_layout">ホーム画面のレイアウト</string>
     <string name="display_date_time_format">日付と時刻の形式</string>
     <string name="display_date_example">例：%1$s</string>

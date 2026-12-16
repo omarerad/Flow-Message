@@ -527,9 +527,61 @@ class TelephonySmsRepositoryImpl @Inject constructor(
     }.shareIn(observationScope, SharingStarted.WhileSubscribed(5_000, replayExpirationMillis = 0), replay = 1)
 
     override fun observeConversations(): Flow<List<Conversation>> = observedConversations
+    override fun observeConversationChanges(): Flow<Long> = telephonyChanges
 
     private fun AppSettings.hasHomeDateTabs(): Boolean =
         HomeMessageFilter.dateTabs.any { it.id in enabledHomeDateTabs }
+
+    private suspend fun collectSmsMessageDates(
+        deletedIds: Set<String>,
+        sentOrReceivedOnly: Boolean = false,
+        threadIds: Set<String> = emptySet(),
+        record: (String, Long) -> Unit
+    ) {
+        val coroutine = currentCoroutineContext()
+        val condition = if (sentOrReceivedOnly) "type IN (?, ?)" else "type > 0 AND type != ?"
+        val types = if (sentOrReceivedOnly) {
+            arrayOf(Telephony.Sms.MESSAGE_TYPE_INBOX.toString(), Telephony.Sms.MESSAGE_TYPE_SENT.toString())
+        } else {
+            arrayOf(Telephony.Sms.MESSAGE_TYPE_DRAFT.toString())
+        }
+        val threads = threadIds.takeIf { it.size in 1..64 }.orEmpty()
+        val threadFilter = if (threads.isEmpty()) "" else " AND thread_id IN (${threads.joinToString { "?" }})"
+        context.contentResolver.query(
+            Telephony.Sms.CONTENT_URI,
+            arrayOf("_id", "thread_id", "address", "date"),
+            "date > 0 AND $condition$threadFilter",
+            types + threads,
+            null
+        )?.use { cursor ->
+            while (cursor.moveToNext()) {
+                coroutine.ensureActive()
+                if (deletedIds.isNotEmpty() && "msg_${cursor.getString(0)}" in deletedIds) continue
+                val threadId = cursor.getString(1) ?: cursor.getString(2) ?: continue
+                record(threadId, cursor.getLong(3))
+            }
+        }
+    }
+
+    override suspend fun getShortcutMessageActivity(
+        threadIds: Set<String>,
+        recentSince: Long?
+    ): Map<String, com.flowmessage.data.repository.ShortcutMessageActivity> = withContext(Dispatchers.IO) {
+        if (threadIds.isEmpty() || !isDefaultSmsAppSync()) return@withContext emptyMap()
+        val deleted = deletedTombstoneDao.getTargetIdsByType(DeletedTombstoneEntity.TYPE_MESSAGE).toHashSet()
+        val latest = HashMap<String, Long>()
+        val counts = HashMap<String, Int>()
+        fun record(threadId: String, date: Long) {
+            if (threadId !in threadIds || date <= 0L) return
+            if (date > (latest[threadId] ?: 0L)) latest[threadId] = date
+            if (recentSince != null && date >= recentSince) counts[threadId] = (counts[threadId] ?: 0) + 1
+        }
+        collectSmsMessageDates(deleted, sentOrReceivedOnly = true, threadIds = threadIds, record = ::record)
+        mmsProviderRepository.collectMmsMessageDates(
+            deleted, sentOrReceivedOnly = true, threadIds = threadIds, record = ::record
+        )
+        latest.mapValues { (id, date) -> com.flowmessage.data.repository.ShortcutMessageActivity(date, counts[id] ?: 0) }
+    }
 
     private suspend fun loadLatestMessageDates(
         visibleThreadIds: Set<String>,
@@ -538,34 +590,20 @@ class TelephonySmsRepositoryImpl @Inject constructor(
         // The platform thread date can reflect when the provider last wrote a row.
         // Read only message metadata and keep one actual timestamp per Home conversation.
         val dates = HashMap<String, Long>()
-        val coroutine = currentCoroutineContext()
         fun record(threadId: String, timestamp: Long) {
             if (threadId in visibleThreadIds && timestamp > (dates[threadId] ?: 0L)) {
                 dates[threadId] = timestamp
             }
         }
         try {
-            context.contentResolver.query(
-                Telephony.Sms.CONTENT_URI,
-                arrayOf("_id", "thread_id", "address", "date"),
-                "date > 0 AND type > 0 AND type != ?",
-                arrayOf(Telephony.Sms.MESSAGE_TYPE_DRAFT.toString()),
-                null
-            )?.use { cursor ->
-                while (cursor.moveToNext()) {
-                    coroutine.ensureActive()
-                    if (deletedIds.isNotEmpty() && "msg_${cursor.getString(0)}" in deletedIds) continue
-                    val threadId = cursor.getString(1) ?: cursor.getString(2) ?: continue
-                    record(threadId, cursor.getLong(3))
-                }
-            }
+            collectSmsMessageDates(deletedIds, record = ::record)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             Log.w(TAG, "Could not read latest SMS dates", error)
         }
         try {
-            mmsProviderRepository.collectMmsMessageDates(deletedIds, ::record)
+            mmsProviderRepository.collectMmsMessageDates(deletedIds, record = ::record)
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {
@@ -951,7 +989,8 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                             isMuted = isMuted,
                             isFavorite = meta?.isFavorite ?: false,
                             isArchived = meta?.isArchived ?: false,
-                            isGroup = acc.groupAddresses.size > 1
+                            isGroup = acc.groupAddresses.size > 1,
+                            participantAddresses = acc.groupAddresses
                         )
                     )
                 }

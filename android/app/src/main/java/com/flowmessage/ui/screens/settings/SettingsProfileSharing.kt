@@ -82,12 +82,12 @@ private const val NO_CONTACT_INFO = "No information added yet. Add your details 
 internal fun ProfileCardActions(
     loadProfile: suspend () -> UserProfile,
     onShowQr: (Bitmap) -> Unit,
-    onToast: (String, ToastType) -> Unit
+    onToast: (String, ToastType) -> Unit,
+    ink: Color
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val theme = LocalFlowTheme.current
-    val ink = Color(0xFFF9F5FC)
     val colors = ButtonDefaults.textButtonColors(contentColor = ink, disabledContentColor = ink.copy(alpha = 0.5f))
     var menuOpen by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -146,7 +146,7 @@ internal fun ProfileCardActions(
                     modal = true,
                     backdropWindowId = hostWindowId
                 )
-            } else if (menuOpen && theme.style == SurfaceStyle.FROSTED_BLUR) {
+            } else if (theme.style == SurfaceStyle.FROSTED_BLUR) {
                 frostedBackdropGlass(shape, backdropWindowId = hostWindowId)
             } else {
                 null

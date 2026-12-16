@@ -87,7 +87,7 @@ class AutoBackupWorker @AssistedInject constructor(
         val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)
         val openApp = launchIntent?.let { PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_IMMUTABLE) }
         manager.notify(BACKUP_NOTIFICATION_ID, NotificationCompat.Builder(context, NotificationHelper.BACKUP_CHANNEL)
-            .setSmallIcon(R.drawable.hi_message02)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.notification_backup_failed))
             .setContentText(context.getString(R.string.notification_backup_details))
             .setContentIntent(openApp)

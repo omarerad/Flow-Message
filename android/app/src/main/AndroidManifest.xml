@@ -14,6 +14,7 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_PROFILE" />
     <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.READ_SMS" />
@@ -117,13 +118,20 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".system.ShortcutEntryActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <activity-alias
             android:name=".StandardLauncher"
             android:exported="true"
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -137,7 +145,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -151,7 +159,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -165,7 +173,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -179,7 +187,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -193,7 +201,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_retro"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -207,7 +215,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_retro"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -221,7 +229,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_retro"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -235,7 +243,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_retro"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -249,7 +257,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_retro"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -263,7 +271,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_coral_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -277,7 +285,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_coral_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -291,7 +299,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_coral_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -305,7 +313,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_coral_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -319,7 +327,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_coral_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -333,7 +341,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_lime_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -347,7 +355,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_lime_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -361,7 +369,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_lime_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -375,7 +383,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_lime_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -389,7 +397,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_lime_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -403,7 +411,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_ocean_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -417,7 +425,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_ocean_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -431,7 +439,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_ocean_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -445,7 +453,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_ocean_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -459,7 +467,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_ocean_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -473,7 +481,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_cream_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -487,7 +495,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_cream_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -501,7 +509,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_cream_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -515,7 +523,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_cream_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -529,7 +537,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_cream_wave"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -543,7 +551,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_tangerine"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -557,7 +565,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_tangerine"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -571,7 +579,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_tangerine"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -585,7 +593,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_tangerine"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -599,7 +607,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_tangerine"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -613,7 +621,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_ember"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -627,7 +635,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_ember"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -641,7 +649,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_ember"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -655,7 +663,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_ember"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -669,7 +677,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_ember"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -683,7 +691,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_mint"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -697,7 +705,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_mint"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -711,7 +719,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_mint"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -725,7 +733,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_mint"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -739,7 +747,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_mint"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -753,7 +761,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_sunset"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -767,7 +775,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_sunset"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -781,7 +789,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_sunset"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -795,7 +803,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_sunset"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -809,7 +817,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_sunset"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -823,7 +831,7 @@
             android:label="@string/launcher_name_messaging"
             android:icon="@mipmap/ic_launcher_lagoon"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -837,7 +845,7 @@
             android:label="@string/launcher_name_messages"
             android:icon="@mipmap/ic_launcher_lagoon"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -851,7 +859,7 @@
             android:label="@string/launcher_name_sms"
             android:icon="@mipmap/ic_launcher_lagoon"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -865,7 +873,7 @@
             android:label="@string/launcher_name_chats"
             android:icon="@mipmap/ic_launcher_lagoon"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -879,7 +887,7 @@
             android:label="@string/launcher_name_flow_message"
             android:icon="@mipmap/ic_launcher_lagoon"
             android:targetActivity=".MainActivity">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/conversation_shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

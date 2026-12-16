@@ -415,7 +415,7 @@ class SmsReceiver : BroadcastReceiver() {
         val personal = canReply && contactName != address
 
         val notificationBuilder = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.hi_message02)
+            .setSmallIcon(R.drawable.ic_notification)
             .setColor(0xFF10B981.toInt())
             .setContentTitle(contactName)
             .setContentText(body)
@@ -434,7 +434,7 @@ class SmsReceiver : BroadcastReceiver() {
 
         if (silent) notificationBuilder.setSilent(true)
         if (personal) {
-            NotificationHelper.attachShortcut(context, notificationBuilder, threadId, contactName, senderPerson)
+            NotificationHelper.attachShortcut(context, notificationBuilder, threadId)
         }
         if (canReply) {
             val reply = Intent(context, NotificationActionReceiver::class.java).apply {

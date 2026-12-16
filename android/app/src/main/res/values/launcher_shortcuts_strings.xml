@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_shortcuts">App shortcuts</string>
+    <string name="recent_conversation_shortcuts">Recent conversation shortcuts</string>
+    <string name="recent_conversation_shortcuts_summary">Show up to three conversations when you long-press the FlowMessage app icon.</string>
+    <string name="shortcut_conversation_selection">Conversation selection</string>
+    <string name="shortcut_conversation_selection_summary">Choose which conversations appear in app shortcuts.</string>
+    <string name="shortcut_recently_messaged">Recently messaged</string>
+    <string name="shortcut_recently_messaged_summary">Show conversations with the latest message activity.</string>
+    <string name="shortcut_frequently_messaged">Most frequently messaged</string>
+    <string name="shortcut_frequently_messaged_summary">Show conversations you interact with most often in the last 30 days.</string>
+    <string name="shortcut_contact_photos">Contact photos</string>
+    <string name="shortcut_contact_photos_summary">Use photos for conversation shortcuts.</string>
+    <string name="shortcut_conversation_unavailable">Conversation unavailable</string>
+</resources>

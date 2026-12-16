@@ -13,6 +13,7 @@ import com.flowmessage.data.repository.SmsRepository
 import com.flowmessage.data.repository.impl.AutoBackupScheduler
 import dagger.Lazy
 import com.flowmessage.system.AppLocales
+import com.flowmessage.system.AppShortcutManager
 import com.flowmessage.system.NotificationHelper
 import com.flowmessage.system.OtpCleanupWorker
 import com.flowmessage.system.SmsForegroundState
@@ -44,6 +45,8 @@ class FlowMessageApp : Application(), Configuration.Provider {
     internal val reminderWidgets: ReminderWidgets get() = reminderWidgetsProvider.get()
     @Inject internal lateinit var catalogWidgetsProvider: Lazy<WidgetUpdates>
     internal val catalogWidgets: WidgetUpdates get() = catalogWidgetsProvider.get()
+    @Inject internal lateinit var appShortcutsProvider: Lazy<AppShortcutManager>
+    internal val appShortcuts: AppShortcutManager get() = appShortcutsProvider.get()
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -62,6 +65,7 @@ class FlowMessageApp : Application(), Configuration.Provider {
         val t0 = SystemClock.elapsedRealtime()
         super.onCreate()
         val hiltMs = SystemClock.elapsedRealtime() - t0
+        applicationScope.launch { appShortcuts.start(applicationScope) }
         StartupProfiler.logStage("app_hilt_super_onCreate", hiltMs)
         if (Build.VERSION.SDK_INT >= 33) {
             AppLocales.reconcilePreference(this) { settingsRepository.getInitialSettings().appLanguage }
@@ -91,6 +95,7 @@ class FlowMessageApp : Application(), Configuration.Provider {
                 startedCount++
                 SmsForegroundState.isAppInForeground = startedCount > 0
                 if (startedCount == 1 && activity is MainActivity) {
+                    appShortcuts.refreshLauncher()
                     applicationScope.launch {
                         AutoBackupScheduler.onAppLaunch(this@FlowMessageApp, settingsRepository.getSettings().autoBackup)
                     }

@@ -78,6 +78,7 @@ fun SettingsHomeScreen(
 ) {
     val theme = LocalFlowTheme.current
     val settings by viewModel.settings.collectAsState()
+    val deviceContact by rememberDeviceContactProfile()
     val interactionFeedback = LocalInteractionFeedback.current
     var editingProfile by rememberSaveable { mutableStateOf(false) }
     var editSession by rememberSaveable { mutableIntStateOf(0) }
@@ -93,7 +94,7 @@ fun SettingsHomeScreen(
             .fillMaxSize()
             .background(containerBg)
     ) {
-        SettingsPageLayout(title = stringResource(R.string.settings), onBack = onBack, useChatHeader = true) { headerPadding ->
+        SettingsPageLayout(title = stringResource(R.string.settings), onBack = onBack) { headerPadding ->
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
@@ -105,14 +106,15 @@ fun SettingsHomeScreen(
                 item(key = "profile") {
                     SettingsProfileBanner(
                         profile = settings.userProfile,
+                        contact = deviceContact,
                         staticDesign = settings.useStaticBannerDesign,
                         onEdit = {
                             editSession++
                             interactionFeedback?.feedback(HapticAction.OPEN_PROFILE)
                             editingProfile = true
                         },
-                        shareActions = {
-                            ProfileCardActions(viewModel::loadUserProfile, { profileQr = it }, onShowToast)
+                        shareActions = { ink ->
+                            ProfileCardActions(viewModel::loadUserProfile, { profileQr = it }, onShowToast, ink)
                         },
                         modifier = Modifier.padding(horizontal = 16.dp)
                     )
@@ -305,6 +307,7 @@ fun SettingsHomeScreen(
             SettingsProfileEditor(
                 visible = editingProfile,
                 profile = settings.userProfile,
+                contact = deviceContact,
                 onSave = viewModel::saveUserProfile,
                 onDismiss = { editingProfile = false }
             )

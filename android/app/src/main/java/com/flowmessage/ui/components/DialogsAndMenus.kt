@@ -9,8 +9,6 @@ import com.flowmessage.ui.theme.glassModalForeground
 import com.flowmessage.ui.theme.LocalMotionConfig
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.rememberTransition
@@ -132,6 +130,7 @@ import com.flowmessage.ui.theme.glassAwareScrimAlpha
 import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.opaqueHeaderBackground
 import com.flowmessage.ui.theme.ModalMotion
+import com.flowmessage.ui.theme.OverlayMenu
 import com.flowmessage.ui.theme.OverlayScrim
 import com.flowmessage.ui.theme.OverlaySurface
 import com.flowmessage.ui.theme.contextMenuPlacement
@@ -698,7 +697,11 @@ fun ContextMenuPopup(
     onChangeChatLock: ((Conversation) -> Unit)? = null
 ) {
     var cachedConversation by remember { mutableStateOf(conversation) }
-    if (conversation != null) cachedConversation = conversation
+    var cachedLock by remember { mutableStateOf(isLocked) }
+    if (visible && conversation != null) {
+        cachedConversation = conversation
+        cachedLock = isLocked
+    }
     val activeConversation = conversation ?: cachedConversation ?: return
 
     val transitionState = remember { MutableTransitionState(false) }
@@ -734,18 +737,12 @@ fun ContextMenuPopup(
             .fillMaxSize()
             .zIndex(85f)
     ) {
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = glassAwareScrimAlpha(0.34f)), onDismiss, menu = true)
-        overlayTransition.OverlaySurface(
-            enter = EnterTransition.None,
-            exit = ExitTransition.None
-        ) {
-            ThemedMaterial(
-                variant = MaterialVariant.MODAL,
+        overlayTransition.OverlayMenu(onDismiss) {
+            AnchoredMenuSurface(
                 shape = RoundedCornerShape(24.dp),
                 modifier = contextMenuPlacement(
                     anchor = pane.localAnchor(anchorRect)?.takeIf { it.height > 0f },
                     x = xOffset,
-                    leftAligned = false,
                     top = minYPx,
                     bottom = maxYPx,
                     overlap = overlapPx,
@@ -822,7 +819,7 @@ fun ContextMenuPopup(
                         PopupMenuItem(
                             icon = Icons.Outlined.Lock,
                             iconColor = glassModalForeground(theme.accent),
-                            label = if (isLocked) "Remove chat lock" else "Lock conversation",
+                            label = if (cachedLock) "Remove chat lock" else "Lock conversation",
                             labelColor = glassModalForeground(theme.textPrimary),
                             onClick = {
                                 onDismiss()
@@ -946,14 +943,11 @@ fun OverflowMenuPopup(
             .fillMaxSize()
             .zIndex(85f)
     ) {
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = glassAwareScrimAlpha(0.16f)), onDismiss, menu = true)
-        overlayTransition.OverlaySurface(
-            enter = ModalMotion.menuEnter(TransformOrigin(1f, 0f)),
-            exit = ModalMotion.menuExit(TransformOrigin(1f, 0f)),
+        overlayTransition.OverlayMenu(
+            onDismiss = onDismiss,
             modifier = Modifier.offset { IntOffset(xPx, topPx) }
         ) {
-            ThemedMaterial(
-                variant = MaterialVariant.MODAL,
+            AnchoredMenuSurface(
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.width(menuWidth)
             ) {
@@ -1542,11 +1536,12 @@ fun SettingsRow(
 internal val SettingsHeaderContentHeight = 56.dp
 
 @Composable
-internal fun settingsHeaderHeight(titleMaxLines: Int): Dp {
-    if (titleMaxLines == 1) return SettingsHeaderContentHeight
+internal fun settingsHeaderRowHeight(titleMaxLines: Int, useChatDimensions: Boolean): Dp {
+    val minHeight = if (useChatDimensions) ChatHeaderRowHeight else SettingsHeaderContentHeight
+    if (titleMaxLines == 1) return minHeight
     val lineHeight = scaledSp(24f)
     return with(LocalDensity.current) {
-        maxOf(SettingsHeaderContentHeight, (lineHeight * titleMaxLines.toFloat()).toDp() + 8.dp)
+        maxOf(minHeight, (lineHeight * titleMaxLines.toFloat()).toDp() + 8.dp)
     }
 }
 
@@ -1558,11 +1553,12 @@ fun SettingsHeader(
     rightAction: (@Composable RowScope.() -> Unit)? = null,
     drawBackground: Boolean = true,
     useChatDimensions: Boolean = false,
-    titleMaxLines: Int = 1
+    titleMaxLines: Int = 1,
+    titleSize: Float = 20f
 ) {
     val theme = LocalFlowTheme.current
     val interactionFeedback = LocalInteractionFeedback.current
-    val contentColor = if (theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO && theme.isDark) {
+    val contentColor = if (!useChatDimensions && theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO && theme.isDark) {
         Color.White
     } else {
         theme.textPrimary
@@ -1583,9 +1579,9 @@ fun SettingsHeader(
             .then(
                 if (useChatDimensions) {
                     Modifier.padding(top = ChatHeaderTopPadding, bottom = ChatHeaderBottomPadding)
-                        .height(ChatHeaderRowHeight)
-                } else Modifier.height(settingsHeaderHeight(titleMaxLines))
+                } else Modifier
             )
+            .height(settingsHeaderRowHeight(titleMaxLines, useChatDimensions))
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -1605,7 +1601,7 @@ fun SettingsHeader(
         Text(
             text = title,
             color = contentColor,
-            fontSize = scaledSp(20f),
+            fontSize = scaledSp(titleSize),
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.3).sp,
             maxLines = titleMaxLines,

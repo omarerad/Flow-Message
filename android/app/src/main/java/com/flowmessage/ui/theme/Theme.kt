@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -474,6 +475,7 @@ val LocalFlowTheme = staticCompositionLocalOf {
 }
 
 val LocalHazeState = compositionLocalOf<HazeState?> { null }
+internal val LocalHeaderHazeState = compositionLocalOf<HazeState?> { null }
 val LocalContactAvatarStyle = compositionLocalOf { ContactAvatarStyle.ABSTRACT }
 val LocalAssignContactPhotos = compositionLocalOf { true }
 
@@ -726,6 +728,7 @@ fun FlowMessagesTheme(
     wallpaperInfo: WallpaperInfo? = null,
     isCrossWindowBlurEnabled: Boolean = false,
     isAppearanceScreen: Boolean = false,
+    animateThemeColors: Boolean = true,
     hazeState: HazeState = remember { HazeState() },
     content: @Composable () -> Unit
 ) {
@@ -808,7 +811,9 @@ fun FlowMessagesTheme(
     }
 
     val motionConfig = rememberMotionConfig(settings.animationsEnabled, settings.reduceMotion)
-    val colorAnimSpec = remember(motionConfig) { motionConfig.defaultEffects<Color>() }
+    val colorAnimSpec = remember(motionConfig, animateThemeColors) {
+        if (animateThemeColors) motionConfig.defaultEffects<Color>() else snap()
+    }
     val animBg by animateColorAsState(rawTokens.bg, colorAnimSpec, label = "themeBg")
     val animSurface by animateColorAsState(rawTokens.surface, colorAnimSpec, label = "themeSurface")
     val animSurfaceSolid by animateColorAsState(rawTokens.surfaceSolid, colorAnimSpec, label = "themeSurfaceSolid")
@@ -823,7 +828,7 @@ fun FlowMessagesTheme(
     val animTextSecondary by animateColorAsState(rawTokens.textSecondary, colorAnimSpec, label = "themeTextSecondary")
     val animTextMuted by animateColorAsState(rawTokens.textMuted, colorAnimSpec, label = "themeTextMuted")
 
-    val tokens = rawTokens.copy(
+    val tokens = if (!animateThemeColors) rawTokens else rawTokens.copy(
         bg = animBg,
         surface = animSurface,
         surfaceSolid = animSurfaceSolid,
@@ -979,6 +984,7 @@ fun FlowMessagesTheme(
         LocalFlowTheme provides tokens,
         LocalRetroIcons provides settings.usesRetroIcons,
         LocalHazeState provides hazeState.takeIf { needsBackdrop },
+        LocalHeaderHazeState provides hazeState,
         LocalClearModalBackdrop provides remember { ClearModalBackdrop() },
         LocalGlassTier provides glassTier,
         LocalLiquidGlassStyle provides settings.liquidGlassStyle,

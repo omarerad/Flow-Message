@@ -43,12 +43,10 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -76,8 +74,6 @@ class SettingsViewModel @Inject constructor(
     private val _toastMessage = MutableStateFlow<String?>(null)
     val toastMessage: StateFlow<String?> = _toastMessage.asStateFlow()
     private var wallpaperChange: Job? = null
-    private val wallpaperToggleRestart = Channel<Unit>(Channel.CONFLATED)
-    internal val wallpaperToggleRestarts = wallpaperToggleRestart.receiveAsFlow()
 
     fun updateSettings(transform: (AppSettings) -> AppSettings) {
         viewModelScope.launch {
@@ -148,7 +144,10 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    fun setWallpaperBackground(enabled: Boolean) {
+    internal fun setWallpaperBackground(
+        enabled: Boolean,
+        restart: suspend (saveSetting: suspend () -> Unit) -> Unit
+    ) {
         val currentStyle = settings.value.style
         val isWallpaperSupported =
             currentStyle == SurfaceStyle.BLUR ||
@@ -158,8 +157,9 @@ class SettingsViewModel @Inject constructor(
         if (settings.value.wallpaperBackground == enabled) return
         hapticController.tick()
         changeWallpaper {
-            settingsRepository.updateSettings { it.copy(wallpaperBackground = enabled) }
-            wallpaperToggleRestart.trySend(Unit)
+            restart {
+                settingsRepository.updateSettings { it.copy(wallpaperBackground = enabled) }
+            }
         }
     }
 
@@ -589,6 +589,11 @@ class SettingsViewModel @Inject constructor(
     fun setReduceMotion(enabled: Boolean) {
         hapticController.tick()
         updateSettings { it.copy(reduceMotion = enabled) }
+    }
+
+    fun setMessageSendAnimationEnabled(enabled: Boolean) {
+        hapticController.tick()
+        updateSettings { it.copy(messageSendAnimationEnabled = enabled) }
     }
 
     fun setUseStaticBannerDesign(enabled: Boolean) {

@@ -12,7 +12,7 @@ import com.flowmessage.data.model.ThemeMode
 import com.flowmessage.data.model.WallpaperInfo
 import com.flowmessage.data.model.WallpaperMethod
 import com.flowmessage.system.WallpaperRenderMode
-import com.flowmessage.ui.components.usesAdaptiveGlassHeader
+import com.flowmessage.ui.components.headerBlurStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -31,11 +31,16 @@ class ThemeTokensTest {
     }
 
     @Test
-    fun `saved Blur and compatible styles use the shared adaptive header`() {
-        assertEquals(
-            setOf(SurfaceStyle.MICA, SurfaceStyle.BLUR, SurfaceStyle.FROSTED_BLUR),
-            SurfaceStyle.entries.filter { it.usesAdaptiveGlassHeader() }.toSet()
+    fun `solid styles and saved Blur use the same header material`() {
+        val standardStyles = listOf(
+            SurfaceStyle.SOLID,
+            SurfaceStyle.MONOCHROME,
+            SurfaceStyle.RETRO,
+            SurfaceStyle.MICA,
+            SurfaceStyle.BLUR
         )
+        standardStyles.forEach { assertEquals(SurfaceStyle.MICA, it.headerBlurStyle()) }
+        assertEquals(SurfaceStyle.FROSTED_BLUR, SurfaceStyle.FROSTED_BLUR.headerBlurStyle())
     }
 
     @Test

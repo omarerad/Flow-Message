@@ -50,6 +50,8 @@ import com.flowmessage.ui.components.ToastType
 import com.flowmessage.ui.components.ReminderFlow
 import com.flowmessage.ui.components.ReminderPage
 import com.flowmessage.R
+import com.flowmessage.FlowMessageApp
+import androidx.compose.ui.platform.LocalContext
 import com.flowmessage.ui.components.ChatPrivacyGate
 import com.flowmessage.ui.components.LocalPrivacyController
 import com.flowmessage.ui.components.LocalPrivacyState
@@ -114,9 +116,9 @@ fun FlowNavGraph(
 ) {
     // Navigation can retain these callbacks across recompositions and back stack changes.
     val currentMotion = rememberUpdatedState(LocalMotionConfig.current)
+    val appShortcuts = (LocalContext.current.applicationContext as FlowMessageApp).appShortcuts
     val feedback = LocalInteractionFeedback.current
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
-    val navigationTravel = rememberUpdatedState(with(LocalDensity.current) { 28.dp.roundToPx() } * direction)
     val privacy = LocalPrivacyState.current
     val currentPrivacy = rememberUpdatedState(privacy)
     val privacyController = LocalPrivacyController.current
@@ -197,7 +199,32 @@ fun FlowNavGraph(
     LaunchedEffect(pendingRoute, currentEntry != null) {
         val route = pendingRoute ?: return@LaunchedEffect
         if (navController.currentBackStackEntry == null) return@LaunchedEffect
-        if (route is Route.Chat) {
+        fun returnToInbox() {
+            if (navController.currentDestination?.hasRoute<Route.Home>() == true) return
+            if (!navController.popBackStack<Route.Home>(inclusive = false)) {
+                navController.navigate(Route.Home) { popUpTo(navController.graph.id) }
+            }
+        }
+        if (route == Route.Home) {
+            returnToInbox()
+        } else if (route is Route.Compose && route.fromLauncherShortcut) {
+            if (navController.currentDestination?.hasRoute<Route.Compose>() != true) {
+                returnToInbox()
+                navController.navigate(Route.Compose()) { launchSingleTop = true }
+            }
+        } else if (route is Route.Chat && route.fromLauncherShortcut) {
+            val allowed = appShortcuts.canOpen(route.threadId) &&
+                !currentPrivacy.value.notificationTargetsLockedChat(route.threadId)
+            val alreadyHere = navController.currentBackStackEntry
+                ?.takeIf { it.destination.hasRoute<Route.Chat>() }
+                ?.toRoute<Route.Chat>()?.threadId == route.threadId
+            if (!allowed) {
+                returnToInbox()
+            } else if (!alreadyHere) {
+                returnToInbox()
+                openChat(Route.Chat(route.threadId), singleTop = true)
+            }
+        } else if (route is Route.Chat) {
             openChat(route, singleTop = route.reminderMessageId == null)
         } else if (route == Route.WidgetSearch) {
             if (!navController.popBackStack<Route.Home>(inclusive = false) &&
@@ -264,6 +291,9 @@ fun FlowNavGraph(
     val paneMaster by rememberUpdatedState(masterEntry.takeIf { placement.master != null })
     val dual = paneMaster != null
     val currentDual by rememberUpdatedState(dual)
+    val navigationTravel = rememberUpdatedState(
+        with(LocalDensity.current) { (if (dual) 16.dp else 32.dp).roundToPx() } * direction
+    )
     val scope = rememberCoroutineScope()
     var switchingNote by remember { mutableStateOf(false) }
     var editorToSave by remember { mutableStateOf<NotesViewModel?>(null) }
@@ -474,15 +504,11 @@ fun FlowNavGraph(
             startDestination = if (startDestination == Route.SettingsAppearance) Route.SettingsHome else startDestination,
             modifier = Modifier.fillMaxSize(),
             enterTransition = {
-                val opensInboxChat = initialState.destination.hasRoute<Route.Home>() &&
-                    targetState.destination.hasRoute<Route.Chat>()
-                if (opensInboxChat || chatGrant?.first == targetState) EnterTransition.None
+                if (chatGrant?.first == targetState) EnterTransition.None
                 else currentMotion.value.navigationEnter(navigationTravel.value)
             },
             exitTransition = {
-                val opensInboxChat = initialState.destination.hasRoute<Route.Home>() &&
-                    targetState.destination.hasRoute<Route.Chat>()
-                if (opensInboxChat || chatGrant?.first == targetState) ExitTransition.None
+                if (chatGrant?.first == targetState) ExitTransition.None
                 else currentMotion.value.navigationExit(navigationTravel.value)
             },
             popEnterTransition = { currentMotion.value.navigationEnter(navigationTravel.value, forward = false) },
@@ -530,8 +556,11 @@ fun FlowNavGraph(
                         forwardedDraft = draftForCompose,
                         onConsumeForwardedDraft = { draftForCompose = null },
                         onBack = { navController.popBackStack() },
-                        onNavigateToChat = { threadId ->
-                            openChat(Route.Chat(threadId = threadId, fromCompose = true), fromComposer = true)
+                        onNavigateToChat = { threadId, sentMessageId ->
+                            openChat(
+                                Route.Chat(threadId = threadId, fromCompose = true, sentMessageId = sentMessageId),
+                                fromComposer = true
+                            )
                         },
                         onShowToast = onShowToast
                     )

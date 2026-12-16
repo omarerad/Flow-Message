@@ -2,9 +2,7 @@ package com.flowmessage.system
 
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.Person
-import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
-import androidx.core.graphics.drawable.IconCompat
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationChannelGroup
@@ -39,24 +37,15 @@ internal fun Context.notificationResources() =
     AppLocales.localizedContext(this).resources
 
 object NotificationHelper {
-    internal fun attachShortcut(
-        context: Context, builder: NotificationCompat.Builder, threadId: String, label: String, sender: Person, group: Boolean = false
-    ) {
+    internal fun attachShortcut(context: Context, builder: NotificationCompat.Builder, threadId: String) {
         if (Build.VERSION.SDK_INT < 30 || threadId.toLongOrNull() == null) return
         runCatching {
-            val shortcut = ShortcutInfoCompat.Builder(context, "chat_$threadId")
-                .setShortLabel(label)
-                .setIcon(IconCompat.createWithResource(context, R.mipmap.ic_launcher))
-                .setIntent(Intent(context, MainActivity::class.java)
-                    .setAction(Intent.ACTION_VIEW).setData(Uri.parse("flowmessage://chat/$threadId"))
-                    .apply { if (!group) putExtra("shareRecipient", sender.key) })
-                .setPerson(sender)
-                .setLongLived(true)
-                .apply { if (!group) setCategories(setOf("com.axeon.flowmessage.SHARE_TEXT")) }
-                .build()
-            if (ShortcutManagerCompat.pushDynamicShortcut(context, shortcut)) {
-                builder.setShortcutId(shortcut.id)
+            val id = "chat_$threadId"
+            val flags = ShortcutManagerCompat.FLAG_MATCH_DYNAMIC or ShortcutManagerCompat.FLAG_MATCH_CACHED
+            val available = ShortcutManagerCompat.getShortcuts(context, flags).any {
+                it.id == id && it.isEnabled && it.intent.action == OPEN_CONVERSATION_SHORTCUT_ACTION
             }
+            if (available) builder.setShortcutId(id)
         }
     }
 
@@ -340,7 +329,7 @@ object NotificationHelper {
                 val resources = context.notificationResources()
                 val count = activeChildren.size
                 val summary = NotificationCompat.Builder(context, SILENT_CHANNEL_ID)
-                    .setSmallIcon(R.drawable.hi_message02)
+                    .setSmallIcon(R.drawable.ic_notification)
                     .setColor(0xFF10B981.toInt())
                     .setContentTitle(resources.getString(R.string.app_name))
                     .setContentText(resources.getQuantityString(R.plurals.new_message_count, count, count))
@@ -562,7 +551,7 @@ object NotificationHelper {
         if (group) style.conversationTitle = resources.getString(R.string.notification_mms_new)
 
         val builder = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.hi_message02)
+            .setSmallIcon(R.drawable.ic_notification)
             .setColor(0xFF10B981.toInt())
             .setContentTitle(contactName)
             .setContentText(summaryLine)
@@ -591,7 +580,7 @@ object NotificationHelper {
             if (!silent && contactName != senderAddress &&
                 ReplyCapabilityDetector().normalize(senderAddress)?.kind == SmsSenderKind.PHONE_NUMBER &&
                 context.flowPrivacy().state.value.allowNotificationAction(threadId, senderAddress)) {
-                attachShortcut(context, builder, threadId, if (group) resources.getString(R.string.notification_mms_new) else contactName, sender, group)
+                attachShortcut(context, builder, threadId)
             }
         }
 

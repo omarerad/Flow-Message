@@ -207,6 +207,8 @@
     <string name="appearance_retro_icons_description">FlowMessage에 레트로 아이콘을 적용해요.</string>
     <string name="appearance_text_size_summary">기본값을 선택하거나 크기를 조절해요.</string>
     <string name="appearance_chat_bubbles">메시지 말풍선</string>
+    <string name="appearance_message_send_animation">메시지 전송 애니메이션</string>
+    <string name="appearance_message_send_animation_description">보낸 메시지가 입력창에서 대화로 이동할 때 애니메이션을 표시합니다.</string>
     <string name="appearance_home_layout">홈 화면 레이아웃</string>
     <string name="display_date_time_format">날짜 및 시간 형식</string>
     <string name="display_date_example">예: %1$s</string>

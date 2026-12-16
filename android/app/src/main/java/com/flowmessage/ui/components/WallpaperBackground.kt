@@ -6,13 +6,17 @@ import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
@@ -63,7 +67,9 @@ private val acrylicGrain by lazy {
 @Composable
 fun WallpaperBackground(
     wallpaperInfo: WallpaperInfo?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    animateTint: Boolean = true,
+    onReady: (() -> Unit)? = null
 ) {
     val theme = LocalFlowTheme.current
     val hazeState = LocalHazeState.current
@@ -77,6 +83,7 @@ fun WallpaperBackground(
 
     if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
         Box(modifier = sourceModifier.background(theme.bg))
+        if (onReady != null) SideEffect(onReady)
         return
     }
 
@@ -110,11 +117,12 @@ fun WallpaperBackground(
         )
     }
 
-    val overlayColor by animateColorAsState(
+    val animatedOverlayColor by animateColorAsState(
         targetValue = targetOverlayColor,
-        animationSpec = LocalMotionConfig.current.fastEffects(),
+        animationSpec = if (animateTint) LocalMotionConfig.current.fastEffects() else snap(),
         label = "wallpaperOverlay"
     )
+    val overlayColor = if (animateTint) animatedOverlayColor else targetOverlayColor
 
     val preBlurredUri = when (wallpaperBlur) {
         WallpaperBlur.FROSTED -> wallpaperInfo?.frostedBlurredUri
@@ -125,11 +133,12 @@ fun WallpaperBackground(
         ?: wallpaperInfo?.monochromeUri?.takeIf { isMonochrome && it.isNotBlank() }
         ?: wallpaperInfo?.uri
 
-    val renderHardwareBitmap =
+    var imageFailed by remember(ambientBlurredUri) { mutableStateOf(false) }
+    val renderHardwareBitmap = !imageFailed &&
         renderMode == WallpaperRenderMode.HARDWARE_BITMAP_BLUR &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             !ambientBlurredUri.isNullOrBlank()
-    val renderSoftwareBlurredBitmap =
+    val renderSoftwareBlurredBitmap = !imageFailed &&
         renderMode == WallpaperRenderMode.SOFTWARE_BITMAP_BLUR &&
             preBlurredUri != null
     val renderAmbientBackdrop =
@@ -196,6 +205,9 @@ fun WallpaperBackground(
                 .build()
         }
     }
+    if (onReady != null && !renderHardwareBitmap && !renderSoftwareBlurredBitmap &&
+        (wallpaperInfo != null || !theme.isWallpaperActive)
+    ) SideEffect(onReady)
 
     Box(modifier = sourceModifier) {
         if (renderHardwareBitmap && imageRequest != null) {
@@ -204,6 +216,8 @@ fun WallpaperBackground(
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 colorFilter = bitmapFilter,
+                onSuccess = { onReady?.invoke() },
+                onError = { imageFailed = true },
                 modifier = Modifier
                     .fillMaxSize()
                     .then(if (shadowGrade != null) Modifier.graphicsLayer { renderEffect = shadowGrade } else Modifier)
@@ -216,6 +230,8 @@ fun WallpaperBackground(
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 colorFilter = bitmapFilter,
+                onSuccess = { onReady?.invoke() },
+                onError = { imageFailed = true },
                 modifier = Modifier.fillMaxSize()
             )
         } else if (renderAmbientBackdrop) {

@@ -31,13 +31,18 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.withResumed
 import com.flowmessage.ui.screens.onboarding.OnboardingProgress
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -151,7 +156,7 @@ import com.flowmessage.ui.components.HOME_TIMELINE_BACKDROP
 import com.flowmessage.ui.components.HomeHeaderGlassFadeHeight
 import com.flowmessage.ui.components.fadeTimelineUnderAdaptiveGlass
 import com.flowmessage.ui.components.homeHeaderGlassStrength
-import com.flowmessage.ui.components.usesAdaptiveGlassHeader
+import com.flowmessage.ui.components.headerHazeSource
 import com.flowmessage.ui.components.ConfirmIconType
 import com.flowmessage.ui.components.ContextMenuPopup
 import com.flowmessage.ui.components.ConversationRow
@@ -639,12 +644,11 @@ fun HomeScreen(
     val paneHeight = with(LocalDensity.current) { paneHeightPx.toDp() }
     val emptyStateTopPadding = if (paneHeight in 1.dp..<480.dp) 12.dp else 110.dp
     val listClipTop = statusBarTop + HEADER_COLLAPSED_HEIGHT
-    val adaptiveHeader = theme.style.usesAdaptiveGlassHeader()
-    val listDrawsBehindHeader = !adaptiveHeader || !uiState.isSelectionMode
+    val listDrawsBehindHeader = !uiState.isSelectionMode
     val showDefaultSmsBanner = !isDefaultSms && !uiState.bannerDismissed &&
         !uiState.isSelectionMode && !searchKeyboardVisible
     val needsSmsAccess = isDefaultSms && !hasSmsReadPermission
-    val timelineFade = if (adaptiveHeader && listDrawsBehindHeader) {
+    val timelineFade = if (listDrawsBehindHeader) {
         Modifier.fadeTimelineUnderAdaptiveGlass(listClipTop + HomeHeaderGlassFadeHeight) {
             homeHeaderGlassStrength(collapseProgress.value)
         }
@@ -686,7 +690,7 @@ fun HomeScreen(
                 )
                 .then(timelineFade)
                 .then(if (timeline != null) Modifier.layerBackdrop(timeline) else Modifier)
-                .hazeSourceContent(key = HOME_TIMELINE_BACKDROP)
+                .headerHazeSource(key = HOME_TIMELINE_BACKDROP)
         ) {
             val conversationPage: @Composable (HomeMessageFilter, LazyListState) -> Unit = { tab, pageListState ->
                 val otpTab = tab == HomeMessageFilter.OTP
@@ -1020,9 +1024,7 @@ fun HomeScreen(
                 overflowAnchor = rect
                 showOverflowMenu = true
             },
-            modifier = Modifier.align(Alignment.TopCenter).then(
-                if (LocalGlassTier.current != GlassTier.OFF) Modifier.hazeSourceContent(zIndex = 1f) else Modifier
-            )
+            modifier = Modifier.align(Alignment.TopCenter).hazeSourceContent(zIndex = 1f)
         )
 
         AnimatedVisibility(
@@ -1080,7 +1082,25 @@ fun HomeScreen(
                         LocalGlassTier.current == GlassTier.OFF ||
                         LocalLiquidGlassStyle.current == LiquidGlassStyle.ACCENTED
                     ) theme.accentText else theme.textPrimary
-                    val horizontalPad = if (isFabExpanded) 24.dp else 18.dp
+                    val horizontalPad by animateDpAsState(
+                        targetValue = if (isFabExpanded) 24.dp else 18.dp,
+                        animationSpec = motion.spatial(MotionSprings.settle()),
+                        label = "New message padding"
+                    )
+                    val labelEnter = if (motion.allowsMovement) {
+                        expandHorizontally(MotionSprings.settle(), expandFrom = Alignment.Start) +
+                            fadeIn(motion.defaultEffects())
+                    } else if (motion.allowsEffects) {
+                        fadeIn(motion.fastEffects())
+                    } else {
+                        EnterTransition.None
+                    }
+                    val labelExit = if (motion.allowsMovement) {
+                        shrinkHorizontally(MotionSprings.settle(), shrinkTowards = Alignment.Start) +
+                            fadeOut(motion.fastEffects())
+                    } else {
+                        ExitTransition.None
+                    }
                     val newMessage = stringResource(R.string.new_message)
                     val fabContent: @Composable () -> Unit = {
                         Icon(
@@ -1091,8 +1111,8 @@ fun HomeScreen(
                         )
                         AnimatedVisibility(
                             visible = isFabExpanded,
-                            enter = fadeIn(motion.fastEffects()),
-                            exit = ExitTransition.None
+                            enter = labelEnter,
+                            exit = labelExit
                         ) {
                             Text(
                                 text = newMessage,

@@ -17,14 +17,17 @@ sealed interface Route {
         val reminderMessageId: String? = null,
         val reminderMessageTime: Long? = null,
         val focusMessageId: String? = null,
-        val focusMessageTime: Long? = null
+        val focusMessageTime: Long? = null,
+        val fromLauncherShortcut: Boolean = false,
+        val sentMessageId: String? = null
     ) : Route
 
     @Serializable
     data class Compose(
         val prefillText: String? = null,
         val prefillRecipient: String? = null,
-        val protectedDraft: Boolean = false
+        val protectedDraft: Boolean = false,
+        val fromLauncherShortcut: Boolean = false
     ) : Route
 
     @Serializable

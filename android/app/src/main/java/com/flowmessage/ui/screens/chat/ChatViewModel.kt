@@ -110,7 +110,6 @@ data class ChatUiState(
     val activeSim: Int = 1,
     val inputText: String = "",
     val typingLinkPreview: LinkPreviewData? = null,
-    val messageLinkPreviews: Map<String, LinkPreviewData> = emptyMap(),
     val isSearchActive: Boolean = false,
     val searchQuery: String = "",
     val isSelectionMode: Boolean = false,
@@ -155,7 +154,6 @@ private data class ChatInputs(
     val favoriteMessageIds: Set<String>,
     val simCards: List<SimCardInfo>,
     val typingLinkPreview: LinkPreviewData?,
-    val messageLinkPreviews: Map<String, LinkPreviewData>,
     val isLoaded: Boolean,
     val pendingAttachments: List<PendingAttachment>,
     val subjectText: String,
@@ -186,6 +184,9 @@ class ChatViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val route = savedStateHandle.toRoute<Route.Chat>()
+    private var entrySendId = savedStateHandle.remove<String>("sentMessageId")
+    internal fun takeEntrySendId(): String? = entrySendId.also { entrySendId = null }
+
     val initialThreadId: String = route.threadId
     val fromCompose: Boolean = route.fromCompose
     val focusedMessageId: String? = route.focusMessageId ?: route.reminderMessageId
@@ -219,7 +220,6 @@ class ChatViewModel @Inject constructor(
     private val favoriteMessageIds = MutableStateFlow(initialCachedFavorites.orEmpty())
     private val simCards = MutableStateFlow(initialCachedSimCards.orEmpty())
     private val typingLinkPreview = MutableStateFlow<LinkPreviewData?>(null)
-    private val messageLinkPreviews = MutableStateFlow<Map<String, LinkPreviewData>>(emptyMap())
     private val isLoaded = MutableStateFlow(initialCachedMessages != null)
     private val pendingAttachments = draft.attachments
     private val subjectText = draft.subject
@@ -258,8 +258,8 @@ class ChatViewModel @Inject constructor(
         combine(inputText.map { it.text }.distinctUntilChanged(), isSearchActive, searchQuery, isSelectionMode, selectedMessageIds) { text, search, q, selMode, selIds ->
             arrayOf<Any?>(text, search, q, selMode, selIds)
         },
-        combine(selectedSimOverride, favoriteMessageIds, simCards, typingLinkPreview, messageLinkPreviews, isLoaded) { values ->
-            arrayOf<Any?>(values[0], values[1], values[2], values[3], values[4], values[5])
+        combine(selectedSimOverride, favoriteMessageIds, simCards, typingLinkPreview, isLoaded) { sim, favorites, cards, preview, loaded ->
+            arrayOf<Any?>(sim, favorites, cards, preview, loaded)
         },
         mmsInputsFlow
     ) { left, right, mms ->
@@ -274,8 +274,7 @@ class ChatViewModel @Inject constructor(
             favoriteMessageIds = right[1] as Set<String>,
             simCards = right[2] as List<SimCardInfo>,
             typingLinkPreview = right[3] as LinkPreviewData?,
-            messageLinkPreviews = right[4] as Map<String, LinkPreviewData>,
-            isLoaded = right[5] as Boolean,
+            isLoaded = right[4] as Boolean,
             pendingAttachments = mms[0] as List<PendingAttachment>,
             subjectText = mms[1] as String,
             isSubjectExpanded = mms[2] as Boolean,
@@ -372,7 +371,6 @@ class ChatViewModel @Inject constructor(
             activeSim = inputs.selectedSimOverride ?: conversation?.simSlot ?: 1,
             inputText = inputs.inputText,
             typingLinkPreview = if (settings.showLinkPreviews) inputs.typingLinkPreview else null,
-            messageLinkPreviews = if (settings.showLinkPreviews) inputs.messageLinkPreviews else emptyMap(),
             isSearchActive = inputs.isSearchActive,
             searchQuery = inputs.searchQuery,
             isSelectionMode = inputs.isSelectionMode,
@@ -407,7 +405,6 @@ class ChatViewModel @Inject constructor(
                 favoriteMessageIds = initialCachedFavorites.orEmpty(),
                 simCards = initialCachedSimCards.orEmpty(),
                 activeSim = conv?.simSlot ?: 1,
-                messageLinkPreviews = emptyMap(),
                 settings = initialSettings,
                 isLoaded = initialCachedMessages != null
             )
@@ -545,18 +542,17 @@ class ChatViewModel @Inject constructor(
         if (SharedLocation.fromMessage(text) == null) linkPreviewRepository.extractUrls(text).firstOrNull()
         else null
 
-    internal suspend fun loadMessageLinkPreview(messageId: String, url: String): Boolean {
-        if (!uiState.value.settings.showLinkPreviews) return false
-        val preview = try {
+    internal fun cachedMessageLinkPreview(url: String): LinkPreviewData? =
+        linkPreviewRepository.getCachedLinkPreview(url)
+
+    internal suspend fun loadMessageLinkPreview(url: String): LinkPreviewData? =
+        try {
             linkPreviewRepository.getLinkPreview(url)
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             null
-        } ?: return false
-        messageLinkPreviews.update { it + (messageId to preview) }
-        return true
-    }
+        }
 
     private fun mapScheduledToMessage(s: ScheduledMessage, settings: AppSettings): Message {
         val timeStr = DateFormatter.formatTime(s.scheduledTime, settings.use24HourTime)
@@ -784,10 +780,10 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    fun sendMessage(sharedText: String? = null) {
-        if (replyComposer.value.disabled) return
+    fun sendMessage(sharedText: String? = null): String? {
+        if (replyComposer.value.disabled) return null
         val composerSend = sharedText == null
-        if (composerSend && isStagingMedia.value) return
+        if (composerSend && isStagingMedia.value) return null
         val body = (sharedText ?: inputText.value.text).trim()
         val attachments = if (composerSend) pendingAttachments.value else emptyList()
         val subject = if (composerSend) subjectText.value.trim() else ""
@@ -799,8 +795,8 @@ class ChatViewModel @Inject constructor(
         val shouldSendAsMms = attachments.isNotEmpty() || subject.isNotEmpty() ||
             (groupRecips.size > 1 && uiState.value.settings.mmsGroupMessaging)
 
-        if (body.isEmpty() && !shouldSendAsMms) return
-        if (shouldSendAsMms && body.isEmpty() && attachments.isEmpty() && subject.isEmpty()) return
+        if (body.isEmpty() && !shouldSendAsMms) return null
+        if (shouldSendAsMms && body.isEmpty() && attachments.isEmpty() && subject.isEmpty()) return null
 
         val conv = uiState.value.conversation
         val recipient = conv?.phoneNumber ?: conv?.subtitle ?: conv?.title ?: initialThreadId
@@ -824,12 +820,12 @@ class ChatViewModel @Inject constructor(
         )
 
         if (shouldSendAsMms) {
-            if (isSendingMms.value) return
+            if (isSendingMms.value) return null
             val caps = mmsCapabilities.value
             if (!caps.isSupported) {
                 hapticController.error()
                 _events.tryEmit(ChatUiEvent.ShowToast(caps.reasonIfUnsupported ?: "MMS not supported", ChatToastKind.ERROR))
-                return
+                return null
             }
 
             hapticController.feedback(HapticAction.SEND_PRESS)
@@ -894,7 +890,7 @@ class ChatViewModel @Inject constructor(
                     ))
                 }
             }
-            return
+            return tempId
         }
 
         hapticController.feedback(HapticAction.SEND_PRESS)
@@ -925,6 +921,7 @@ class ChatViewModel @Inject constructor(
                 )
             }
         }
+        return tempId
     }
 
     private fun reconcileOutgoing(localSendId: String, sent: Message) {

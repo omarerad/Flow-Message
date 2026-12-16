@@ -565,7 +565,8 @@ data class Conversation(
     val messages: List<Message> = emptyList(),
     val latestValidMessageTimestamp: Long? = null,
     val isGroup: Boolean = false,
-    val hasSavedContact: Boolean = false
+    val hasSavedContact: Boolean = false,
+    val participantAddresses: List<String> = emptyList()
 )
 
 @Serializable
@@ -678,8 +679,14 @@ data class UserProfile(
 )
 
 @Serializable
+enum class ShortcutSelection { RECENT, FREQUENT }
+
+@Serializable
 data class AppSettings(
     val chatBubbleAppearance: ChatBubbleAppearance = ChatBubbleAppearance(),
+    val recentConversationShortcuts: Boolean = true,
+    val shortcutSelection: ShortcutSelection = ShortcutSelection.RECENT,
+    val shortcutContactPhotos: Boolean = true,
     val collectionThemeId: String? = null,
     val activeCustomThemeId: String? = null,
     val customThemes: List<CustomAppTheme> = emptyList(),
@@ -758,6 +765,7 @@ data class AppSettings(
     val rememberChatPosition: Boolean = true,
     val animationsEnabled: Boolean = true,
     val reduceMotion: Boolean = false,
+    val messageSendAnimationEnabled: Boolean = true,
     val userProfile: UserProfile = UserProfile(),
     val useStaticBannerDesign: Boolean = false,
     val retroIconsOverride: Boolean? = null,

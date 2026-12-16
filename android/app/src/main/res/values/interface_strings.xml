@@ -216,6 +216,8 @@
     <string name="appearance_retro_icons_description">Use the retro icon pack in FlowMessage.</string>
     <string name="appearance_text_size_summary">Pick a preset or adjust the size.</string>
     <string name="appearance_chat_bubbles">Message bubbles</string>
+    <string name="appearance_message_send_animation">Message send animation</string>
+    <string name="appearance_message_send_animation_description">Animate outgoing messages as they move from the composer into the conversation.</string>
     <string name="appearance_home_layout">Home screen layout</string>
     <string name="display_date_time_format">Date &amp; time format</string>
     <string name="display_date_example">Example: %1$s</string>

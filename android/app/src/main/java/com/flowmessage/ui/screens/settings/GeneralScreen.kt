@@ -82,6 +82,7 @@ fun GeneralScreen(
     var showLauncherName by remember { mutableStateOf(false) }
     var showOtpRetention by rememberSaveable { mutableStateOf(false) }
     var showSignature by rememberSaveable { mutableStateOf(false) }
+    var showShortcutSelection by rememberSaveable { mutableStateOf(false) }
 
     val containerBg = if (!theme.isWallpaperActive && theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
         theme.bg
@@ -162,6 +163,8 @@ fun GeneralScreen(
                         onClick = { showLauncherName = true }
                     )
                 }
+
+                AppShortcutSettings(settings, viewModel) { showShortcutSelection = true }
 
                 SettingsSectionCard(title = stringResource(R.string.launcher_name_sms), contentPadding = PaddingValues(vertical = 4.dp)) {
                     SettingsRow(
@@ -392,6 +395,16 @@ fun GeneralScreen(
                 }
             }
         }
+
+        AppShortcutSelectionModal(
+            settings = settings,
+            visible = showShortcutSelection,
+            onDismiss = { showShortcutSelection = false },
+            onSelect = { selection ->
+                viewModel.updateSettings { it.copy(shortcutSelection = selection) }
+                showShortcutSelection = false
+            }
+        )
 
         HomeTabsModal(
             visible = showManageTabs,

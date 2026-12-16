@@ -46,6 +46,7 @@ import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -113,8 +114,11 @@ internal fun ScheduleSheet(
 
     var step by remember { mutableStateOf(ScheduleStep.PRESETS) }
     var choosingYear by remember { mutableStateOf(false) }
-    var selectedDateMillis by remember(initialTimestamp) {
-        val initial = initialTimestamp?.takeIf { it > System.currentTimeMillis() }
+    var lastTimestamp by remember { mutableStateOf(initialTimestamp) }
+    if (visible) SideEffect { lastTimestamp = initialTimestamp }
+    val displayedTimestamp = if (visible) initialTimestamp else lastTimestamp
+    var selectedDateMillis by remember(displayedTimestamp) {
+        val initial = displayedTimestamp?.takeIf { it > System.currentTimeMillis() }
             ?: (System.currentTimeMillis() + 60 * 60 * 1000L)
         mutableStateOf(initial)
     }
@@ -501,7 +505,7 @@ internal fun ScheduleModal(
             .zIndex(82f),
         contentAlignment = Alignment.BottomCenter
     ) {
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.45f), onDismiss)
+        overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.45f), onDismiss, sheet = true)
 
         overlayTransition.OverlaySheet {
             ThemedMaterial(

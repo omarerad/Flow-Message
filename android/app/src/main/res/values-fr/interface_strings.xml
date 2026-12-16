@@ -207,6 +207,8 @@
     <string name="appearance_retro_icons_description">Appliquez le pack d’icônes rétro dans FlowMessage.</string>
     <string name="appearance_text_size_summary">Choisissez un préréglage ou ajustez la taille.</string>
     <string name="appearance_chat_bubbles">Bulles de message</string>
+    <string name="appearance_message_send_animation">Animation d’envoi des messages</string>
+    <string name="appearance_message_send_animation_description">Anime les messages sortants lorsqu’ils passent de la zone de saisie à la conversation.</string>
     <string name="appearance_home_layout">Disposition de l’écran d’accueil</string>
     <string name="display_date_time_format">Format de date et d’heure</string>
     <string name="display_date_example">Exemple : %1$s</string>

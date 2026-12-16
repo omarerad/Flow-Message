@@ -179,6 +179,11 @@ class MainViewModel @Inject constructor(
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private companion object {
+        const val STATE_INCOMING_INTENT_CONSUMED = "incoming_intent_consumed"
+        const val WALLPAPER_SPLASH_LIMIT_MS = 1_250L
+    }
+
     @Inject lateinit var updates: com.flowmessage.update.UpdateManager
 
     @Inject lateinit var interactionFeedback: HapticController
@@ -196,6 +201,30 @@ class MainActivity : AppCompatActivity() {
     private val pendingToastState = mutableStateOf<String?>(null)
     private val isCrossWindowBlurEnabledState = mutableStateOf(false)
     private var crossWindowBlurListener: Consumer<Boolean>? = null
+    private var wallpaperBeforeRestart by mutableStateOf<WallpaperSnapshot?>(null)
+
+    private data class WallpaperSnapshot(val enabled: Boolean, val info: WallpaperInfo?)
+
+    internal suspend fun restartForWallpaperToggle(saveSetting: suspend () -> Unit) {
+        // Keep the outgoing window stable while DataStore publishes the new preference.
+        if (wallpaperBeforeRestart != null) return
+        wallpaperBeforeRestart = WallpaperSnapshot(
+            enabled = mainViewModel.settings.value.wallpaperBackground,
+            info = mainViewModel.wallpaperInfo.value
+        )
+        var restartRequested = false
+        try {
+            saveSetting()
+            if (!isFinishing && !isDestroyed) {
+                if (!systemNavigator.smoothRestart(restoreAppearance = true)) {
+                    recreate()
+                }
+                restartRequested = true
+            }
+        } finally {
+            if (!restartRequested) wallpaperBeforeRestart = null
+        }
+    }
 
     private fun queryCrossWindowBlurEnabled(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -236,7 +265,7 @@ class MainActivity : AppCompatActivity() {
             Route.Home
         }
 
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
 
         registerCrossWindowBlurMonitor()
         val initialDark = applySynchronousWindowSetupFromMirrorPrefs()
@@ -249,6 +278,14 @@ class MainActivity : AppCompatActivity() {
         }
         val onboarding = OnboardingProgress.open(this)
         val app = application as FlowMessageApp
+        val initialSettings = app.settingsRepository.getInitialSettings()
+        var wallpaperStarting by mutableStateOf(
+            onboarding == null && initialSettings.wallpaperBackground &&
+                WallpaperBlur.forStyle(initialSettings.effectiveSurfaceStyle) != null
+        )
+        splashScreen.setKeepOnScreenCondition {
+            wallpaperStarting && android.os.SystemClock.elapsedRealtime() - t0 < WALLPAPER_SPLASH_LIMIT_MS
+        }
         fullyDrawnReporter.addOnReportDrawnListener { StartupProfiler.logStage("fully_drawn_reported") }
         if (initialStartDestination == Route.Home && onboarding == null) {
             lifecycleScope.launch(Dispatchers.IO) {
@@ -277,12 +314,15 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
-        handleIncomingIntent(intent)
+        if (savedInstanceState?.getBoolean(STATE_INCOMING_INTENT_CONSUMED) != true) {
+            handleIncomingIntent(intent)
+        }
 
         lifecycleScope.launch {
             mainViewModel.settings.map { it.resolvedLauncherIcon to it.launcherName }
                 .distinctUntilChanged().collect { (icon, name) ->
                     LauncherIcon.apply(applicationContext, icon, name)
+                    app.appShortcuts.refreshLauncher()
                 }
         }
 
@@ -291,10 +331,14 @@ class MainActivity : AppCompatActivity() {
         setContent {
             var showOnboarding by remember { mutableStateOf(onboarding != null) }
             var finishingOnboarding by remember { mutableStateOf(false) }
-            val settings by mainViewModel.settings.collectAsStateWithLifecycle()
+            val savedSettings by mainViewModel.settings.collectAsStateWithLifecycle()
+            val wallpaperSnapshot = wallpaperBeforeRestart
+            val settings = if (wallpaperSnapshot == null) savedSettings
+                else savedSettings.copy(wallpaperBackground = wallpaperSnapshot.enabled)
             val protection by privacy.state.collectAsStateWithLifecycle()
             val loadedWallpaper by mainViewModel.wallpaperInfo.collectAsStateWithLifecycle()
-            val wallpaperInfo = loadedWallpaper?.takeUnless {
+            val renderedWallpaper = if (wallpaperSnapshot == null) loadedWallpaper else wallpaperSnapshot.info
+            val wallpaperInfo = renderedWallpaper?.takeUnless {
                 it.isCustomWallpaper && settings.activeCustomWallpaperUri.isNullOrBlank()
             }
             val isCrossWindowBlurEnabled by isCrossWindowBlurEnabledState
@@ -348,6 +392,8 @@ class MainActivity : AppCompatActivity() {
                         settings = settings,
                         wallpaperInfo = wallpaperInfo,
                         isCrossWindowBlurEnabled = isCrossWindowBlurEnabled,
+                        wallpaperStarting = wallpaperStarting,
+                        onWallpaperReady = { wallpaperStarting = false },
                         startDestination = initialStartDestination,
                         isSmoothRestart = isSmoothRestart,
                         pendingRoute = pendingRoute,
@@ -385,6 +431,12 @@ class MainActivity : AppCompatActivity() {
         window.decorView.post {
             StartupProfiler.logFirstActivityFrameIfNeeded()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        // The navigation stack already includes any route that consumed this intent.
+        outState.putBoolean(STATE_INCOMING_INTENT_CONSUMED, pendingRouteState.value == null)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -556,6 +608,18 @@ class MainActivity : AppCompatActivity() {
     private fun handleIncomingIntent(intent: Intent?) {
         if (intent == null) return
 
+        if (intent.action == com.flowmessage.system.NEW_MESSAGE_SHORTCUT_ACTION) {
+            pendingRouteState.value = Route.Compose(fromLauncherShortcut = true)
+            return
+        }
+        if (intent.action == com.flowmessage.system.OPEN_CONVERSATION_SHORTCUT_ACTION) {
+            val uri = intent.data
+            val thread = uri?.takeIf { it.scheme == "flowmessage" && it.authority == "shortcut" }
+                ?.pathSegments?.singleOrNull()?.takeIf { it.toLongOrNull()?.let { id -> id > 0 } == true }
+            pendingRouteState.value = if (thread == null) Route.Home else Route.Chat(thread, fromLauncherShortcut = true)
+            return
+        }
+
         if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() ?: return
             val shortcut = intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID)
@@ -563,11 +627,13 @@ class MainActivity : AppCompatActivity() {
                 val recipient = withContext(Dispatchers.IO) {
                     if (Build.VERSION.SDK_INT < 30 || shortcut == null ||
                         !NotificationHelper.isDefaultSmsApp(this@MainActivity)) return@withContext null
-                    runCatching {
+                    val saved = runCatching {
                         getSystemService(android.content.pm.ShortcutManager::class.java)
                             .dynamicShortcuts.firstOrNull { it.id == shortcut }
-                            ?.intent?.getStringExtra("shareRecipient")
                     }.getOrNull()
+                    val thread = saved?.intent?.data?.lastPathSegment
+                    val canOpen = thread != null && (application as FlowMessageApp).appShortcuts.canOpen(thread)
+                    saved?.intent?.getStringExtra("shareRecipient")?.takeIf { canOpen }
                 }
                 pendingRouteState.value = Route.Compose(prefillText = text, prefillRecipient = recipient)
             }
@@ -612,7 +678,10 @@ class MainActivity : AppCompatActivity() {
             "flowmessage", "hyper-messages" -> {
                 val route = parseAppDeepLink(dataUri)
                 if (route != null) {
-                    pendingRouteState.value = route
+                    // Older launcher pins used a bare ACTION_VIEW chat URI.
+                    pendingRouteState.value = if (intent.action == Intent.ACTION_VIEW && route is Route.Chat &&
+                        dataUri.query == null && route.threadId.toLongOrNull() != null
+                    ) route.copy(fromLauncherShortcut = true) else route
                 }
             }
             "sms", "smsto", "mms", "mmsto" -> {
@@ -685,6 +754,8 @@ fun RootApp(
     settings: AppSettings,
     wallpaperInfo: WallpaperInfo?,
     isCrossWindowBlurEnabled: Boolean = false,
+    wallpaperStarting: Boolean = false,
+    onWallpaperReady: () -> Unit = {},
     startDestination: Route = Route.Home,
     isSmoothRestart: Boolean = false,
     pendingRoute: Route?,
@@ -719,7 +790,8 @@ fun RootApp(
     FlowMessagesTheme(
         settings = settings,
         wallpaperInfo = wallpaperInfo,
-        isCrossWindowBlurEnabled = isCrossWindowBlurEnabled
+        isCrossWindowBlurEnabled = isCrossWindowBlurEnabled,
+        animateThemeColors = !wallpaperStarting
     ) {
         if (!locked && onboarding != null) {
             onboarding()
@@ -755,7 +827,9 @@ fun RootApp(
                 WallpaperBackground(
                     wallpaperInfo,
                     Modifier.onSizeChanged { wallpaperSize = it }
-                        .then(if (buttonWallpaper != null) Modifier.layerBackdrop(buttonWallpaper) else Modifier)
+                        .then(if (buttonWallpaper != null) Modifier.layerBackdrop(buttonWallpaper) else Modifier),
+                    animateTint = !wallpaperStarting,
+                    onReady = onWallpaperReady.takeIf { wallpaperStarting }
                 )
 
                 CompositionLocalProvider(
