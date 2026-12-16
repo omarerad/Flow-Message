@@ -35,7 +35,8 @@ def background(size, base, glow, origin, radius):
 
 
 def phone(canvas, name, x, y, width, rotation=0):
-    with Image.open(ASSETS / "screenshots" / f"{name}.png") as raw:
+    folder = "screenshots" if name in ("inbox", "conversation") else "artwork-inputs"
+    with Image.open(ASSETS / folder / f"{name}.png") as raw:
         height = round(width * raw.height / raw.width)
         display = raw.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
 
