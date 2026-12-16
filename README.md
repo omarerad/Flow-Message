@@ -59,7 +59,7 @@ Select any screenshot to open it at full resolution. The conversations shown use
 
 ### Keep the important threads close
 
-Search the inbox or an individual conversation, pin frequent contacts, and archive threads you want to keep out of the main list. Schedule an SMS for later or set a reminder that takes you back to the original message.
+Search the inbox or an individual conversation, pin frequent contacts, and archive threads you want to keep out of the main list.
 
 ![The inbox and a conversation in Flow Message](docs/assets/features/messaging.webp)
 
@@ -77,9 +77,33 @@ Save phrases in Quick Messages, add them to the swipeable composer bar, or give 
 
 ### Control what others can see
 
-Use a PIN for App Lock, Chat Lock, and selected private pages. Compatible enrolled biometrics can also be enabled. Make a separate SMS backup when you need a copy you can keep or move to another device.
+Use a PIN for App Lock, Chat Lock, and selected private pages. Compatible enrolled biometrics can also be enabled.
 
 ![Privacy settings and Storage and Restore in Flow Message](docs/assets/features/privacy-and-backup.webp)
+
+### Notes
+
+Jot down a plan or use **Add to note** on a message to save a detail from a conversation. Open **Notes & Reminders** from the inbox menu to create, find, or edit your notes. Notes stay on your device.
+
+![The Notes list and editor with a fictional weekend bookshop plan](docs/assets/features/notes.webp)
+
+### Scheduled messages
+
+Write an SMS now and choose when it should go out. Touch and hold **Send** in a conversation to open the scheduler. Use **Scheduled messages** from the inbox menu to review status, edit the text, reschedule, or cancel a pending SMS. Android’s alarm and battery settings can affect delivery timing.
+
+![The SMS scheduler and its date picker in a conversation with a fictional contact](docs/assets/features/scheduled-messages.webp)
+
+### Message reminders
+
+Touch and hold a message and choose **Add reminder** to set a one-time or repeating alert for yourself. Manage reminders in **Notes & Reminders**, then jump back to the original message when you’re ready to follow up.
+
+![Reminder options for a selected message in Flow Message](docs/assets/features/message-reminders.webp)
+
+### Backup & restore
+
+In **Settings → Storage & Restore**, save or share an SMS backup, choose a destination, or set up automatic XML backups. Restore from XML, CSV, XLSX, or JSON, preview the SMS records before importing, and decide how duplicates should be handled. Exports contain readable SMS data. MMS and attachments are outside the backup format.
+
+![The SMS backup format picker and restore preview, including duplicate-handling options](docs/assets/features/backup-and-restore.webp)
 
 ### More features
 
@@ -95,11 +119,11 @@ Use a PIN for App Lock, Chat Lock, and selected private pages. Compatible enroll
 </details>
 
 <details>
-<summary><strong>Composer, notes, and shortcuts</strong></summary>
+<summary><strong>Composer and shortcuts</strong></summary>
 
 - Pick photos, videos, audio, and supported files for MMS within carrier limits. Share a contact as text or as a contact file.
 - Detect and copy supported verification codes, optionally clean up older OTP messages, and use links and optional link previews.
-- Add an SMS signature, save local notes, and create one-time or repeating message reminders.
+- Add an SMS signature.
 - Edit your personal card and choose which fields to copy, share as text, export as a vCard, or share by QR code. Use **Share my info** from the composer.
 - Browse and configure home-screen widgets for messages, favorites, reminders, your profile, and common actions. Launcher support varies.
 

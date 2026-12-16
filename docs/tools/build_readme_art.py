@@ -126,6 +126,26 @@ def main():
         [("storage", 375, 159, 227, -8), ("privacy", 136, 56, 267, 6)],
         "#F5F7FC", "#C9D8F4", "right",
     )
+    showcase(
+        "notes", "Notes", "Save a plan or a detail from a chat.",
+        [("notes-list", 730, 100, 255, 7), ("note-editor", 1060, 50, 280, -5)],
+        "#F5F7FC", "#CBD9F8", "left",
+    )
+    showcase(
+        "scheduled-messages", "Scheduled\nmessages", "Pick when your SMS should go out.",
+        [("schedule-options", 95, 108, 247, 6), ("schedule-date", 398, 49, 278, -5)],
+        "#101626", "#2A3E69", "right", True,
+    )
+    showcase(
+        "message-reminders", "Message\nreminders", "Set an alert to follow up on a message.",
+        [("conversation", 738, 115, 252, 7), ("reminder-options", 1069, 53, 278, -6)],
+        "#F4F8FF", "#BCD5FD", "left",
+    )
+    showcase(
+        "backup-and-restore", "Backup\n& restore", "Save your SMS and restore them\nwhen you need them.",
+        [("backup-options", 124, 72, 266, 0), ("restore-preview", 410, 109, 250, 0)],
+        "#F5F7FC", "#C9D8F4", "right",
+    )
 
 
 if __name__ == "__main__":
