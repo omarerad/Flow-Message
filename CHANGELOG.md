@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.4
+
+- Add a minimal AXEON profile card below the Flow Message logo and version on the About page.
+- Show the @omarerad GitHub avatar and link to the public profile.
+
 ## 1.0.3
 
 - Show update details in the existing modal with a scrollable changelog and fixed Download update and Cancel buttons.

@@ -15,6 +15,7 @@
     <string name="about_share">アプリを共有</string>
     <string name="about_share_message">Flow Message は Android 用の SMS・MMS アプリです。%1$s</string>
     <string name="about_repository">GitHub リポジトリ</string>
+    <string name="about_github_profile">GitHub プロフィールを開く</string>
     <string name="about_report_issue">問題を報告</string>
     <string name="about_suggest_feature">機能を提案</string>
     <string name="about_privacy">プライバシーポリシー</string>
