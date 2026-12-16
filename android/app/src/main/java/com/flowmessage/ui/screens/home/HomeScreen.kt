@@ -805,7 +805,7 @@ fun HomeScreen(
                         }
                     }
 
-                    if (availableUpdateVersion != null && !uiState.isSelectionMode && guideStep?.isActive != true) {
+                    if (availableUpdateVersion != null && !uiState.isSelectionMode) {
                         item(key = "app_update_banner") {
                             HomeStatusBanner(
                                 icon = Icons.Outlined.Update,
