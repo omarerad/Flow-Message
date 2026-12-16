@@ -39,6 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.CloudDownload
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Info
@@ -177,7 +178,7 @@ internal fun AboutScreen(onBack: () -> Unit, updates: UpdateManager, openUpdates
                                     DocumentCard(stringResource(R.string.about_version, installed.name, installed.code))
                                     OfflineDocument("about/CHANGELOG.md")
                                 }
-                                AboutPage.Updates -> UpdatesPanel(updates, inlineDetails = openUpdates)
+                                AboutPage.Updates -> UpdatesPanel(updates)
                                 AboutPage.Privacy -> {
                                     OfflineDocument("about/PRIVACY.md")
                                     AboutSection(R.string.about_privacy) {
@@ -276,21 +277,20 @@ internal fun AboutUpdateIndicator() {
 }
 
 @Composable
-private fun UpdatesPanel(updates: UpdateManager, inlineDetails: Boolean) {
+private fun UpdatesPanel(updates: UpdateManager) {
     val context = LocalContext.current
     val theme = LocalFlowTheme.current
     val state by updates.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    var showDetails by rememberSaveable { mutableStateOf(false) }
-    var confirmMetered by rememberSaveable { mutableStateOf(false) }
+    var meteredRelease by rememberSaveable { mutableStateOf<String?>(null) }
+    val release = state.release
     val installer = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         updates.installationReturned(it.resultCode)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { updates.permissionReturned() }
     fun download() {
-        if (updates.isMetered()) confirmMetered = true
+        if (updates.isMetered()) meteredRelease = release?.metadata?.sha256
         else updates.download()
-        showDetails = false
     }
     AboutSection(R.string.about_updates) {
         SettingsRow(
@@ -299,10 +299,7 @@ private fun UpdatesPanel(updates: UpdateManager, inlineDetails: Boolean) {
                 stringResource(R.string.about_version_available, it.metadata.versionName)
             } ?: stringResource(state.result.label()),
             icon = Icons.Outlined.Update,
-            onClick = {
-                updates.check()
-                showDetails = !inlineDetails && state.transfer == Transfer.Idle
-            },
+            onClick = updates::check,
             trailingContent = if (state.result == UpdateResult.Checking) {
                 { CircularProgressIndicator(Modifier.size(18.dp), color = theme.accent, strokeWidth = 2.dp) }
             } else null,
@@ -317,26 +314,41 @@ private fun UpdatesPanel(updates: UpdateManager, inlineDetails: Boolean) {
                 onToggle = updates::setAutomatic, showDivider = false)
         }
     }
-    val release = state.release
     if (release != null || state.transfer != Transfer.Idle) {
         AboutSection(R.string.about_update_details) {
             if (release != null && state.transfer == Transfer.Idle) {
-                if (inlineDetails) {
-                    if (release.notes.isNotBlank()) {
-                        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                            MarkdownContent(release.notes)
-                        }
+                val date = remember(release.publishedAt) {
+                    release.publishedAt?.let { value ->
+                        runCatching {
+                            java.time.Instant.parse(value).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+                                .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM))
+                        }.getOrNull()
                     }
-                    AboutRow(
-                        R.string.about_update_download,
-                        Icons.Outlined.CloudDownload,
-                        subtitle = Formatter.formatFileSize(context, release.metadata.apkSize),
-                        last = true,
-                        action = ::download
-                    )
-                } else {
-                    AboutRow(R.string.about_update_details, Icons.Outlined.CloudDownload, last = true) { showDetails = true }
                 }
+                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    val sizeText = Formatter.formatFileSize(context, release.metadata.apkSize)
+                    Text(
+                        listOfNotNull(stringResource(R.string.about_update_stable), date, sizeText).joinToString(" · "),
+                        color = theme.textSecondary
+                    )
+                    MarkdownContent(release.notes)
+                }
+            }
+            if (release != null && meteredRelease == release.metadata.sha256 &&
+                state.transfer in setOf(Transfer.Idle, Transfer.Paused, Transfer.Failed)) {
+                val sizeText = Formatter.formatFileSize(context, release.metadata.apkSize)
+                AboutRow(
+                    R.string.about_update_download,
+                    Icons.Outlined.CloudDownload,
+                    subtitle = stringResource(R.string.about_update_metered, sizeText)
+                ) {
+                    meteredRelease = null
+                    updates.download()
+                }
+                AboutRow(R.string.about_update_later, Icons.Outlined.Close, last = true) {
+                    meteredRelease = null
+                }
+                return@AboutSection
             }
             when (state.transfer) {
                 Transfer.Downloading, Transfer.Verifying -> {
@@ -376,41 +388,15 @@ private fun UpdatesPanel(updates: UpdateManager, inlineDetails: Boolean) {
                         Icons.Outlined.CloudDownload, subtitle = state.error?.let { stringResource(it.label()) },
                         last = true, action = ::download)
                 }
-                Transfer.Idle -> Unit
+                Transfer.Idle -> if (release != null) {
+                    AboutRow(R.string.about_update_download, Icons.Outlined.CloudDownload, last = true, action = ::download)
+                }
             }
         }
     }
     AboutSection(R.string.about_github_releases) {
         AboutRow(R.string.about_update_view_release, Icons.Outlined.OpenInNew, external = true, last = true) {
             openUrl(context, release?.pageUrl ?: FlowProject.releasesUrl)
-        }
-    }
-    if (release != null) {
-        SettingsSelectionModal(
-            visible = showDetails && state.result != UpdateResult.Checking && state.transfer == Transfer.Idle,
-            title = stringResource(R.string.about_update_available),
-            subtitle = "${updates.installed.name} → ${release.metadata.versionName}",
-            icon = Icons.Outlined.Update,
-            onDismiss = { showDetails = false },
-            bottomContent = {
-                SettingsModalActionCard(stringResource(R.string.about_update_download), onClick = ::download)
-            }
-        ) {
-            val date = remember(release.publishedAt) { release.publishedAt?.let { value ->
-                runCatching { java.time.Instant.parse(value).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
-                    .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)) }.getOrNull()
-            } }
-            Text(listOfNotNull(stringResource(R.string.about_update_stable), date,
-                Formatter.formatFileSize(context, release.metadata.apkSize)).joinToString(" · "), color = theme.textSecondary)
-            MarkdownContent(release.notes)
-            SettingsModalActionCard(stringResource(R.string.about_update_view_release)) { openUrl(context, release.pageUrl) }
-            SettingsModalActionCard(stringResource(R.string.about_update_later)) { showDetails = false }
-        }
-        SettingsSelectionModal(visible = confirmMetered, title = stringResource(R.string.about_update_download),
-            subtitle = stringResource(R.string.about_update_metered, Formatter.formatFileSize(context, release.metadata.apkSize)),
-            onDismiss = { confirmMetered = false }) {
-            SettingsModalActionCard(stringResource(R.string.about_update_download)) { confirmMetered = false; updates.download() }
-            SettingsModalActionCard(stringResource(R.string.about_update_later)) { confirmMetered = false }
         }
     }
 }
@@ -432,8 +418,10 @@ internal fun UpgradeNotice(updates: UpdateManager) {
     SettingsSelectionModal(true, stringResource(R.string.about_upgraded),
         stringResource(R.string.about_version, version.name, version.code), onDismiss = updates::dismissUpgrade,
         bottomContent = { SettingsModalActionCard(stringResource(R.string.about_continue), onClick = updates::dismissUpgrade) }) {
-        if (installedNotes.isBlank()) Text(stringResource(R.string.about_upgraded_more), color = LocalFlowTheme.current.textSecondary)
-        else MarkdownContent(installedNotes)
+        Column(Modifier.padding(horizontal = 20.dp)) {
+            if (installedNotes.isBlank()) Text(stringResource(R.string.about_upgraded_more), color = LocalFlowTheme.current.textSecondary)
+            else MarkdownContent(installedNotes)
+        }
     }
 }
 

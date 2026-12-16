@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.2
+
+- Keep the update card visible in the inbox while the feature guide is in progress.
+- Show update details, release notes, and the download action directly on the update page.
+
 ## 1.0.1
 
 - Added About in Settings with version diagnostics, release notes, privacy information, credits, and project links.
