@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Messaging, reimagined.</string>
+    <string name="onboarding_personalization_title">Make it yours.</string>
+    <string name="onboarding_personalization_description">Choose a look that fits you.</string>
+    <string name="onboarding_messaging_title">Your messages,\none place.</string>
+    <string name="onboarding_messaging_description">Set Flow Message as your default SMS app to send and receive SMS and MMS messages.</string>
+    <string name="onboarding_messaging_action">Set as default SMS app</string>
+    <string name="onboarding_notifications_action">Allow notifications</string>
+    <string name="onboarding_contacts">Contacts</string>
+    <string name="onboarding_contacts_description">Find and message your contacts</string>
+    <string name="onboarding_background_description">Helps messages arrive reliably</string>
+    <string name="onboarding_background_action">Allow background activity</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_finish">Start messaging</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_light_mode">Switch to light mode</string>
+    <string name="onboarding_dark_mode">Switch to dark mode</string>
+    <string name="onboarding_step">Step %1$d of %2$d</string>
+</resources>

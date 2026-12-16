@@ -1,0 +1,554 @@
+package com.flowmessage.ui.screens.settings
+
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import com.flowmessage.R
+import com.flowmessage.data.model.HapticAction
+import com.flowmessage.data.model.HapticStyle
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.SettingsVoice
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import com.flowmessage.ui.icons.AppIcon as Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.flowmessage.data.model.NotificationDiagnostics
+import com.flowmessage.data.model.ReadOutLoudOption
+import com.flowmessage.data.model.SurfaceStyle
+import com.flowmessage.ui.components.SettingsRow
+import com.flowmessage.ui.components.SettingsRowType
+import com.flowmessage.ui.components.ToastHost
+import com.flowmessage.ui.components.ToastType
+import com.flowmessage.ui.components.rememberToastState
+import com.flowmessage.ui.theme.LocalFlowTheme
+import com.flowmessage.ui.theme.LocalMotionConfig
+import com.flowmessage.ui.theme.scaledSp
+
+private val RATE_OPTIONS = listOf(
+    0.75f to "0.75×",
+    1.0f to "1.0×",
+    1.25f to "1.25×",
+    1.5f to "1.5×"
+)
+
+@Composable
+fun SoundScreen(
+    onBack: () -> Unit,
+    viewModel: SoundSettingsViewModel = hiltViewModel()
+) {
+    val theme = LocalFlowTheme.current
+    val settings by viewModel.settings.collectAsState()
+    val diagnostics by viewModel.diagnostics.collectAsState()
+    val isSpeaking by viewModel.isSpeaking.collectAsState()
+    val toastMessage by viewModel.toastMessage.collectAsState()
+    val toastState = rememberToastState()
+
+    var showHapticStyles by remember { mutableStateOf(false) }
+    var showCustomHaptics by remember { mutableStateOf(false) }
+    var showReadAloudPicker by remember { mutableStateOf(false) }
+    val motion = LocalMotionConfig.current
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshDiagnostics()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            viewModel.stopSpeech()
+        }
+    }
+
+    LaunchedEffect(toastMessage) {
+        toastMessage?.let { msg ->
+            toastState.show(msg, type = ToastType.INFO)
+            viewModel.clearToast()
+        }
+    }
+
+    val containerBg = if (!theme.isWallpaperActive && theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
+        theme.bg
+    } else {
+        Color.Transparent
+    }
+
+    val dividerColor = if (theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO) {
+        if (theme.isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.06f)
+    } else {
+        theme.border
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(containerBg)
+    ) {
+        SettingsPageLayout(title = stringResource(R.string.sound_vibration), onBack = onBack) { headerPadding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .navigationBarsPadding(),
+                contentPadding = PaddingValues(top = headerPadding + 8.dp, bottom = 40.dp),
+                verticalArrangement = Arrangement.spacedBy(SettingsDimensions.BetweenSectionsSpacing)
+            ) {
+                item(key = "sound") {
+                    SettingsSectionCard(
+                        title = stringResource(R.string.sound),
+                        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
+                    ) {
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_notification01,
+                            title = stringResource(R.string.sound_incoming_channel),
+                            subtitle = if (diagnostics?.channelExists == true) {
+                                stringResource(R.string.notification_channel_status,
+                                    diagnostics?.channelImportanceLevel?.name.orEmpty(),
+                                    boolLabel(diagnostics?.channelSoundConfigured),
+                                    boolLabel(diagnostics?.channelVibration))
+                            } else {
+                                "Configure channel sound, vibration & floating pop-ups"
+                            },
+                            icon = Icons.Outlined.Notifications,
+                            iconColor = Color(0xFF10B981),
+                            type = SettingsRowType.LINK,
+                            onClick = viewModel::openChannelNotificationSettings
+                        )
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_volume_high,
+                            title = stringResource(R.string.sound_system_notification),
+                            subtitle = stringResource(R.string.sound_system_notification_description),
+                            icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                            iconColor = Color(0xFF3B82F6),
+                            type = SettingsRowType.LINK,
+                            onClick = viewModel::openChannelNotificationSettings
+                        )
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_delivered_sent,
+                            title = stringResource(R.string.sound_delivery),
+                            subtitle = stringResource(R.string.sound_delivery_description),
+                            type = SettingsRowType.TOGGLE,
+                            isEnabled = settings.deliverySoundEnabled,
+                            onToggle = viewModel::setDeliverySoundEnabled
+                        )
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_sent,
+                            title = stringResource(R.string.sound_test_sms),
+                            subtitle = stringResource(R.string.notification_test_explanation),
+                            icon = Icons.AutoMirrored.Outlined.Send,
+                            iconColor = Color(0xFF8B5CF6),
+                            type = SettingsRowType.LINK,
+                            showDivider = false,
+                            onClick = viewModel::sendTestNotification
+                        )
+                    }
+                }
+                item(key = "notifications") {
+                    NotificationDiagnosticsCard(
+                        diagnostics = diagnostics,
+                        onOpenAppNotificationSettings = viewModel::openAppNotificationSettings,
+                        onOpenAppDetailsSettings = viewModel::openAppDetailsSettings
+                    )
+                }
+                item(key = "vibration") {
+                    SettingsSectionCard(
+                        title = stringResource(R.string.vibration),
+                        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
+                    ) {
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_vibrate,
+                            title = stringResource(R.string.haptic_feedback),
+                            subtitle = stringResource(R.string.haptic_feedback_description),
+                            type = SettingsRowType.TOGGLE,
+                            isEnabled = settings.hapticEnabled,
+                            toggleFeedback = false,
+                            onToggle = viewModel::setHapticEnabled
+                        )
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_sliders_horizontal,
+                            title = stringResource(R.string.haptic_feedback_style),
+                            subtitle = stringResource(R.string.haptic_feedback_style_description),
+                            type = SettingsRowType.VALUE,
+                            value = settings.hapticStyle.label,
+                            showDivider = false,
+                            feedbackAction = HapticAction.MODAL_OPEN,
+                            onClick = { showHapticStyles = true }
+                        )
+                    }
+                }
+                item(key = "voice") {
+                    SettingsSectionCard(
+                        title = stringResource(R.string.sound_voice_speech),
+                        contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
+                    ) {
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_mic01,
+                            title = stringResource(R.string.sound_read_aloud),
+                            subtitle = stringResource(R.string.sound_read_aloud_description),
+                            type = SettingsRowType.VALUE,
+                            value = readAloudLabel(settings.readOutLoud),
+                            showDivider = false,
+                            feedbackAction = HapticAction.MODAL_OPEN,
+                            onClick = { showReadAloudPicker = true }
+                        )
+
+                        AnimatedVisibility(
+                            visible = settings.readOutLoud != ReadOutLoudOption.OFF,
+                            enter = fadeIn(motion.defaultEffects()) +
+                                expandVertically(motion.spatial(motion.defaultEffects()), expandFrom = Alignment.Top),
+                            exit = fadeOut(motion.fastEffects()) +
+                                shrinkVertically(motion.spatial(motion.defaultEffects()), shrinkTowards = Alignment.Top)
+                        ) {
+                            Column(Modifier.fillMaxWidth()) {
+                                if (settings.readOutLoud == ReadOutLoudOption.ALWAYS) {
+                                    Row(
+                                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalAlignment = Alignment.Top
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.WarningAmber,
+                                            contentDescription = null,
+                                            tint = theme.textSecondary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.sound_read_aloud_privacy),
+                                            color = theme.textSecondary,
+                                            fontSize = scaledSp(12f)
+                                        )
+                                    }
+                                }
+
+                                HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Outlined.Speed,
+                                            contentDescription = null,
+                                            tint = theme.accent,
+                                            modifier = Modifier.size(20.dp)
+                                        )
+                                        Text(
+                                            text = stringResource(R.string.sound_speech_speed),
+                                            color = theme.textPrimary,
+                                            fontSize = scaledSp(14f),
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                    FlowRow(
+                                        modifier = Modifier.selectableGroup(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        RATE_OPTIONS.forEach { (rate, label) ->
+                                            TuningOptionPill(
+                                                label = label,
+                                                selected = settings.ttsRate == rate,
+                                                onClick = { viewModel.setTtsRate(rate) }
+                                            )
+                                        }
+                                    }
+                                }
+
+                                HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
+                                SettingsRow(
+                                    hugeIcon = R.drawable.hi_sliders_horizontal,
+                                    title = stringResource(R.string.sound_voice_settings),
+                                    subtitle = stringResource(R.string.sound_system_tts_description),
+                                    icon = Icons.Outlined.SettingsVoice,
+                                    iconColor = theme.accent,
+                                    type = SettingsRowType.LINK,
+                                    showDivider = false,
+                                    onClick = viewModel::openTtsSettings
+                                )
+                                val sample = stringResource(R.string.sound_voice_preview_sample)
+                                Button(
+                                    onClick = { viewModel.toggleVoicePreview(sample) },
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                                    shape = RoundedCornerShape(16.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (isSpeaking) theme.dangerColor else theme.accent,
+                                        contentColor = if (isSpeaking) Color.White else theme.accentText
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = if (isSpeaking) Icons.Filled.Stop else Icons.Filled.PlayArrow,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(if (isSpeaking) R.string.sound_voice_preview_stop else R.string.sound_voice_preview),
+                                        fontSize = scaledSp(14f),
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        HapticStyleModal(
+            visible = showHapticStyles,
+            selectedStyle = settings.hapticStyle,
+            onSelect = { style ->
+                viewModel.setHapticStyle(style)
+                showHapticStyles = false
+                showCustomHaptics = style == HapticStyle.CUSTOM
+            },
+            onDismiss = { showHapticStyles = false }
+        )
+        CustomHapticModal(
+            visible = showCustomHaptics,
+            settings = settings,
+            onSave = { preferences ->
+                viewModel.saveCustomHaptics(preferences) { showCustomHaptics = false }
+            },
+            onDismiss = { showCustomHaptics = false }
+        )
+
+        SettingsSelectionModal(
+            visible = showReadAloudPicker,
+            title = stringResource(R.string.sound_read_aloud),
+            subtitle = stringResource(R.string.sound_read_aloud_description),
+            onDismiss = { showReadAloudPicker = false }
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = SettingsDimensions.ModalHorizontalPadding, vertical = 8.dp)
+                    .selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ReadOutLoudOption.entries.forEach { option ->
+                    SettingsSelectionCard(
+                        title = readAloudLabel(option),
+                        description = stringResource(when (option) {
+                            ReadOutLoudOption.OFF -> R.string.sound_read_aloud_off_description
+                            ReadOutLoudOption.ALWAYS -> R.string.sound_read_aloud_privacy
+                            ReadOutLoudOption.HEADPHONES -> R.string.sound_read_aloud_headphones_description
+                        }),
+                        isSelected = settings.readOutLoud == option,
+                        showSelectedBorder = true,
+                        onClick = {
+                            viewModel.setReadOutLoud(option)
+                            showReadAloudPicker = false
+                        }
+                    )
+                }
+            }
+        }
+
+        ToastHost(
+            toastState = toastState,
+            modifier = Modifier.navigationBarsPadding()
+        )
+    }
+}
+
+@Composable
+private fun NotificationDiagnosticsCard(
+    diagnostics: NotificationDiagnostics?,
+    onOpenAppNotificationSettings: () -> Unit,
+    onOpenAppDetailsSettings: () -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    val cardBg = if (theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO) {
+        if (theme.isDark) Color.White.copy(alpha = 0.05f) else Color.Black.copy(alpha = 0.03f)
+    } else {
+        if (theme.isDark) Color(0xFF1E293B) else Color(0xFFF1F5F9)
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = SettingsDimensions.ScreenHorizontalPadding)
+            .clip(RoundedCornerShape(SettingsDimensions.SectionCardRadius))
+            .background(cardBg).padding(16.dp)
+    ) {
+        Text(stringResource(R.string.notifications), color = theme.textPrimary,
+            fontSize = scaledSp(14f), fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.height(10.dp))
+        diagnostics?.let { state ->
+            val guidance = when {
+                !state.isDefaultSms -> R.string.notification_role_needed
+                !state.hasPostNotificationPermission || !state.areNotificationsEnabled -> R.string.message_notifications_off
+                !state.channelExists -> R.string.notification_missing_channel
+                state.channelImportance == 0 || state.groupBlocked == true -> R.string.notification_blocked_channel
+                state.backgroundRestricted == true -> R.string.notification_background_restricted
+                state.isXiaomi -> R.string.notification_xiaomi_help
+                state.isOppoFamily -> R.string.notification_oppo_help
+                else -> R.string.notification_general_help
+            }
+            Text(stringResource(guidance), color = theme.textSecondary,
+                fontSize = scaledSp(12f), lineHeight = scaledSp(18f))
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            val btnBg = if (theme.isDark) Color.White.copy(alpha = 0.10f) else Color(0xFFE2E8F0)
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(btnBg)
+                    .clickable(onClick = onOpenAppNotificationSettings)
+                    .padding(vertical = 10.dp, horizontal = 10.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                    contentDescription = null,
+                    tint = theme.accent,
+                    modifier = Modifier.size(13.dp),
+                    hugeIcon = R.drawable.hi_notification01
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "App Notifications",
+                    color = theme.textPrimary,
+                    fontSize = scaledSp(12f),
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(btnBg)
+                    .clickable(onClick = onOpenAppDetailsSettings)
+                    .padding(vertical = 10.dp, horizontal = 10.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+                    contentDescription = null,
+                    tint = theme.accent,
+                    modifier = Modifier.size(13.dp),
+                    hugeIcon = R.drawable.hi_battery_full
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "App Info & Battery",
+                    color = theme.textPrimary,
+                    fontSize = scaledSp(12f),
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TuningOptionPill(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(20.dp))
+            .background(if (selected) theme.accent else theme.searchBg)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+        Text(
+            text = label,
+            color = if (selected) theme.accentText else theme.textPrimary,
+            fontSize = scaledSp(12f),
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+        )
+    }
+}
+
+@Composable
+private fun readAloudLabel(option: ReadOutLoudOption): String = stringResource(when (option) {
+    ReadOutLoudOption.OFF -> R.string.off
+    ReadOutLoudOption.ALWAYS -> R.string.sound_read_aloud_always
+    ReadOutLoudOption.HEADPHONES -> R.string.sound_read_aloud_headphones
+})
+
+@Composable
+private fun boolLabel(value: Boolean?): String = when (value) {
+    true -> stringResource(R.string.on)
+    false -> stringResource(R.string.off)
+    null -> "—"
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide copy uses the default locale until it is localized. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="guide_tabs_title">Make your inbox yours.</string>
+    <string name="guide_tabs_description">Touch and hold the tab bar to add and manage your custom tabs.</string>
+    <string name="guide_chat_title">Discover more inside a chat.</string>
+    <string name="guide_chat_description">Open any conversation to explore more ways to manage your messages.</string>
+    <string name="guide_chat_waiting">Open a conversation when one is available. The guide will pick up there.</string>
+    <string name="guide_quick_messages_title">Keep replies ready.</string>
+    <string name="guide_quick_messages_description">Tap a saved reply in the Quick Messages bar to insert it into your draft.</string>
+    <string name="guide_quick_messages_options">Tap the three dots to add, edit, or choose which replies appear in the bar.</string>
+    <string name="guide_quick_messages_unavailable">Open a chat where you can send messages to try the bar, or continue to the next step.</string>
+    <string name="guide_quick_messages_example">Sounds good!</string>
+    <string name="guide_schedule_title">Send it later.</string>
+    <string name="guide_schedule_description">Touch and hold the Send button to schedule a message.</string>
+    <string name="guide_schedule_type">Type a short draft first. You can close the scheduler without sending it.</string>
+    <string name="guide_schedule_unavailable">Try this in a chat where you can send SMS, or continue to the next step.</string>
+    <string name="guide_reminder_title">Never forget a thing.</string>
+    <string name="guide_reminder_description">Set a reminder for something you want to come back to later.</string>
+    <string name="guide_reminder_hold">Touch and hold a message, then choose Add reminder.</string>
+    <string name="guide_reminder_choose">Choose Add reminder to open the reminder picker.</string>
+    <string name="guide_reminder_manage">Choose Manage reminder to see the reminder options.</string>
+    <string name="guide_reminder_unavailable">Try this in a conversation with a sent or received message, or continue to the next step.</string>
+    <string name="guide_note_title">Keep important thoughts close.</string>
+    <string name="guide_note_description">Quickly add a note without leaving your conversation.</string>
+    <string name="guide_note_hold">Touch and hold a message, then choose Add to note.</string>
+    <string name="guide_note_choose">Choose Add to note to open a draft. You can close it without saving.</string>
+    <string name="guide_note_unavailable">Try this in a conversation with a text message, or continue to the next step.</string>
+    <string name="guide_note_draft">Draft</string>
+    <string name="guide_note_save_failed">Couldn’t save the note. Try again.</string>
+    <string name="guide_complete_title">You’re all set.</string>
+    <string name="guide_complete_description">Enjoy a messaging experience that’s yours to explore.</string>
+    <string name="guide_next">Next</string>
+    <string name="guide_skip">Skip guide</string>
+    <string name="guide_step_indicator">%1$d of %2$d</string>
+    <string name="guide_replay">Replay feature guide</string>
+</resources>

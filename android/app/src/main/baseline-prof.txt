@@ -1,0 +1,11 @@
+# Navigation, message composition, and overlays exercised in the Android 11 frame trace.
+HSPLcom/flowmessage/ui/navigation/FlowNavGraphKt;->FlowNavGraph(**)**
+HSPLcom/flowmessage/ui/screens/home/HomeScreenKt;->HomeScreen(**)**
+HPLcom/flowmessage/ui/screens/chat/ChatScreenKt;->ChatScreen(**)**
+HPLcom/flowmessage/ui/components/MessageBubbleKt;->MessageBubble(**)**
+HPLcom/flowmessage/ui/components/DialogsAndMenusKt;->ContextMenuPopup(**)**
+HPLcom/flowmessage/ui/components/DialogsAndMenusKt;->OverflowMenuPopup(**)**
+HPLcom/flowmessage/ui/screens/chat/ChatScreenKt;->ChatOverflowMenuPopup(**)**
+HPLcom/flowmessage/ui/screens/chat/ChatScreenKt;->MessageContextPopup(**)**
+HPLcom/flowmessage/ui/screens/settings/SettingsDesignSystemKt;->SettingsSelectionModal(**)**
+HPLcom/flowmessage/ui/theme/OverlayMotionKt;->**(**)**

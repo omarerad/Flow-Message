@@ -1,0 +1,60 @@
+package com.flowmessage.data.repository.impl
+
+import com.flowmessage.data.model.HapticAction
+import com.flowmessage.data.model.HapticAction.*
+
+internal enum class SoftTouchProfile(
+    val primitive: Primitive,
+    val scale: Float,
+    val envelopeIntensity: Float,
+    val sharpness: Float,
+    val attackMs: Long,
+    val releaseMs: Long,
+    val frequent: Boolean = false
+) {
+    BUTTON(Primitive.LOW_TICK, 0.35f, 0.24f, 0.18f, 9, 15),
+    NAVIGATION(Primitive.LOW_TICK, 0.31f, 0.22f, 0.16f, 9, 14),
+    SELECTION(Primitive.LOW_TICK, 0.28f, 0.21f, 0.14f, 8, 13),
+    SCROLL(Primitive.LOW_TICK, 0.20f, 0.17f, 0.12f, 7, 11, frequent = true),
+    TEXT(Primitive.LOW_TICK, 0.18f, 0.15f, 0.12f, 7, 11, frequent = true),
+    TOGGLE_ON(Primitive.CLICK, 0.45f, 0.33f, 0.20f, 12, 19),
+    TOGGLE_OFF(Primitive.CLICK, 0.42f, 0.30f, 0.18f, 11, 18),
+    LONG_PRESS(Primitive.CLICK, 0.45f, 0.34f, 0.16f, 14, 22),
+    SWIPE(Primitive.CLICK, 0.40f, 0.30f, 0.17f, 11, 18),
+    MENU(Primitive.CLICK, 0.40f, 0.29f, 0.15f, 12, 19),
+    SENT(Primitive.CLICK, 0.55f, 0.42f, 0.21f, 14, 23),
+    RECEIVED(Primitive.LOW_TICK, 0.38f, 0.28f, 0.18f, 10, 17),
+    CONFIRMATION(Primitive.CLICK, 0.60f, 0.46f, 0.22f, 15, 25),
+    WARNING(Primitive.CLICK, 0.50f, 0.39f, 0.26f, 11, 23);
+
+    enum class Primitive { LOW_TICK, CLICK }
+
+    companion object {
+        fun forAction(action: HapticAction): SoftTouchProfile = when (action) {
+            HapticAction.TOGGLE_ON -> TOGGLE_ON
+            HapticAction.TOGGLE_OFF -> TOGGLE_OFF
+            HapticAction.LONG_PRESS, LONG_PRESS_MESSAGE -> LONG_PRESS
+            SWIPE_CONVERSATION, PULL_TO_REFRESH, SLIDER_LIMIT -> SWIPE
+            DATE_FILTER_TICK, SLIDER_MOVEMENT -> SCROLL
+            TEXT_SELECTION -> TEXT
+            OPEN_SUBMENU, OPEN_DROPDOWN, MODAL_OPEN, RESTORE_CONFIRMATION -> MENU
+            MESSAGE_SENT -> SENT
+            MESSAGE_RECEIVED -> RECEIVED
+            SUCCESS, MESSAGE_DELETED, DELETE_MULTIPLE_MESSAGES, DELETE_CONVERSATION,
+            ARCHIVE_CONVERSATION, UNARCHIVE_CONVERSATION, CAPTURE_PHOTO, REFRESH_COMPLETED,
+            PROFILE_SAVED, PROFILE_SHARED, GENERATE_VCARD, BACKUP_COMPLETED, IMPORT_COMPLETED -> CONFIRMATION
+            GENERAL_ERROR, INVALID_PHONE, MESSAGE_SEND_FAILED, UNSUPPORTED_FILE, STORAGE_UNAVAILABLE,
+            PERMISSION_DENIED, CORRUPTED_BACKUP, RESTORE_FAILED, BACKUP_FAILED, IMPORT_FAILED -> WARNING
+            MESSAGE_SELECTED, MESSAGE_DESELECTED, SELECT_MULTIPLE_MESSAGES, REACTION_SELECTED,
+            SELECT_CONVERSATIONS, SELECT_IMAGE, SELECT_VIDEO, SELECT_DOCUMENT, SELECT_MULTIPLE_FILES,
+            DROPDOWN_SELECTION, CHECKBOX_SELECTION, RADIO_SELECTION, SELECT_AVATAR, STORAGE_FOLDER -> SELECTION
+            OPEN_COMPOSER, OPEN_MESSAGE_DETAILS, OPEN_CONVERSATION, RETURN_CONVERSATIONS,
+            SEARCH_CONVERSATION, OPEN_CAMERA, BOTTOM_NAVIGATION, OPEN_SETTINGS, BACK_NAVIGATION,
+            MODAL_CLOSE, EXPAND_SECTION, COLLAPSE_SECTION, TAB_CHANGE, OPEN_PROFILE -> NAVIGATION
+            BUTTON_TAP, ATTACHMENT_BUTTON, SEND_PRESS, MESSAGE_COPIED, FORWARD_MESSAGE,
+            STAR_MESSAGE, UNSTAR_MESSAGE, MARK_READ, MARK_UNREAD, MUTE_CONVERSATION,
+            UNMUTE_CONVERSATION, PIN_CONVERSATION, UNPIN_CONVERSATION, REMOVE_ATTACHMENT,
+            SHARE_LOCATION, CHANGE_PROFILE_PHOTO, BACKUP_STARTED, IMPORT_STARTED -> BUTTON
+        }
+    }
+}

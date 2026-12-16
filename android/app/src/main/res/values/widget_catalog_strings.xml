@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="catalog_widget_profile">Profile Card</string>
+    <string name="catalog_widget_sliding">Swipe through unread messages</string>
+    <string name="catalog_widget_favorites">Favorite Contacts</string>
+    <string name="catalog_widget_conversation">Conversation</string>
+    <string name="catalog_widget_inbox">Inbox</string>
+    <string name="catalog_widget_actions">Quick Actions</string>
+    <string name="catalog_widget_counter">Unread Counter</string>
+    <string name="catalog_widget_pinned">Pinned Message</string>
+    <string name="catalog_widget_contact">Contact Shortcut</string>
+    <string name="catalog_widget_saved">Saved Messages</string>
+    <string name="catalog_widget_media">Recent Media</string>
+    <string name="catalog_widget_drafts">Drafts</string>
+    <string name="catalog_widget_scheduled">Scheduled Messages</string>
+</resources>

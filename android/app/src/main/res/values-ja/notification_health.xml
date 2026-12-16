@@ -1,0 +1,11 @@
+<resources>
+    <string name="notification_test_explanation">このテストでは通知の表示と音を確認できます。バックグラウンドでのSMS受信は別途確認してください。</string>
+    <string name="notification_role_needed">SMSを受信するには、このアプリをデフォルトのSMSアプリに設定してください。</string>
+    <string name="notification_channel_status">%1$s • 音 %2$s • バイブ %3$s</string>
+    <string name="notification_missing_channel">受信通知チャンネルはまだ作成されていません。</string>
+    <string name="notification_blocked_channel">受信通知チャンネルまたはグループがオフです。</string>
+    <string name="notification_background_restricted">Androidがバックグラウンド動作を制限しています。遅延時は電池設定を確認してください。</string>
+    <string name="notification_xiaomi_help">MIUIやHyperOSではフローティング通知とロック画面の通知を確認してください。遅延時はバックグラウンド通知、自動起動、電池設定も確認してください。</string>
+    <string name="notification_oppo_help">バナー、ロック画面、サイレントモードを確認してください。遅延時は自動起動とバックグラウンド動作も確認してください。</string>
+    <string name="notification_general_help">バナー、音、ロック画面のプライバシーを確認してください。通知の制限により消音される場合があります。</string>
+</resources>

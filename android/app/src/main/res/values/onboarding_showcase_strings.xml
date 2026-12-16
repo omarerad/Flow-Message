@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New showcase copy uses the default locale until it is localized. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="onboarding_styles_short">styles</string>
+    <string name="onboarding_themes_short">themes</string>
+    <string name="onboarding_theme_preview">Theme preview %1$d of %2$d</string>
+    <string name="onboarding_plan_title">Plan ahead.</string>
+    <string name="onboarding_plan_description">Take notes, set reminders, and schedule messages for later.</string>
+    <string name="onboarding_note">Note</string>
+    <string name="onboarding_note_title">Weekend plans</string>
+    <string name="onboarding_note_body">Pick up coffee beans on the way.</string>
+    <string name="onboarding_reminder">Message reminder</string>
+    <string name="onboarding_reminder_sender" translatable="false">Aoife Byrne</string>
+    <string name="onboarding_reminder_body">Could you bring the spare key?</string>
+    <string name="onboarding_reminder_time">Tomorrow, 9:00 AM</string>
+    <string name="onboarding_schedules_recipient" translatable="false">Clara Moreau</string>
+    <string name="onboarding_schedules_status">Scheduled message</string>
+    <string name="onboarding_schedules_body">Happy birthday! Hope you have a lovely day.</string>
+    <string name="onboarding_schedules_time">Tomorrow, 8:30 AM</string>
+    <string name="onboarding_privacy_title">Keep it private.</string>
+    <string name="onboarding_privacy_description">Lock the app or individual chats, and control what appears in notifications.</string>
+    <string name="onboarding_privacy_notifications">Notification content</string>
+    <string name="onboarding_widgets_title">Beyond the app.</string>
+    <string name="onboarding_widgets_description">Your favorite conversations, right on your home screen.</string>
+    <string name="onboarding_connected_title">Stay connected.</string>
+    <string name="onboarding_connected_description">Enable a few permissions for a smoother messaging experience.</string>
+    <string name="onboarding_read_sms">Read SMS messages</string>
+    <string name="onboarding_read_sms_description">Show existing messages in your inbox</string>
+    <string name="home_allow_sms_access">Allow SMS access</string>
+    <string name="home_finish_permission_setup">Finish permission setup</string>
+    <string name="home_allow_contacts">Allow contacts</string>
+    <string name="home_allow_sim_access">Allow SIM access</string>
+    <string name="home_xiaomi_permission_title">HyperOS lock screen and pop-up alerts</string>
+    <string name="home_xiaomi_permission_action">Open HyperOS permissions</string>
+    <string name="onboarding_ready_title">You’re all set.</string>
+    <string name="onboarding_ready_description">Make every conversation flow.</string>
+</resources>
