@@ -337,7 +337,6 @@ class PrivacyController @Inject constructor(@ApplicationContext private val cont
                             candidate.options.hideNotifications && !previous.options.hideNotifications
                         ) {
                             context.getSystemService(NotificationManager::class.java)?.cancelAll()
-                            NotificationHelper.clearConversationShortcuts(context)
                             SmsReceiver.clearAllHistory()
                         }
                     }

@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import coil3.imageLoader
 import coil3.request.ImageRequest
+import coil3.request.CachePolicy
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
@@ -21,11 +22,12 @@ internal object ProfilePhotos {
     fun file(context: Context, name: String?): File? =
         name?.takeIf(fileNamePattern::matches)?.let { File(directory(context), it) }
 
-    suspend fun decode(context: Context, source: Any): Bitmap? {
+    suspend fun decode(context: Context, source: Any, useCache: Boolean = true): Bitmap? {
         val request = ImageRequest.Builder(context)
             .data(source)
             .size(PHOTO_SIZE)
             .allowHardware(false)
+            .apply { if (!useCache) memoryCachePolicy(CachePolicy.DISABLED) }
             .build()
         val result = context.imageLoader.execute(request) as? SuccessResult
         return result?.image?.toBitmap()

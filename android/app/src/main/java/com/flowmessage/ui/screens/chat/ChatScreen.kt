@@ -24,8 +24,6 @@ import com.flowmessage.ui.components.ReminderFlow
 import com.flowmessage.ui.components.ReminderPage
 import com.flowmessage.ui.navigation.Route
 
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 
 import com.flowmessage.R
 import com.flowmessage.ui.theme.expandExit
@@ -140,11 +138,12 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -175,6 +174,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.flowmessage.data.model.Message
 import com.flowmessage.data.model.MessageSender
@@ -186,6 +186,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.flowmessage.data.model.ReadOutLoudOption
 import com.flowmessage.data.model.SurfaceStyle
 import com.flowmessage.ui.components.ActionConfirmDialog
+import com.flowmessage.ui.components.AnchoredMenuSurface
 import com.flowmessage.ui.components.ConfirmIconType
 import com.flowmessage.ui.components.ContactAvatar
 import com.flowmessage.ui.components.rememberBubbleAvatarColor
@@ -196,15 +197,18 @@ import com.flowmessage.ui.components.ChatHeaderBottomPadding
 import com.flowmessage.ui.components.ChatHeaderContentHeight
 import com.flowmessage.ui.components.ChatHeaderContentOverlap
 import com.flowmessage.ui.components.ChatHeaderEdgeFadeHeight
-import com.flowmessage.ui.components.HeaderFadeExtension
-import com.flowmessage.ui.components.ProgressiveHeaderBackdrop
 import com.flowmessage.ui.components.ChatHeaderTopPadding
 import com.flowmessage.ui.components.fadeTimelineUnderAdaptiveGlass
-import com.flowmessage.ui.components.usesAdaptiveGlassHeader
+import com.flowmessage.ui.components.hasBlurredSurfaces
+import com.flowmessage.ui.components.headerHazeSource
 import com.flowmessage.ui.components.softTopClipFade
 import com.flowmessage.ui.components.LinkPreviewCard
 import com.flowmessage.ui.components.MaterialVariant
 import com.flowmessage.ui.components.MessageBubble
+import com.flowmessage.ui.components.ComposerSendLayout
+import com.flowmessage.ui.components.MessageSendMotion
+import com.flowmessage.ui.components.MessageSendOverlay
+import com.flowmessage.ui.components.SendSurface
 import com.flowmessage.ui.components.MmsMediaViewer
 import com.flowmessage.ui.components.PendingAttachmentsStrip
 import com.flowmessage.ui.components.ScheduleSheet
@@ -222,6 +226,7 @@ import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.accentForeground
 import com.flowmessage.ui.theme.LocalHazeState
 import com.flowmessage.ui.theme.ModalMotion
+import com.flowmessage.ui.theme.OverlayMenu
 import com.flowmessage.ui.theme.OverlayScrim
 import com.flowmessage.ui.theme.OverlaySurface
 import com.flowmessage.ui.theme.contextMenuPlacement
@@ -242,7 +247,6 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.hazeEffect
 import com.flowmessage.ui.theme.WALLPAPER_BACKDROP
-import com.flowmessage.ui.theme.glassAwareScrimAlpha
 import com.flowmessage.ui.theme.hazeSourceContent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -317,6 +321,13 @@ fun ChatScreen(
     val clipboardManager = LocalClipboardManager.current
 
     val listState = rememberLazyListState()
+    val animateSends = uiState.settings.messageSendAnimationEnabled && motion.allowsEffects
+    val sendMotion = remember(viewModel) {
+        MessageSendMotion().apply {
+            viewModel.takeEntrySendId()?.let { if (animateSends) start(it, source = null) }
+        }
+    }
+    LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { sendMotion.finish() }
     val latestChatState by rememberUpdatedState(uiState)
     var followingOutgoing by remember(uiState.threadId) { mutableStateOf(false) }
     var hasSentInChat by remember(uiState.threadId) { mutableStateOf(false) }
@@ -583,21 +594,26 @@ fun ChatScreen(
     val density = LocalDensity.current
     val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var headerHeightPx by remember { mutableIntStateOf(0) }
-    var inputBarHeightPx by remember { mutableIntStateOf(0) }
+    val inputBarHeightPx = remember { mutableIntStateOf(0) }
     val headerHeightDp = if (headerHeightPx > 0) with(density) { headerHeightPx.toDp() } else statusBarTop + ChatHeaderContentHeight
-    val inputBarHeightDp = if (inputBarHeightPx > 0) with(density) { inputBarHeightPx.toDp() } else 84.dp
     val headerMode = when {
         uiState.isSelectionMode -> 1
         uiState.isSearchActive -> 2
         else -> 0
     }
     val timelineTopInset = (headerHeightDp - ChatHeaderContentOverlap).coerceAtLeast(0.dp)
-    val adaptiveHeader = theme.style.usesAdaptiveGlassHeader()
-    val messagesBehindHeader = !adaptiveHeader || headerMode == 0
-    val timelineViewport = when {
-        !adaptiveHeader -> Modifier.clipToBounds()
-        messagesBehindHeader -> Modifier.clipToBounds().fadeTimelineUnderAdaptiveGlass(headerHeightDp)
-        else -> Modifier.padding(top = timelineTopInset).clipToBounds().softTopClipFade(ChatHeaderEdgeFadeHeight)
+    val messagesBehindHeader = headerMode == 0
+    val timelinePadding = remember(density, messagesBehindHeader, timelineTopInset) {
+        object : PaddingValues by PaddingValues(top = if (messagesBehindHeader) timelineTopInset + 24.dp else 24.dp) {
+            override fun calculateBottomPadding() = with(density) {
+                (inputBarHeightPx.intValue.takeIf { it > 0 }?.toDp() ?: 84.dp) + 12.dp
+            }
+        }
+    }
+    val timelineViewport = if (messagesBehindHeader) {
+        Modifier.clipToBounds().fadeTimelineUnderAdaptiveGlass(headerHeightDp)
+    } else {
+        Modifier.padding(top = timelineTopInset).clipToBounds().softTopClipFade(ChatHeaderEdgeFadeHeight)
     }
     val guideCanSchedule = !uiState.replyComposer.disabled && uiState.pendingAttachments.isEmpty() && uiState.subjectText.isBlank()
     val guideNeedsText = uiState.inputText.isBlank()
@@ -634,6 +650,7 @@ fun ChatScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .then(if (animateSends) Modifier.onGloballyPositioned { sendMotion.root = it } else Modifier)
             .background(if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) theme.bg else Color.Transparent)
     ) {
         // In normal chat, keep the start spacing inside the list so scrolling items can pass under glass.
@@ -641,7 +658,7 @@ fun ChatScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .then(timelineViewport)
-                .hazeSourceContent(key = CHAT_TIMELINE_BACKDROP)
+                .headerHazeSource(key = CHAT_TIMELINE_BACKDROP)
         ) {
 
             val visibleMessages = uiState.invertedMessages
@@ -725,10 +742,7 @@ fun ChatScreen(
                 state = listState,
                 reverseLayout = true,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(
-                    top = if (messagesBehindHeader) timelineTopInset + 24.dp else 24.dp,
-                    bottom = inputBarHeightDp + 12.dp
-                )
+                contentPadding = timelinePadding
             ) {
                 itemsIndexed(
                     items = visibleMessages,
@@ -737,6 +751,13 @@ fun ChatScreen(
                 ) { index, msg ->
                     val isSameSenderAsPrev = index < visibleMessages.lastIndex &&
                         visibleMessages[index + 1].sender == msg.sender
+                    val sendFlight = if (animateSends && msg.sender == MessageSender.ME) {
+                        val sendId = msg.localSendId ?: msg.id
+                        val matchingFlight by remember(sendId) {
+                            androidx.compose.runtime.derivedStateOf { sendMotion.active?.takeIf { it.id == sendId } }
+                        }
+                        matchingFlight
+                    } else null
                     val isSelected = msg.id in uiState.selectedMessageIds
                     val isHighlighted = contextMsg?.id == msg.id || highlightedMessageId == msg.id
                     val reminderId = activeReminders[msg.id]?.id
@@ -751,11 +772,18 @@ fun ChatScreen(
                     val previewUrl = remember(msg.text, uiState.settings.showLinkPreviews) {
                         if (uiState.settings.showLinkPreviews) viewModel.messagePreviewUrl(msg.text) else null
                     }
-                    val loadLinkPreview: (suspend () -> Boolean)? = if (previewUrl != null) {
-                        { viewModel.loadMessageLinkPreview(msg.id, previewUrl) }
-                    } else null
+                    var linkPreview by remember(previewUrl) {
+                        mutableStateOf(previewUrl?.let(viewModel::cachedMessageLinkPreview))
+                    }
+                    LaunchedEffect(previewUrl) {
+                        if (previewUrl != null && linkPreview == null) {
+                            linkPreview = viewModel.loadMessageLinkPreview(previewUrl)
+                        }
+                    }
                     MessageBubble(
                             message = msg,
+                            sendFlight = sendFlight,
+                            hasPendingLinkPreview = previewUrl != null,
                             dateFormat = uiState.settings.dateFormat,
                             use24HourTime = uiState.settings.use24HourTime,
                             smartMessaging = uiState.settings.smartMessaging,
@@ -777,8 +805,7 @@ fun ChatScreen(
                             avatarColor = avatarBubbleColor,
                             emailLinksEnabled = !uiState.isSelectionMode,
                             linkPreviewClicksEnabled = !uiState.isSelectionMode,
-                            linkPreview = uiState.messageLinkPreviews[msg.id],
-                            onLoadLinkPreview = loadLinkPreview,
+                            linkPreview = linkPreview,
                             onOpenReminder = openReminder.takeUnless { uiState.isSelectionMode },
                             onClick = { anchor ->
                                 if (uiState.isSelectionMode) {
@@ -826,7 +853,7 @@ fun ChatScreen(
                             start = 32.dp,
                             end = 32.dp,
                             top = if (messagesBehindHeader) timelineTopInset + 16.dp else 16.dp,
-                            bottom = inputBarHeightDp
+                            bottom = timelinePadding.calculateBottomPadding() - 12.dp
                         ),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -857,17 +884,13 @@ fun ChatScreen(
         }
 
         // Layer 2: Floating Blurred Header & Active TTS Banner
-        if (!adaptiveHeader) {
-            ProgressiveHeaderBackdrop(
-                modifier = Modifier.fillMaxWidth().height(headerHeightDp + HeaderFadeExtension)
-            )
-        }
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .zIndex(10f)
                 .onSizeChanged { headerHeightPx = it.height }
+                .hazeSourceContent(zIndex = 1f)
         ) {
             AnimatedContent(
                 targetState = headerMode,
@@ -1030,7 +1053,7 @@ fun ChatScreen(
                         Modifier.graphicsLayer { alpha = 0f }.semantics { hideFromAccessibility() }
                     } else Modifier
                 )
-                .onSizeChanged { inputBarHeightPx = it.height }
+                .onSizeChanged { inputBarHeightPx.intValue = it.height }
                 .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
         ) {
             if (uiState.replyComposer.disabled) OneWayComposer() else ChatInputBar(
@@ -1082,11 +1105,8 @@ fun ChatScreen(
                 },
                 onEditorFocused = { showAttachmentPicker = false },
                 onSimClick = { showSimDialog = true },
-                onSendClick = {
-                    if (uiState.inputText.isNotBlank() || uiState.pendingAttachments.isNotEmpty() || uiState.subjectText.isNotBlank()) {
-                        viewModel.sendMessage()
-                    }
-                },
+                onSendClick = { viewModel.sendMessage() },
+                sendMotion = sendMotion.takeIf { animateSends },
                 onSendLongPress = { openMessageScheduler(fromAttachments = false) }
             )
             ChatAttachmentPanel(
@@ -1147,7 +1167,9 @@ fun ChatScreen(
                         onShowToast("Wait for the current MMS to finish", ToastType.INFO)
                     } else {
                         showAttachmentPicker = false
-                        viewModel.sendMessage(location.mapsUrl())
+                        viewModel.sendMessage(location.mapsUrl())?.let { id ->
+                            if (animateSends) sendMotion.start(id, source = null)
+                        }
                         interactionFeedback?.feedback(HapticAction.SHARE_LOCATION)
                     }
                 },
@@ -1166,6 +1188,8 @@ fun ChatScreen(
                 onSchedule = { openMessageScheduler(fromAttachments = true) }
             )
         }
+
+        if (animateSends) MessageSendOverlay(sendMotion, motion) { listState.isScrollInProgress }
 
     // Selection Toolbar Overflow Menu Popup
     ChatSelectionOverflowMenuPopup(
@@ -1575,7 +1599,7 @@ fun ChatScreen(
             allowUnanchored = (coachStep == GuideStep.REMINDER && !reminderAvailable) ||
                 (coachStep == GuideStep.NOTE && !noteAvailable),
             targetTopInsetPx = if (coachRole == GuideTarget.MESSAGE) headerHeightPx else 0,
-            targetBottomInsetPx = if (coachRole == GuideTarget.MESSAGE) inputBarHeightPx else 0,
+            targetBottomInsetPx = if (coachRole == GuideTarget.MESSAGE) inputBarHeightPx.intValue else 0,
             onBack = coachStep?.let { step ->
                 {
                     contextMsg = null
@@ -1631,12 +1655,10 @@ private fun ChatNormalHeader(
     var overflowBounds by remember { mutableStateOf<Rect?>(null) }
 
     Box(modifier = Modifier.fillMaxWidth()) {
-        if (theme.style.usesAdaptiveGlassHeader()) {
-            AdaptiveGlassHeader(
-                timelineSource = CHAT_TIMELINE_BACKDROP,
-                modifier = Modifier.matchParentSize()
-            )
-        }
+        AdaptiveGlassHeader(
+            timelineSource = CHAT_TIMELINE_BACKDROP,
+            modifier = Modifier.matchParentSize()
+        )
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1765,12 +1787,7 @@ private fun ChatSelectionHeader(
     val theme = LocalFlowTheme.current
     var overflowBounds by remember { mutableStateOf<Rect?>(null) }
     Box(modifier = Modifier.fillMaxWidth()) {
-        if (theme.style.usesAdaptiveGlassHeader()) {
-            HeaderGradientBackdrop(
-                modifier = Modifier.matchParentSize(),
-                fadeStartFraction = 0.78f
-            )
-        }
+        HeaderGradientBackdrop(modifier = Modifier.matchParentSize())
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1863,12 +1880,7 @@ private fun ChatSearchHeader(
     val hintColor = theme.textMuted
 
     Box(modifier = Modifier.fillMaxWidth()) {
-        if (theme.style.usesAdaptiveGlassHeader()) {
-            HeaderGradientBackdrop(
-                modifier = Modifier.matchParentSize(),
-                fadeStartFraction = 0.78f
-            )
-        }
+        HeaderGradientBackdrop(modifier = Modifier.matchParentSize())
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1986,8 +1998,9 @@ private fun ChatInputBar(
     onAttachClick: () -> Unit,
     onEditorFocused: () -> Unit,
     onSimClick: () -> Unit,
-    onSendClick: () -> Unit,
+    onSendClick: () -> String?,
     onSendLongPress: () -> Unit,
+    sendMotion: MessageSendMotion?,
     sendCoachTarget: Modifier = Modifier,
     quickMessageCoachTarget: Modifier = Modifier
 ) {
@@ -1997,9 +2010,10 @@ private fun ChatInputBar(
     val inputText = editorValue.text
     val isMmsActive = pendingAttachments.isNotEmpty() || subjectText.isNotBlank()
     val canSend = (inputText.isNotBlank() || isMmsActive) && !isSendingMms && !isStagingMedia
+    val sendLayout = if (sendMotion != null && motion.allowsMovement) remember { ComposerSendLayout() } else null
 
     val blurEnabled = theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO && hazeState != null && hazeState.blurEnabled
-    val frostedCapsule = theme.style.usesAdaptiveGlassHeader()
+    val frostedCapsule = theme.style.hasBlurredSurfaces()
     val capsuleBlurRadius = resolveGlassBlurRadius(theme.style, theme.isWallpaperActive) +
         if (frostedCapsule) 8.dp else 0.dp
     val capsuleNoise = when (theme.style) {
@@ -2037,6 +2051,7 @@ private fun ChatInputBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (sendLayout != null) Modifier.onGloballyPositioned { sendLayout.controls = it } else Modifier)
             .padding(horizontal = 16.dp)
             .padding(top = 6.dp, bottom = 10.dp)
     ) {
@@ -2074,6 +2089,11 @@ private fun ChatInputBar(
         val capsuleShape = RoundedCornerShape(30.dp)
         val clearInputSurface = catalogGlassSurface()
         val hasActiveBlur = blurEnabled && capsuleBlurRadius > 0.dp
+        val sendSurface = when {
+            clearInputSurface != null -> SendSurface(capsuleFallbackBg, CircleShape)
+            hasActiveBlur -> SendSurface(capsuleBg.compositeOver(capsuleBacking), capsuleShape, theme.border, 0.75.dp)
+            else -> SendSurface(capsuleFallbackBg, capsuleShape)
+        }
 
         if (isSubjectExpanded) {
             SubjectComposerField(
@@ -2126,6 +2146,7 @@ private fun ChatInputBar(
             // Plain borderless + button on the text input pill
             Box(
                 modifier = Modifier
+                    .then(if (sendLayout != null) Modifier.align(Alignment.Bottom).padding(bottom = 5.5.dp) else Modifier)
                     .size(36.dp)
                     .clip(CircleShape)
                     .clickable(onClick = onAttachClick),
@@ -2144,6 +2165,18 @@ private fun ChatInputBar(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .then(if (sendLayout != null) {
+                        Modifier.onGloballyPositioned { sendLayout.field = it }
+                            .layout { measurable, constraints ->
+                                val resetHeight = if (inputText.isEmpty()) {
+                                    sendMotion?.active?.composerHeight?.value?.roundToInt() ?: 0
+                                } else 0
+                                val placeable = measurable.measure(
+                                    constraints.copy(minHeight = resetHeight.coerceIn(constraints.minHeight, constraints.maxHeight))
+                                )
+                                layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+                            }
+                    } else Modifier)
                     .heightIn(min = 44.dp, max = 132.dp)
                     .padding(end = 8.dp),
                 contentAlignment = Alignment.CenterStart
@@ -2153,7 +2186,10 @@ private fun ChatInputBar(
                     Text(
                         text = if (isMmsActive) "Text message (MMS)" else "Text message (SMS)",
                         color = placeholderColor,
-                        style = inputStyle
+                        style = inputStyle,
+                        modifier = if (sendLayout == null) Modifier else Modifier.graphicsLayer {
+                            alpha = sendMotion?.active?.placeholderAlpha ?: 1f
+                        }
                     )
                 }
                 QuickMessageTextField(
@@ -2162,11 +2198,15 @@ private fun ChatInputBar(
                     onCommitSpace = onCommitSpace,
                     textStyle = inputStyle,
                     cursorBrush = SolidColor(theme.accentForeground),
-                    modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) onEditorFocused() }
+                    modifier = Modifier.fillMaxWidth()
+                        .then(if (sendLayout != null) Modifier.onGloballyPositioned { sendLayout.textField = it } else Modifier)
+                        .onFocusChanged { if (it.isFocused) onEditorFocused() },
+                    onTextLayout = { if (sendLayout != null) sendLayout.text = it }
                 )
             }
 
             Row(
+                modifier = if (sendLayout != null) Modifier.align(Alignment.Bottom).padding(bottom = 4.5.dp) else Modifier,
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
@@ -2215,7 +2255,14 @@ private fun ChatInputBar(
                         .combinedClickable(
                             interactionSource = sendInteraction,
                             indication = null,
-                            onClick = { if (canSend) onSendClick() },
+                            onClick = {
+                                if (canSend) {
+                                    val fieldHeight = sendLayout?.field?.takeIf { it.isAttached }?.size?.height ?: 0
+                                    val source = if (isMmsActive || typingLinkPreview != null) null else
+                                        sendLayout?.capture(sendMotion?.root, inputText, sendSurface)
+                                    onSendClick()?.let { id -> sendMotion?.start(id, source, fieldHeight) }
+                                }
+                            },
                             onLongClick = onSendLongPress
                         ),
                     contentAlignment = Alignment.Center
@@ -2270,21 +2317,12 @@ private fun ChatSelectionOverflowMenuPopup(
         modifier = Modifier
             .fillMaxSize()
             .zIndex(50f)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onDismiss
-            )
     ) {
-        overlayTransition.OverlaySurface(
-            enter = ModalMotion.menuEnter(TransformOrigin(1f, 0f)),
-            exit = ModalMotion.menuExit(TransformOrigin(1f, 0f)),
+        overlayTransition.OverlayMenu(
+            onDismiss = onDismiss,
             modifier = Modifier.offset { IntOffset(xPx, topPx) }
         ) {
-            ThemedMaterial(
-                variant = MaterialVariant.SURFACE,
-                allowLiquidGlass = true,
-                glassModal = true,
+            AnchoredMenuSurface(
                 shape = RoundedCornerShape(24.dp),
                 modifier = Modifier.width(210.dp)
             ) {
@@ -2363,16 +2401,11 @@ private fun ChatOverflowMenuPopup(
             .fillMaxSize()
             .zIndex(85f)
     ) {
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.25f), onDismiss, menu = true)
-        overlayTransition.OverlaySurface(
-            enter = ModalMotion.menuEnter(TransformOrigin(1f, 0f)),
-            exit = ModalMotion.menuExit(TransformOrigin(1f, 0f)),
+        overlayTransition.OverlayMenu(
+            onDismiss = onDismiss,
             modifier = Modifier.offset { IntOffset(xPx, topPx) }
         ) {
-            ThemedMaterial(
-                variant = MaterialVariant.SURFACE,
-                allowLiquidGlass = true,
-                glassModal = true,
+            AnchoredMenuSurface(
                 shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.width(222.dp)
             ) {
@@ -2548,20 +2581,12 @@ private fun MessageContextPopup(
             else -> anchor.right - menuWidthPx
         }
         val xOffset = preferredX.coerceIn(marginPx, maxXPx).roundToInt()
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = glassAwareScrimAlpha(0.44f)), onDismiss, menu = true)
-        overlayTransition.OverlaySurface(
-            enter = EnterTransition.None,
-            exit = ExitTransition.None
-        ) {
-            ThemedMaterial(
-                variant = MaterialVariant.SURFACE,
-                allowLiquidGlass = true,
-                glassModal = true,
+        overlayTransition.OverlayMenu(onDismiss) {
+            AnchoredMenuSurface(
                 shape = RoundedCornerShape(24.dp),
                 modifier = contextMenuPlacement(
                     anchor = anchor,
                     x = xOffset,
-                    leftAligned = isLeftAligned,
                     top = minYPx,
                     bottom = maxYPx,
                     overlap = overlapPx,

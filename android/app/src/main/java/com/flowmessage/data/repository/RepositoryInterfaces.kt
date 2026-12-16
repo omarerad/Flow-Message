@@ -34,11 +34,16 @@ import com.flowmessage.system.MmsCapabilities
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
+data class ShortcutMessageActivity(val latest: Long, val recentCount: Int)
+
 interface SmsRepository {
     fun observeConversations(): Flow<List<Conversation>>
+    fun observeConversationChanges(): Flow<Long> = kotlinx.coroutines.flow.flowOf(0L)
     fun observeOtpMessages(): Flow<List<OtpMessage>> = kotlinx.coroutines.flow.flowOf(emptyList())
     suspend fun trashExpiredOtpSms(before: Long, allowed: suspend (OtpMessage) -> Boolean) {}
     suspend fun loadConversations(forceRefresh: Boolean = false): List<Conversation>
+    suspend fun getShortcutMessageActivity(threadIds: Set<String>, recentSince: Long?): Map<String, ShortcutMessageActivity> =
+        emptyMap()
     suspend fun warmUpConversationSummaries() {}
     suspend fun getThreadIdsWithMessages(bounds: MessageDateBounds): Set<String>
     suspend fun searchInboxMessages(

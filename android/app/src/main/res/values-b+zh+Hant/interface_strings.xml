@@ -207,6 +207,8 @@
     <string name="appearance_retro_icons_description">在 FlowMessage 中套用復古圖示包。</string>
     <string name="appearance_text_size_summary">選擇預設值或手動調整文字大小。</string>
     <string name="appearance_chat_bubbles">訊息泡泡</string>
+    <string name="appearance_message_send_animation">訊息傳送動畫</string>
+    <string name="appearance_message_send_animation_description">傳送訊息時，播放訊息從輸入框移入對話的動畫。</string>
     <string name="appearance_home_layout">首頁版面配置</string>
     <string name="display_date_time_format">日期和時間格式</string>
     <string name="display_date_example">範例：%1$s</string>

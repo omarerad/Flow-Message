@@ -95,7 +95,7 @@ import com.flowmessage.ui.components.ActionConfirmDialog
 import com.flowmessage.ui.components.ConfirmIconType
 import com.flowmessage.ui.components.MaterialVariant
 import com.flowmessage.ui.components.ScheduleSheet
-import com.flowmessage.ui.components.SettingsHeader
+import com.flowmessage.ui.screens.settings.SettingsPageLayout
 import com.flowmessage.ui.components.ThemedMaterial
 import com.flowmessage.ui.components.ToastHost
 import com.flowmessage.ui.components.ToastType
@@ -182,133 +182,140 @@ fun ScheduledScreen(
                         .fillMaxSize()
                         .background(containerBg)
                 ) {
-                    Column(modifier = Modifier.fillMaxSize().then(selectionBackdropSource)) {
-                        if (selecting) ItemSelectionHeader(
-                            count = selectedIds.size,
-                            allSelected = selectedIds.size == eligibleIds.size,
-                            onClear = viewModel.selection::clear,
-                            onSelectAll = { viewModel.selection.selectAll(eligibleIds) },
-                            modifier = Modifier.statusBarsPadding()
-                        ) else SettingsHeader(
-                            title = "Scheduled Messages",
-                            onBack = onBack,
-                            rightAction = {
-                                Box(
-                                    modifier = Modifier
-                                        .padding(end = 8.dp)
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .background(
-                                            if (theme.isDark) Color.White.copy(alpha = 0.08f)
-                                            else Color.Black.copy(alpha = 0.05f)
-                                        )
-                                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                                ) {
-                                    Text(
-                                        text = uiState.scheduledCount.toString(),
-                                        color = theme.accent,
-                                        fontSize = scaledSp(13.5f),
-                                        fontWeight = FontWeight.Bold
+                    SettingsPageLayout(
+                        title = "Scheduled Messages",
+                        onBack = onBack,
+                        showHeader = !selecting,
+                        rightAction = {
+                            Box(
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(
+                                        if (theme.isDark) Color.White.copy(alpha = 0.08f)
+                                        else Color.Black.copy(alpha = 0.05f)
                                     )
-                                }
-                            }
-                        )
-
-                        // Filter Pills Row
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
-                                .padding(horizontal = 16.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            ScheduledFilter.entries.forEach { filter ->
-                                val count = when (filter) {
-                                    ScheduledFilter.ALL -> uiState.allMessages.size
-                                    ScheduledFilter.PENDING -> uiState.pendingCount
-                                    ScheduledFilter.SENT -> uiState.sentCount
-                                    ScheduledFilter.FAILED -> uiState.failedCount
-                                }
-                                val isSelected = uiState.activeFilter == filter
-                                FilterTabPill(
-                                    label = filter.label,
-                                    count = count,
-                                    selected = isSelected,
-                                    onClick = { viewModel.setFilter(filter) }
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text(
+                                    text = uiState.scheduledCount.toString(),
+                                    color = theme.accent,
+                                    fontSize = scaledSp(13.5f),
+                                    fontWeight = FontWeight.Bold
                                 )
                             }
                         }
+                    ) { headerPadding ->
+                        Column(
+                            modifier = Modifier.fillMaxSize()
+                                .then(selectionBackdropSource)
+                                .padding(top = headerPadding)
+                        ) {
+                            if (selecting) ItemSelectionHeader(
+                                count = selectedIds.size,
+                                allSelected = selectedIds.size == eligibleIds.size,
+                                onClear = viewModel.selection::clear,
+                                onSelectAll = { viewModel.selection.selectAll(eligibleIds) },
+                                modifier = Modifier.statusBarsPadding()
+                            )
 
-                        if (uiState.filteredMessages.isEmpty()) {
-                            Box(
+                            // Filter Pills Row
+                            Row(
                                 modifier = Modifier
-                                    .weight(1f)
                                     .fillMaxWidth()
-                                    .padding(horizontal = 32.dp),
-                                contentAlignment = Alignment.Center
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Box(
-                                        modifier = Modifier.size(72.dp),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Outlined.Schedule,
-                                            contentDescription = null,
-                                            tint = if (theme.isMonochrome) theme.textPrimary else theme.accent,
-                                            modifier = Modifier.size(34.dp)
-                                        )
+                                ScheduledFilter.entries.forEach { filter ->
+                                    val count = when (filter) {
+                                        ScheduledFilter.ALL -> uiState.allMessages.size
+                                        ScheduledFilter.PENDING -> uiState.pendingCount
+                                        ScheduledFilter.SENT -> uiState.sentCount
+                                        ScheduledFilter.FAILED -> uiState.failedCount
                                     }
-                                    Spacer(modifier = Modifier.height(18.dp))
-                                    Text(
-                                        text = "No scheduled messages",
-                                        color = theme.textPrimary,
-                                        fontSize = scaledSp(18f),
-                                        fontWeight = FontWeight.Bold,
-                                        textAlign = TextAlign.Center
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    Text(
-                                        text = "To schedule a text message, type your message in any conversation and long-press the Send button.",
-                                        color = theme.textSecondary,
-                                        fontSize = scaledSp(14f),
-                                        lineHeight = scaledSp(20f),
-                                        textAlign = TextAlign.Center
+                                    val isSelected = uiState.activeFilter == filter
+                                    FilterTabPill(
+                                        label = filter.label,
+                                        count = count,
+                                        selected = isSelected,
+                                        onClick = { viewModel.setFilter(filter) }
                                     )
                                 }
                             }
-                        } else {
-                            LazyColumn(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxWidth()
-                                    .hazeSourceContent(),
-                                contentPadding = PaddingValues(
-                                    start = 16.dp,
-                                    end = 16.dp,
-                                    top = 6.dp,
-                                    bottom = if (selecting) 98.dp else 36.dp
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                items(uiState.filteredMessages, key = { it.id }) { item ->
-                                    Box(modifier = motionItem(motion)) {
-                                        ScheduledMessageCard(
-                                            item = item,
-                                            selected = item.id in selectedIds,
-                                            selecting = selecting,
-                                            onSelect = { viewModel.selection.toggle(item.id) },
-                                            onSendNow = { confirmAction = ScheduledConfirmAction.SendNow(item) },
-                                            onReschedule = { rescheduleId = item.id },
-                                            onEdit = {
-                                                if (editId != item.id) {
-                                                    editId = item.id
-                                                    editBodyText = TextFieldValue(item.messageBody)
-                                                }
-                                            },
-                                            onCancel = { confirmAction = ScheduledConfirmAction.Cancel(item) },
-                                            onDelete = { confirmAction = ScheduledConfirmAction.Delete(item) }
+
+                            if (uiState.filteredMessages.isEmpty()) {
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 32.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Box(
+                                            modifier = Modifier.size(72.dp),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Outlined.Schedule,
+                                                contentDescription = null,
+                                                tint = if (theme.isMonochrome) theme.textPrimary else theme.accent,
+                                                modifier = Modifier.size(34.dp)
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.height(18.dp))
+                                        Text(
+                                            text = "No scheduled messages",
+                                            color = theme.textPrimary,
+                                            fontSize = scaledSp(18f),
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center
                                         )
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Text(
+                                            text = "To schedule a text message, type your message in any conversation and long-press the Send button.",
+                                            color = theme.textSecondary,
+                                            fontSize = scaledSp(14f),
+                                            lineHeight = scaledSp(20f),
+                                            textAlign = TextAlign.Center
+                                        )
+                                    }
+                                }
+                            } else {
+                                LazyColumn(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                        .hazeSourceContent(),
+                                    contentPadding = PaddingValues(
+                                        start = 16.dp,
+                                        end = 16.dp,
+                                        top = 6.dp,
+                                        bottom = if (selecting) 98.dp else 36.dp
+                                    ),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    items(uiState.filteredMessages, key = { it.id }) { item ->
+                                        Box(modifier = motionItem(motion)) {
+                                            ScheduledMessageCard(
+                                                item = item,
+                                                selected = item.id in selectedIds,
+                                                selecting = selecting,
+                                                onSelect = { viewModel.selection.toggle(item.id) },
+                                                onSendNow = { confirmAction = ScheduledConfirmAction.SendNow(item) },
+                                                onReschedule = { rescheduleId = item.id },
+                                                onEdit = {
+                                                    if (editId != item.id) {
+                                                        editId = item.id
+                                                        editBodyText = TextFieldValue(item.messageBody)
+                                                    }
+                                                },
+                                                onCancel = { confirmAction = ScheduledConfirmAction.Cancel(item) },
+                                                onDelete = { confirmAction = ScheduledConfirmAction.Delete(item) }
+                                            )
+                                        }
                                     }
                                 }
                             }

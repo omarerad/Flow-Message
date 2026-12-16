@@ -189,17 +189,9 @@ fun CollapsibleHomeHeader(
                 .fillMaxWidth()
                 .zIndex(10f)
         ) {
-            val backdrop = Modifier.fillMaxWidth()
-            if (theme.style.usesAdaptiveGlassHeader()) {
-                HeaderGradientBackdrop(
-                    modifier = backdrop.height(statusBarTopDp + HEADER_COLLAPSED_HEIGHT + 26.dp),
-                    fadeStartFraction = 0.76f
-                )
-            } else {
-                ProgressiveHeaderBackdrop(
-                    modifier = backdrop.height(statusBarTopDp + HEADER_COLLAPSED_HEIGHT + HeaderFadeExtension)
-                )
-            }
+            HeaderGradientBackdrop(
+                modifier = Modifier.fillMaxWidth().height(statusBarTopDp + HEADER_COLLAPSED_HEIGHT + 26.dp)
+            )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -294,21 +286,13 @@ fun CollapsibleHomeHeader(
             .fillMaxWidth()
             .zIndex(10f)
     ) {
-        if (theme.style.usesAdaptiveGlassHeader()) {
-            AdaptiveGlassHeader(
-                timelineSource = HOME_TIMELINE_BACKDROP,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(statusBarTopDp + HEADER_COLLAPSED_HEIGHT + HomeHeaderGlassFadeHeight),
-                intensity = homeHeaderGlassStrength(p)
-            )
-        } else {
-            ProgressiveHeaderBackdrop(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(statusBarTopDp + currentHeightDp + HeaderFadeExtension)
-            )
-        }
+        AdaptiveGlassHeader(
+            timelineSource = HOME_TIMELINE_BACKDROP,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(statusBarTopDp + HEADER_COLLAPSED_HEIGHT + HomeHeaderGlassFadeHeight),
+            intensity = homeHeaderGlassStrength(p)
+        )
         Box(
             modifier = Modifier
                 .fillMaxWidth()

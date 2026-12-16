@@ -40,7 +40,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.graphics.graphicsLayer
 import com.flowmessage.ui.components.HeaderFadeExtension
 import com.flowmessage.ui.components.ProgressiveHeaderBackdrop
-import com.flowmessage.ui.components.usesAdaptiveGlassHeader
+import com.flowmessage.ui.components.hasBlurredSurfaces
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -125,7 +125,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 @Composable
 fun ComposeScreen(
     onBack: () -> Unit,
-    onNavigateToChat: (threadId: String) -> Unit,
+    onNavigateToChat: (threadId: String, sentMessageId: String?) -> Unit,
     onShowToast: (String, ToastType) -> Unit,
     forwardedDraft: String? = null,
     onConsumeForwardedDraft: () -> Unit = {},
@@ -239,7 +239,7 @@ fun ComposeScreen(
                     }
                     onShowToast(event.message, toastType)
                 }
-                is ComposeUiEvent.NavigateToChat -> onNavigateToChat(event.threadId)
+                is ComposeUiEvent.NavigateToChat -> onNavigateToChat(event.threadId, event.sentMessageId)
                 ComposeUiEvent.NavigateBack -> onBack()
             }
         }
@@ -429,7 +429,7 @@ fun ComposeScreen(
         ) {
             if (uiState.suggestions.isNotEmpty()) {
                 val suggestionsState = rememberLazyListState()
-                val fadeSuggestions = !theme.style.usesAdaptiveGlassHeader()
+                val fadeSuggestions = !theme.style.hasBlurredSurfaces()
                 val topPadding = if (fadeSuggestions) HeaderFadeExtension else 0.dp
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),

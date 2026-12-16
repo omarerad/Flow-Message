@@ -85,8 +85,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
+import com.flowmessage.MainActivity
 import com.flowmessage.data.model.HomeHeaderLayout
 import com.flowmessage.data.model.SurfaceStyle
 import com.flowmessage.system.LauncherIcon
@@ -140,16 +139,7 @@ private fun AppearanceScreenContent(
     val toastMessage by viewModel.toastMessage.collectAsState()
     val toastState = rememberToastState()
 
-    val activity = LocalActivity.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    if (activity != null) {
-        LaunchedEffect(activity, lifecycle, viewModel) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                // Rebuild the wallpaper window within the current task and keep the Settings stack.
-                viewModel.wallpaperToggleRestarts.collect { activity.recreate() }
-            }
-        }
-    }
+    val activity = LocalActivity.current as? MainActivity
     val reopenCustomWallpaper = remember(activity) {
         activity?.intent?.getBooleanExtra(SystemNavigator.EXTRA_RESTORE_CUSTOM_WALLPAPER, false) == true
     }
@@ -313,8 +303,11 @@ private fun AppearanceScreenContent(
                         icon = Icons.Outlined.Wallpaper,
                         enabled = isWallpaperSupported && settings.wallpaperBackground,
                         onToggle = { enabled ->
-                            if (isWallpaperSupported) viewModel.setWallpaperBackground(enabled)
-                            else viewModel.showToast("Select Blur or Frosted Blur")
+                            if (!isWallpaperSupported) {
+                                viewModel.showToast("Select Blur or Frosted Blur")
+                            } else if (activity != null) {
+                                viewModel.setWallpaperBackground(enabled, activity::restartForWallpaperToggle)
+                            }
                         },
                         onChoose = {
                             if (isWallpaperSupported) {
@@ -592,6 +585,17 @@ private fun AppearanceScreenContent(
                             viewModel.triggerClickHaptic()
                             onOpenChatBubbles()
                         }
+                    )
+                    HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
+                    SettingsRow(
+                        title = stringResource(R.string.appearance_message_send_animation),
+                        subtitle = stringResource(R.string.appearance_message_send_animation_description),
+                        icon = Icons.Outlined.AutoAwesome,
+                        type = SettingsRowType.TOGGLE,
+                        isEnabled = settings.messageSendAnimationEnabled,
+                        onToggle = viewModel::setMessageSendAnimationEnabled,
+                        showDivider = false,
+                        contentPadding = PaddingValues(top = 12.dp)
                     )
                 }
 

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.2.1
+
+- Smoothed page transitions, including opening and closing conversations.
+- Slowed down the opening and closing animations for edit dialogs and sheets.
+
+## 1.2.0
+
+- Fixed the animation when sending messages.
+- Settings now automatically fills in profile details from your own contact card when available.
+- Minor fixes and improvements.
+
 ## 1.0.0
 
 - First public production release of Flow Message.

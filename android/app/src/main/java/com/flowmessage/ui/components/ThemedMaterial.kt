@@ -38,10 +38,12 @@ import com.flowmessage.ui.theme.GlassTier
 import com.flowmessage.ui.theme.LocalGlassTier
 import com.flowmessage.ui.theme.LocalLiquidGlassStyle
 import com.flowmessage.ui.theme.liquidGlass
+import com.flowmessage.ui.theme.anchoredMenuBlur
 import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.opaqueHeaderBackground
 import com.flowmessage.ui.theme.glassAwareScrimAlpha
 import com.flowmessage.ui.theme.LocalHazeState
+import com.flowmessage.ui.theme.LocalMenuOpacity
 import com.flowmessage.ui.theme.ModalMotion
 import com.flowmessage.ui.theme.OverlayScrim
 import com.flowmessage.ui.theme.OverlaySurface
@@ -59,6 +61,32 @@ enum class MaterialVariant {
     SURFACE,
     ACCENT,
     MODAL
+}
+
+@Composable
+internal fun AnchoredMenuSurface(
+    shape: Shape,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    val opacity = LocalMenuOpacity.current
+    val panel = if (opacity == null) modifier else modifier.graphicsLayer { alpha = opacity.value }
+    if (LocalGlassTier.current != GlassTier.OFF && theme.collectionColors == null && theme.style != SurfaceStyle.RETRO) {
+        ThemedMaterial(
+            modifier = panel.clip(shape),
+            variant = MaterialVariant.MODAL,
+            shape = shape,
+            glassSheet = true,
+            drawShadow = false,
+            content = content
+        )
+        return
+    }
+    Box(
+        modifier = panel.anchoredMenuBlur(shape),
+        content = content
+    )
 }
 
 @Composable
@@ -420,70 +448,28 @@ fun ThemedModalOverlay(
  * horizontal seams, no double-tinting, and no foreground blur artifacts).
  */
 @Composable
-fun HeaderGradientBackdrop(
-    modifier: Modifier = Modifier,
-    intensity: Float = 1f,
-    fadeStartFraction: Float = 0.72f,
-    useAppBackground: Boolean = false
-) {
-    val fraction = intensity.coerceIn(0f, 1f)
-    if (fraction <= 0.005f) return
-
+internal fun HeaderGradientBackdrop(modifier: Modifier = Modifier) {
     val theme = LocalFlowTheme.current
-    if (useAppBackground || theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
-        val background = theme.opaqueHeaderBackground
-        val topColor = background.copy(alpha = background.alpha * fraction)
-        val midStop = fadeStartFraction.coerceIn(0.3f, 0.85f)
-        Box(
-            modifier = modifier.background(
-                Brush.verticalGradient(
-                    0.0f to topColor,
-                    midStop to topColor.copy(alpha = topColor.alpha * 0.88f),
-                    ((midStop + 1f) * 0.5f) to topColor.copy(alpha = topColor.alpha * 0.35f),
-                    1.0f to topColor.copy(alpha = 0f)
-                )
-            )
-        )
-        return
-    }
-
-    val headerSpec = remember(
-        theme.style,
-        theme.mode,
-        theme.isDark,
-        theme.isWallpaperActive,
-        theme.wallpaperLuminance,
-        theme.surfaceSolid,
-        theme.bg
-    ) {
+    val headerSpec = remember(theme) {
         resolveHeaderBlurSpec(
-            style = theme.style,
+            style = theme.style.headerBlurStyle(),
             mode = theme.mode,
             isDark = theme.isDark,
             isWallpaperActive = theme.isWallpaperActive,
             wallpaperLuminance = theme.wallpaperLuminance,
             surfaceSolid = theme.surfaceSolid,
-            bg = theme.bg
+            bg = theme.opaqueHeaderBackground
         )
     }
 
-    val base = headerSpec.fallbackTopColor
-    val topAlpha = base.alpha * fraction
-    val fadeMid = (fadeStartFraction.coerceIn(0.35f, 0.85f) * 0.65f).coerceIn(0.28f, 0.58f)
-    val fadeShoulder = fadeStartFraction.coerceIn(0.45f, 0.80f)
-    val fadeTail = ((fadeShoulder + 1f) * 0.5f).coerceIn(fadeShoulder + 0.05f, 0.94f)
-
-    Box(
-        modifier = modifier.background(
-            Brush.verticalGradient(
-                0.0f to base.copy(alpha = topAlpha),
-                fadeMid to base.copy(alpha = topAlpha * 0.92f),
-                fadeShoulder to base.copy(alpha = topAlpha * 0.60f),
-                fadeTail to base.copy(alpha = topAlpha * 0.18f),
-                1.0f to base.copy(alpha = 0f)
-            )
+    Box(modifier.drawWithCache {
+        val gradient = smoothHeaderFade(
+            color = headerSpec.fallbackTopColor,
+            startY = size.height * (if (theme.isDark) 0.35f else 0.45f),
+            endY = size.height * 0.98f
         )
-    )
+        onDrawBehind { drawRect(gradient) }
+    })
 }
 
 internal val HeaderFadeExtension = 28.dp
@@ -493,12 +479,8 @@ internal fun ProgressiveHeaderBackdrop(modifier: Modifier) {
     val background = LocalFlowTheme.current.opaqueHeaderBackground
     Box(modifier.drawWithCache {
         val fadeHeight = (HeaderFadeExtension * 2).toPx()
-        val gradient = Brush.verticalGradient(
-            0f to background,
-            0.25f to background.copy(alpha = background.alpha * 0.95f),
-            0.5f to background.copy(alpha = background.alpha * 0.45f),
-            0.75f to background.copy(alpha = background.alpha * 0.10f),
-            1f to background.copy(alpha = 0f),
+        val gradient = smoothHeaderFade(
+            color = background,
             startY = (size.height - fadeHeight).coerceAtLeast(0f),
             endY = size.height
         )

@@ -616,18 +616,30 @@ class MmsProviderRepository @Inject constructor(
         }
     }
 
-    suspend fun collectMmsMessageDates(deletedIds: Set<String>, record: (String, Long) -> Unit) {
+    suspend fun collectMmsMessageDates(
+        deletedIds: Set<String>,
+        sentOrReceivedOnly: Boolean = false,
+        threadIds: Set<String> = emptySet(),
+        record: (String, Long) -> Unit
+    ) {
         val coroutine = currentCoroutineContext()
+        val condition = if (sentOrReceivedOnly) "msg_box IN (?, ?)" else "msg_box != ?"
+        val boxes = if (sentOrReceivedOnly) {
+            arrayOf(MESSAGE_BOX_INBOX.toString(), MESSAGE_BOX_SENT.toString())
+        } else {
+            arrayOf(MESSAGE_BOX_DRAFTS.toString())
+        }
+        val threads = threadIds.takeIf { it.size in 1..64 }.orEmpty()
+        val threadFilter = if (threads.isEmpty()) "" else " AND thread_id IN (${threads.joinToString { "?" }})"
         context.contentResolver.query(
             MMS_CONTENT_URI,
             arrayOf("_id", "thread_id", "date"),
-            "date > 0 AND msg_box != ? AND m_type IN (?, ?, ?)",
-            arrayOf(
-                MESSAGE_BOX_DRAFTS.toString(),
+            "date > 0 AND $condition AND m_type IN (?, ?, ?)$threadFilter",
+            boxes + arrayOf(
                 PduHeaders.MESSAGE_TYPE_SEND_REQ.toString(),
                 PduHeaders.MESSAGE_TYPE_NOTIFICATION_IND.toString(),
                 PduHeaders.MESSAGE_TYPE_RETRIEVE_CONF.toString()
-            ),
+            ) + threads,
             null
         )?.use { cursor ->
             while (cursor.moveToNext()) {

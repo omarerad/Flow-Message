@@ -481,6 +481,46 @@ private val FrostedGlass = GlassMaterial(
 )
 
 @Composable
+internal fun Modifier.anchoredMenuBlur(shape: Shape): Modifier {
+    val theme = LocalFlowTheme.current
+    val surface = (theme.collectionColors?.modal ?: theme.surfaceSolid).copy(alpha = 1f)
+    val frosted = theme.style == SurfaceStyle.FROSTED_BLUR
+    val supportsBlur = frosted || theme.style == SurfaceStyle.BLUR || theme.style == SurfaceStyle.MICA
+    val haze = LocalHazeState.current
+    if (!supportsBlur || haze == null || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated) {
+        return clip(shape).background(surface).border(0.75.dp, theme.border, shape)
+    }
+
+    val wallpaperTint = theme.wallpaperDominantColor?.takeIf { theme.isWallpaperActive }
+    val wash = wallpaperTint?.let { lerp(surface, it, 0.12f).copy(alpha = 1f) } ?: surface
+    val liveWallpaper = theme.wallpaperRenderMode.usesSystemWallpaper
+    // The OS already blurs live wallpaper. Exclude the sharp app content inside the menu
+    // so the color of that wallpaper can pass through the wash.
+    val region = if (liveWallpaper) clearModalBackdropRegion(shape, haze) else Modifier
+    val backdrop = if (liveWallpaper) Modifier else {
+        Modifier.background(wash).sampleGlassBackdrop(
+            tier = GlassTier.BLUR,
+            optics = GlassOptics(if (frosted) 60f else 38f, edgeWidthDp = 0f, bendDp = 0f),
+            shape = shape,
+            wallpaperOnly = theme.isWallpaperActive,
+            saturation = 1f,
+            backdropWindowId = null,
+            sourceMaxZ = null,
+            base = wash,
+            skipWallpaperSource = false,
+            contrastRange = Offset(0f, 1f),
+            fallbackWash = Color.Transparent,
+            missingBackdrop = Color.Transparent,
+            replaceBackdrop = false,
+            frostedWindowDensity = false,
+            sampleAlpha = 1f
+        )
+    }
+    return then(region).clip(shape).then(backdrop)
+        .background(wash.copy(alpha = if (frosted) 0.76f else 0.58f))
+}
+
+@Composable
 private fun glassPresetSurface(
     material: GlassMaterial,
     shape: Shape,
@@ -497,6 +537,7 @@ private fun glassPresetSurface(
     drawShadow: Boolean,
 ): Modifier {
     val clear = material.refracts
+    val curvedLens = material === FloatingGlass
     val tint = if (dark) material.darkTint else material.tint
     val opacity = when {
         highContrast -> 0.85f
@@ -511,10 +552,10 @@ private fun glassPresetSurface(
                 blurDp = material.blurDp,
                 edgeWidthDp = if (clear) 12f else 0f,
                 bendDp = if (clear) 5f else 0f,
-                clearLens = material === FloatingGlass,
-                magnification = if (material === FloatingGlass) (if (pressed) 1.23f else 1.12f) else 1f,
-                faceBlurDp = if (material === FloatingGlass) 2.5f else 5f,
-                faceDiffusionDp = if (clear && material !== FloatingGlass) 8f else 0f,
+                clearLens = curvedLens,
+                magnification = if (curvedLens) (if (pressed) 1.23f else 1.12f) else 1f,
+                faceBlurDp = if (curvedLens) 2.5f else 5f,
+                faceDiffusionDp = if (clear && !curvedLens) 8f else 0f,
             ),
             shape = shape,
             wallpaperOnly = wallpaperOnly,
@@ -633,13 +674,14 @@ internal fun catalogGlassSurface(
     }
     val window = backdropWindowId ?: LocalView.current.windowId
     val systemWallpaper = theme.wallpaperRenderMode.usesSystemWallpaper
-    val modalBacking = if (accentedModal) {
-        // Android can draw the live wallpaper in a separate window, leaving gaps
-        // in the recorded layer. Fill those gaps so the screen UI cannot show through.
+    val inlineAccent = accentedModal && backdropWindowId == null && !wallpaperOnly
+    val showLiveWallpaper = systemWallpaper && (clearModal || inlineAccent)
+    val modalBacking = if (accentedModal && !showLiveWallpaper) {
         lerp(theme.bg, theme.wallpaperDominantColor ?: theme.bg, 0.18f).copy(alpha = 1f)
     } else Color.Transparent
-    val sampleWallpaperOnly = sectionMaterial || wallpaperOnly
-    val backdrop = remember(haze, window, sampleWallpaperOnly, modalBacking, clearModal, systemWallpaper) {
+    val sampleWallpaperOnly = wallpaperOnly || (sectionMaterial && !inlineAccent)
+    val softenedContent = clearModal || inlineAccent
+    val backdrop = remember(haze, window, sampleWallpaperOnly, modalBacking, softenedContent, showLiveWallpaper) {
         object : Backdrop {
             override val isCoordinatesDependent = true
 
@@ -655,13 +697,12 @@ internal fun catalogGlassSurface(
                 if (modalBacking != Color.Transparent) {
                     drawRect(modalBacking, topLeft = Offset(-padding, -padding), size = bounds.size)
                 }
-                // Inline glass must exclude the scroll layer that contains it.
-                val areas = haze.glassSources(bounds, window, sampleWallpaperOnly, null, clearModal && systemWallpaper)
+                val areas = haze.glassSources(bounds, window, sampleWallpaperOnly, null, showLiveWallpaper)
                 val canvas = drawContext.canvas
                 for (area in areas) {
                     val layer = area.contentLayer ?: continue
                     val offset = area.positionOnScreen - origin
-                    if (clearModal && area.key != WALLPAPER_BACKDROP) {
+                    if (softenedContent && area.key != WALLPAPER_BACKDROP) {
                         // Let the wallpaper carry the panel's color. Screen
                         // content only contributes faint detail to the blur.
                         canvas.saveLayer(
@@ -703,6 +744,7 @@ internal fun catalogGlassSurface(
                     depthEffect = true,
                 )
             } else if (sectionMaterial) {
+                if (inlineAccent) blur((if (dark) 20.dp else 24.dp).toPx())
                 vibrancy()
                 if (style == LiquidGlassStyle.FROSTED) {
                     blur(4.dp.toPx())
@@ -727,14 +769,20 @@ internal fun catalogGlassSurface(
             }
         },
         onDrawSurface = {
+            if (inlineAccent && showLiveWallpaper) {
+                // The OS wallpaper is outside the app's sample. Let it through the accent
+                // while keeping the labels readable over bright or dark colors.
+                drawRect(theme.surfaceSolid.copy(alpha = if (dark) 0.54f else 0.46f))
+            }
             if (surfaceColor.alpha > 0f) drawRect(surfaceColor)
             if (clear && !clearSection) drawRect(theme.clearLiquidGlassFaceTint)
         },
     )
     return when {
         clearSection -> effect.clearSettingsGlassFinish(shape, theme)
-        // An inline modal shares the timeline's draw layer with its controls.
-        clearModal && !wallpaperOnly -> clearModalBackdropRegion(shape, haze).then(effect)
+        // Cut out sharp screen content so only its softened sample is visible.
+        (clearModal && !wallpaperOnly) || (inlineAccent && showLiveWallpaper) ->
+            clearModalBackdropRegion(shape, haze).then(effect)
         else -> effect
     }
 }

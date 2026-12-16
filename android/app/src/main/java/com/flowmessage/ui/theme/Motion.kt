@@ -14,6 +14,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.VisibilityThreshold
@@ -46,8 +47,6 @@ object MotionEasings {
     val EaseInOut: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     /** Linear progression for shimmers and spinners */
     val Linear: Easing = LinearEasing
-    val ModalOpen: Easing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-    val ModalClose: Easing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
 }
 
 object MotionSprings {
@@ -63,7 +62,7 @@ object MotionSprings {
     fun <T> switchToggle(visibilityThreshold: T? = null): SpringSpec<T> =
         spring(dampingRatio = 0.68f, stiffness = 280f, visibilityThreshold = visibilityThreshold)
 
-    /** Fluid critically-damped horizontal slide for screen navigation */
+    /** Damped horizontal placement for moving list items */
     fun navSlide(): SpringSpec<IntOffset> =
         spring(
             dampingRatio = 0.92f,
@@ -87,112 +86,117 @@ object MotionScales {
 }
 
 object ModalMotion {
-    const val OPEN_DURATION = 260
-    const val CLOSE_DURATION = 180
-    const val MENU_OPEN_DURATION = 160
-    const val MENU_CLOSE_DURATION = 120
-    private const val DialogOpenDuration = 220
-    private const val DialogCloseDuration = 150
-    private const val DialogScale = 0.96f
-    const val MENU_SCALE_FROM = 0.97f
+    private const val SheetOpenDuration = 400
+    private const val SheetCloseDuration = 280
+    private const val DialogOpenDuration = 320
+    private const val DialogCloseDuration = 230
+    private const val MenuOpenDuration = 220
+    private const val MenuCloseDuration = 170
+    private const val DialogScale = 0.94f
+    internal const val MenuScale = 0.95f
 
-    @Composable
-    private fun surfaceFade(duration: Int): EnterTransition =
-        fadeIn(tween(duration, easing = MotionEasings.EaseOut))
+    // Material 3 standard easing keeps the travel visible before the surface settles.
+    private fun <T> transform(duration: Int): FiniteAnimationSpec<T> =
+        tween(duration, easing = MotionEasings.EaseInOut)
 
-    @Composable
-    fun dialogEnter(): EnterTransition = when (LocalMotionConfig.current.mode) {
-        MotionMode.NONE -> EnterTransition.None
-        MotionMode.REDUCED -> fadeIn(tween(130, easing = MotionEasings.EaseOut))
-        MotionMode.NORMAL -> surfaceFade(150) +
-            scaleIn(
-                initialScale = DialogScale,
-                animationSpec = tween(DialogOpenDuration, easing = MotionEasings.ModalOpen)
-            )
+    internal fun menuTransform(opening: Boolean): FiniteAnimationSpec<Float> =
+        transform(if (opening) MenuOpenDuration else MenuCloseDuration)
+
+    internal fun <T> opacity(
+        motion: MotionConfig,
+        opening: Boolean,
+        menu: Boolean = false
+    ): FiniteAnimationSpec<T> {
+        val duration = if (menu) {
+            if (opening) MenuOpenDuration else MenuCloseDuration
+        } else {
+            if (opening) DialogOpenDuration else DialogCloseDuration
+        }
+        return if (motion.allowsMovement) transform(duration) else motion.effects(duration)
+    }
+
+    internal fun <T> sheetOpacity(motion: MotionConfig, opening: Boolean): FiniteAnimationSpec<T> {
+        val duration = if (opening) SheetOpenDuration else SheetCloseDuration
+        return if (motion.allowsMovement) transform(duration) else motion.effects(duration)
     }
 
     @Composable
-    fun dialogExit(): ExitTransition = when (LocalMotionConfig.current.mode) {
-        MotionMode.NONE -> ExitTransition.None
-        MotionMode.REDUCED -> fadeOut(tween(110, easing = MotionEasings.EaseOut))
-        MotionMode.NORMAL -> fadeOut(tween(DialogCloseDuration, easing = MotionEasings.ModalClose)) +
-            scaleOut(
-                targetScale = DialogScale,
-                animationSpec = tween(DialogCloseDuration, easing = MotionEasings.ModalClose)
-            )
+    fun dialogEnter(): EnterTransition {
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return EnterTransition.None
+        val fade = fadeIn(opacity(motion, opening = true))
+        return if (motion.allowsMovement) fade + scaleIn(transform(DialogOpenDuration), DialogScale) else fade
     }
 
     @Composable
-    fun menuEnter(transformOrigin: TransformOrigin): EnterTransition = when (LocalMotionConfig.current.mode) {
-        MotionMode.NONE -> EnterTransition.None
-        MotionMode.REDUCED -> fadeIn(tween(120, easing = MotionEasings.EaseOut))
-        MotionMode.NORMAL -> surfaceFade(MENU_OPEN_DURATION) +
-            scaleIn(
-                initialScale = MENU_SCALE_FROM,
-                transformOrigin = transformOrigin,
-                animationSpec = tween(MENU_OPEN_DURATION, easing = MotionEasings.ModalOpen)
-            )
+    fun dialogExit(): ExitTransition {
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return ExitTransition.None
+        val fade = fadeOut(opacity(motion, opening = false))
+        return if (motion.allowsMovement) fade + scaleOut(transform(DialogCloseDuration), DialogScale) else fade
     }
 
     @Composable
-    fun menuExit(transformOrigin: TransformOrigin): ExitTransition = when (LocalMotionConfig.current.mode) {
-        MotionMode.NONE -> ExitTransition.None
-        MotionMode.REDUCED -> fadeOut(tween(100, easing = MotionEasings.EaseOut))
-        MotionMode.NORMAL -> fadeOut(tween(MENU_CLOSE_DURATION, easing = MotionEasings.ModalClose)) +
-            scaleOut(
-                targetScale = MENU_SCALE_FROM,
-                transformOrigin = transformOrigin,
-                animationSpec = tween(MENU_CLOSE_DURATION, easing = MotionEasings.ModalClose)
-            )
+    fun menuEnter(transformOrigin: TransformOrigin): EnterTransition {
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return EnterTransition.None
+        val fade = fadeIn(opacity(motion, opening = true, menu = true))
+        return if (motion.allowsMovement) fade + scaleIn(menuTransform(true), MenuScale, transformOrigin) else fade
+    }
+
+    @Composable
+    fun menuExit(transformOrigin: TransformOrigin): ExitTransition {
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return ExitTransition.None
+        val fade = fadeOut(opacity(motion, opening = false, menu = true))
+        return if (motion.allowsMovement) fade + scaleOut(menuTransform(false), MenuScale, transformOrigin) else fade
     }
 
     @Composable
     fun sheetEnter(fullTravel: Boolean = true): EnterTransition {
-        val shortTravel = with(LocalDensity.current) { 24.dp.roundToPx() }
-        return when (LocalMotionConfig.current.mode) {
-            MotionMode.NONE -> EnterTransition.None
-            MotionMode.REDUCED -> fadeIn(tween(100, easing = MotionEasings.EaseOut))
-            MotionMode.NORMAL -> slideInVertically(
-                initialOffsetY = { if (fullTravel) it else minOf(it / 5, shortTravel) },
-                animationSpec = tween(if (fullTravel) OPEN_DURATION else 200, easing = MotionEasings.ModalOpen)
-            ) + if (fullTravel) EnterTransition.None else surfaceFade(150)
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return EnterTransition.None
+        val fade = fadeIn(opacity(motion, opening = true))
+        if (!motion.allowsMovement) return fade
+        val shortTravel = with(LocalDensity.current) { 32.dp.roundToPx() }
+        val slide = slideInVertically(transform(if (fullTravel) SheetOpenDuration else DialogOpenDuration)) {
+            if (fullTravel) it else minOf(it / 4, shortTravel)
         }
+        return if (fullTravel) slide else slide + fade
     }
 
     @Composable
     fun sheetExit(fullTravel: Boolean = true): ExitTransition {
-        val shortTravel = with(LocalDensity.current) { 24.dp.roundToPx() }
-        return when (LocalMotionConfig.current.mode) {
-            MotionMode.NONE -> ExitTransition.None
-            MotionMode.REDUCED -> fadeOut(tween(90, easing = MotionEasings.EaseOut))
-            MotionMode.NORMAL -> slideOutVertically(
-                targetOffsetY = { if (fullTravel) it else minOf(it / 5, shortTravel) },
-                animationSpec = tween(CLOSE_DURATION, easing = MotionEasings.ModalClose)
-            ) + if (fullTravel) ExitTransition.None else fadeOut(tween(120, easing = MotionEasings.ModalClose))
+        val motion = LocalMotionConfig.current
+        if (!motion.allowsEffects) return ExitTransition.None
+        val fade = fadeOut(opacity(motion, opening = false))
+        if (!motion.allowsMovement) return fade
+        val shortTravel = with(LocalDensity.current) { 32.dp.roundToPx() }
+        val slide = slideOutVertically(transform(if (fullTravel) SheetCloseDuration else DialogCloseDuration)) {
+            if (fullTravel) it else minOf(it / 4, shortTravel)
         }
+        return if (fullTravel) slide else slide + fade
     }
 }
 
-private const val NavigationEnterDelay = 55
+private const val NavigationDuration = 290
+private val navigationEasing = CubicBezierEasing(0.25f, 0f, 0.25f, 1f)
+private val navigationFade = tween<Float>(NavigationDuration, easing = navigationEasing)
+private val navigationSlide = tween<IntOffset>(NavigationDuration, easing = navigationEasing)
 
 internal fun MotionConfig.navigationEnter(travel: Int, forward: Boolean = true): EnterTransition {
     if (!allowsEffects) return EnterTransition.None
-    if (!allowsMovement) return fadeIn(fastEffects())
-    // Keep the time spent blending two full destinations short.
-    val fade = fadeIn(tween(125, delayMillis = NavigationEnterDelay, easing = MotionEasings.EaseOut))
-    return if (forward) {
-        fade + slideInHorizontally(
-            tween(170, delayMillis = NavigationEnterDelay, easing = MotionEasings.EaseInOut)
-        ) { travel }
-    } else fade
+    if (!allowsMovement) return fadeIn(effects(100))
+    return fadeIn(navigationFade) + slideInHorizontally(navigationSlide) {
+        if (forward) travel else -travel / 2
+    }
 }
 
 internal fun MotionConfig.navigationExit(travel: Int, forward: Boolean = true): ExitTransition {
     if (!allowsEffects) return ExitTransition.None
-    if (!allowsMovement) return fadeOut(fastEffects())
-    val fade = fadeOut(tween(100, easing = MotionEasings.EaseInOut))
-    return if (forward) fade else {
-        fade + slideOutHorizontally(tween(135, easing = MotionEasings.EaseInOut)) { travel }
+    if (!allowsMovement) return fadeOut(effects(100))
+    return fadeOut(navigationFade) + slideOutHorizontally(navigationSlide) {
+        if (forward) -travel / 2 else travel
     }
 }
 internal fun MotionConfig.contentEnter(scale: Float = 1f): EnterTransition {

@@ -1,0 +1,16 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_message"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_compose"
+        android:shortcutShortLabel="@string/new_message">
+        <intent
+            android:action="com.axeon.flowmessage.action.SHORTCUT_NEW_MESSAGE"
+            android:targetPackage="com.axeon.flowmessage"
+            android:targetClass="com.flowmessage.system.ShortcutEntryActivity" />
+    </shortcut>
+    <share-target android:targetClass="com.flowmessage.MainActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="com.axeon.flowmessage.SHARE_TEXT" />
+    </share-target>
+</shortcuts>

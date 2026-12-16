@@ -58,6 +58,7 @@ import java.net.URI
 internal fun SettingsProfileEditor(
     visible: Boolean,
     profile: UserProfile,
+    contact: DeviceContactProfile?,
     onSave: suspend (UserProfile, Uri?) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -163,20 +164,24 @@ internal fun SettingsProfileEditor(
                 }
                 SettingsTextField(
                     value = name, onValueChange = { name = it }, label = stringResource(R.string.profile_name),
+                    placeholder = contact?.name?.takeIf(String::isNotBlank),
                     modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving
                 )
                 SettingsTextField(
                     value = phone, onValueChange = { phone = it }, label = stringResource(R.string.profile_phone),
+                    placeholder = contact?.phone?.takeIf(String::isNotBlank),
                     modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
                 )
                 SettingsTextField(
                     value = email, onValueChange = { email = it }, label = stringResource(R.string.profile_email),
+                    placeholder = contact?.email?.takeIf(String::isNotBlank),
                     modifier = Modifier.fillMaxWidth(), singleLine = true, enabled = !saving,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
                 )
                 SettingsTextField(
                     value = address, onValueChange = { address = it }, label = stringResource(R.string.profile_address),
+                    placeholder = contact?.address?.takeIf(String::isNotBlank),
                     modifier = Modifier.fillMaxWidth(), maxLines = 4, enabled = !saving
                 )
                 Text(stringResource(R.string.profile_additional), style = MaterialTheme.typography.labelLarge, color = theme.textPrimary)

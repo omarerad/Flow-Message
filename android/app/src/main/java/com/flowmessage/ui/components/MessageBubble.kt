@@ -47,13 +47,12 @@ import androidx.compose.material.icons.outlined.WarningAmber
 import com.flowmessage.ui.icons.AppIcon as Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -112,13 +111,12 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 private val MessageEmailLinkStyles = TextLinkStyles(style = SpanStyle(textDecoration = TextDecoration.Underline))
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalHazeApi::class)
 @Composable
-fun MessageBubble(
+internal fun MessageBubble(
     message: Message,
     dateFormat: DateFormatOption,
     use24HourTime: Boolean,
@@ -132,7 +130,6 @@ fun MessageBubble(
     isSameSenderAsPrev: Boolean = false,
     emailLinksEnabled: Boolean = true,
     linkPreview: LinkPreviewData? = null,
-    onLoadLinkPreview: (suspend () -> Boolean)? = null,
     onClick: (Rect?) -> Unit = {},
     onLongPress: (Rect?) -> Unit = {},
     onCopyOtp: (String) -> Unit = {},
@@ -149,7 +146,9 @@ fun MessageBubble(
     interactive: Boolean = true,
     compactPreview: Boolean = false,
     linkPreviewClicksEnabled: Boolean = true,
-    coachTarget: Modifier = Modifier
+    coachTarget: Modifier = Modifier,
+    sendFlight: SendFlight? = null,
+    hasPendingLinkPreview: Boolean = false
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
@@ -212,6 +211,9 @@ fun MessageBubble(
     val grouped = appearance.grouping && isSameSenderAsPrev
     val spacing = appearance.spacing.bubbleSpacingOffset
     val topMargin = ((if (grouped) 3 else 8) + spacing).dp
+    val sendMetadata = if (sendFlight == null) Modifier else Modifier.graphicsLayer {
+        alpha = sendFlight.metadataAlpha.value
+    }
 
     Column(
         modifier = modifier
@@ -224,6 +226,7 @@ fun MessageBubble(
         if (!compactPreview) Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .then(sendMetadata)
                 .padding(horizontal = 4.dp)
                 .padding(bottom = 5.dp),
             horizontalArrangement = if (isMe) Arrangement.End else Arrangement.Start,
@@ -285,6 +288,7 @@ fun MessageBubble(
                     .graphicsLayer {
                         scaleX = pressScale
                         scaleY = pressScale
+                        alpha = sendFlight?.bubbleAlpha ?: 1f
                     }
                     .clip(otpShape)
                     .then(coachTarget)
@@ -296,7 +300,10 @@ fun MessageBubble(
                         color = if (isSelected) theme.accent else theme.border,
                         shape = otpShape
                     )
-                    .onGloballyPositioned { bubbleCoordsHolder.coords = it }
+                    .onGloballyPositioned {
+                        bubbleCoordsHolder.coords = it
+                        sendFlight?.destination?.coordinates = it
+                    }
                     .combinedClickable(
                         interactionSource = interactionSource,
                         indication = null,
@@ -451,7 +458,7 @@ fun MessageBubble(
                 appearance.bubbleColors(theme, isMe, avatarColor)
             }
             val hazeState = LocalHazeState.current
-            val isGlassBubble = !isMe && theme.style.usesAdaptiveGlassHeader()
+            val isGlassBubble = !isMe && theme.style.hasBlurredSurfaces()
             val systemWallpaper = theme.wallpaperRenderMode.usesSystemWallpaper
             val glassBlurRadius = resolveGlassBlurRadius(theme.style, theme.isWallpaperActive)
             val canBlurBubble = isGlassBubble &&
@@ -479,6 +486,22 @@ fun MessageBubble(
                 else -> 0.dp
             }
             val attachedPreview = linkPreview?.takeIf { showLinkPreviews && sharedLocation == null }
+            val hasMmsBlock = message.isMms && (
+                message.attachments.isNotEmpty() ||
+                    !message.subject.isNullOrBlank() ||
+                    message.mmsRetrievalStatus == MmsRetrievalStatus.PENDING ||
+                    message.mmsRetrievalStatus == MmsRetrievalStatus.DOWNLOADING ||
+                    message.mmsRetrievalStatus == MmsRetrievalStatus.FAILED ||
+                    message.groupRecipients.size > 1
+                )
+            val canMorph = sendFlight?.source != null && !hasMmsBlock && !hasPendingLinkPreview &&
+                attachedPreview == null && sharedLocation == null && !isFavorite && message.text.isNotBlank() &&
+                messageText.getLinkAnnotations(0, messageText.length).isEmpty()
+            if (sendFlight != null) SideEffect {
+                sendFlight.destination.surface = if (canMorph) {
+                    SendSurface(colors.background, bubbleShape, borderColor, borderWidth)
+                } else null
+            }
             val bodyPadding = Modifier.padding(
                 horizontal = 16.dp,
                 vertical = ((if (compactPreview) 8 else 11) + spacing).dp
@@ -497,10 +520,14 @@ fun MessageBubble(
             ) {
                 Column(
                     modifier = Modifier
-                        .onGloballyPositioned { bubbleCoordsHolder.coords = it }
+                        .onGloballyPositioned {
+                            bubbleCoordsHolder.coords = it
+                            sendFlight?.destination?.coordinates = it
+                        }
                         .graphicsLayer {
                             scaleX = pressScale
                             scaleY = pressScale
+                            alpha = sendFlight?.bubbleAlpha ?: 1f
                         }
                         .clip(bubbleShape)
                         .then(coachTarget)
@@ -542,15 +569,6 @@ fun MessageBubble(
                         .then(if (attachedPreview == null) bodyPadding else Modifier)
                 ) {
                     val messageBody: @Composable () -> Unit = {
-                        val hasMmsBlock = message.isMms && (
-                            message.attachments.isNotEmpty() ||
-                                !message.subject.isNullOrBlank() ||
-                                message.mmsRetrievalStatus == MmsRetrievalStatus.PENDING ||
-                                message.mmsRetrievalStatus == MmsRetrievalStatus.DOWNLOADING ||
-                                message.mmsRetrievalStatus == MmsRetrievalStatus.FAILED ||
-                                message.groupRecipients.size > 1
-                            )
-
                         if (hasMmsBlock) {
                             MmsMessageContent(
                                 message = message,
@@ -594,6 +612,10 @@ fun MessageBubble(
                                     lineHeight = scaledSp(21f),
                                     letterSpacing = 0.1.sp,
                                     modifier = Modifier.weight(1f, fill = false)
+                                        .then(if (canMorph) Modifier.onGloballyPositioned {
+                                            sendFlight?.destination?.textCoordinates = it
+                                        } else Modifier),
+                                    onTextLayout = { if (canMorph) sendFlight?.destination?.text = it }
                                 )
                                 if (isFavorite) {
                                     Spacer(modifier = Modifier.width(6.dp))
@@ -630,34 +652,6 @@ fun MessageBubble(
 
                     if (attachedPreview == null) {
                         messageBody()
-                        if (showLinkPreviews && onLoadLinkPreview != null && linkPreviewClicksEnabled) {
-                            val scope = rememberCoroutineScope()
-                            var loading by remember(message.id) { mutableStateOf(false) }
-                            val error = stringResource(R.string.message_link_preview_unavailable)
-                            TextButton(
-                                enabled = !loading,
-                                onClick = {
-                                    loading = true
-                                    scope.launch {
-                                        try {
-                                            if (!onLoadLinkPreview()) onShowError(error)
-                                        } finally {
-                                            loading = false
-                                        }
-                                    }
-                                },
-                                modifier = Modifier.padding(horizontal = 4.dp)
-                            ) {
-                                if (loading) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.padding(end = 6.dp).size(16.dp),
-                                        color = colors.text,
-                                        strokeWidth = 2.dp
-                                    )
-                                }
-                                Text(stringResource(R.string.message_load_link_preview), color = colors.text)
-                            }
-                        }
                     } else {
                         Column(modifier = bodyPadding, content = { messageBody() })
                         MessageLinkPreview(
@@ -674,13 +668,15 @@ fun MessageBubble(
 
                 // Outgoing delivery / scheduled receipt
                 if (isMe && !compactPreview) {
-                    MessageDeliveryFooter(
-                        message = message,
-                        use24HourTime = use24HourTime,
-                        deliveryReportsEnabled = deliveryReportsEnabled
-                    )
-                    if (message.status == MessageStatus.FAILED && onUseFailedContactText != null) {
-                        TextButton(onClick = onUseFailedContactText) { Text("Add contact as text") }
+                    Column(modifier = sendMetadata, horizontalAlignment = Alignment.End) {
+                        MessageDeliveryFooter(
+                            message = message,
+                            use24HourTime = use24HourTime,
+                            deliveryReportsEnabled = deliveryReportsEnabled
+                        )
+                        if (message.status == MessageStatus.FAILED && onUseFailedContactText != null) {
+                            TextButton(onClick = onUseFailedContactText) { Text("Add contact as text") }
+                        }
                     }
                 }
             }

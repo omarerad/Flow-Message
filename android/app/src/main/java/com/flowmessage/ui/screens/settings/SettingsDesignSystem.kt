@@ -86,17 +86,14 @@ import androidx.compose.ui.zIndex
 import com.flowmessage.data.model.LiquidGlassStyle
 import com.flowmessage.data.model.SurfaceStyle
 import com.flowmessage.ui.components.AdaptiveGlassHeader
-import com.flowmessage.ui.components.ChatHeaderContentHeight
-import com.flowmessage.ui.components.HeaderFadeExtension
-import com.flowmessage.ui.components.HomeHeaderGlassFadeHeight
-import com.flowmessage.ui.components.ProgressiveHeaderBackdrop
+import com.flowmessage.ui.components.ChatHeaderBottomPadding
+import com.flowmessage.ui.components.ChatHeaderTopPadding
 import com.flowmessage.ui.components.MaterialVariant
 import com.flowmessage.ui.components.SettingsHeader
-import com.flowmessage.ui.components.settingsHeaderHeight
-import com.flowmessage.ui.components.fadeTimelineUnderAdaptiveGlass
-import com.flowmessage.ui.components.usesAdaptiveGlassHeader
-import com.flowmessage.ui.theme.hazeSourceContent
 import com.flowmessage.ui.components.ThemedMaterial
+import com.flowmessage.ui.components.fadeTimelineUnderAdaptiveGlass
+import com.flowmessage.ui.components.headerHazeSource
+import com.flowmessage.ui.components.settingsHeaderRowHeight
 import com.flowmessage.ui.theme.glassModalForeground
 import com.flowmessage.ui.theme.GlassTier
 import com.flowmessage.ui.theme.LocalFlowTheme
@@ -132,47 +129,47 @@ object SettingsDimensions {
 internal fun SettingsPageLayout(
     title: String,
     onBack: () -> Unit,
-    useChatHeader: Boolean = false,
     titleMaxLines: Int = 1,
+    rightAction: (@Composable RowScope.() -> Unit)? = null,
+    showHeader: Boolean = true,
     content: @Composable (headerPadding: Dp) -> Unit
 ) {
-    val theme = LocalFlowTheme.current
     val backdropKey = remember { Any() }
     val statusBars = WindowInsets.statusBars.only(WindowInsetsSides.Top)
-    val rowHeight = if (useChatHeader) ChatHeaderContentHeight else settingsHeaderHeight(titleMaxLines)
-    val headerPadding = statusBars.asPaddingValues().calculateTopPadding() + rowHeight
-    val adaptive = theme.style.usesAdaptiveGlassHeader()
-    val backdropHeight = headerPadding + when {
-        !adaptive -> HeaderFadeExtension
-        useChatHeader -> 0.dp
-        else -> HomeHeaderGlassFadeHeight
-    }
-    val contentFade = if (adaptive) {
-        Modifier.then(if (useChatHeader) Modifier.clipToBounds() else Modifier)
-            .fadeTimelineUnderAdaptiveGlass(backdropHeight)
+    val headerPadding = if (showHeader) {
+        statusBars.asPaddingValues().calculateTopPadding() +
+            ChatHeaderTopPadding + settingsHeaderRowHeight(titleMaxLines, useChatDimensions = true) +
+            ChatHeaderBottomPadding
+    } else 0.dp
+    val backdropSource = if (showHeader) {
+        Modifier.fadeTimelineUnderAdaptiveGlass(headerPadding)
+            .headerHazeSource(key = backdropKey)
     } else Modifier
     Box(Modifier.fillMaxSize()) {
+        // Keep the viewport edge above the fade so scrolling rows can pass through it smoothly.
         Box(
             Modifier.fillMaxSize()
-                .then(contentFade)
-                .hazeSourceContent(key = backdropKey)
-                .consumeWindowInsets(statusBars)
+                .clipToBounds()
+                .then(backdropSource)
+                .then(if (showHeader) Modifier.consumeWindowInsets(statusBars) else Modifier)
         ) {
             content(headerPadding)
         }
-        val backdrop = Modifier.fillMaxWidth().height(backdropHeight)
-        if (adaptive) {
-            AdaptiveGlassHeader(timelineSource = backdropKey, modifier = backdrop)
-        } else {
-            ProgressiveHeaderBackdrop(modifier = backdrop)
+        if (showHeader) {
+            AdaptiveGlassHeader(
+                timelineSource = backdropKey,
+                modifier = Modifier.fillMaxWidth().height(headerPadding)
+            )
+            SettingsHeader(
+                title = title,
+                onBack = onBack,
+                rightAction = rightAction,
+                drawBackground = false,
+                useChatDimensions = true,
+                titleMaxLines = titleMaxLines,
+                titleSize = 18f
+            )
         }
-        SettingsHeader(
-            title = title,
-            onBack = onBack,
-            drawBackground = false,
-            useChatDimensions = useChatHeader,
-            titleMaxLines = titleMaxLines
-        )
     }
 }
 
@@ -670,7 +667,7 @@ fun SettingsSelectionModal(
             .zIndex(92f),
         contentAlignment = Alignment.BottomCenter
     ) {
-        overlayTransition.OverlayScrim(Color.Black.copy(alpha = scrimAlpha), onDismiss)
+        overlayTransition.OverlayScrim(Color.Black.copy(alpha = scrimAlpha), onDismiss, sheet = true)
 
         overlayTransition.OverlaySheet(
             modifier = if (avoidKeyboard) Modifier.imePadding() else Modifier

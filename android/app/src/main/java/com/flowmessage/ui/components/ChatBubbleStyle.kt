@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import com.flowmessage.data.model.ChatBubbleAppearance
 import com.flowmessage.data.model.ChatBubbleShape
 import com.flowmessage.data.model.ChatBubbleSpacing
@@ -65,27 +66,35 @@ internal fun ChatBubbleAppearance.bubbleShape(sent: Boolean, grouped: Boolean, c
 }
 
 private data class TailedBubbleShape(val rounded: RoundedCornerShape, val sent: Boolean) : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        outline(size, layoutDirection, density)
+
+    fun outline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density,
+        source: RoundRect? = null,
+        fraction: Float = 1f
+    ): Outline {
         val onRight = sent == (layoutDirection == LayoutDirection.Ltr)
-        val offset = with(density) { 6.dp.toPx() }.coerceAtMost(size.width / 4f)
+        val offset = with(density) { 6.dp.toPx() }.coerceAtMost(size.width / 4f) * fraction
         val bodyLeft = if (onRight) 0f else offset
-        val outline = rounded.createOutline(Size(size.width - offset, size.height), layoutDirection, density)
-        val roundRect = when (outline) {
-            is Outline.Rounded -> outline.roundRect
-            else -> RoundRect(0f, 0f, size.width - offset, size.height, CornerRadius.Zero)
-        }
+        val bodySize = Size(size.width - offset, size.height)
+        val roundRect = rounded.createOutline(bodySize, layoutDirection, density).asRoundRect(bodySize)
         val tailCorner = with(density) { 4.dp.toPx() }.coerceAtMost(size.height / 2f)
+        val target = RoundRect(
+            left = bodyLeft,
+            top = 0f,
+            right = bodyLeft + bodySize.width,
+            bottom = size.height,
+            topLeftCornerRadius = roundRect.topLeftCornerRadius,
+            topRightCornerRadius = roundRect.topRightCornerRadius,
+            bottomRightCornerRadius = if (onRight) CornerRadius(tailCorner) else roundRect.bottomRightCornerRadius,
+            bottomLeftCornerRadius = if (onRight) roundRect.bottomLeftCornerRadius else CornerRadius(tailCorner)
+        )
+        val bodyOutline = source?.let { target.withCornersFrom(it, fraction) } ?: target
         val body = Path().apply {
-            addRoundRect(RoundRect(
-                left = roundRect.left + bodyLeft,
-                top = roundRect.top,
-                right = roundRect.right + bodyLeft,
-                bottom = roundRect.bottom,
-                topLeftCornerRadius = roundRect.topLeftCornerRadius,
-                topRightCornerRadius = roundRect.topRightCornerRadius,
-                bottomRightCornerRadius = if (onRight) CornerRadius(tailCorner) else roundRect.bottomRightCornerRadius,
-                bottomLeftCornerRadius = if (onRight) roundRect.bottomLeftCornerRadius else CornerRadius(tailCorner)
-            ))
+            addRoundRect(bodyOutline)
         }
         val edge = if (onRight) size.width else 0f
         val inside = if (onRight) edge - 2f * offset else 2f * offset
@@ -97,6 +106,37 @@ private data class TailedBubbleShape(val rounded: RoundedCornerShape, val sent: 
         }
         return Outline.Generic(Path.combine(PathOperation.Union, body, tail))
     }
+}
+
+internal fun Outline.asRoundRect(size: Size): RoundRect =
+    (this as? Outline.Rounded)?.roundRect ?: RoundRect(0f, 0f, size.width, size.height, CornerRadius.Zero)
+
+internal fun Shape.sendMorphOutline(
+    source: RoundRect,
+    fraction: Float,
+    size: Size,
+    direction: LayoutDirection,
+    density: Density
+): Outline = when {
+    fraction >= 1f -> createOutline(size, direction, density)
+    this is TailedBubbleShape -> outline(size, direction, density, source, fraction)
+    else -> Outline.Rounded(createOutline(size, direction, density).asRoundRect(size).withCornersFrom(source, fraction))
+}
+
+private fun RoundRect.withCornersFrom(source: RoundRect, fraction: Float): RoundRect {
+    fun corner(start: CornerRadius, end: CornerRadius): CornerRadius =
+        CornerRadius(lerp(start.x, end.x, fraction), lerp(start.y, end.y, fraction))
+
+    return RoundRect(
+        left = left,
+        top = top,
+        right = right,
+        bottom = bottom,
+        topLeftCornerRadius = corner(source.topLeftCornerRadius, topLeftCornerRadius),
+        topRightCornerRadius = corner(source.topRightCornerRadius, topRightCornerRadius),
+        bottomRightCornerRadius = corner(source.bottomRightCornerRadius, bottomRightCornerRadius),
+        bottomLeftCornerRadius = corner(source.bottomLeftCornerRadius, bottomLeftCornerRadius)
+    )
 }
 
 internal data class BubbleColors(
@@ -114,7 +154,7 @@ internal fun ChatBubbleAppearance.bubbleColors(
     sent: Boolean,
     avatarColor: Color?
 ): BubbleColors {
-    val glass = !sent && theme.style.usesAdaptiveGlassHeader()
+    val glass = !sent && theme.style.hasBlurredSurfaces()
     val systemWallpaper = theme.wallpaperRenderMode.usesSystemWallpaper
     val glassAlpha = when (theme.style) {
         SurfaceStyle.FROSTED_BLUR -> if (systemWallpaper) 0.28f else 0.44f

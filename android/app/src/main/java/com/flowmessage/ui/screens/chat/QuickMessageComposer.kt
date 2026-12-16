@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.PlatformTextInputInterceptor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,7 +62,8 @@ internal fun QuickMessageTextField(
     onCommitSpace: () -> Boolean,
     textStyle: TextStyle,
     cursorBrush: Brush,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTextLayout: (TextLayoutResult) -> Unit = {}
 ) {
     val expand = rememberUpdatedState(onCommitSpace)
     val interceptor = remember {
@@ -82,6 +84,7 @@ internal fun QuickMessageTextField(
             value = value,
             onValueChange = onValueChange,
             textStyle = textStyle,
+            onTextLayout = onTextLayout,
             cursorBrush = cursorBrush,
             maxLines = 5,
             modifier = modifier.onPreviewKeyEvent { event ->
