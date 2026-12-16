@@ -1,6 +1,7 @@
 param(
     [string]$SignedApk,
     [string]$ExpectedSignerSha256,
+    [switch]$UniversalSuffix,
     [string]$OutputDirectory = 'app/build/prepared-release'
 )
 
@@ -92,7 +93,8 @@ try {
     $out = Join-Path $base "v$versionName"
     if (Test-Path -LiteralPath $out) { throw "Output already exists at $out. Choose a new output directory for this run." }
     [IO.Directory]::CreateDirectory($out) | Out-Null
-    $apkName = "Flow-Message-v$versionName.apk"
+    $suffix = if ($UniversalSuffix) { '-universal' } else { '' }
+    $apkName = "Flow-Message-v$versionName$suffix.apk"
     $target = Join-Path $out $apkName
     Copy-Item -LiteralPath $SignedApk -Destination $target
     $checksum = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()

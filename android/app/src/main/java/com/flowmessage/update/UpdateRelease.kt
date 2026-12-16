@@ -26,6 +26,18 @@ internal object FlowProject {
 }
 
 internal val releaseJson = Json { ignoreUnknownKeys = true }
+
+internal fun changelogNotes(changelog: String, versionName: String): String {
+    val version = Regex.escape(versionName)
+    val heading = Regex("""## (?:\[$version]|$version)(?:[ \t]*[-–—][ \t]*.*)?[ \t]*""")
+    return changelog.lineSequence()
+        .dropWhile { !heading.matches(it) }
+        .drop(1)
+        .takeWhile { !it.startsWith("## ") }
+        .joinToString("\n")
+        .trim()
+}
+
 private val shaPattern = Regex("[0-9a-fA-F]{64}")
 private val apkNamePattern = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,127}\\.apk", RegexOption.IGNORE_CASE)
 

@@ -11,6 +11,10 @@ plugins {
 
 val distribution = providers.gradleProperty("flowDistribution").orElse("github").get()
 require(distribution in setOf("github", "play")) { "flowDistribution must be github or play" }
+val splitReleaseAbis = providers.gradleProperty("flowSplitAbis").orNull == "true"
+require(!splitReleaseAbis || !providers.gradleProperty("targetAbi").isPresent) {
+    "Use flowSplitAbis or targetAbi, not both"
+}
 val buildCommit = providers.environmentVariable("FLOW_BUILD_COMMIT").orNull.orEmpty()
 require(buildCommit.isEmpty() || buildCommit.matches(Regex("[a-fA-F0-9]{7,40}"))) {
     "FLOW_BUILD_COMMIT must be a Git commit identifier"
@@ -54,12 +58,23 @@ android {
         providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters.add(it) }
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.0"
         buildConfigField("String", "DISTRIBUTION", "\"$distribution\"")
         buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    if (splitReleaseAbis) {
+        splits {
+            abi {
+                isEnable = true
+                reset()
+                include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+                isUniversalApk = true
+            }
+        }
     }
 
     val explicitReleaseStore = providers.gradleProperty("MYAPP_RELEASE_STORE_FILE").orNull

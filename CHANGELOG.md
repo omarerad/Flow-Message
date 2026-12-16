@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 1.0.0
+
+- First public production release of Flow Message.
+- Includes SMS and MMS, searchable conversations, scheduled SMS, notes and reminders, and home-screen widgets.
+- Includes custom themes and wallpapers, privacy controls, local backup and restore, and verified GitHub updates.
+- Provides ARMv7, ARM64, and universal APKs signed with the same production certificate.
+
 ## 1.0.4
 
 - Add a minimal AXEON profile card below the Flow Message logo and version on the About page.
@@ -25,7 +32,7 @@
 - Added an inbox update card with access to release details and per-version dismissal.
 - Moved Replay feature guide to Advanced options.
 
-## 1.0.0
+## Initial development baseline
 
 Version name in the Android project, with version code 1.
 
