@@ -34,21 +34,22 @@ def background(size, base, glow, origin, radius):
     return image
 
 
-def phone(canvas, name, x, y, width, rotation=0):
-    folder = "screenshots" if name in ("inbox", "conversation") else "artwork-inputs"
+def device_frame(canvas, name, x, y, width, rotation=0):
+    folder = "screenshots" if name in ("inbox", "conversation", "foldable") else "artwork-inputs"
     with Image.open(ASSETS / folder / f"{name}.png") as raw:
         height = round(width * raw.height / raw.width)
         display = raw.convert("RGB").resize((width, height), Image.Resampling.LANCZOS)
 
-    edge = max(5, round(width * 0.026))
+    edge = max(5, round(width * (0.018 if name == "foldable" else 0.026)))
+    corner = width // (24 if name == "foldable" else 11)
     screen = Image.new("L", display.size)
     ImageDraw.Draw(screen).rounded_rectangle(
-        (0, 0, width - 1, height - 1), radius=width // 11, fill=255
+        (0, 0, width - 1, height - 1), radius=corner, fill=255
     )
     device = Image.new("RGBA", (width + edge * 2, height + edge * 2))
     ImageDraw.Draw(device).rounded_rectangle(
         (0, 0, device.width - 1, device.height - 1),
-        radius=width // 11 + edge,
+        radius=corner + edge,
         fill="#131723",
         outline="#667087",
         width=2,
@@ -81,9 +82,25 @@ def hero(logo, dark):
     text(canvas, (120, 278), "Flow Message", 104, ink, bold=True)
     text(canvas, (124, 416), "Make your inbox yours.", 51, ink, bold=True)
     text(canvas, (126, 519), "SMS and MMS for Android.\nCustom themes, saved replies, and local backups.", 33, muted)
-    phone(canvas, "inbox-dark" if dark else "inbox", 988, 164, 284, 9)
-    phone(canvas, "conversation", 1264, 46, 324, -5)
+    device_frame(canvas, "inbox-dark" if dark else "inbox", 988, 164, 284, 9)
+    device_frame(canvas, "conversation", 1264, 46, 324, -5)
     save(canvas, "branding", f"hero-{'dark' if dark else 'light'}")
+
+
+def screenshot_gallery():
+    canvas = background((1700, 900), "#EAF0FC", "#C4D7FF", (1350, 635), 675)
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle((46, 44, 676, 856), radius=36, fill="#F9FBFF", outline="#D8E4FA", width=2)
+    draw.rounded_rectangle((700, 44, 1654, 856), radius=36, fill="#DFE9FD", outline="#D3E1FA", width=2)
+
+    text(canvas, (86, 80), "Android phone", 42, INK, bold=True)
+    text(canvas, (746, 80), "Foldable inner display", 42, INK, bold=True)
+    device_frame(canvas, "inbox", 103, 182, 225)
+    device_frame(canvas, "conversation", 382, 182, 225)
+    device_frame(canvas, "foldable", 769, 153, 788)
+    draw.text((221, 755), "Home screen", font=font(29, True), fill="#405474", anchor="mt")
+    draw.text((500, 755), "Chat", font=font(29, True), fill="#405474", anchor="mt")
+    save(canvas, "screenshots", "gallery")
 
 
 def showcase(name, title, description, shots, base, glow, text_side, dark=False):
@@ -95,7 +112,7 @@ def showcase(name, title, description, shots, base, glow, text_side, dark=False)
     text(canvas, (x, 229), title, 64, ink, bold=True)
     text(canvas, (x + 2, 429), description, 29, muted, spacing=12)
     for shot in shots:
-        phone(canvas, *shot)
+        device_frame(canvas, *shot)
     save(canvas, "features", name)
 
 
@@ -105,6 +122,7 @@ def main():
     logo.save(ASSETS / "branding" / "flow-message-logo.png", optimize=True)
     hero(logo, False)
     hero(logo, True)
+    screenshot_gallery()
 
     showcase(
         "messaging", "The everyday\ninbox", "Keep important conversations close.",

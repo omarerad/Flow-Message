@@ -32,27 +32,9 @@ Flow Message brings everyday carrier messaging into an inbox you can arrange aro
 
 ## Screenshots
 
-Select any screenshot to open it at full resolution. The conversations shown use fictional data.
-
-<table align="center">
-  <tr>
-    <td align="center" valign="top" width="50%">
-      <a href="docs/assets/screenshots/inbox.png"><img src="docs/assets/screenshots/inbox.png" alt="The Flow Message inbox in a standard Android phone layout" width="245"></a>
-      <br><strong>Phone · Home screen</strong>
-      <br>Find and filter conversations.
-    </td>
-    <td align="center" valign="top" width="50%">
-      <a href="docs/assets/screenshots/conversation.png"><img src="docs/assets/screenshots/conversation.png" alt="An open SMS conversation and composer in a standard Android phone layout" width="245"></a>
-      <br><strong>Phone · Chat</strong>
-      <br>Read messages and use saved replies.
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="docs/assets/screenshots/foldable.png"><img src="docs/assets/screenshots/foldable.png" alt="Flow Message on an unfolded Android phone, with the inbox on the left and an open chat on the right" width="740"></a>
-  <br><strong>Foldable Android phone · Inner display</strong>
-  <br>Browse the inbox and read the selected conversation side by side.
+  <a href="docs/assets/screenshots/gallery.webp"><img src="docs/assets/screenshots/gallery.webp" alt="Flow Message home screen and chat on a standard Android phone alongside the dual-pane inbox and chat on an unfolded phone" width="100%"></a>
+  <br>The phone shows the inbox and chat separately. The foldable shows both side by side.
 </p>
 
 ## Features
