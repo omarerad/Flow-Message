@@ -81,6 +81,12 @@ Touch and hold a message and choose **Add reminder** to set a one-time or repeat
 
 ![Reminder options for a selected message in Flow Message](docs/assets/features/message-reminders.webp)
 
+### Home screen widgets
+
+Put your inbox, a favorite conversation, unread counts, or reminders on your Android home screen. Open **Settings → Widgets** to browse the gallery, preview a style, and add a widget. You can also choose a profile card or quick actions for tasks like composing a message. Widget placement depends on your launcher.
+
+![The Flow Message widget gallery and an inbox widget preview](docs/assets/features/widgets.webp)
+
 ### Backup & restore
 
 In **Settings → Storage & Restore**, save or share an SMS backup, choose a destination, or set up automatic XML backups. Restore from XML, CSV, XLSX, or JSON, preview the SMS records before importing, and decide how duplicates should be handled. Exports contain readable SMS data. MMS and attachments are outside the backup format.
@@ -107,7 +113,6 @@ In **Settings → Storage & Restore**, save or share an SMS backup, choose a des
 - Detect and copy supported verification codes, optionally clean up older OTP messages, and use links and optional link previews.
 - Add an SMS signature.
 - Edit your personal card and choose which fields to copy, share as text, export as a vCard, or share by QR code. Use **Share my info** from the composer.
-- Browse and configure home-screen widgets for messages, favorites, reminders, your profile, and common actions. Launcher support varies.
 
 </details>
 

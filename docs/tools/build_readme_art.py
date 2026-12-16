@@ -160,6 +160,11 @@ def main():
         "#F4F8FF", "#BCD5FD", "left",
     )
     showcase(
+        "widgets", "Home screen\nwidgets", "Put your inbox and shortcuts\non the home screen.",
+        [("widgets-gallery", 100, 110, 250, 6), ("widget-inbox-preview", 399, 48, 279, -5)],
+        "#101626", "#2A3E69", "right", True,
+    )
+    showcase(
         "backup-and-restore", "Backup\n& restore", "Save your SMS and restore them\nwhen you need them.",
         [("backup-options", 124, 72, 266, 0), ("restore-preview", 410, 109, 250, 0)],
         "#F5F7FC", "#C9D8F4", "right",
