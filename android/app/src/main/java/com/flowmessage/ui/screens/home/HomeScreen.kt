@@ -83,6 +83,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.Update
 import androidx.core.app.NotificationManagerCompat
 import com.flowmessage.system.NotificationHelper
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -111,6 +112,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -212,6 +214,9 @@ fun HomeScreen(
     onOpenArchived: () -> Unit = {},
     onOpenTrash: () -> Unit = {},
     onOpenSettings: () -> Unit,
+    availableUpdateVersion: String? = null,
+    onOpenUpdate: () -> Unit = {},
+    onDismissUpdate: () -> Unit = {},
     onOpenPrivacy: (String) -> Unit = {},
     onShowToast: (String, ToastType) -> Unit,
     requestSearch: Boolean = false,
@@ -797,6 +802,18 @@ fun HomeScreen(
                                 },
                                 onDismiss = { notifBannerDismissed = true }
                             )
+                        }
+                    }
+
+                    if (availableUpdateVersion != null && !uiState.isSelectionMode && guideStep?.isActive != true) {
+                        item(key = "app_update_banner") {
+                            HomeStatusBanner(
+                                icon = Icons.Outlined.Update,
+                                title = stringResource(R.string.about_version_available, availableUpdateVersion)
+                            ) {
+                                HomeBannerAction(R.string.about_update_action, primary = true, onClick = onOpenUpdate)
+                                HomeBannerAction(R.string.cancel, onClick = onDismissUpdate)
+                            }
                         }
                     }
 
@@ -1398,6 +1415,26 @@ private fun DefaultSmsBanner(
     onOpenSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    HomeStatusBanner(
+        icon = Icons.Outlined.VerifiedUser,
+        title = stringResource(R.string.default_sms_app),
+        description = stringResource(R.string.default_sms_banner),
+        onDismiss = onDismiss
+    ) {
+        HomeBannerAction(R.string.set_default_sms, primary = true, onClick = onSetDefault)
+        HomeBannerAction(R.string.settings, onClick = onOpenSettings)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HomeStatusBanner(
+    icon: ImageVector,
+    title: String,
+    description: String? = null,
+    onDismiss: (() -> Unit)? = null,
+    actions: @Composable () -> Unit
+) {
     val theme = LocalFlowTheme.current
     val bannerBg = when {
         theme.isMonochrome -> if (theme.isDark) Color(0xFF141416) else Color.White
@@ -1409,7 +1446,7 @@ private fun DefaultSmsBanner(
         theme.isDark -> Color(0xFF334155)
         else -> Color(0xFFBBF7D0)
     }
-    val shieldTint = when {
+    val iconTint = when {
         theme.isMonochrome -> if (theme.isDark) Color(0xFFE4E4E7) else Color(0xFF27272A)
         else -> Color(0xFF10B981)
     }
@@ -1434,46 +1471,49 @@ private fun DefaultSmsBanner(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.VerifiedUser,
+                    imageVector = icon,
                     contentDescription = null,
-                    tint = shieldTint,
+                    tint = iconTint,
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = stringResource(R.string.default_sms_app),
+                    text = title,
                     color = theme.textPrimary,
                     fontSize = scaledSp(13.5f),
                     fontWeight = FontWeight.Bold
                 )
             }
-            IconButton(
-                onClick = onDismiss,
-                modifier = Modifier.size(28.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Close,
-                    contentDescription = stringResource(R.string.dismiss_banner),
-                    tint = theme.textMuted,
-                    modifier = Modifier.size(16.dp)
-                )
+            if (onDismiss != null) {
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.size(28.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(R.string.dismiss_banner),
+                        tint = theme.textMuted,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
             }
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(R.string.default_sms_banner),
-            color = theme.textSecondary,
-            fontSize = scaledSp(12f),
-            lineHeight = scaledSp(17f)
-        )
+        if (description != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = description,
+                color = theme.textSecondary,
+                fontSize = scaledSp(12f),
+                lineHeight = scaledSp(17f)
+            )
+        }
         Spacer(modifier = Modifier.height(12.dp))
 
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            HomeBannerAction(R.string.set_default_sms, primary = true, onClick = onSetDefault)
-            HomeBannerAction(R.string.settings, onClick = onOpenSettings)
+            actions()
         }
     }
 }

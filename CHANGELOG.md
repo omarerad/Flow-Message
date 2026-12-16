@@ -2,12 +2,18 @@
 
 ## Unreleased
 
-- Prepared the repository, contributor documentation, and Android build verification for public review.
+## 1.0.1
+
+- Added About in Settings with version diagnostics, release notes, privacy information, credits, and project links.
+- Added GitHub update checks, verified APK downloads, and local release preparation.
+- Added an inbox update card with access to release details and per-version dismissal.
+- Moved Replay feature guide to Advanced options.
 
 ## 1.0.0
 
 Version name in the Android project, with version code 1.
 
+- Prepared the repository, contributor documentation, and Android build verification for public review.
 - SMS and MMS, searchable conversations, favorites, archives, and scheduled texts.
 - Notes, message reminders, launcher shortcuts, widgets, and notification actions.
 - Light and dark appearance, custom themes and wallpapers, and large-screen layouts.

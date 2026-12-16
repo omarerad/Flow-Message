@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -58,6 +60,7 @@ import com.flowmessage.ui.theme.scaledSp
 @Composable
 fun AdvancedScreen(
     onBack: () -> Unit,
+    onReplayGuide: () -> Unit,
     viewModel: AdvancedSettingsViewModel = hiltViewModel()
 ) {
     val theme = LocalFlowTheme.current
@@ -187,11 +190,19 @@ fun AdvancedScreen(
                         icon = Icons.Outlined.CleaningServices,
                         iconColor = Color(0xFF64748B),
                         type = SettingsRowType.LINK,
-                        showDivider = false,
                         onClick = {
                             viewModel.refreshTemporaryCacheSize()
                             showClearCacheConfirm = true
                         }
+                    )
+
+                    SettingsRow(
+                        hugeIcon = R.drawable.hi_information_circle,
+                        title = stringResource(R.string.guide_replay),
+                        icon = Icons.Outlined.Settings,
+                        type = SettingsRowType.LINK,
+                        showDivider = false,
+                        onClick = onReplayGuide
                     )
                 }
 
