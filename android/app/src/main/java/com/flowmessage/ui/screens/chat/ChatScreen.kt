@@ -275,6 +275,7 @@ fun ChatScreen(
     onForwardMessage: (String) -> Unit,
     onOpenReminderChat: (Route.Chat) -> Unit,
     onShowToast: (String, ToastType) -> Unit,
+    allowPreviewUpdates: Boolean = true,
     guideActive: Boolean = false,
     onGuideInbox: () -> Unit = onBackToHome,
     viewModel: ChatViewModel = hiltViewModel()
@@ -775,8 +776,8 @@ fun ChatScreen(
                     var linkPreview by remember(previewUrl) {
                         mutableStateOf(previewUrl?.let(viewModel::cachedMessageLinkPreview))
                     }
-                    LaunchedEffect(previewUrl) {
-                        if (previewUrl != null && linkPreview == null) {
+                    LaunchedEffect(previewUrl, allowPreviewUpdates) {
+                        if (allowPreviewUpdates && previewUrl != null && linkPreview == null) {
                             linkPreview = viewModel.loadMessageLinkPreview(previewUrl)
                         }
                     }
@@ -806,6 +807,7 @@ fun ChatScreen(
                             emailLinksEnabled = !uiState.isSelectionMode,
                             linkPreviewClicksEnabled = !uiState.isSelectionMode,
                             linkPreview = linkPreview,
+                            allowLinkPreviewUpdates = allowPreviewUpdates,
                             onOpenReminder = openReminder.takeUnless { uiState.isSelectionMode },
                             onClick = { anchor ->
                                 if (uiState.isSelectionMode) {

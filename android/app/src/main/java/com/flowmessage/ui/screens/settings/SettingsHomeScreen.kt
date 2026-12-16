@@ -5,6 +5,7 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Widgets
 
 import android.graphics.Bitmap
+import com.flowmessage.FlowMessageApp
 import com.flowmessage.data.model.HapticAction
 import com.flowmessage.ui.components.LocalInteractionFeedback
 
@@ -44,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.flowmessage.data.model.SurfaceStyle
@@ -78,7 +80,8 @@ fun SettingsHomeScreen(
 ) {
     val theme = LocalFlowTheme.current
     val settings by viewModel.settings.collectAsState()
-    val deviceContact by rememberDeviceContactProfile()
+    val app = LocalContext.current.applicationContext as FlowMessageApp
+    val deviceContact by app.deviceContactProfile.profile.collectAsState()
     val interactionFeedback = LocalInteractionFeedback.current
     var editingProfile by rememberSaveable { mutableStateOf(false) }
     var editSession by rememberSaveable { mutableIntStateOf(0) }

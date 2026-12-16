@@ -442,6 +442,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         privacy.foreground()
         super.onResume()
+        (application as FlowMessageApp).deviceContactProfile.updatePermission()
         updates.foreground()
         lifecycleScope.launch(Dispatchers.IO) {
             (application as FlowMessageApp).smsRepository.refreshDefaultSmsStatus()
@@ -456,6 +457,15 @@ class MainActivity : AppCompatActivity() {
                 android.util.Log.w("MessageReminders", "Could not restore pending reminders")
             }
         }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        (application as FlowMessageApp).deviceContactProfile.updatePermission()
     }
 
     override fun onPause() {

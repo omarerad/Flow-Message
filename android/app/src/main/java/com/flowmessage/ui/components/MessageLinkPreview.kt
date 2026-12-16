@@ -20,9 +20,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -61,6 +63,7 @@ import kotlin.math.roundToInt
 internal fun MessageLinkPreview(
     preview: LinkPreviewData,
     bubbleColor: Color,
+    allowArtworkUpdates: Boolean,
     selectionTint: Color,
     interactionSource: MutableInteractionSource,
     onOpenUrl: ((String) -> Unit)?,
@@ -90,6 +93,7 @@ internal fun MessageLinkPreview(
         content = {
             LinkPreviewArtwork(
                 imageUrl = preview.image,
+                allowUpdates = allowArtworkUpdates,
                 gradientStart = gradientStart,
                 gradientEnd = gradientEnd,
                 metadataOverlap = metadataOverlap,
@@ -162,6 +166,7 @@ internal fun MessageLinkPreview(
 @Composable
 private fun LinkPreviewArtwork(
     imageUrl: String?,
+    allowUpdates: Boolean,
     gradientStart: Color,
     gradientEnd: Color,
     metadataOverlap: Dp,
@@ -191,13 +196,21 @@ private fun LinkPreviewArtwork(
                     .size(sizeResolver)
                     .precision(Precision.INEXACT)
                     .allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                    .crossfade(true)
+                    .crossfade(false)
                     .build()
             }
-            val painter = rememberAsyncImagePainter(request, contentScale = ContentScale.Crop)
-            val state by painter.state.collectAsState()
-            val artwork = (state as? AsyncImagePainter.State.Success)?.result?.image
+            val loader = rememberAsyncImagePainter(request, contentScale = ContentScale.Crop)
+            var displayed by remember(imageUrl) { mutableStateOf<AsyncImagePainter.State.Success?>(null) }
+            // Keep the last drawn image through the page exit, even if the loader restarts.
+            LaunchedEffect(loader, imageUrl, allowUpdates) {
+                if (allowUpdates) loader.state.collect { state ->
+                    if (state is AsyncImagePainter.State.Success) displayed = state
+                }
+            }
+            val success = displayed
+            val artwork = success?.result?.image
             if (artwork != null && artwork.width > 0 && artwork.height > 0) {
+                val painter = success.painter
                 val aspectRatio = artwork.width.toFloat() / artwork.height
                 val isSmall = minOf(artwork.width, artwork.height) < 120
                 if (isSmall || aspectRatio !in 1.2f..2.8f) {

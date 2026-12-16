@@ -148,7 +148,8 @@ internal fun MessageBubble(
     linkPreviewClicksEnabled: Boolean = true,
     coachTarget: Modifier = Modifier,
     sendFlight: SendFlight? = null,
-    hasPendingLinkPreview: Boolean = false
+    hasPendingLinkPreview: Boolean = false,
+    allowLinkPreviewUpdates: Boolean = true
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
@@ -657,6 +658,7 @@ internal fun MessageBubble(
                         MessageLinkPreview(
                             preview = attachedPreview,
                             bubbleColor = colors.background,
+                            allowArtworkUpdates = allowLinkPreviewUpdates,
                             selectionTint = colors.text.copy(alpha = if (isBatchSelected) 0.20f else 0f),
                             interactionSource = interactionSource,
                             onOpenUrl = onOpenUrl,

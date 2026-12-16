@@ -114,8 +114,8 @@ internal fun SettingsProfileBanner(
     val phone = profile.phone.ifBlank { contact?.phone.orEmpty() }
     val email = profile.email.ifBlank { contact?.email.orEmpty() }
     val address = profile.address.ifBlank { contact?.address.orEmpty() }
-    val contactPhoto = contact?.photoUri.takeIf { profile.photoFileName.isNullOrBlank() }
-    val avatar by rememberProfileImage(profile, contactPhoto)
+    val avatar = contact?.photo.takeIf { profile.photoFileName.isNullOrBlank() }
+        ?: rememberProfileImage(profile).value
     val accented = LocalGlassTier.current != GlassTier.OFF &&
         LocalLiquidGlassStyle.current == LiquidGlassStyle.ACCENTED
     val palette = remember(theme, accented) { profilePalette(theme, accented) }

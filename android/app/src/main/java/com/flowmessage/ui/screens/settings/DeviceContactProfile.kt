@@ -2,6 +2,7 @@ package com.flowmessage.ui.screens.settings
 
 import android.Manifest
 import android.content.ContentResolver
+import android.content.Context
 import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.database.sqlite.SQLiteException
@@ -13,46 +14,51 @@ import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
 import android.provider.ContactsContract.Contacts
 import android.provider.ContactsContract.Data
 import android.provider.ContactsContract.Profile
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
+import com.flowmessage.data.local.ProfilePhotos
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 internal data class DeviceContactProfile(
     val name: String,
-    val photoUri: Uri?,
+    val photo: ImageBitmap?,
     val phone: String,
     val email: String,
     val address: String
 )
 
-@Composable
-internal fun rememberDeviceContactProfile(): State<DeviceContactProfile?> {
-    val context = LocalContext.current.applicationContext
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    return produceState<DeviceContactProfile?>(null, context, lifecycle) {
-        val resolver = context.contentResolver
-        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                value = null
-                return@repeatOnLifecycle
-            }
-            contactProfileChanges(resolver).collect {
-                value = withContext(Dispatchers.IO) { readDeviceContactProfile(resolver) }
-            }
+internal class DeviceContactProfileStore(private val context: Context, scope: CoroutineScope) {
+    private val canReadContacts = MutableStateFlow(hasContactsPermission())
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val profile = canReadContacts.flatMapLatest { granted ->
+        if (granted) {
+            contactProfileChanges(context.contentResolver).map { readDeviceContactProfile(context) }
+        } else {
+            flowOf(null)
         }
+    }.flowOn(Dispatchers.IO).stateIn(scope, SharingStarted.Eagerly, null)
+
+    fun updatePermission() {
+        canReadContacts.value = hasContactsPermission()
     }
+
+    private fun hasContactsPermission() =
+        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
+            PackageManager.PERMISSION_GRANTED
 }
 
 private fun contactProfileChanges(resolver: ContentResolver) = callbackFlow {
@@ -72,7 +78,8 @@ private fun contactProfileChanges(resolver: ContentResolver) = callbackFlow {
     awaitClose { resolver.unregisterContentObserver(observer) }
 }.conflate()
 
-private fun readDeviceContactProfile(resolver: ContentResolver): DeviceContactProfile? {
+private suspend fun readDeviceContactProfile(context: Context): DeviceContactProfile? {
+    val resolver = context.contentResolver
     try {
         val (name, photoUri) = resolver.query(
             Profile.CONTENT_URI,
@@ -100,7 +107,7 @@ private fun readDeviceContactProfile(resolver: ContentResolver): DeviceContactPr
         }
         return DeviceContactProfile(
             name = name,
-            photoUri = photoUri,
+            photo = photoUri?.let { ProfilePhotos.decode(context, it, useCache = false)?.asImageBitmap() },
             phone = details[Phone.CONTENT_ITEM_TYPE].orEmpty(),
             email = details[Email.CONTENT_ITEM_TYPE].orEmpty(),
             address = details[StructuredPostal.CONTENT_ITEM_TYPE].orEmpty()
