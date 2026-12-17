@@ -37,6 +37,202 @@ Flow Message brings everyday carrier messaging into an inbox you can arrange aro
   <br>The phone shows the inbox and chat separately. The foldable shows both side by side.
 </p>
 
+Expand a section to see the app in use. Select any screenshot to open it at full size.
+
+<details>
+<summary><strong>Inbox, chat, and filters</strong></summary>
+
+Search conversations from the home screen, open a thread to read or reply, and choose which filters appear as inbox tabs.
+
+<p>
+  <a href="docs/assets/screenshots/inbox/home.png"><img src="docs/assets/screenshots/inbox/home.png" alt="Home screen" width="180"></a>
+  <a href="docs/assets/screenshots/inbox/chat.png"><img src="docs/assets/screenshots/inbox/chat.png" alt="Chat screen" width="180"></a>
+  <a href="docs/assets/screenshots/inbox/filter-tabs.png"><img src="docs/assets/screenshots/inbox/filter-tabs.png" alt="Filter tabs" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Notes, reminders, and scheduled messages</strong></summary>
+
+Save notes, set reminders to follow up on messages, and review texts queued to send later.
+
+<p>
+  <a href="docs/assets/screenshots/planning/notes.png"><img src="docs/assets/screenshots/planning/notes.png" alt="Notes" width="180"></a>
+  <a href="docs/assets/screenshots/planning/message-reminders.png"><img src="docs/assets/screenshots/planning/message-reminders.png" alt="Message reminders" width="180"></a>
+  <a href="docs/assets/screenshots/planning/scheduled-messages.png"><img src="docs/assets/screenshots/planning/scheduled-messages.png" alt="Scheduled messages" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Archive and Trash</strong></summary>
+
+Move threads out of the main inbox with Archive, or open Trash to review and restore recently deleted items.
+
+<p>
+  <a href="docs/assets/screenshots/organization/archive.png"><img src="docs/assets/screenshots/organization/archive.png" alt="Archived conversations" width="180"></a>
+  <a href="docs/assets/screenshots/organization/trash.png"><img src="docs/assets/screenshots/organization/trash.png" alt="Trash" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>App styles and theme picker</strong></summary>
+
+Choose from five app styles and four theme tabs. The Light tab shows all four Light themes. The Dark tab has four themes of its own.
+
+<p>
+  <a href="docs/assets/screenshots/appearance/app-styles.png"><img src="docs/assets/screenshots/appearance/app-styles.png" alt="App style picker" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/light-theme-picker.png"><img src="docs/assets/screenshots/appearance/light-theme-picker.png" alt="Light theme picker" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/retro-theme-picker.png"><img src="docs/assets/screenshots/appearance/retro-theme-picker.png" alt="Retro theme picker" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Blur and Frosted glass styles</strong></summary>
+
+Two of the five app styles are shown here. Blur lets the wallpaper show through translucent surfaces. Frosted glass softens the same wallpaper for a matte finish.
+
+<p>
+  <a href="docs/assets/screenshots/appearance/blur-home.png"><img src="docs/assets/screenshots/appearance/blur-home.png" alt="Blur home screen" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/blur-chat.png"><img src="docs/assets/screenshots/appearance/blur-chat.png" alt="Blur chat" width="180"></a>
+</p>
+
+<p>
+  <a href="docs/assets/screenshots/appearance/frosted-glass-home.png"><img src="docs/assets/screenshots/appearance/frosted-glass-home.png" alt="Frosted glass home screen" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/frosted-glass-chat.png"><img src="docs/assets/screenshots/appearance/frosted-glass-chat.png" alt="Frosted glass chat" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Monochrome style</strong></summary>
+
+Both light and dark variants of Monochrome are shown on the home and chat screens, with grayscale surfaces, bubbles, and avatars.
+
+<p>
+  <a href="docs/assets/screenshots/appearance/monochrome-light-home.png"><img src="docs/assets/screenshots/appearance/monochrome-light-home.png" alt="Light Monochrome home screen" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/monochrome-light-chat.png"><img src="docs/assets/screenshots/appearance/monochrome-light-chat.png" alt="Light Monochrome chat" width="180"></a>
+</p>
+
+<p>
+  <a href="docs/assets/screenshots/appearance/monochrome-dark-home.png"><img src="docs/assets/screenshots/appearance/monochrome-dark-home.png" alt="Dark Monochrome home screen" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/monochrome-dark-chat.png"><img src="docs/assets/screenshots/appearance/monochrome-dark-chat.png" alt="Dark Monochrome chat" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Retro themes · 2 of 16 shown</strong></summary>
+
+Coral paper uses warm paper tones and coral accents. Crimson terminal pairs deep red with aged amber. Both use terminal-inspired typography and pixel icons.
+
+<p>
+  <a href="docs/assets/screenshots/retro/coral-paper-home.png"><img src="docs/assets/screenshots/retro/coral-paper-home.png" alt="Coral paper home screen" width="180"></a>
+  <a href="docs/assets/screenshots/retro/crimson-terminal-home.png"><img src="docs/assets/screenshots/retro/crimson-terminal-home.png" alt="Crimson terminal home screen" width="180"></a>
+  <a href="docs/assets/screenshots/retro/crimson-terminal-chat.png"><img src="docs/assets/screenshots/retro/crimson-terminal-chat.png" alt="Crimson terminal chat" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Collection themes · 2 of 26 shown</strong></summary>
+
+Black cherry pairs a dark plum background with rose accents. Cobalt punch pairs deep blue with bright coral. Each palette is shown on the home and chat screens.
+
+<p>
+  <a href="docs/assets/screenshots/collections/black-cherry-home.png"><img src="docs/assets/screenshots/collections/black-cherry-home.png" alt="Black cherry home screen" width="180"></a>
+  <a href="docs/assets/screenshots/collections/black-cherry-chat.png"><img src="docs/assets/screenshots/collections/black-cherry-chat.png" alt="Black cherry chat" width="180"></a>
+</p>
+
+<p>
+  <a href="docs/assets/screenshots/collections/cobalt-punch-home.png"><img src="docs/assets/screenshots/collections/cobalt-punch-home.png" alt="Cobalt punch home screen" width="180"></a>
+  <a href="docs/assets/screenshots/collections/cobalt-punch-chat.png"><img src="docs/assets/screenshots/collections/cobalt-punch-chat.png" alt="Cobalt punch chat" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Theme editor, chat bubbles, and home layout</strong></summary>
+
+Build or import a palette and preview it on the home and chat screens. Adjust bubble colors and opacity, or switch the conversation list between Regular and Expanded layouts.
+
+<p>
+  <a href="docs/assets/screenshots/appearance/theme-editor.png"><img src="docs/assets/screenshots/appearance/theme-editor.png" alt="Theme Editor with live preview" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/chat-bubble-style.png"><img src="docs/assets/screenshots/appearance/chat-bubble-style.png" alt="Chat bubble style editor" width="180"></a>
+  <a href="docs/assets/screenshots/appearance/home-screen-layout.png"><img src="docs/assets/screenshots/appearance/home-screen-layout.png" alt="Home screen layout picker" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Settings, sound, display, and avatars</strong></summary>
+
+Open Settings to find app preferences, choose notification sounds and haptics, and adjust how dates, message previews, and contact avatars appear.
+
+<p>
+  <a href="docs/assets/screenshots/settings/settings.png"><img src="docs/assets/screenshots/settings/settings.png" alt="Settings overview" width="180"></a>
+  <a href="docs/assets/screenshots/settings/sound-and-vibration.png"><img src="docs/assets/screenshots/settings/sound-and-vibration.png" alt="Sound and vibration settings" width="180"></a>
+  <a href="docs/assets/screenshots/settings/display.png"><img src="docs/assets/screenshots/settings/display.png" alt="Display settings" width="180"></a>
+  <a href="docs/assets/screenshots/settings/avatar-styles.png"><img src="docs/assets/screenshots/settings/avatar-styles.png" alt="Contact avatar style picker" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Swipe gestures and widgets</strong></summary>
+
+Assign conversation actions to left and right swipes or swipe between tabs. Browse Android home screen widgets and preview styles before adding one.
+
+<p>
+  <a href="docs/assets/screenshots/settings/swipe-gestures.png"><img src="docs/assets/screenshots/settings/swipe-gestures.png" alt="Swipe gestures settings" width="180"></a>
+  <a href="docs/assets/screenshots/settings/swipe-action-picker.png"><img src="docs/assets/screenshots/settings/swipe-action-picker.png" alt="Swipe right action picker" width="180"></a>
+  <a href="docs/assets/screenshots/settings/widgets.png"><img src="docs/assets/screenshots/settings/widgets.png" alt="Widget gallery" width="180"></a>
+  <a href="docs/assets/screenshots/settings/widget-styles.png"><img src="docs/assets/screenshots/settings/widget-styles.png" alt="Unread messages widget style preview" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Quick messages, MMS, and delivery</strong></summary>
+
+Save reusable replies and text shortcuts, adjust MMS downloads and group messaging, and manage SMS delivery reports and notification grouping.
+
+<p>
+  <a href="docs/assets/screenshots/settings/quick-messages.png"><img src="docs/assets/screenshots/settings/quick-messages.png" alt="Quick messages" width="180"></a>
+  <a href="docs/assets/screenshots/settings/mms.png"><img src="docs/assets/screenshots/settings/mms.png" alt="MMS settings" width="180"></a>
+  <a href="docs/assets/screenshots/settings/additional.png"><img src="docs/assets/screenshots/settings/additional.png" alt="Additional settings" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Privacy, blocking, and spam</strong></summary>
+
+Set up App Lock and Chat Lock, manage blocked senders and exceptions, and decide how blocked SMS alerts appear.
+
+<p>
+  <a href="docs/assets/screenshots/settings/privacy.png"><img src="docs/assets/screenshots/settings/privacy.png" alt="Privacy settings" width="180"></a>
+  <a href="docs/assets/screenshots/settings/blocked-numbers-and-spam.png"><img src="docs/assets/screenshots/settings/blocked-numbers-and-spam.png" alt="Blocked numbers and spam" width="180"></a>
+</p>
+
+</details>
+
+<details>
+<summary><strong>Storage, backup formats, and advanced settings</strong></summary>
+
+Check message storage, choose an SMS backup format (XML, CSV, XLSX, or JSON), and manage the default SMS role or temporary files.
+
+<p>
+  <a href="docs/assets/screenshots/settings/storage-and-restore.png"><img src="docs/assets/screenshots/settings/storage-and-restore.png" alt="Storage and Restore" width="180"></a>
+  <a href="docs/assets/screenshots/settings/backup-format.png"><img src="docs/assets/screenshots/settings/backup-format.png" alt="SMS backup format picker" width="180"></a>
+  <a href="docs/assets/screenshots/settings/advanced.png"><img src="docs/assets/screenshots/settings/advanced.png" alt="Advanced settings" width="180"></a>
+</p>
+
+</details>
+
 ## Features
 
 ### Keep the important threads close
