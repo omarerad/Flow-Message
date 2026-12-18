@@ -6,13 +6,13 @@
 
 ### New features
 
-- Translate messages and drafts directly in Flow Message with Google Translate.
-- A new spam detection algorithm identifies suspected spam.
-- The redesigned blocking system lets you import blocked numbers from the Android system block list.
+- Translate incoming messages and outgoing drafts within Flow Message using Google's on-device translation technology.
+- A new spam detection algorithm flags potentially unwanted messages.
+- The redesigned blocking system supports importing blocked numbers directly from Android’s system block list.
 
 ### Fixes and improvements
 
-- Refined layouts, spacing, and visual details throughout the app for a more consistent experience.
+- Refined layouts, spacing, and typography for greater visual consistency throughout the app.
 
 ## 1.2.1
 

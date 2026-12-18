@@ -55,4 +55,7 @@
     <string name="tr_downloading">다운로드 중… 이 창을 닫아도 다운로드는 계속됩니다.</string>
     <string name="tr_shortcut">번역 버튼 표시</string>
     <string name="tr_shortcut_summary">빠른 메시지 표시줄을 꺼도 입력란 위에 번역 버튼을 표시합니다</string>
+    <string name="tr_choose_source">위에서 원문 언어를 선택한 후 번역을 탭하세요.</string>
+    <string name="tr_add_languages">언어 추가</string>
+    <string name="compose_length_limit">메시지는 1,000자 이내로 작성해 주세요.</string>
 </resources>

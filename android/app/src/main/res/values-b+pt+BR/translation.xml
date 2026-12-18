@@ -55,4 +55,7 @@
     <string name="tr_downloading">Baixando… Você pode fechar este painel sem interromper o download.</string>
     <string name="tr_shortcut">Mostrar botão Traduzir</string>
     <string name="tr_shortcut_summary">Mostrar Traduzir acima do campo de texto mesmo com a barra de mensagens rápidas desativada</string>
+    <string name="tr_choose_source">Selecione o idioma original acima e toque em Traduzir.</string>
+    <string name="tr_add_languages">Adicionar mais idiomas</string>
+    <string name="compose_length_limit">Limite a mensagem a 1.000 caracteres.</string>
 </resources>

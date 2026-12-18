@@ -21,40 +21,48 @@ import com.flowmessage.ui.screens.settings.*
 import com.flowmessage.ui.theme.LocalFlowTheme
 
 @Composable
-internal fun ChatTranslation.DraftPreview(text: String, replace: (String, String) -> Unit, save: (String) -> Unit) {
+internal fun ChatTranslation.DraftPreview(
+    text: String,
+    replace: (String, String) -> Unit,
+    openPacks: () -> Unit,
+    save: (String) -> Unit
+) {
     var page by remember { mutableIntStateOf(R.string.tr_draft) }
     var from by remember { mutableStateOf<String?>(null) }
     var to by remember { mutableStateOf(identity?.let { prefs.outgoing[it] } ?: target.orEmpty()) }
-    var result by remember { mutableStateOf<Outcome?>(null) }
-    var retry by remember { mutableIntStateOf(0) }
+    var result by remember(text, from, to) { mutableStateOf<Outcome?>(null) }
+    var translating by remember(text, from, to) { mutableStateOf(false) }
     val dismiss = { draft = null }
     val back = { page = R.string.tr_draft }
     val destination = to.ifEmpty { Packs.system() }
-    LaunchedEffect(text, from, destination, retry) {
+    val ready = (result as? Outcome.Ready)?.result
+    val detected = from ?: ready?.source ?: (result as? Outcome.Missing)?.source
+    val translate = {
         result = null
-        if (destination != null) {
-            result = session.run(Original("draft", text), destination, from, draft = true)
-        }
+        translating = true
+    }
+    LaunchedEffect(text, from, destination, translating) {
+        if (!translating || destination == null) return@LaunchedEffect
+        result = session.run(Original("draft", text), destination, from, draft = true)
+        translating = false
     }
     when (page) {
         R.string.tr_from -> LanguageSheet(page, setOf(from.orEmpty()), dismiss, back) {
             from = it.ifEmpty { null }
             back()
         }
-        R.string.tr_to -> LanguageSheet(page, setOf(to), dismiss, back) {
-            to = it
+        R.string.tr_to -> DestinationSheet(Original("draft", text), detected, destination, dismiss, openPacks, back) { code, _ ->
+            to = code
             back()
         }
         R.string.tr_get -> (result as? Outcome.Missing)?.let { missing ->
             PackConfirmation(PackRequest(missing.codes), prefs.wifi, back) {
-                if (it) retry++ else result = Outcome.Failed
+                if (it) translate() else result = Outcome.Failed
                 back()
             }
         }
         else -> {
             val theme = LocalFlowTheme.current
-            val ready = (result as? Outcome.Ready)?.result
-            val detected = from ?: ready?.source ?: (result as? Outcome.Missing)?.source
             val padding = SettingsDimensions.ModalHorizontalPadding
             SettingsSelectionModal(true, str(R.string.tr_draft), "", onDismiss = dismiss,
                 readableSurface = true, bottomContent = {
@@ -63,17 +71,16 @@ internal fun ChatTranslation.DraftPreview(text: String, replace: (String, String
                         horizontalArrangement = Arrangement.spacedBy(SettingsDimensions.ModalListItemSpacing, Alignment.End),
                         verticalAlignment = Alignment.CenterVertically) {
                         TextButton(onClick = dismiss) { Text(str(R.string.cancel), color = theme.textPrimary) }
-                        when (result) {
+                        when (val state = result) {
                             is Outcome.Missing -> ReminderPrimaryButton(str(R.string.tr_download)) { page = R.string.tr_get }
-                            Outcome.Failed -> ReminderPrimaryButton(str(R.string.tr_retry)) { retry++ }
-                            Outcome.Unknown -> ReminderPrimaryButton(str(R.string.tr_from)) { page = R.string.tr_from }
-                            else -> ReminderPrimaryButton(str(R.string.tr_replace), ready != null) {
-                                ready?.let {
-                                    replace(text, it.text)
-                                    save(to)
-                                    dismiss()
-                                }
+                            is Outcome.Ready -> ReminderPrimaryButton(str(R.string.tr_replace)) {
+                                replace(text, state.result.text)
+                                save(to)
+                                dismiss()
                             }
+                            else -> ReminderPrimaryButton(str(R.string.tr_title),
+                                enabled = !translating && destination != null && from != destination,
+                                onClick = translate)
                         }
                     }
                 }) {
@@ -94,10 +101,12 @@ internal fun ChatTranslation.DraftPreview(text: String, replace: (String, String
                             Column(Modifier.padding(SettingsDimensions.ScreenHorizontalPadding),
                                 verticalArrangement = Arrangement.spacedBy(SettingsDimensions.ModalListItemSpacing)) {
                                 PreviewText(R.string.tr_original, text)
-                                HorizontalDivider(color = theme.border)
+                                if (translating || result != null || from != null && from == destination)
+                                    HorizontalDivider(color = theme.border)
                                 when (val state = result) {
-                                    null -> if (destination != null) PackProgress()
-                                    Outcome.Unknown -> Text(str(R.string.tr_from), color = theme.textSecondary)
+                                    null -> if (translating) PackProgress() else if (from != null && from == destination)
+                                        Text(str(R.string.tr_same), color = theme.textSecondary)
+                                    Outcome.Unknown -> Text(str(R.string.tr_choose_source), color = theme.textSecondary)
                                     Outcome.Same -> Text(str(R.string.tr_same), color = theme.textSecondary)
                                     Outcome.Failed -> Text(str(R.string.tr_error), color = theme.dangerColor)
                                     is Outcome.Missing -> Text(str(R.string.tr_get) + " · " +

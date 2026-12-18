@@ -41,9 +41,8 @@ internal fun TranslationSheet(title: Int, dismiss: () -> Unit, back: (() -> Unit
 }
 
 @Composable
-internal fun OverrideSheet(value: Boolean?, dismiss: () -> Unit, back: (() -> Unit)? = null, identifier: String? = null, save: (Boolean?) -> Unit) {
+internal fun OverrideSheet(value: Boolean?, dismiss: () -> Unit, back: (() -> Unit)? = null, save: (Boolean?) -> Unit) {
     TranslationSheet(R.string.tr_section, dismiss, back) {
-        identifier?.let { Text("#$it", color = LocalFlowTheme.current.textSecondary) }
         listOf(null to R.string.tr_default, true to R.string.tr_always, false to R.string.tr_never).forEach { (v, name) ->
             SettingsSelectionCard(str(name), "", v == value, { save(v) })
         }
@@ -122,7 +121,7 @@ internal fun LanguageSheet(title: Int, selected: Set<String>, dismiss: () -> Uni
 }
 
 @Composable
-internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), onBack: () -> Unit) {
+internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), openPacks: Boolean = false, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val p = settings.translation
     fun update(change: (TranslationOptions) -> TranslationOptions) =
@@ -136,7 +135,9 @@ internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), onBack: ()
         val job = scope.launch { runCatching { Packs.refresh() }.onFailure { toast.show(resources.getString(R.string.tr_error)) } }
         onPauseOrDispose { job.cancel() }
     }
-    var page by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
+    var page by androidx.compose.runtime.saveable.rememberSaveable {
+        mutableIntStateOf(if (openPacks) R.string.tr_packs else 0)
+    }
     var request by remember { mutableStateOf<PackRequest?>(null) }
     var edit by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     val close = { page = 0 }
@@ -200,8 +201,10 @@ internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), onBack: ()
         R.string.tr_prefs -> TranslationSheet(page, close) {
             if (p.overrides.isEmpty()) Text(str(R.string.tr_empty), color = LocalFlowTheme.current.textSecondary)
             else {
-                p.overrides.forEach { (id,v) ->
-                    SettingsRow("#" + id.take(8), str(if (v) R.string.tr_always else R.string.tr_never),
+                val titles by vm.translationTitles.collectAsStateWithLifecycle(emptyMap())
+                p.overrides.entries.forEachIndexed { index, (id,v) ->
+                    val title = titles[id] ?: (str(R.string.chat) + " " + (index + 1))
+                    SettingsRow(title, str(if (v) R.string.tr_always else R.string.tr_never),
                         onClick = { edit = id; page = R.string.tr_section })
                 }
                 SettingsRow(str(R.string.tr_reset), isDestructive = true, onClick = { page = R.string.tr_reset })

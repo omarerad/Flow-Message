@@ -7,6 +7,9 @@ import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
 import com.google.mlkit.nl.languageid.LanguageIdentification
+import com.google.mlkit.nl.languageid.LanguageIdentificationOptions
+import com.google.mlkit.nl.languageid.LanguageIdentifier
+import android.icu.lang.UScript
 import com.google.mlkit.nl.translate.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,9 +17,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.Locale
+import java.util.concurrent.ExecutionException
 
 internal interface TranslationEngine {
     suspend fun identify(text: String): String?
+    suspend fun candidates(text: String): List<Candidate> =
+        listOfNotNull(identify(text)?.let { Candidate(it, 1f) })
+    fun language(tag: String): String? = tag.takeUnless { it.isBlank() || it == "und" }
     suspend fun translate(text: String, from: String, to: String): String
 }
 
@@ -45,6 +52,7 @@ internal object Packs {
     private val clients = Mutex()
     private var pair: Pair<String,String>? = null
     private var client: Translator? = null
+    private var detector: LanguageIdentifier? = null
     private var users = 0
 
     private fun close() {
@@ -55,7 +63,13 @@ internal object Packs {
 
     fun retain() { users++ }
     fun release() {
-        if (--users == 0) scope.launch { clients.withLock { close() } }
+        if (--users == 0) scope.launch {
+            clients.withLock {
+                close()
+                detector?.close()
+                detector = null
+            }
+        }
     }
 
     private fun query() {
@@ -104,17 +118,35 @@ internal object Packs {
     }
 
     val engine = object : TranslationEngine {
-        override suspend fun identify(text: String) = withContext(Dispatchers.IO) {
-            clients.withLock {
-                val detector = LanguageIdentification.getClient()
-                try {
-                    Tasks.await(detector.identifyPossibleLanguages(text))
-                        .maxByOrNull { it.confidence }?.takeIf { it.confidence >= 0.80f }
-                        ?.let { TranslateLanguage.fromLanguageTag(Locale.forLanguageTag(it.languageTag).language) }
-                } finally { detector.close() }
-            }
+        override fun language(tag: String): String? {
+            val base = Locale.forLanguageTag(tag.replace('_', '-')).language
+            if (base.isEmpty() || base == "und") return null
+            return TranslateLanguage.fromLanguageTag(base)?.takeIf { it in languages }
         }
 
+        override suspend fun identify(text: String) = resolve(text, candidates(text), null)
+
+        override suspend fun candidates(text: String) = withContext(Dispatchers.IO) {
+            clients.withLock {
+                val id = detector ?: LanguageIdentification.getClient(
+                    LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.05f).build()
+                ).also { detector = it }
+                try {
+                    val scripts = text.codePoints().filter { Character.isLetter(it) }
+                        .map { UScript.getScript(it) }.filter { it > UScript.INHERITED }.distinct().toArray()
+                    Tasks.await(id.identifyPossibleLanguages(text)).map { guess ->
+                        val code = language(guess.languageTag)
+                        val expected = code?.let { UScript.getCode(Locale.forLanguageTag(it)) }
+                        // Keep unsupported runners-up in the confidence comparison.
+                        Candidate(code?.takeIf {
+                            expected == null || scripts.isEmpty() || scripts.any { it in expected }
+                        }, guess.confidence)
+                    }
+                } catch (_: ExecutionException) {
+                    emptyList()
+                }
+            }
+        }
         override suspend fun translate(text: String, from: String, to: String) = withContext(Dispatchers.IO) {
             clients.withLock {
                 check(missing(setOf(from, to)).isEmpty())

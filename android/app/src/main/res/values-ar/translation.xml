@@ -55,4 +55,7 @@
     <string name="tr_downloading">جارٍ التنزيل… يمكنك إغلاق هذه النافذة وسيستمر التنزيل.</string>
     <string name="tr_shortcut">إظهار زر الترجمة</string>
     <string name="tr_shortcut_summary">عرض زر الترجمة فوق مربع الكتابة حتى عند إيقاف شريط الرسائل السريعة</string>
+    <string name="tr_choose_source">اختر اللغة الأصلية أعلاه، ثم اضغط على ترجمة.</string>
+    <string name="tr_add_languages">إضافة المزيد من اللغات</string>
+    <string name="compose_length_limit">يجب ألا تتجاوز الرسالة ١٬٠٠٠ حرف.</string>
 </resources>

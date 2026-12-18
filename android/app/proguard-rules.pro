@@ -5,6 +5,12 @@
 -keepattributes *Annotation*, InnerClasses, Signature
 -keep,includedescriptorclasses class com.flowmessage.ui.navigation.Route** { *; }
 
+# ML Kit discovers these classes by manifest name and calls their constructors
+# reflectively. R8 full mode can remove the constructors even if the names survive.
+-keep class com.google.mlkit.** implements com.google.firebase.components.ComponentRegistrar {
+    public <init>();
+}
+
 # Strip verbose & debug logs in release builds
 -assumenosideeffects class android.util.Log {
     public static int v(...);

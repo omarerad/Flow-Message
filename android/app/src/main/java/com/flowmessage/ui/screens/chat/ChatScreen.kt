@@ -281,7 +281,7 @@ fun ChatScreen(
     onBackToHome: () -> Unit,
     onOpenScheduled: () -> Unit,
     onOpenQuickMessages: () -> Unit,
-    onOpenTranslate: () -> Unit,
+    onOpenTranslate: (Boolean) -> Unit,
     onForwardMessage: (String) -> Unit,
     onOpenReminderChat: (Route.Chat) -> Unit,
     onShowToast: (String, ToastType) -> Unit,
@@ -606,7 +606,7 @@ fun ChatScreen(
     fun openTranslationSettings() {
         focusManager.clearFocus()
         keyboardController?.hide()
-        onOpenTranslate()
+        onOpenTranslate(false)
     }
     // The shortcut can compose before the chat reaches RESUMED and creates its session.
     val currentTranslation by rememberUpdatedState(translation)
@@ -632,7 +632,7 @@ fun ChatScreen(
     }
     translation?.identity?.let { id ->
         if (translation.overrideOpen) com.flowmessage.ui.screens.settings.OverrideSheet(
-            translation.prefs.overrides[id], { translation.overrideOpen = false }, identifier = id.take(8)
+            translation.prefs.overrides[id], { translation.overrideOpen = false }
         ) { value ->
             translation.overrideOpen = false
             viewModel.updateTranslation { it.copy(overrides = if (value == null) it.overrides - id else it.overrides + (id to value)) }
@@ -640,13 +640,13 @@ fun ChatScreen(
     }
     translation?.draft?.let { original ->
         if (editorValue.text == original) {
-            translation.DraftPreview(original, viewModel::replaceTranslation) { code ->
+            translation.DraftPreview(original, viewModel::replaceTranslation, openPacks = { onOpenTranslate(true) }) { code ->
                 translation.identity?.let { id -> viewModel.updateTranslation { it.copy(outgoing = it.outgoing + (id to code)) } }
             }
         } else LaunchedEffect(original) { translation.draft = null }
     }
     translation?.VisibleMessages(listState, uiState.invertedMessages)
-    translation?.Actions(::copyText) { onShowToast(resources.getString(it), ToastType.INFO) }
+    translation?.Actions(::copyText, { onOpenTranslate(true) }) { onShowToast(resources.getString(it), ToastType.INFO) }
     val bubbleAppearance = uiState.settings.chatBubbleAppearance
     val avatarBubbleColor = rememberBubbleAvatarColor(
         enabled = bubbleAppearance.useAvatarColors && conversation != null,

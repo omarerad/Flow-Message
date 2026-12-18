@@ -55,4 +55,7 @@
     <string name="tr_downloading">Sedang memuat turun… Muat turun diteruskan jika anda menutup panel ini.</string>
     <string name="tr_shortcut">Tunjukkan butang Terjemah</string>
     <string name="tr_shortcut_summary">Tunjukkan Terjemah di atas ruang teks walaupun bar mesej pantas dimatikan</string>
+    <string name="tr_choose_source">Pilih bahasa asal di atas, kemudian ketik Terjemah.</string>
+    <string name="tr_add_languages">Tambah lagi bahasa</string>
+    <string name="compose_length_limit">Hadkan mesej kepada 1,000 aksara.</string>
 </resources>

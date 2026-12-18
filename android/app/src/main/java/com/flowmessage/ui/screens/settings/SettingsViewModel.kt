@@ -32,6 +32,9 @@ import com.flowmessage.data.model.ThemeMode
 import com.flowmessage.data.model.UserProfile
 import com.flowmessage.data.repository.HapticController
 import com.flowmessage.data.repository.SettingsRepository
+import com.flowmessage.data.repository.SmsRepository
+import com.flowmessage.system.PrivacyController
+import com.flowmessage.translation.translationIdentity
 import com.flowmessage.data.repository.WallpaperRepository
 import com.flowmessage.system.AppLocales
 import com.flowmessage.system.SystemNavigator
@@ -46,6 +49,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -55,10 +60,23 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
+    smsRepository: dagger.Lazy<SmsRepository>,
+    privacyController: PrivacyController,
     private val wallpaperRepository: WallpaperRepository,
     private val hapticController: HapticController,
     private val systemNavigator: SystemNavigator
 ) : ViewModel() {
+
+    // Resolve names only while the preferences list is open. Never persist chat titles.
+    internal val translationTitles by lazy {
+        combine(smsRepository.get().observeConversations(), privacyController.state) { chats, privacy ->
+            if (!privacy.ready || privacy.unavailable || privacy.appLocked) emptyMap()
+            else chats.asSequence()
+                .filterNot { it.isArchived || it.isBlocked || privacy.isChatLocked(it.id, it.phoneNumber) }
+                .mapNotNull { chat -> chat.translationIdentity()?.let { it to chat.title } }
+                .toMap()
+        }.flowOn(Dispatchers.Default)
+    }
 
     val settings: StateFlow<AppSettings> = settingsRepository.settings
         .stateIn(

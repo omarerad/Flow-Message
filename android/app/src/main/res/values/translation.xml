@@ -3,7 +3,7 @@
     <string name="tr_summary">Translate messages on your device</string>
     <string name="tr_master">Message translation</string>
     <string name="tr_info">Translate messages privately on your device, even when offline.</string>
-    <string name="tr_to">Translate to</string>
+    <string name="tr_to">Translate into</string>
     <string name="tr_system">System language</string>
     <string name="tr_packs">Language packs</string>
     <string name="tr_count">Languages downloaded</string>
@@ -57,4 +57,7 @@
     <string name="tr_downloading">Downloading… You can close this sheet while the download continues.</string>
     <string name="tr_shortcut">Show Translate button</string>
     <string name="tr_shortcut_summary">Keep Translate above the composer, even when the quick message bar is off</string>
+    <string name="tr_choose_source">Select the original language above, then tap Translate.</string>
+    <string name="tr_add_languages">Add more languages</string>
+    <string name="compose_length_limit">Keep the message within 1,000 characters.</string>
 </resources>

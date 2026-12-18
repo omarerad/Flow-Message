@@ -116,6 +116,12 @@ import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.hazeSourceContent
 import com.flowmessage.ui.theme.scaledSp
 import com.flowmessage.ui.screens.chat.ChatAttachmentPanel
+import com.flowmessage.ui.screens.chat.QuickMessageBar
+import com.flowmessage.ui.screens.chat.insertQuickMessage
+import com.flowmessage.ui.screens.chat.rememberChatTranslation
+import com.flowmessage.ui.screens.chat.DraftPreview
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextRange
 import com.flowmessage.util.GoogleKeepHelper
 import com.flowmessage.util.KeepNotePayload
 import kotlinx.coroutines.delay
@@ -129,6 +135,8 @@ fun ComposeScreen(
     onBack: () -> Unit,
     onNavigateToChat: (threadId: String, sentMessageId: String?) -> Unit,
     onShowToast: (String, ToastType) -> Unit,
+    onOpenQuickMessages: () -> Unit,
+    onOpenTranslate: (Boolean) -> Unit,
     forwardedDraft: String? = null,
     onConsumeForwardedDraft: () -> Unit = {},
     viewModel: ComposeViewModel = hiltViewModel()
@@ -157,6 +165,50 @@ fun ComposeScreen(
     var showScheduleSheet by remember { mutableStateOf(false) }
     var showAttachmentPicker by remember { mutableStateOf(false) }
     var openAttachmentsAfterIme by remember { mutableStateOf(false) }
+    val prefs = uiState.settings.translation
+    val translation = rememberChatTranslation("compose", null, prefs, emptyList())
+    var editor by remember { mutableStateOf(TextFieldValue(uiState.inputText, TextRange(uiState.inputText.length))) }
+    var undo by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(uiState.inputText) {
+        if (editor.text != uiState.inputText) {
+            editor = TextFieldValue(uiState.inputText, TextRange(uiState.inputText.length))
+            undo = null
+        }
+    }
+    LaunchedEffect(prefs.enabled) { if (!prefs.enabled) undo = null }
+    fun edit(next: TextFieldValue) {
+        if (next.text.length > 1000) {
+            onShowToast(resources.getString(R.string.compose_length_limit), ToastType.INFO)
+            return
+        }
+        if (next.text != editor.text) {
+            undo = null
+            viewModel.onInputTextChange(next.text)
+        }
+        editor = next
+    }
+    fun hideInput() {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+        showAttachmentPicker = false
+        openAttachmentsAfterIme = false
+    }
+    val translateDraft: () -> Unit = {
+        hideInput()
+        when {
+            !prefs.enabled -> onOpenTranslate(false)
+            editor.text.isBlank() -> onShowToast(resources.getString(R.string.tr_enter), ToastType.INFO)
+            translation != null -> translation.draft = editor.text
+        }
+    }
+    translation?.draft?.let { original ->
+        translation.DraftPreview(original, replace = { before, after ->
+            if (editor.text == before) {
+                edit(TextFieldValue(after, TextRange(after.length)))
+                if (editor.text == after) undo = before
+            }
+        }, openPacks = { onOpenTranslate(true) }, save = {})
+    }
     val imeInsets = WindowInsets.ime
     val density = LocalDensity.current
     LaunchedEffect(openAttachmentsAfterIme) {
@@ -548,6 +600,24 @@ fun ComposeScreen(
                 .padding(horizontal = 16.dp)
                 .padding(top = 6.dp, bottom = 10.dp)
         ) {
+            undo?.let { original ->
+                TextButton(onClick = { edit(TextFieldValue(original, TextRange(original.length))) },
+                    modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.tr_undo)) }
+            }
+            if (uiState.settings.quickMessageBarEnabled || prefs.showShortcut) {
+                QuickMessageBar(
+                    messages = remember(uiState.settings.quickMessages) {
+                        uiState.settings.quickMessages.filter { it.showInBar }
+                    },
+                    onInsert = { if (it.message.isNotEmpty()) edit(insertQuickMessage(editor, it.message)) },
+                    onOpenSettings = { hideInput(); onOpenQuickMessages() },
+                    optionsCoachTarget = Modifier,
+                    showMessages = uiState.settings.quickMessageBarEnabled,
+                    onTranslate = if (prefs.showShortcut) translateDraft else null,
+                    onTranslationSettings = { hideInput(); onOpenTranslate(false) },
+                    translateCoachTarget = Modifier
+                )
+            }
             if (uiState.typingLinkPreview != null) {
                 LinkPreviewCard(
                     preview = uiState.typingLinkPreview!!,
@@ -635,10 +705,8 @@ fun ComposeScreen(
                         )
                     }
                     BasicTextField(
-                        value = uiState.inputText,
-                        onValueChange = { next ->
-                            if (next.length <= 1000) viewModel.onInputTextChange(next)
-                        },
+                        value = editor,
+                        onValueChange = ::edit,
                         textStyle = inputStyle.copy(textDirection = TextDirection.Content),
                         cursorBrush = SolidColor(theme.accent),
                         maxLines = 5,
@@ -716,6 +784,7 @@ fun ComposeScreen(
 
         ChatAttachmentPanel(
             visible = showAttachmentPicker,
+            onTranslate = if (translation != null) translateDraft else null,
             recipient = null,
             canAttachVCard = uiState.mmsCapabilities.isSupported,
             onDismiss = { showAttachmentPicker = false },

@@ -55,4 +55,7 @@
     <string name="tr_downloading">Mengunduh… Unduhan tetap berjalan jika panel ini ditutup.</string>
     <string name="tr_shortcut">Tampilkan tombol Terjemahkan</string>
     <string name="tr_shortcut_summary">Tampilkan Terjemahkan di atas kolom teks meski bilah pesan cepat dinonaktifkan</string>
+    <string name="tr_choose_source">Pilih bahasa asli di atas, lalu ketuk Terjemahkan.</string>
+    <string name="tr_add_languages">Tambahkan bahasa lain</string>
+    <string name="compose_length_limit">Batasi pesan hingga 1.000 karakter.</string>
 </resources>

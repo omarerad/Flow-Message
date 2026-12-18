@@ -1,6 +1,13 @@
 package com.flowmessage.ui.screens.chat
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.lazy.LazyListState
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.delay
@@ -30,18 +37,21 @@ internal class ChatTranslation(val target: String?, val prefs: TranslationOption
     var key by mutableStateOf<Original?>(null)
     var page by mutableIntStateOf(0)
     var source by mutableStateOf<String?>(null)
+    var destination by mutableStateOf<String?>(null)
     var request by mutableStateOf<PackRequest?>(null)
 
-    fun open(original: Original, action: Int = R.string.tr_title) {
+    fun open(original: Original, action: Int = R.string.tr_to) {
         key = original
         source = session[original]?.source
-        page = action
+        destination = session[original]?.target
+        page = if (action == R.string.tr_from) R.string.tr_original else action
     }
     fun close() {
         key = null
         page = 0
         request = null
         source = null
+        destination = null
     }
 }
 
@@ -53,12 +63,7 @@ internal fun rememberChatTranslation(thread: String, conversation: Conversation?
     val revision by Packs.revision.collectAsState()
     val target = p.target.ifEmpty { Packs.system() }
     val identity = remember(thread, conversation?.phoneNumber, conversation?.participantAddresses) {
-        val addresses = conversation?.participantAddresses.orEmpty().ifEmpty {
-            listOfNotNull(conversation?.phoneNumber?.takeIf(String::isNotBlank))
-        }
-        if (addresses.isEmpty()) null else java.security.MessageDigest.getInstance("SHA-256")
-            .digest((thread + "\u0000" + addresses.sorted().joinToString("\u0000")).toByteArray())
-            .joinToString("") { "%02x".format(it) }
+        conversation?.translationIdentity(thread)
     }
     var pressure by remember { mutableIntStateOf(0) }
     val app = androidx.compose.ui.platform.LocalContext.current.applicationContext
@@ -101,7 +106,7 @@ internal fun ChatTranslation.VisibleMessages(list: LazyListState, messages: List
         }.collectLatest { visible ->
             if (visible.isEmpty()) return@collectLatest
             delay(300)
-            for (message in visible) {
+            for (message in visible.sortedBy { it.dateTimestamp }) {
                 if (message.automaticCandidate()) session.run(message.original(), to, auto = prefs)
             }
         }
@@ -109,20 +114,24 @@ internal fun ChatTranslation.VisibleMessages(list: LazyListState, messages: List
 }
 
 @Composable
-internal fun ChatTranslation.Actions(copy: (String) -> Unit, notify: (Int) -> Unit) {
+internal fun ChatTranslation.Actions(copy: (String) -> Unit, openSettings: () -> Unit, notify: (Int) -> Unit) {
     val original = key ?: return
     val value = session[original]
     val dismiss = ::close
     when (page) {
-        R.string.tr_title -> LaunchedEffect(this, original, source, target) {
-            if (target == null) {
-                notify(R.string.tr_unsupported)
-                close()
-                return@LaunchedEffect
-            }
-            when (val result = session.run(original, target, source)) {
-                Outcome.Unknown -> page = R.string.tr_from
-                Outcome.Same -> { notify(R.string.tr_same); page = R.string.tr_from }
+        R.string.tr_to -> DestinationSheet(original, source, value?.target, dismiss, openSettings) { to, detected ->
+            source = detected
+            destination = to
+            page = R.string.tr_title
+        }
+        R.string.tr_title -> LaunchedEffect(this, original, source, destination) {
+            val to = destination ?: return@LaunchedEffect
+            when (val result = session.run(original, to, source)) {
+                Outcome.Unknown -> page = R.string.tr_original
+                Outcome.Same -> {
+                    notify(R.string.tr_same)
+                    page = R.string.tr_to
+                }
                 is Outcome.Missing -> {
                     source = result.source
                     request = PackRequest(result.codes)
@@ -136,15 +145,61 @@ internal fun ChatTranslation.Actions(copy: (String) -> Unit, notify: (Int) -> Un
         R.string.tr_get -> request?.let { req ->
             PackConfirmation(req, prefs.wifi, dismiss) { page = if (it) R.string.tr_title else R.string.tr_retry }
         }
-        R.string.tr_from -> LanguageSheet(page, setOf(source.orEmpty()), dismiss) {
-            if (it.isEmpty()) session.forgetSource(original)
-            source = it.ifEmpty { null }
+        R.string.tr_original -> InstalledLanguages(page, null, dismiss, destination, openSettings) {
+            source = it
             page = R.string.tr_title
         }
         R.string.tr_copy -> if (value != null) TranslationSheet(page, dismiss) {
             listOf(R.string.tr_first to original.text, R.string.tr_second to value.text,
                 R.string.tr_all to (original.text + "\n\n" + value.text)).forEach { (label,text) ->
                 SettingsSelectionCard(str(label), "", false, { copy(text); close() })
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ChatTranslation.DestinationSheet(
+    original: Original, knownSource: String?, selected: String?, dismiss: () -> Unit,
+    openPacks: () -> Unit, back: (() -> Unit)? = null, choose: (String, String?) -> Unit
+) {
+    var detected by remember(original, knownSource) { mutableStateOf(knownSource) }
+    var detecting by remember(original, knownSource) { mutableStateOf(knownSource == null) }
+    LaunchedEffect(original, knownSource) {
+        if (detecting) {
+            detected = try {
+                session.sourceFor(original)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) { null }
+            detecting = false
+        }
+    }
+    InstalledLanguages(R.string.tr_to, selected, dismiss, detected, openPacks, detecting, back) {
+        choose(it, detected)
+    }
+}
+
+@Composable
+private fun InstalledLanguages(title: Int, selected: String?, dismiss: () -> Unit,
+                               exclude: String?, openSettings: () -> Unit, detecting: Boolean = false,
+                               back: (() -> Unit)? = null, choose: (String) -> Unit) {
+    val installed by Packs.installed.collectAsState()
+    val languages = availableTranslations(installed, exclude).sortedBy(::languageName)
+    val padding = SettingsDimensions.ModalHorizontalPadding
+    SettingsSelectionModal(true, str(title), "", onDismiss = dismiss, onNavigateBack = back, readableSurface = true,
+        bottomContent = {
+            TextButton(onClick = { dismiss(); openSettings() },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = padding)) {
+                Text(str(R.string.tr_add_languages), color = LocalFlowTheme.current.accent)
+            }
+        }) {
+        LazyColumn(contentPadding = PaddingValues(horizontal = padding)) {
+            if (detecting) item { PackProgress() }
+            else items(languages, key = { it }) { code ->
+                SettingsSelectionCard(languageName(code), if (code == "en") str(R.string.tr_builtin) else "",
+                    selected == code, { choose(code) },
+                    modifier = Modifier.padding(bottom = SettingsDimensions.ModalListItemSpacing))
             }
         }
     }

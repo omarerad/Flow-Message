@@ -55,4 +55,7 @@
     <string name="tr_downloading">Nagda-download… Magpapatuloy ang pag-download kahit isara mo ang panel na ito.</string>
     <string name="tr_shortcut">Ipakita ang button na Isalin</string>
     <string name="tr_shortcut_summary">Ipakita ang Isalin sa itaas ng sulatan kahit naka-off ang bar ng mabilisang mensahe</string>
+    <string name="tr_choose_source">Piliin ang orihinal na wika sa itaas, pagkatapos ay i-tap ang Isalin.</string>
+    <string name="tr_add_languages">Magdagdag pa ng mga wika</string>
+    <string name="compose_length_limit">Limitahan ang mensahe sa 1,000 character.</string>
 </resources>

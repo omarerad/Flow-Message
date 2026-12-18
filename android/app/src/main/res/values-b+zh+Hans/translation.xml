@@ -55,4 +55,7 @@
     <string name="tr_downloading">正在下载…关闭此面板后仍会继续下载。</string>
     <string name="tr_shortcut">显示翻译按钮</string>
     <string name="tr_shortcut_summary">即使关闭快捷消息栏，也在输入框上方显示翻译按钮</string>
+    <string name="tr_choose_source">请在上方选择原文语言，然后点按“翻译”。</string>
+    <string name="tr_add_languages">添加更多语言</string>
+    <string name="compose_length_limit">消息长度不能超过 1,000 个字符。</string>
 </resources>

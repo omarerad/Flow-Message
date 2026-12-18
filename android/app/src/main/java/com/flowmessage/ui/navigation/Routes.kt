@@ -108,7 +108,7 @@ sealed interface Route {
     data object SettingsAllowedSenders : Route
 
     @Serializable
-    data object SettingsTranslate : Route
+    data class SettingsTranslate(val openPacks: Boolean = false) : Route
 
     @Serializable
     data object SettingsStorage : Route

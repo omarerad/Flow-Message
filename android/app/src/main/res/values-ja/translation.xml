@@ -55,4 +55,7 @@
     <string name="tr_downloading">ダウンロード中… この画面を閉じてもダウンロードは続きます。</string>
     <string name="tr_shortcut">翻訳ボタンを表示</string>
     <string name="tr_shortcut_summary">クイックメッセージバーがオフでも入力欄の上に翻訳ボタンを表示</string>
+    <string name="tr_choose_source">上で原文の言語を選択し、翻訳をタップしてください。</string>
+    <string name="tr_add_languages">言語を追加</string>
+    <string name="compose_length_limit">メッセージは1,000文字以内にしてください。</string>
 </resources>

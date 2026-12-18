@@ -55,4 +55,7 @@
     <string name="tr_downloading">در حال بارگیری… با بستن این پنجره بارگیری ادامه می‌یابد.</string>
     <string name="tr_shortcut">نمایش دکمهٔ ترجمه</string>
     <string name="tr_shortcut_summary">نمایش ترجمه بالای کادر نوشتن حتی وقتی نوار پیام سریع خاموش است</string>
+    <string name="tr_choose_source">زبان اصلی را در بالا انتخاب کنید و سپس روی ترجمه بزنید.</string>
+    <string name="tr_add_languages">افزودن زبان‌های بیشتر</string>
+    <string name="compose_length_limit">پیام نباید بیشتر از ۱٬۰۰۰ نویسه باشد.</string>
 </resources>

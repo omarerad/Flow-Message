@@ -260,8 +260,7 @@ internal fun ComposerSimButton(slot: Int, onClick: () -> Unit) {
         SimIconBadge(
             slot = slot,
             containerColor = badgeColor,
-            contentColor = theme.accentText,
-            modifier = Modifier.size(26.dp)
+            contentColor = theme.accentText
         )
     }
 }

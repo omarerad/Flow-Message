@@ -55,4 +55,7 @@
     <string name="tr_downloading">正在下載…關閉此面板後仍會繼續下載。</string>
     <string name="tr_shortcut">顯示翻譯按鈕</string>
     <string name="tr_shortcut_summary">即使關閉快速訊息列，也在輸入框上方顯示翻譯按鈕</string>
+    <string name="tr_choose_source">請在上方選擇原文語言，然後輕觸「翻譯」。</string>
+    <string name="tr_add_languages">新增更多語言</string>
+    <string name="compose_length_limit">訊息長度不得超過 1,000 個字元。</string>
 </resources>

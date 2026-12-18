@@ -134,6 +134,8 @@ android {
     }
 
     packaging {
+        // Compress native engines in standalone APKs. Android extracts them on install.
+        jniLibs.useLegacyPackaging = true
         resources {
             excludes += setOf(
                 "/META-INF/{AL2.0,LGPL2.1}",

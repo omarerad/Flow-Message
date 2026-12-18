@@ -237,7 +237,7 @@ fun SettingsHomeScreen(
                             hugeIcon = R.drawable.hi_language_circle,
                             title = stringResource(R.string.tr_title),
                             subtitle = stringResource(R.string.tr_summary),
-                            activeCategory = selectedCategory == Route.SettingsTranslate,
+                            activeCategory = selectedCategory is Route.SettingsTranslate,
                             onClick = onOpenTranslate
                         )
                         SettingsRow(

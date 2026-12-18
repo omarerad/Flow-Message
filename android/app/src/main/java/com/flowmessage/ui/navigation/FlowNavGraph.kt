@@ -416,7 +416,7 @@ fun FlowNavGraph(
                     onOpenMms = { open(Route.SettingsMms) },
                     onOpenBlocklist = { open(Route.SettingsBlocklist) },
                     onOpenSpamProtection = { open(Route.SettingsSpamProtection) },
-                    onOpenTranslate = { open(Route.SettingsTranslate) },
+                    onOpenTranslate = { open(Route.SettingsTranslate()) },
                     onOpenStorage = { open(Route.SettingsStorage) },
                     onOpenAdvanced = { open(Route.SettingsAdvanced) },
                     onOpenAbout = { open(Route.SettingsAbout) },
@@ -548,7 +548,7 @@ fun FlowNavGraph(
                             }
                         },
                         onOpenScheduled = { navController.navigate(Route.Scheduled) },
-                        onOpenTranslate = { navController.navigate(Route.SettingsTranslate) { launchSingleTop = true } },
+                        onOpenTranslate = { packs -> navController.navigate(Route.SettingsTranslate(packs)) { launchSingleTop = true } },
                         onOpenQuickMessages = {
                             navController.navigate(Route.SettingsQuickMessages) { launchSingleTop = true }
                         },
@@ -563,6 +563,8 @@ fun FlowNavGraph(
                 val route = entry.toRoute<Route.Compose>()
                 val showComposer: @Composable () -> Unit = {
                     ComposeScreen(
+                        onOpenQuickMessages = { navController.navigate(Route.SettingsQuickMessages) { launchSingleTop = true } },
+                        onOpenTranslate = { packs -> navController.navigate(Route.SettingsTranslate(packs)) { launchSingleTop = true } },
                         forwardedDraft = draftForCompose,
                         onConsumeForwardedDraft = { draftForCompose = null },
                         onBack = { navController.popBackStack() },
@@ -780,8 +782,10 @@ fun FlowNavGraph(
                 AllowedSendersScreen(onBack = { navController.popBackStack() })
             }
 
-            composable<Route.SettingsTranslate> {
-                com.flowmessage.ui.screens.settings.TranslateScreen { navController.popBackStack() }
+            composable<Route.SettingsTranslate> { entry ->
+                com.flowmessage.ui.screens.settings.TranslateScreen(
+                    openPacks = entry.toRoute<Route.SettingsTranslate>().openPacks
+                ) { navController.popBackStack() }
             }
 
             composable<Route.SettingsStorage> { entry ->
@@ -849,7 +853,7 @@ private fun NavBackStackEntry.settingsCategory(previous: NavBackStackEntry?): Ro
     destination.hasRoute<Route.SettingsMms>() -> Route.SettingsMms
     destination.hasRoute<Route.SettingsBlocklist>() || destination.hasRoute<Route.SettingsAllowedSenders>() -> Route.SettingsBlocklist
     destination.hasRoute<Route.SettingsSpamProtection>() || destination.hasRoute<Route.Spam>() -> Route.SettingsSpamProtection
-    destination.hasRoute<Route.SettingsTranslate>() -> Route.SettingsTranslate
+    destination.hasRoute<Route.SettingsTranslate>() -> Route.SettingsTranslate()
     destination.hasRoute<Route.SettingsStorage>() -> Route.SettingsStorage
     destination.hasRoute<Route.SettingsAdvanced>() -> Route.SettingsAdvanced
     destination.hasRoute<Route.SettingsAbout>() -> Route.SettingsAbout

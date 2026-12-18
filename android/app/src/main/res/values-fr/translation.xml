@@ -55,4 +55,7 @@
     <string name="tr_downloading">Téléchargement en cours… Vous pouvez fermer ce volet sans interrompre le téléchargement.</string>
     <string name="tr_shortcut">Afficher le bouton Traduire</string>
     <string name="tr_shortcut_summary">Afficher Traduire au-dessus de la zone de saisie même si la barre des messages rapides est désactivée</string>
+    <string name="tr_choose_source">Sélectionnez la langue du texte ci-dessus, puis appuyez sur Traduire.</string>
+    <string name="tr_add_languages">Ajouter des langues</string>
+    <string name="compose_length_limit">Le message ne doit pas dépasser 1 000 caractères.</string>
 </resources>
