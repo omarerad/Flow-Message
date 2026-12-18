@@ -70,8 +70,8 @@ internal fun HomeTabsModal(
     val selectedTabs = draft ?: enabledTabs.toSet()
     SettingsSelectionModal(
         visible = visible,
-        title = "Add Tab",
-        subtitle = "Choose which optional tabs appear on your home screen.",
+        title = stringResource(R.string.add_home_tab),
+        subtitle = stringResource(R.string.home_tabs_choose),
         onDismiss = {
             if (!saving) {
                 draft = null
@@ -139,7 +139,7 @@ internal fun HomeTabsModal(
                     )
                 }
             }
-            if (saveFailed) Text("Could not save tabs. Try again.", color = theme.dangerColor)
+            if (saveFailed) Text(stringResource(R.string.home_tabs_save_failed), color = theme.dangerColor)
             Button(
                 onClick = {
                     saving = true

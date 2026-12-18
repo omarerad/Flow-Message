@@ -1,5 +1,10 @@
 package com.flowmessage.ui.components
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalResources
+
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.material.icons.outlined.Lock
 
 import com.flowmessage.ui.theme.contentExit
@@ -323,7 +328,7 @@ fun ContactAvatar(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Shield,
-                        contentDescription = "OTP message",
+                        contentDescription = stringResource(R.string.home_otp_verification),
                         tint = otpTint,
                         modifier = Modifier.size(size * 0.46f)
                     )
@@ -541,7 +546,8 @@ fun ConversationRow(
     modifier: Modifier = Modifier,
     useUnreadDot: Boolean = false,
     conversationSwipeEnabled: Boolean = true,
-    activeConversation: Boolean = false
+    activeConversation: Boolean = false,
+    onAvatarClick: (() -> Unit)? = null
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
@@ -571,12 +577,14 @@ fun ConversationRow(
     val currentConversation by rememberUpdatedState(conversation)
     val executeSwipe by rememberUpdatedState(onExecuteSwipeAction)
 
-    val startActions = remember(swipeEnabled, leftSwipeAction, interactionFeedback, theme.isMonochrome, theme.isDark) {
+    val resources = LocalResources.current
+    val startActions = remember(resources, swipeEnabled, leftSwipeAction, interactionFeedback, theme.isMonochrome, theme.isDark) {
         if (!swipeEnabled || leftSwipeAction == FlowSwipeAction.NONE) {
             emptyList()
         } else {
             listOf(
                 buildSaketSwipeAction(
+                    resources = resources,
                     action = leftSwipeAction,
                     isMonochrome = theme.isMonochrome,
                     isDark = theme.isDark,
@@ -589,12 +597,13 @@ fun ConversationRow(
         }
     }
 
-    val endActions = remember(swipeEnabled, rightSwipeAction, interactionFeedback, theme.isMonochrome, theme.isDark) {
+    val endActions = remember(resources, swipeEnabled, rightSwipeAction, interactionFeedback, theme.isMonochrome, theme.isDark) {
         if (!swipeEnabled || rightSwipeAction == FlowSwipeAction.NONE) {
             emptyList()
         } else {
             listOf(
                 buildSaketSwipeAction(
+                    resources = resources,
                     action = rightSwipeAction,
                     isMonochrome = theme.isMonochrome,
                     isDark = theme.isDark,
@@ -704,7 +713,7 @@ fun ConversationRow(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Check,
-                            contentDescription = "Selected",
+                            contentDescription = stringResource(R.string.privacy_lock_selected),
                             tint = theme.accentText,
                             modifier = Modifier.size(13.dp)
                         )
@@ -717,6 +726,16 @@ fun ConversationRow(
                     modifier = Modifier
                         .padding(end = 16.dp)
                         .size(44.dp)
+                        .then(if (onAvatarClick == null || locked || conversation.isGroup) Modifier else
+                            Modifier.combinedClickable(
+                                onClick = onAvatarClick,
+                                hapticFeedbackEnabled = false,
+                                onLongClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onLongPress(rowCoordsHolder.coords?.takeIf { it.isAttached }?.boundsInWindow())
+                                }
+                            )
+                        )
                 ) {
                     ContactAvatar(
                         name = conversation.title,
@@ -745,7 +764,7 @@ fun ConversationRow(
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.PushPin,
-                                contentDescription = "Pinned",
+                                contentDescription = stringResource(R.string.conversation_pinned),
                                 tint = Color.White,
                                 modifier = Modifier
                                     .size(10.dp)
@@ -796,7 +815,7 @@ fun ConversationRow(
                         if (conversation.isMuted) {
                             Icon(
                                 imageVector = Icons.Outlined.NotificationsOff,
-                                contentDescription = "Muted",
+                                contentDescription = stringResource(R.string.conversation_muted),
                                 tint = theme.textMuted,
                                 modifier = Modifier.size(13.dp)
                             )
@@ -810,7 +829,7 @@ fun ConversationRow(
                             }
                             Icon(
                                 imageVector = Icons.Filled.Star,
-                                contentDescription = "Favorite",
+                                contentDescription = stringResource(R.string.chat_favorite),
                                 tint = starColor,
                                 modifier = Modifier.size(13.dp)
                             )
@@ -824,7 +843,7 @@ fun ConversationRow(
                                     .padding(horizontal = 5.dp, vertical = 1.dp)
                             ) {
                                 Text(
-                                    text = "OTP",
+                                    text = stringResource(R.string.home_otp_verification),
                                     color = theme.accentForeground,
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.ExtraBold
@@ -942,28 +961,29 @@ private data class SwipeVisualSpec(
     val color: Color
 )
 
-private fun swipeVisualSpec(action: FlowSwipeAction): SwipeVisualSpec = when (action) {
-    FlowSwipeAction.CALL -> SwipeVisualSpec("Call", Icons.Outlined.Call, Color(0xFF10B981))
+private fun swipeVisualSpec(resources: Resources, action: FlowSwipeAction): SwipeVisualSpec = when (action) {
+    FlowSwipeAction.CALL -> SwipeVisualSpec(resources.getString(R.string.widget_call), Icons.Outlined.Call, Color(0xFF10B981))
     FlowSwipeAction.SMS -> SwipeVisualSpec("SMS", Icons.Outlined.Sms, Color(0xFF3B82F6))
-    FlowSwipeAction.BLOCK -> SwipeVisualSpec("Block", Icons.Outlined.Block, Color(0xFFEF4444))
-    FlowSwipeAction.FAVORITE -> SwipeVisualSpec("Favorite", Icons.Outlined.StarBorder, Color(0xFFF59E0B))
-    FlowSwipeAction.VIEW_CONTACT -> SwipeVisualSpec("Contact", Icons.Outlined.PersonSearch, Color(0xFF6366F1))
+    FlowSwipeAction.BLOCK -> SwipeVisualSpec(resources.getString(R.string.blocking_block), Icons.Outlined.Block, Color(0xFFEF4444))
+    FlowSwipeAction.FAVORITE -> SwipeVisualSpec(resources.getString(R.string.chat_favorite), Icons.Outlined.StarBorder, Color(0xFFF59E0B))
+    FlowSwipeAction.VIEW_CONTACT -> SwipeVisualSpec(resources.getString(R.string.contacts), Icons.Outlined.PersonSearch, Color(0xFF6366F1))
     FlowSwipeAction.WHATSAPP -> SwipeVisualSpec("WhatsApp", Icons.Outlined.ChatBubbleOutline, Color(0xFF16A34A))
-    FlowSwipeAction.MARK_AS_READ -> SwipeVisualSpec("Read", Icons.Outlined.DoneAll, Color(0xFF0EA5E9))
-    FlowSwipeAction.ARCHIVE -> SwipeVisualSpec("Archive", Icons.Outlined.Archive, Color(0xFFA855F7))
+    FlowSwipeAction.MARK_AS_READ -> SwipeVisualSpec(resources.getString(R.string.widget_mark_read_short), Icons.Outlined.DoneAll, Color(0xFF0EA5E9))
+    FlowSwipeAction.ARCHIVE -> SwipeVisualSpec(resources.getString(R.string.archive), Icons.Outlined.Archive, Color(0xFFA855F7))
     FlowSwipeAction.PIN -> SwipeVisualSpec("Pin", Icons.Outlined.PushPin, Color(0xFF14B8A6))
-    FlowSwipeAction.MUTE -> SwipeVisualSpec("Mute", Icons.Outlined.NotificationsOff, Color(0xFF64748B))
-    FlowSwipeAction.DELETE -> SwipeVisualSpec("Delete", Icons.Outlined.DeleteOutline, Color(0xFFDC2626))
+    FlowSwipeAction.MUTE -> SwipeVisualSpec(resources.getString(R.string.notification_mute), Icons.Outlined.NotificationsOff, Color(0xFF64748B))
+    FlowSwipeAction.DELETE -> SwipeVisualSpec(resources.getString(R.string.delete), Icons.Outlined.DeleteOutline, Color(0xFFDC2626))
     FlowSwipeAction.NONE -> SwipeVisualSpec("", Icons.Outlined.Remove, Color.Transparent)
 }
 
 private fun buildSaketSwipeAction(
+    resources: Resources,
     action: FlowSwipeAction,
     isMonochrome: Boolean,
     isDark: Boolean,
     onTrigger: () -> Unit
 ): SwipeAction {
-    val visual = swipeVisualSpec(action)
+    val visual = swipeVisualSpec(resources, action)
     val bg = if (isMonochrome) {
         if (action == FlowSwipeAction.DELETE || action == FlowSwipeAction.BLOCK) {
             if (isDark) Color(0xFF27272A) else Color(0xFF3F3F46)

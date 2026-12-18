@@ -1,5 +1,9 @@
 package com.flowmessage.widget
 
+import android.content.res.Resources
+import java.util.Calendar
+import com.flowmessage.util.DateFormatter
+
 import androidx.compose.ui.platform.LocalConfiguration
 import com.flowmessage.system.AppLocales
 import androidx.compose.ui.platform.LocalResources
@@ -251,11 +255,11 @@ private fun WidgetConfiguration(
     LaunchedEffect(kind) {
         if (choicesRequired) choices = loadWidgetData { data.conversations() }.orEmpty()
     }
-    LaunchedEffect(kind, selected) {
+    LaunchedEffect(kind, selected, resources.configuration.locales) {
         actualPreview = when {
             kind == WidgetKind.PROFILE -> loadWidgetData {
                 val profile = data.snapshot(kind, preset(kind, styles[0], false, emptyList()))
-                widgetExample(kind).copy(profileAvatar = profile.profileAvatar)
+                widgetExample(kind, resources).copy(profileAvatar = profile.profileAvatar)
             }
             choicesRequired && selected.isNotEmpty() -> {
                 loadWidgetData { data.snapshot(kind, preset(kind, styles[0], false, selected)) }
@@ -264,7 +268,7 @@ private fun WidgetConfiguration(
             else -> null
         }
     }
-    val example = remember(kind) { widgetExample(kind) }
+    val example = remember(kind, resources.configuration.locales) { widgetExample(kind, resources) }
     val preview = if (kind == WidgetKind.PROFILE) {
         (actualPreview ?: example).copy(heading = stringResource(R.string.greeting_afternoon))
     } else actualPreview ?: example
@@ -460,24 +464,32 @@ private fun requestWidgetPin(context: Context, kind: WidgetKind, config: WidgetC
     return if (requested) null else manual
 }
 
-internal fun widgetExample(kind: WidgetKind): WidgetContent {
+internal fun widgetExample(kind: WidgetKind, resources: Resources): WidgetContent {
+    val locale = resources.configuration.locales[0]
+    fun time(hour: Int, minute: Int): String {
+        val sample = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
+        }
+        return DateFormatter.formatTime(sample.timeInMillis, use24Hour = false, locale = locale)
+    }
     val people = listOf(
-        WidgetEntry("ayon", "Ayon Rahman", "The files are ready.", count = 3, route = "10:24 AM"),
-        WidgetEntry("mirza", "Mirza Khan", "Can you review this?", count = 1, route = "9:47 AM"),
-        WidgetEntry("nabil", "Nabil Ahsan", "Meeting at 4 PM.", count = 2, route = "8:21 AM"),
-        WidgetEntry("sarah", "Sarah Chen", "Are we still on for coffee at 6?", route = "10:24 AM")
+        WidgetEntry("ayon", "Ayon Rahman", resources.getString(R.string.widget_sample_files), count = 3, route = time(10, 24)),
+        WidgetEntry("mirza", "Mirza Khan", resources.getString(R.string.widget_sample_review), count = 1, route = time(9, 47)),
+        WidgetEntry("nabil", "Nabil Ahsan", resources.getString(R.string.widget_sample_meeting), count = 2, route = time(8, 21)),
+        WidgetEntry("sarah", "Sarah Chen", resources.getString(R.string.widget_sample_coffee), route = time(10, 24))
     )
     return when (kind) {
         WidgetKind.PROFILE -> WidgetContent(listOf(WidgetEntry("profile", "Alex Morgan",
-            "+1 (415) 732-8901\nalex@flowmail.com\nSan Francisco, CA")), heading = "Good afternoon", shareText = "Alex Morgan")
+            "+1 (415) 732-8901\nalex@flowmail.com\nSan Francisco, CA")), heading = resources.getString(R.string.greeting_afternoon), shareText = "Alex Morgan")
         WidgetKind.SLIDING -> WidgetContent(listOf(people[3], people[0], people[1]))
         WidgetKind.INBOX -> WidgetContent(people.take(3), total = 23)
         WidgetKind.FAVORITES -> WidgetContent(people)
         WidgetKind.CONVERSATION -> WidgetContent(
-            listOf(people[0].copy(body = "See you soon!", route = "10:25 AM", outgoing = true), people[0].copy(body = "On my way.")),
+            listOf(people[0].copy(body = resources.getString(R.string.widget_sample_see_you), route = time(10, 25), outgoing = true), people[0].copy(body = resources.getString(R.string.widget_sample_on_my_way))),
             heading = "Ayon Rahman"
         )
-        WidgetKind.REMINDERS -> WidgetContent(listOf(WidgetEntry(title = "Upcoming", body = "Send the presentation before the meeting.")))
+        WidgetKind.REMINDERS -> WidgetContent(listOf(WidgetEntry(title = resources.getString(R.string.widget_reminder_upcoming), body = resources.getString(R.string.widget_sample_reminder))))
         WidgetKind.COUNTER -> WidgetContent(total = 7)
         else -> WidgetContent()
     }

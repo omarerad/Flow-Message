@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="privacy_protected_draft">Protected draft</string>
+    <string name="privacy_protected_scheduled">Protected scheduled messages</string>
+    <string name="privacy_protected_archive">Protected archive</string>
+    <string name="privacy_protected_trash">Protected Trash</string>
+    <string name="privacy_protected_note">Protected note</string>
+    <string name="privacy_protected_storage">Protected backup and storage</string>
+    <string name="conversation_pinned">Pinned</string>
+    <string name="conversation_muted">Muted</string>
+    <string name="schedule_navigate_to_year">Navigate to year %1$s</string>
+    <string name="appearance_use_material_you">Use Material You design</string>
+    <string name="appearance_accent_color">Accent color</string>
+    <string name="appearance_accent_summary">Customize buttons, highlights, and badges.</string>
+    <string name="quick_message_settings">Quick Messages settings</string>
+    <string name="appearance_glass_style">Liquid Glass style</string>
+    <string name="appearance_glass_style_summary">Choose how translucent glass surfaces appear throughout the app.</string>
+    <string name="accessibility_decrease_value">Decrease %1$s by %2$s</string>
+    <string name="accessibility_increase_value">Increase %1$s by %2$s</string>
+    <string name="sound_app_notifications">App notifications</string>
+    <string name="sound_app_info_battery">App info and battery</string>
+    <string name="backup_preview">Backup preview</string>
+    <string name="backup_timeframe">Timeframe: %1$s</string>
+</resources>

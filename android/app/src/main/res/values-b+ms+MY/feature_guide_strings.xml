@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Susun peti masuk ikut cara anda.</string>
+    <string name="guide_tabs_description">Sentuh dan tahan bar tab untuk menambah dan mengurus tab tersuai.</string>
+    <string name="guide_chat_title">Terokai ciri dalam sembang.</string>
+    <string name="guide_chat_description">Buka mana-mana perbualan untuk melihat cara lain mengurus mesej.</string>
+    <string name="guide_chat_waiting">Buka perbualan apabila tersedia. Panduan akan bersambung di situ.</string>
+    <string name="guide_quick_messages_title">Sediakan balasan lebih awal.</string>
+    <string name="guide_quick_messages_description">Ketik balasan yang disimpan dalam bar Mesej pantas untuk memasukkannya ke dalam draf.</string>
+    <string name="guide_quick_messages_options">Ketik tiga titik untuk menambah, mengedit atau memilih balasan yang dipaparkan pada bar.</string>
+    <string name="guide_quick_messages_unavailable">Buka sembang yang membolehkan anda menghantar mesej untuk mencuba bar ini, atau teruskan ke langkah seterusnya.</string>
+    <string name="guide_quick_messages_example">Boleh!</string>
+    <string name="guide_schedule_title">Hantar kemudian.</string>
+    <string name="guide_schedule_description">Sentuh dan tahan butang Hantar untuk menjadualkan mesej.</string>
+    <string name="guide_schedule_type">Taip draf ringkas dahulu. Pemilih jadual boleh ditutup tanpa menghantar mesej.</string>
+    <string name="guide_schedule_unavailable">Cuba dalam sembang yang membolehkan penghantaran SMS, atau teruskan ke langkah seterusnya.</string>
+    <string name="guide_reminder_title">Ingat perkara penting.</string>
+    <string name="guide_reminder_description">Tetapkan peringatan untuk perkara yang ingin disemak kemudian.</string>
+    <string name="guide_reminder_hold">Sentuh dan tahan mesej, kemudian pilih Tambah peringatan.</string>
+    <string name="guide_reminder_choose">Pilih Tambah peringatan untuk membuka pemilih peringatan.</string>
+    <string name="guide_reminder_manage">Pilih Urus peringatan untuk melihat pilihan peringatan.</string>
+    <string name="guide_reminder_unavailable">Cuba dalam perbualan yang sudah mempunyai mesej dihantar atau diterima, atau teruskan ke langkah seterusnya.</string>
+    <string name="guide_note_title">Catat perkara penting.</string>
+    <string name="guide_note_description">Tambah nota dengan pantas tanpa meninggalkan perbualan.</string>
+    <string name="guide_note_hold">Sentuh dan tahan mesej, kemudian pilih Tambah pada nota.</string>
+    <string name="guide_note_choose">Pilih Tambah pada nota untuk membuka draf. Draf boleh ditutup tanpa disimpan.</string>
+    <string name="guide_note_unavailable">Cuba dalam perbualan yang mengandungi mesej teks, atau teruskan ke langkah seterusnya.</string>
+    <string name="guide_note_draft">Draf</string>
+    <string name="guide_note_save_failed">Nota tidak dapat disimpan. Cuba lagi.</string>
+    <string name="guide_complete_title">Sudah sedia.</string>
+    <string name="guide_complete_description">Terokai ciri pemesejan mengikut cara anda.</string>
+    <string name="guide_next">Seterusnya</string>
+    <string name="guide_skip">Langkau panduan</string>
+    <string name="guide_step_indicator">%1$d daripada %2$d</string>
+    <string name="guide_replay">Lihat semula panduan ciri</string>
+</resources>

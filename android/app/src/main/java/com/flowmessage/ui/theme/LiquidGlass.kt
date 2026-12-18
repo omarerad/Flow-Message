@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -481,14 +482,25 @@ private val FrostedGlass = GlassMaterial(
 )
 
 @Composable
-internal fun Modifier.anchoredMenuBlur(shape: Shape): Modifier {
+internal fun Modifier.anchoredMenuBlur(shape: Shape, fade: Modifier): Modifier {
     val theme = LocalFlowTheme.current
     val surface = (theme.collectionColors?.modal ?: theme.surfaceSolid).copy(alpha = 1f)
     val frosted = theme.style == SurfaceStyle.FROSTED_BLUR
     val supportsBlur = frosted || theme.style == SurfaceStyle.BLUR || theme.style == SurfaceStyle.MICA
     val haze = LocalHazeState.current
     if (!supportsBlur || haze == null || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated) {
-        return clip(shape).background(surface).border(0.75.dp, theme.border, shape)
+        val panel = Modifier.clip(shape).background(surface).border(0.75.dp, theme.border, shape)
+        val opacity = LocalMenuOpacity.current
+        val panelOpacity = LocalMenuPanelOpacity.current
+        if (!theme.isDark || opacity == null || panelOpacity == null) return then(fade).then(panel)
+
+        // Content opacity is absolute. Account for the panel layer so it is only applied once.
+        return graphicsLayer { alpha = panelOpacity.value }
+            .then(panel)
+            .graphicsLayer {
+                val panelAlpha = panelOpacity.value
+                alpha = if (panelAlpha > 0f) (opacity.value / panelAlpha).coerceIn(0f, 1f) else 0f
+            }
     }
 
     val wallpaperTint = theme.wallpaperDominantColor?.takeIf { theme.isWallpaperActive }
@@ -516,7 +528,7 @@ internal fun Modifier.anchoredMenuBlur(shape: Shape): Modifier {
             sampleAlpha = 1f
         )
     }
-    return then(region).clip(shape).then(backdrop)
+    return then(fade).then(region).clip(shape).then(backdrop)
         .background(wash.copy(alpha = if (frosted) 0.76f else 0.58f))
 }
 

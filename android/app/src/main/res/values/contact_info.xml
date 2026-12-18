@@ -1,0 +1,13 @@
+<resources>
+    <string name="info_whatsapp" translatable="false">Whats&#8203;App</string>
+    <string name="info_message">Message</string>
+    <string name="info_add">Add contact</string>
+    <string name="info_total">Total</string>
+    <string name="info_received">Received</string>
+    <string name="info_first">First message</string>
+    <string name="info_last">Last message</string>
+    <string name="info_activity">Conversation activity</string>
+    <string name="info_call">Call</string>
+    <string name="info_edit">Edit</string>
+    <string name="info_sent">Sent</string>
+</resources>

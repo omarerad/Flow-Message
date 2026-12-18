@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">در حال ذخیره…</string>
+    <string name="notes_saved">ذخیره شد</string>
+    <string name="notes_editor_title">عنوان</string>
+    <string name="notes_editor_placeholder">نوشتن یادداشت را شروع کنید…</string>
+    <string name="media_close_viewer">بستن نمایشگر</string>
+    <string name="media_share">اشتراک‌گذاری رسانه</string>
+    <string name="media_group_mms">پیام چندرسانه‌ای گروهی · گیرندگان: %1$d</string>
+    <string name="media_retry_download">تلاش دوباره برای دانلود</string>
+    <string name="media_download_mms">دانلود پیام چندرسانه‌ای</string>
+    <string name="media_play_video">پخش ویدیو</string>
+    <string name="wallpaper_reset">بازنشانی تصویر</string>
+    <string name="wallpaper_use_system">استفاده از تصویر زمینهٔ دستگاه</string>
+    <string name="wallpaper_use_custom">استفاده از تصویر دلخواه</string>
+    <string name="profile_message_format">قالب پیام</string>
+    <string name="profile_message_format_value">قالب پیام · %1$s</string>
+    <string name="profile_share_basic">اشتراک‌گذاری اطلاعات پایه</string>
+    <string name="profile_share_selectable">انتخاب اطلاعات برای اشتراک‌گذاری</string>
+    <string name="profile_share_selected">اشتراک‌گذاری اطلاعات انتخاب‌شده</string>
+    <string name="gesture_swipe_actions">کارهای کشیدن</string>
+    <string name="gesture_swipe_right">کشیدن به راست (کار سمت چپ)</string>
+    <string name="gesture_swipe_left">کشیدن به چپ (کار سمت راست)</string>
+    <string name="gesture_choose_swipe">کاری را انتخاب کنید که با کشیدن گفتگو انجام شود.</string>
+    <string name="haptic_choose_style">الگوی لرزش دلخواهتان را انتخاب کنید.</string>
+    <string name="haptic_save_preferences">ذخیرهٔ ترجیحات</string>
+    <string name="haptic_test_vibration">آزمایش لرزش</string>
+    <string name="haptic_pulse_pattern">الگوی تپش</string>
+    <string name="display_active_date_format">قالب تاریخ فعال</string>
+    <string name="display_avatar_existing">سبک‌های موجود</string>
+    <string name="display_avatar_additional">سبک‌های تصویری بیشتر</string>
+    <string name="home_tabs_choose">انتخاب کنید کدام زبانه‌های اختیاری در خانه نمایش داده شوند.</string>
+    <string name="home_tabs_save_failed">زبانه‌ها ذخیره نشدند. دوباره تلاش کنید.</string>
+    <string name="date_filter_start_only">فقط تاریخ شروع</string>
+    <string name="date_filter_clear">پاک کردن فیلتر تاریخ</string>
+</resources>

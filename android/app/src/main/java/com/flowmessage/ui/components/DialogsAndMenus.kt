@@ -16,6 +16,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -270,10 +271,8 @@ fun SimSelectDialog(
     visible: Boolean,
     activeSim: Int,
     simCards: List<SimCardInfo>,
-    onSelectSim: (slot: Int, rememberForConversation: Boolean) -> Unit,
-    onDismiss: () -> Unit,
-    title: String = "Select SIM",
-    rememberLabel: String = "Remember for this conversation"
+    onSelectSim: (slot: Int) -> Unit,
+    onDismiss: () -> Unit
 ) {
     val transitionState = remember { MutableTransitionState(false) }
     transitionState.targetState = visible
@@ -383,7 +382,7 @@ fun SimSelectDialog(
                                 .clip(RoundedCornerShape(14.dp))
                                 .background(rowBg)
                                 .clickable {
-                                    onSelectSim(slotNumber, false)
+                                    onSelectSim(slotNumber)
                                     onDismiss()
                                 }
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -992,7 +991,7 @@ fun OverflowMenuPopup(
                         icon = Icons.Outlined.Schedule,
                         iconTint = iconTint,
                         hugeIcon = R.drawable.hi_calendar_clock,
-                        label = stringResource(R.string.scheduled_messages),
+                        label = stringResource(R.string.menu_scheduled),
                         labelColor = labelColor,
                         onClick = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -1352,7 +1351,8 @@ fun SettingsRow(
     enabled: Boolean = true,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
-    activeCategory: Boolean = false
+    activeCategory: Boolean = false,
+    radioSelected: Boolean? = null
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
@@ -1400,6 +1400,31 @@ fun SettingsRow(
     } else {
         badgeColor ?: Color(0xFF10B981)
     }
+    val activate: () -> Unit = {
+        if (type == SettingsRowType.TOGGLE) {
+            toggle(!isEnabled)
+        } else if (onClick != null) {
+            feedbackAction?.let { feedback?.feedback(it) }
+            onClick()
+        }
+    }
+    val rowInteraction = if (radioSelected == null) {
+        Modifier.clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            enabled = enabled && (if (type == SettingsRowType.TOGGLE) onToggle != null else onClick != null),
+            onClick = activate
+        )
+    } else {
+        Modifier.selectable(
+            selected = radioSelected,
+            interactionSource = interactionSource,
+            indication = null,
+            enabled = enabled && onClick != null,
+            role = Role.RadioButton,
+            onClick = activate
+        )
+    }
 
     Column(
         modifier = modifier
@@ -1414,24 +1439,13 @@ fun SettingsRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (activeCategory) Modifier.background(theme.accent.copy(alpha = 0.10f)) else Modifier)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = null,
-                    enabled = enabled && (if (type == SettingsRowType.TOGGLE) onToggle != null else onClick != null)
-                ) {
-                    if (type == SettingsRowType.TOGGLE) {
-                        toggle(!isEnabled)
-                    } else if (onClick != null) {
-                        feedbackAction?.let { feedback?.feedback(it) }
-                        onClick()
-                    }
-                }
+                .then(rowInteraction)
                 .padding(contentPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (leadingContent != null) {
                 Box(Modifier.padding(end = 16.dp)) { leadingContent() }
-            } else if (icon != null || (hugeIcon != 0 && !LocalRetroIcons.current)) {
+            } else if (icon != null || hugeIcon != 0) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
@@ -1554,7 +1568,8 @@ fun SettingsHeader(
     drawBackground: Boolean = true,
     useChatDimensions: Boolean = false,
     titleMaxLines: Int = 1,
-    titleSize: Float = 20f
+    titleSize: Float = 20f,
+    chatBottomPadding: Dp = ChatHeaderBottomPadding
 ) {
     val theme = LocalFlowTheme.current
     val interactionFeedback = LocalInteractionFeedback.current
@@ -1578,7 +1593,7 @@ fun SettingsHeader(
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
             .then(
                 if (useChatDimensions) {
-                    Modifier.padding(top = ChatHeaderTopPadding, bottom = ChatHeaderBottomPadding)
+                    Modifier.padding(top = ChatHeaderTopPadding, bottom = chatBottomPadding)
                 } else Modifier
             )
             .height(settingsHeaderRowHeight(titleMaxLines, useChatDimensions))

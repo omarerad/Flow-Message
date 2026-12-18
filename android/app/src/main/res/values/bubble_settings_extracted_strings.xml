@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="bubble_color_sent_background">Sent bubble color</string>
+    <string name="bubble_color_sent_text">Sent text color</string>
+    <string name="bubble_color_received_background">Received bubble color</string>
+    <string name="bubble_color_received_text">Received text color</string>
+    <string name="bubble_manual_colors_saved">Manual colors are saved while avatar colors are active.</string>
+    <string name="bubble_contact_avatar">Contact avatar</string>
+    <string name="bubble_low_contrast">This text color has low contrast. Using automatic contrast.</string>
+    <string name="bubble_shape_title">Bubble shape</string>
+    <string name="bubble_capsule_radius">Use the preset radius for fully rounded capsule ends.</string>
+    <string name="bubble_show_tails">Show speech-bubble tails on supported shapes.</string>
+    <string name="bubble_no_tails">%1$s does not support tails.</string>
+    <string name="bubble_shape_summary">Choose the appearance of your message bubbles.</string>
+    <string name="bubble_spacing_summary">Choose how much space appears between messages.</string>
+    <string name="bubble_spacing_compact">Compact</string>
+    <string name="bubble_spacing_spacious">Spacious</string>
+    <string name="bubble_spacing_compact_description">Keep messages closer together.</string>
+    <string name="bubble_spacing_default_description">Balanced message spacing.</string>
+    <string name="bubble_spacing_spacious_description">More room between messages.</string>
+    <string name="bubble_preview_coffee">Still up for coffee?</string>
+    <string name="bubble_preview_park">I found a place near the park.</string>
+    <string name="bubble_preview_agree">Sounds good!</string>
+    <string name="bubble_preview_ten">See you at ten.</string>
+    <string name="bubble_automatic_contrast">Automatic contrast</string>
+    <string name="bubble_theme_default">Theme default</string>
+    <string name="bubble_collapse_preview">Collapse live preview</string>
+    <string name="bubble_expand_preview">Expand live preview</string>
+    <string name="bubble_shape_default_description">FlowMessage’s original bubbles.</string>
+    <string name="bubble_shape_classic_description">Traditional messaging bubbles.</string>
+    <string name="bubble_shape_rounded_description">Evenly rounded corners.</string>
+    <string name="bubble_shape_soft_description">Extra-rounded corners.</string>
+    <string name="bubble_shape_capsule_description">Fully rounded ends.</string>
+    <string name="bubble_shape_minimal_description">Small, understated corners.</string>
+    <string name="bubble_shape_asymmetric_description">One tighter lower corner.</string>
+    <string name="bubble_shape_classic">Classic</string>
+    <string name="bubble_shape_rounded">Rounded</string>
+    <string name="bubble_shape_soft">Soft</string>
+    <string name="bubble_shape_capsule">Capsule</string>
+    <string name="bubble_shape_minimal">Minimal</string>
+    <string name="bubble_shape_asymmetric">Asymmetric</string>
+    <string name="widget_mark_read_failed">Couldn’t mark the message as read</string>
+    <string name="widget_share_profile_title">Share profile</string>
+    <string name="bubble_default_option">Default</string>
+</resources>

@@ -7,6 +7,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.material.icons.outlined.Notifications
 
 import com.flowmessage.ui.theme.contentSwap
+import com.flowmessage.translation.original
+import com.flowmessage.translation.languageName
+import com.flowmessage.ui.screens.chat.ChatTranslation
+import com.flowmessage.ui.screens.chat.TranslationBadge
 import com.flowmessage.ui.theme.LocalMotionConfig
 import android.content.Intent
 import android.net.Uri
@@ -22,6 +26,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -60,16 +65,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
@@ -118,6 +125,7 @@ private val MessageEmailLinkStyles = TextLinkStyles(style = SpanStyle(textDecora
 @Composable
 internal fun MessageBubble(
     message: Message,
+    translation: ChatTranslation? = null,
     dateFormat: DateFormatOption,
     use24HourTime: Boolean,
     smartMessaging: Boolean,
@@ -154,9 +162,6 @@ internal fun MessageBubble(
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
     val interactionFeedback = LocalInteractionFeedback.current
-    @Suppress("DEPRECATION")
-    val clipboardManager = LocalClipboardManager.current
-
     var copiedOtp by remember(message.id) { mutableStateOf(false) }
     LaunchedEffect(copiedOtp) {
         if (copiedOtp) {
@@ -182,28 +187,32 @@ internal fun MessageBubble(
     val sharedLocation = remember(message.text) { SharedLocation.fromMessage(message.text) }
     val context = LocalContext.current
     val showLinkError by rememberUpdatedState(onShowError)
-    val messageText = remember(message.text, emailLinksEnabled, context) {
-        val addresses = if (emailLinksEnabled) findMessageEmailAddresses(message.text).iterator() else null
-        if (addresses == null || !addresses.hasNext()) return@remember AnnotatedString(message.text)
+    val emailUnavailable = stringResource(R.string.chat_email_unavailable)
+    val mapUnavailable = stringResource(R.string.chat_map_unavailable)
+    fun annotatedBody(body: String): AnnotatedString {
+        val addresses = if (emailLinksEnabled) findMessageEmailAddresses(body).iterator() else null
+        if (addresses == null || !addresses.hasNext()) return AnnotatedString(body)
 
-        buildAnnotatedString {
-            append(message.text)
+        return buildAnnotatedString {
+            append(body)
             for (match in addresses) {
                 val address = match.value
                 val link = LinkAnnotation.Clickable(address, MessageEmailLinkStyles) {
                     val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${Uri.encode(address, "@")}"))
                         .putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
                     runCatching { context.startActivity(intent) }
-                        .onFailure { showLinkError("Could not open an email app") }
+                        .onFailure { showLinkError(emailUnavailable) }
                 }
                 addLink(link, match.range.first, match.range.last + 1)
             }
         }
     }
+    val messageText = remember(message.text, emailLinksEnabled, context, emailUnavailable) { annotatedBody(message.text) }
     val openUri = LocalUriHandler.current
     val paneWidth = LocalAdaptivePaneWidth.current
     val bubbleLimit = if (paneWidth >= 420.dp) (paneWidth * 0.74f).coerceAtMost(520.dp) else 276.dp
-    val isOtpCard = message.isOtp && smartMessaging && !message.otpCode.isNullOrBlank()
+    val isOtpCard = message.isOtp && smartMessaging && !message.otpCode.isNullOrBlank() &&
+        translation?.session?.get(message.original()) == null
     val msgSim = message.simSlot ?: simSlot
     val timeDateText = remember(message.id, message.dateTimestamp, message.dateLabel, message.timestamp, dateFormat, use24HourTime) {
         DateFormatter.formatMessageDateHeader(message, dateFormat, use24HourTime)
@@ -243,11 +252,12 @@ internal fun MessageBubble(
                 color = headerColor,
                 fontFamily = if (theme.isRetro) androidx.compose.ui.text.font.FontFamily.Monospace else null,
                 fontSize = scaledSp(10.5f),
+                lineHeight = scaledSp(13f),
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.5.sp
             )
             if (onOpenReminder != null) {
-                Icon(Icons.Outlined.Notifications, "Manage reminder", tint = headerColor,
+                Icon(Icons.Outlined.Notifications, stringResource(R.string.chat_manage_reminder), tint = headerColor,
                     modifier = Modifier.clickable(onClick = onOpenReminder).padding(5.dp).size(13.dp))
             }
             Spacer(modifier = Modifier.width(6.dp))
@@ -269,12 +279,13 @@ internal fun MessageBubble(
                 modifier = Modifier
                     .clip(RoundedCornerShape(4.dp))
                     .background(simTagBg)
-                    .padding(horizontal = 6.dp, vertical = 1.5.dp)
+                    .padding(horizontal = 5.dp, vertical = 1.dp)
             ) {
                 Text(
-                    text = "SIM $msgSim",
+                    text = stringResource(R.string.chat_sim_number, msgSim),
                     color = simTagTextColor,
                     fontSize = 8.sp,
+                    lineHeight = 10.sp,
                     fontWeight = FontWeight.Black
                 )
             }
@@ -306,6 +317,7 @@ internal fun MessageBubble(
                         sendFlight?.destination?.coordinates = it
                     }
                     .combinedClickable(
+                        enabled = interactive,
                         interactionSource = interactionSource,
                         indication = null,
                         onClick = { onClick(bubbleCoordsHolder.coords?.takeIf { it.isAttached }?.boundsInWindow()) },
@@ -362,7 +374,7 @@ internal fun MessageBubble(
                             )
                         }
                         Text(
-                            text = message.otpWarning?.takeIf { it.isNotBlank() } ?: "Beware of fraud messages",
+                            text = message.otpWarning?.takeIf { it.isNotBlank() } ?: stringResource(R.string.chat_fraud_warning),
                             color = when {
                                 theme.isMonochrome -> theme.textSecondary
                                 theme.isDark -> Color(0xFFFCA5A5)
@@ -376,7 +388,7 @@ internal fun MessageBubble(
                     if (isFavorite) {
                         Icon(
                             imageVector = Icons.Filled.Star,
-                            contentDescription = "Favorite",
+                            contentDescription = stringResource(R.string.chat_favorite),
                             tint = if (theme.isMonochrome) {
                                 if (theme.isDark) Color(0xFFA1A1AA) else Color(0xFF71717A)
                             } else {
@@ -389,7 +401,7 @@ internal fun MessageBubble(
 
                 Column {
                     Text(
-                        text = "OTP",
+                        text = stringResource(R.string.home_otp_verification),
                         color = theme.textSecondary,
                         fontSize = scaledSp(11f),
                         fontWeight = FontWeight.Bold
@@ -416,11 +428,12 @@ internal fun MessageBubble(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
                         .background(theme.accent)
-                        .clickable {
-                            clipboardManager.setText(AnnotatedString(otpCode))
+                        .clickable(enabled = interactive) {
+                            com.flowmessage.system.OtpClipboard.copy(context, otpCode) {
+                                onCopyOtp(otpCode)
+                            }
                             interactionFeedback?.feedback(HapticAction.MESSAGE_COPIED)
                             copiedOtp = true
-                            onCopyOtp(otpCode)
                         }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
@@ -441,7 +454,7 @@ internal fun MessageBubble(
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = if (isCopied) "Code Copied!" else "Copy code",
+                                text = if (isCopied) "Code Copied!" else stringResource(R.string.chat_copy_code),
                                 color = theme.accentText,
                                 fontSize = scaledSp(12f),
                                 fontWeight = FontWeight.Bold
@@ -584,45 +597,65 @@ internal fun MessageBubble(
                             }
                         }
 
-                        if (sharedLocation != null) {
-                            val color = colors.text.takeIf { isMe || colors.isCustomized } ?: theme.textPrimary
-                            Column(
-                                modifier = Modifier.clip(RoundedCornerShape(10.dp))
-                                    .clickable {
-                                        val url = sharedLocation.mapsUrl()
-                                        runCatching { onOpenUrl?.invoke(url) ?: openUri.openUri(url) }
-                                            .onFailure { onShowError("Unable to open the map") }
+                        val translated = translation?.session?.get(message.original())
+                        val originalBody: @Composable () -> Unit = {
+                            if (sharedLocation != null) {
+                                val color = colors.text.takeIf { isMe || colors.isCustomized } ?: theme.textPrimary
+                                Column(
+                                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                                        .clickable {
+                                            val url = sharedLocation.mapsUrl()
+                                            runCatching { onOpenUrl?.invoke(url) ?: openUri.openUri(url) }
+                                                .onFailure { onShowError(mapUnavailable) }
+                                        }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Icon(Icons.Outlined.LocationOn, null, tint = color, modifier = Modifier.size(20.dp))
+                                        Text(stringResource(R.string.chat_shared_location), color = color, fontWeight = FontWeight.SemiBold, fontSize = scaledSp(14f))
                                     }
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Icon(Icons.Outlined.LocationOn, null, tint = color, modifier = Modifier.size(20.dp))
-                                    Text("Shared location", color = color, fontWeight = FontWeight.SemiBold, fontSize = scaledSp(14f))
+                                    Text(sharedLocation.coordinates, color = color, fontSize = scaledSp(13f), modifier = Modifier.padding(top = 3.dp))
+                                    Text(stringResource(R.string.chat_open_maps), color = color, fontWeight = FontWeight.Medium, fontSize = scaledSp(12f), modifier = Modifier.padding(top = 7.dp))
                                 }
-                                Text(sharedLocation.coordinates, color = color, fontSize = scaledSp(13f), modifier = Modifier.padding(top = 3.dp))
-                                Text("Open in Maps", color = color, fontWeight = FontWeight.Medium, fontSize = scaledSp(12f), modifier = Modifier.padding(top = 7.dp))
-                            }
-                        } else if (message.text.isNotBlank() || !hasMmsBlock) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = messageText,
-                                    color = colors.text,
-                                    fontSize = scaledSp(14f),
-                                    fontWeight = FontWeight.Medium,
-                                    lineHeight = scaledSp(21f),
-                                    letterSpacing = 0.1.sp,
-                                    modifier = Modifier.weight(1f, fill = false)
-                                        .then(if (canMorph) Modifier.onGloballyPositioned {
-                                            sendFlight?.destination?.textCoordinates = it
-                                        } else Modifier),
-                                    onTextLayout = { if (canMorph) sendFlight?.destination?.text = it }
-                                )
-                                if (isFavorite) {
-                                    Spacer(modifier = Modifier.width(6.dp))
+                            } else if (message.text.isNotBlank() || !hasMmsBlock) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = messageText,
+                                        style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+                                        color = colors.text,
+                                        fontSize = scaledSp(14f),
+                                        fontWeight = FontWeight.Medium,
+                                        lineHeight = scaledSp(21f),
+                                        letterSpacing = 0.1.sp,
+                                        modifier = Modifier.weight(1f, fill = false)
+                                            .then(if (canMorph) Modifier.onGloballyPositioned {
+                                                sendFlight?.destination?.textCoordinates = it
+                                            } else Modifier),
+                                        onTextLayout = { if (canMorph) sendFlight?.destination?.text = it }
+                                    )
+                                    if (isFavorite) {
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Icon(
+                                            imageVector = Icons.Filled.Star,
+                                            contentDescription = stringResource(R.string.chat_favorite),
+                                            tint = if (theme.isMonochrome) {
+                                                if (theme.isDark) Color(0xFFA1A1AA) else Color(0xFF71717A)
+                                            } else {
+                                                Color(0xFFFBBF24)
+                                            },
+                                            modifier = Modifier.size(12.dp)
+                                        )
+                                    }
+                                }
+                            } else if (isFavorite) {
+                                Row(
+                                    modifier = Modifier.padding(top = 4.dp),
+                                    horizontalArrangement = Arrangement.End
+                                ) {
                                     Icon(
                                         imageVector = Icons.Filled.Star,
-                                        contentDescription = "Favorite",
+                                        contentDescription = stringResource(R.string.chat_favorite),
                                         tint = if (theme.isMonochrome) {
                                             if (theme.isDark) Color(0xFFA1A1AA) else Color(0xFF71717A)
                                         } else {
@@ -632,21 +665,62 @@ internal fun MessageBubble(
                                     )
                                 }
                             }
-                        } else if (isFavorite) {
-                            Row(
-                                modifier = Modifier.padding(top = 4.dp),
-                                horizontalArrangement = Arrangement.End
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Star,
-                                    contentDescription = "Favorite",
-                                    tint = if (theme.isMonochrome) {
-                                        if (theme.isDark) Color(0xFFA1A1AA) else Color(0xFF71717A)
-                                    } else {
-                                        Color(0xFFFBBF24)
-                                    },
-                                    modifier = Modifier.size(12.dp)
-                                )
+                        }
+                        if (translation == null || canMorph) originalBody() else {
+                            AnimatedContent(targetState = translated, transitionSpec = { motion.contentSwap() },
+                                label = "translation") { result ->
+                                if (result == null) originalBody() else Column {
+                                    val style = LocalTextStyle.current.copy(textDirection = TextDirection.Content,
+                                        fontSize = scaledSp(14f), fontWeight = FontWeight.Medium,
+                                        lineHeight = scaledSp(21f), letterSpacing = 0.1.sp)
+                                    if (result.original || translation.prefs.both)
+                                        Text(messageText, style = style, color = colors.text)
+                                    if (translation.prefs.both)
+                                        androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 8.dp),
+                                            color = colors.text.copy(alpha = 0.18f), thickness = 0.5.dp)
+                                    if (!result.original || translation.prefs.both) {
+                                        Text(remember(result.text, emailLinksEnabled, context, emailUnavailable) {
+                                            annotatedBody(result.text)
+                                        }, style = style, color = colors.text)
+                                        Spacer(Modifier.height(12.dp))
+                                        TranslationBadge(
+                                            modifier = Modifier.widthIn(max = 132.dp),
+                                            lightText = colors.text.luminance() > 0.5f
+                                        )
+                                    }
+                                    FlowRow(
+                                        modifier = Modifier.padding(top = 6.dp, bottom = 2.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                        itemVerticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        if (!result.original || translation.prefs.both) {
+                                            Row(Modifier.clickable { translation.open(message.original(), R.string.tr_from) },
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                com.flowmessage.ui.icons.AppIcon(contentDescription = null,
+                                                    modifier = Modifier.size(14.dp), tint = colors.text.copy(alpha = 0.82f),
+                                                    hugeIcon = R.drawable.hi_language_circle)
+                                                Text(stringResource(R.string.tr_translated, languageName(result.source)),
+                                                    color = colors.text.copy(alpha = 0.82f), fontSize = scaledSp(12f))
+                                            }
+                                        }
+                                        if (!translation.prefs.both) {
+                                            Row(verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                                                if (!result.original) {
+                                                    Box(Modifier.size(3.dp).background(colors.text.copy(alpha = 0.6f), CircleShape))
+                                                }
+                                                Text(stringResource(if (result.original) R.string.tr_restore else R.string.tr_show),
+                                                    color = if (result.original || colors.background == theme.accent) colors.text else theme.accent,
+                                                    fontSize = scaledSp(12f), fontWeight = FontWeight.SemiBold,
+                                                    modifier = Modifier.clickable { translation.session.toggle(message.original()) })
+                                            }
+                                        }
+                                        if (isFavorite) Icon(Icons.Filled.Star, stringResource(R.string.chat_favorite),
+                                            tint = colors.text, modifier = Modifier.size(12.dp))
+                                    }
+                                }
                             }
                         }
                     }
@@ -677,7 +751,7 @@ internal fun MessageBubble(
                             deliveryReportsEnabled = deliveryReportsEnabled
                         )
                         if (message.status == MessageStatus.FAILED && onUseFailedContactText != null) {
-                            TextButton(onClick = onUseFailedContactText) { Text("Add contact as text") }
+                            TextButton(onClick = onUseFailedContactText) { Text(stringResource(R.string.add_as_text)) }
                         }
                     }
                 }
@@ -702,19 +776,19 @@ private fun MessageDeliveryFooter(
                 else -> Color(0xFF38BDF8)
             }
             val label = when {
-                message.scheduledStatus == ScheduledMessageStatus.SENDING -> "Sending..."
+                message.scheduledStatus == ScheduledMessageStatus.SENDING -> stringResource(R.string.chat_message_sending)
                 message.scheduledTime != null ->
-                    "Scheduled (${DateFormatter.formatTime(message.scheduledTime, use24HourTime)})"
-                else -> "Scheduled"
+                    stringResource(R.string.chat_message_scheduled_for, DateFormatter.formatTime(message.scheduledTime, use24HourTime))
+                else -> stringResource(R.string.chat_message_scheduled)
             }
             StatusRow(icon = Icons.Outlined.Schedule, label = label, color = color)
         }
         message.status == MessageStatus.SENDING -> {
-            StatusRow(icon = Icons.Outlined.Schedule, label = "Sending...", color = theme.textMuted)
+            StatusRow(icon = Icons.Outlined.Schedule, label = stringResource(R.string.chat_message_sending), color = theme.textMuted)
         }
         message.status == MessageStatus.FAILED || message.status == MessageStatus.MISSED -> {
             val color = if (theme.isMonochrome || theme.usesDerivedPaletteContrast) theme.dangerColor else Color(0xFFEF4444)
-            val label = if (message.status == MessageStatus.MISSED) "Missed" else "Failed to send"
+            val label = if (message.status == MessageStatus.MISSED) stringResource(R.string.chat_message_missed) else stringResource(R.string.chat_message_failed)
             StatusRow(icon = Icons.Outlined.ErrorOutline, label = label, color = color)
         }
         deliveryReportsEnabled && message.status != null -> {
@@ -725,10 +799,10 @@ private fun MessageDeliveryFooter(
                         theme.isMonochrome -> theme.textPrimary
                         else -> Color(0xFF10B981)
                     }
-                    StatusRow(icon = Icons.Filled.DoneAll, label = "Delivered", color = color)
+                    StatusRow(icon = Icons.Filled.DoneAll, label = stringResource(R.string.chat_message_delivered), color = color)
                 }
                 else -> {
-                    StatusRow(icon = Icons.Filled.Check, label = "Sent", color = theme.textMuted)
+                    StatusRow(icon = Icons.Filled.Check, label = stringResource(R.string.chat_message_sent), color = theme.textMuted)
                 }
             }
         }

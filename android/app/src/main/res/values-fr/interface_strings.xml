@@ -39,7 +39,7 @@
     <string name="additional_settings">Autres paramètres</string>
     <string name="settings_additional_summary">Écran de verrouillage, accusés de réception et fonctions intelligentes</string>
     <string name="settings_privacy_summary">Verrouillage de l’application et des conversations, aperçu des messages</string>
-    <string name="blocklist_spam">Numéros bloqués et spam</string>
+    <string name="blocked_numbers">Numéros bloqués</string>
     <string name="settings_storage_summary">Exporter, restaurer ou sauvegarder les messages automatiquement</string>
     <string name="advanced_options">Options avancées</string>
     <string name="settings_advanced_summary">App SMS par défaut, nettoyage, redémarrage et réinitialisation</string>
@@ -367,7 +367,6 @@
     <string name="backup_record_auto">Automatique</string>
     <string name="backup_record_manual">Manuelle</string>
     <string name="backup_schedule_pending">La sauvegarde automatique est en attente de planification.</string>
-    <string name="mms_service">Service de messagerie multimédia (MMS)</string>
     <string name="mms_download_section">Téléchargements</string>
     <string name="mms_download_auto">Télécharger les MMS automatiquement</string>
     <string name="mms_download_auto_desc">Téléchargez automatiquement les messages multimédias reçus.</string>

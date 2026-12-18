@@ -38,6 +38,7 @@
     <string name="incoming_messages_description">수신 메시지 알림</string>
     <string name="notification_default_settings">기본 설정</string>
     <string name="notification_silent_messages">차단 및 무음 메시지</string>
+    <string name="menu_scheduled">예약됨</string>
     <string name="scheduled_messages">예약 메시지</string>
     <string name="notifications">알림</string>
     <string name="privacy">개인정보 보호</string>

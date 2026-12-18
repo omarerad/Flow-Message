@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">مسودة محمية</string>
+    <string name="privacy_protected_scheduled">رسائل مجدولة محمية</string>
+    <string name="privacy_protected_archive">أرشيف محمي</string>
+    <string name="privacy_protected_trash">مهملات محمية</string>
+    <string name="privacy_protected_note">ملاحظة محمية</string>
+    <string name="privacy_protected_storage">نسخ احتياطي وتخزين محميان</string>
+    <string name="conversation_pinned">مثبّتة</string>
+    <string name="conversation_muted">مكتومة</string>
+    <string name="schedule_navigate_to_year">الانتقال إلى سنة %1$s</string>
+    <string name="appearance_use_material_you">استخدام تصميم Material You</string>
+    <string name="appearance_accent_color">اللون المميّز</string>
+    <string name="appearance_accent_summary">خصّص ألوان الأزرار والإبرازات والشارات.</string>
+    <string name="quick_message_settings">إعدادات الرسائل السريعة</string>
+    <string name="appearance_glass_style">نمط الزجاج السائل</string>
+    <string name="appearance_glass_style_summary">اختَر شكل الأسطح الزجاجية شبه الشفافة في التطبيق.</string>
+    <string name="accessibility_decrease_value">تقليل %1$s بمقدار %2$s</string>
+    <string name="accessibility_increase_value">زيادة %1$s بمقدار %2$s</string>
+    <string name="sound_app_notifications">إشعارات التطبيق</string>
+    <string name="sound_app_info_battery">معلومات التطبيق والبطارية</string>
+    <string name="backup_preview">معاينة النسخة الاحتياطية</string>
+    <string name="backup_timeframe">الفترة الزمنية: %1$s</string>
+</resources>

@@ -39,7 +39,7 @@
     <string name="additional_settings">更多设置</string>
     <string name="settings_additional_summary">锁屏、送达报告和智能消息功能</string>
     <string name="settings_privacy_summary">应用锁、会话锁和消息隐私</string>
-    <string name="blocklist_spam">号码拦截与垃圾消息</string>
+    <string name="blocked_numbers">拦截号码</string>
     <string name="settings_storage_summary">导出、恢复或自动备份消息</string>
     <string name="advanced_options">高级选项</string>
     <string name="settings_advanced_summary">默认短信应用、清理、重启和重置</string>
@@ -366,7 +366,6 @@
     <string name="backup_record_auto">自动备份</string>
     <string name="backup_record_manual">手动备份</string>
     <string name="backup_schedule_pending">正在等待安排自动备份。</string>
-    <string name="mms_service">多媒体短信服务（MMS）</string>
     <string name="mms_download_section">下载</string>
     <string name="mms_download_auto">自动下载彩信</string>
     <string name="mms_download_auto_desc">自动下载收到的彩信。</string>

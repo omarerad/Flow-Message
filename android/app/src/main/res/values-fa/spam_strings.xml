@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">محافظت در برابر هرزنامه</string>
+    <string name="spam_protection_switch">محافظت خودکار در برابر هرزنامه</string>
+    <string name="spam_protection_description">پیام‌های دریافتی را آفلاین بررسی کنید و هشدارها را در گفتگوها ببینید.</string>
+    <string name="spam_sensitivity">حساسیت تشخیص</string>
+    <string name="spam_conservative">محافظه‌کارانه</string>
+    <string name="spam_balanced">متعادل</string>
+    <string name="spam_aggressive">زیاد</string>
+    <string name="spam_conservative_description">وقتی چند نشانهٔ روشن کلاهبرداری هم‌زمان دیده می‌شود، هشدار بده.</string>
+    <string name="spam_balanced_description">برای برخی پیوندها و درخواست‌های مشکوک نیز هشدار بده.</string>
+    <string name="spam_aggressive_description">الگوهای مشکوک بیشتری را هشدار بده. ممکن است برخی پیام‌های معتبر هم هشدار داشته باشند.</string>
+    <string name="spam_folder">گزارش‌های هرزنامه</string>
+    <string name="spam_folder_empty">هیچ پیامی به‌عنوان هرزنامه علامت‌گذاری نشده است.</string>
+    <string name="spam_warning">این پیام ممکن است هرزنامه باشد.</string>
+    <string name="spam_warning_link">این پیام پیوندی دارد که ممکن است مشکوک باشد.</string>
+    <string name="spam_report">علامت‌گذاری به‌عنوان هرزنامه</string>
+    <string name="spam_not_spam">هرزنامه نیست</string>
+    <string name="spam_update_failed">به‌روزرسانی گزارش ممکن نشد.</string>
+    <string name="spam_unknown_sender">فرستنده ناشناس</string>
+    <string name="spam_allowed_explanation">برای فرستندگان مجاز هشدار خودکار نمایش داده نمی‌شود. مسدودسازی دستی همچنان اعمال می‌شود.</string>
+    <string name="spam_always_allow">همیشه به فرستنده اجازه بده</string>
+    <string name="spam_protection_summary">تشخیص و هشدار آفلاین</string>
+</resources>

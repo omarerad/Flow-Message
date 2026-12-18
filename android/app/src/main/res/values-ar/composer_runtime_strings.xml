@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">اكتب اسمًا أو رقم هاتف</string>
+    <string name="recipient_add_more">إضافة المزيد…</string>
+    <string name="compose_sms_hint">رسالة نصية (SMS)</string>
+    <string name="compose_mms_hint">رسالة وسائط متعددة (MMS)</string>
+    <string name="chat_reading_message">جارٍ قراءة الرسالة بصوت عالٍ…</string>
+    <string name="chat_stop_reading">إيقاف القراءة</string>
+    <string name="chat_read_aloud_stop">إيقاف</string>
+    <string name="chat_results_count">النتائج: %1$d</string>
+    <string name="schedule_empty_description">اكتب رسالة في محادثة، ثم المس زر الإرسال مطولًا لجدولتها.</string>
+    <string name="schedule_delete_multiple_title">هل تريد حذف الرسائل المجدولة؟</string>
+    <string name="schedule_delete_multiple_description">هل تريد حذف الرسائل المحددة (%1$d)؟ سيُلغى إرسالها المعلّق.</string>
+    <string name="schedule_send_now_title">هل تريد إرسال الرسالة الآن؟</string>
+    <string name="schedule_send_now_description">هل تريد إرسال هذه الرسالة المجدولة إلى %1$s الآن؟</string>
+    <string name="schedule_cancel_title">هل تريد إلغاء الرسالة المجدولة؟</string>
+    <string name="schedule_cancel_description">هل تريد إلغاء الإرسال المجدول إلى %1$s؟ لن تُرسَل الرسالة تلقائيًا.</string>
+    <string name="schedule_delete_title">هل تريد حذف الرسالة المجدولة؟</string>
+    <string name="schedule_delete_description">سيُحذف سجل هذه الرسالة المجدولة نهائيًا.</string>
+    <string name="schedule_scheduled_at">الموعد المجدول: %1$s</string>
+    <string name="schedule_edit_message">تعديل الرسالة</string>
+</resources>

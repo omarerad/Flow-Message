@@ -134,7 +134,7 @@ internal fun AccentColorPickerDialog(
 
     SettingsSelectionModal(
         visible = visible,
-        title = if (inCustomWindow) "Custom Color" else colorTitle ?: "Accent Color",
+        title = if (inCustomWindow) stringResource(R.string.appearance_custom_color) else colorTitle ?: "Accent Color",
         subtitle = if (inCustomWindow) {
             if (colorTitle == null) "Pick any shade, saturation, opacity, or hex code."
             else "Pick a shade or enter a hex code."
@@ -229,7 +229,7 @@ internal fun AccentColorPickerDialog(
                                 .padding(end = 12.dp)
                         ) {
                             Text(
-                                text = "Use Material You theme accent color",
+                                text = stringResource(R.string.appearance_material_accent),
                                 color = theme.textPrimary,
                                 fontSize = 14.5.sp,
                                 fontWeight = FontWeight.SemiBold
@@ -294,7 +294,7 @@ internal fun AccentColorPickerDialog(
                                         if (isSelected) {
                                             Icon(
                                                 imageVector = Icons.Filled.Check,
-                                                contentDescription = "Selected",
+                                                contentDescription = stringResource(R.string.privacy_lock_selected),
                                                 tint = Color.White,
                                                 modifier = Modifier.size(20.dp)
                                             )
@@ -324,7 +324,7 @@ internal fun AccentColorPickerDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "Custom Color",
+                            text = stringResource(R.string.appearance_custom_color),
                             color = theme.textPrimary,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -386,7 +386,8 @@ internal fun AccentColorPickerDialog(
                         onChange = { saturation, brightness -> updateHsv(rainbowHue, saturation, brightness) }
                     )
 
-                    Text("Saturation", color = theme.textSecondary, fontSize = 13.sp)
+                    val saturationLabel = stringResource(R.string.appearance_saturation)
+                    Text(saturationLabel, color = theme.textSecondary, fontSize = 13.sp)
                     Slider(
                         value = sat,
                         onValueChange = { updateHsv(rainbowHue, it, value) },
@@ -395,7 +396,7 @@ internal fun AccentColorPickerDialog(
                             activeTrackColor = theme.accent,
                             inactiveTrackColor = theme.border
                         ),
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Saturation" }
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = saturationLabel }
                     )
 
                     // Hue slider
@@ -434,7 +435,7 @@ internal fun AccentColorPickerDialog(
                         SettingsTextField(
                             value = hexInput,
                             onValueChange = ::updateHex,
-                            label = "Color code",
+                            label = stringResource(R.string.appearance_color_code),
                             singleLine = true,
                             placeholder = "#2563EB",
                             textStyle = MaterialTheme.typography.bodyMedium.copy(
@@ -462,7 +463,7 @@ internal fun AccentColorPickerDialog(
                             shape = RoundedCornerShape(999.dp)
                         ) {
                             Text(
-                                text = "Apply",
+                                text = stringResource(R.string.appearance_apply),
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -484,7 +485,7 @@ internal fun AccentColorPickerDialog(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Saved colors",
+                            text = stringResource(R.string.appearance_saved_colors),
                             color = theme.textSecondary,
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Medium
@@ -502,7 +503,7 @@ internal fun AccentColorPickerDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Add",
+                                text = stringResource(R.string.blocking_add_short),
                                 color = theme.accent,
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.SemiBold

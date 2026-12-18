@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">رنگ حباب پیام ارسالی</string>
+    <string name="bubble_color_sent_text">رنگ متن پیام ارسالی</string>
+    <string name="bubble_color_received_background">رنگ حباب پیام دریافتی</string>
+    <string name="bubble_color_received_text">رنگ متن پیام دریافتی</string>
+    <string name="bubble_manual_colors_saved">در زمان استفاده از رنگ تصویر مخاطب، رنگ‌های دستی حفظ می‌شوند.</string>
+    <string name="bubble_contact_avatar">تصویر مخاطب</string>
+    <string name="bubble_low_contrast">تضاد این رنگ متن کم است. تضاد خودکار اعمال شد.</string>
+    <string name="bubble_shape_title">شکل حباب پیام</string>
+    <string name="bubble_capsule_radius">برای دو سر کاملاً گرد شکل کپسولی، از شعاع پیش‌فرض استفاده کنید.</string>
+    <string name="bubble_show_tails">دنبالهٔ حباب پیام را در شکل‌های پشتیبانی‌شده نشان دهید.</string>
+    <string name="bubble_no_tails">شکل «%1$s» دنباله ندارد.</string>
+    <string name="bubble_shape_summary">ظاهر حباب‌های پیام را انتخاب کنید.</string>
+    <string name="bubble_spacing_summary">فاصلهٔ بین پیام‌ها را انتخاب کنید.</string>
+    <string name="bubble_spacing_compact">فشرده</string>
+    <string name="bubble_spacing_spacious">باز</string>
+    <string name="bubble_spacing_compact_description">پیام‌ها به هم نزدیک‌تر می‌شوند.</string>
+    <string name="bubble_spacing_default_description">فاصلهٔ متعادل بین پیام‌ها.</string>
+    <string name="bubble_spacing_spacious_description">فاصلهٔ بیشتری بین پیام‌ها ایجاد می‌شود.</string>
+    <string name="bubble_preview_coffee">هنوز برای قهوه پایه‌ای؟</string>
+    <string name="bubble_preview_park">یه جا نزدیک پارک پیدا کردم.</string>
+    <string name="bubble_preview_agree">خیلی خوبه!</string>
+    <string name="bubble_preview_ten">ساعت ده می‌بینمت.</string>
+    <string name="bubble_automatic_contrast">تضاد خودکار</string>
+    <string name="bubble_theme_default">پیش‌فرض پوسته</string>
+    <string name="bubble_collapse_preview">جمع کردن پیش‌نمایش زنده</string>
+    <string name="bubble_expand_preview">باز کردن پیش‌نمایش زنده</string>
+    <string name="bubble_shape_default_description">حباب‌های اصلی FlowMessage.</string>
+    <string name="bubble_shape_classic_description">حباب‌های کلاسیک پیام‌رسان.</string>
+    <string name="bubble_shape_rounded_description">گوشه‌هایی که به یک اندازه گرد شده‌اند.</string>
+    <string name="bubble_shape_soft_description">گوشه‌هایی با گردی بیشتر.</string>
+    <string name="bubble_shape_capsule_description">دو سر کاملاً گرد.</string>
+    <string name="bubble_shape_minimal_description">گوشه‌هایی با گردی اندک.</string>
+    <string name="bubble_shape_asymmetric_description">یکی از گوشه‌های پایین کمتر گرد است.</string>
+    <string name="bubble_shape_classic">کلاسیک</string>
+    <string name="bubble_shape_rounded">گرد</string>
+    <string name="bubble_shape_soft">نرم</string>
+    <string name="bubble_shape_capsule">کپسولی</string>
+    <string name="bubble_shape_minimal">ساده</string>
+    <string name="bubble_shape_asymmetric">نامتقارن</string>
+    <string name="widget_mark_read_failed">پیام به‌عنوان خوانده‌شده علامت نخورد</string>
+    <string name="widget_share_profile_title">هم‌رسانی نمایه</string>
+    <string name="bubble_default_option">پیش‌فرض</string>
+</resources>

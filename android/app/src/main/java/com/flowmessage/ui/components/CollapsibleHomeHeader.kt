@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -49,6 +50,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -81,6 +83,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
@@ -116,6 +119,9 @@ import com.flowmessage.ui.theme.LocalGlassTier
 import com.flowmessage.ui.theme.LocalLiquidGlassStyle
 import com.flowmessage.ui.theme.liquidGlass
 import com.flowmessage.ui.theme.MotionSprings
+import com.flowmessage.ui.theme.onComposeSurface
+import com.flowmessage.ui.theme.opaqueHeaderBackground
+import com.flowmessage.ui.theme.readableAccentText
 import com.flowmessage.ui.theme.scaledSp
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -169,6 +175,7 @@ fun CollapsibleHomeHeader(
     onSelectAll: () -> Unit,
     onDeleteSelected: () -> Unit,
     onArchiveSelected: (() -> Unit)? = null,
+    onBlockSelected: (() -> Unit)? = null,
     onMarkReadSelected: () -> Unit,
     onMarkAllAsRead: () -> Unit,
     onOpenOverflow: (Rect?) -> Unit,
@@ -237,6 +244,15 @@ fun CollapsibleHomeHeader(
                         Icon(
                             imageVector = Icons.Outlined.Archive,
                             contentDescription = stringResource(R.string.archive_selected),
+                            tint = theme.textPrimary
+                        )
+                    }
+                }
+                if (onBlockSelected != null) {
+                    IconButton(onClick = onBlockSelected) {
+                        Icon(
+                            imageVector = Icons.Outlined.Block,
+                            contentDescription = stringResource(R.string.blocking_block),
                             tint = theme.textPrimary
                         )
                     }
@@ -507,20 +523,15 @@ private fun FilterPill(
         animationSpec = motion.fastEffects(),
         label = "pillBg"
     )
-    val textColor by animateColorAsState(
-        targetValue = if (selected) Color.White else theme.textSecondary,
-        animationSpec = motion.fastEffects(),
-        label = "pillText"
+    val accentText = theme.readableAccentText
+    val textColor = onComposeSurface(
+        background = bgColor.compositeOver(theme.opaqueHeaderBackground.copy(alpha = 1f)),
+        preferred = if (selected) accentText else theme.textSecondary
     )
     val badgeBg by animateColorAsState(
-        targetValue = if (selected) Color.White else theme.accent,
+        targetValue = if (selected) accentText else theme.accent,
         animationSpec = motion.fastEffects(),
         label = "badgeBg"
-    )
-    val badgeTextColor by animateColorAsState(
-        targetValue = if (selected) theme.accent else Color.White,
-        animationSpec = motion.fastEffects(),
-        label = "badgeText"
     )
     val pillScale by animateFloatAsState(
         targetValue = if (selected) 1f else motion.pressScale(0.98f),
@@ -605,7 +616,7 @@ private fun FilterPill(
                 size = 20.dp,
                 fontSize = scaledSp(11f),
                 containerColor = badgeBg,
-                contentColor = badgeTextColor
+                contentColor = onComposeSurface(badgeBg, if (selected) theme.accent else accentText)
             )
         }
     }
@@ -621,6 +632,8 @@ fun FlowSearchBar(
     showFocusBorder: Boolean = true,
     blendWithBackground: Boolean = false,
     requestFocus: Boolean = false,
+    minimumHeight: androidx.compose.ui.unit.Dp? = null,
+    keyboardOptions: androidx.compose.foundation.text.KeyboardOptions = androidx.compose.foundation.text.KeyboardOptions.Default,
     onFocusRequested: () -> Unit = {}
 ) {
     val motion = LocalMotionConfig.current
@@ -675,7 +688,7 @@ fun FlowSearchBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .then(if (minimumHeight == null) Modifier.height(44.dp) else Modifier.heightIn(min = minimumHeight))
             .clip(shape)
             .then(fieldSurface)
             .then(border)
@@ -711,6 +724,7 @@ fun FlowSearchBar(
                 onValueChange = onValueChange,
                 enabled = enabled,
                 singleLine = true,
+                keyboardOptions = keyboardOptions,
                 textStyle = TextStyle(
                     color = textColor,
                     fontSize = scaledSp(14f),
@@ -730,7 +744,7 @@ fun FlowSearchBar(
         ) {
             Box(
                 modifier = Modifier
-                    .size(24.dp)
+                    .size(if (minimumHeight == null) 24.dp else 40.dp)
                     .clip(CircleShape)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },

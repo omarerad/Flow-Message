@@ -180,10 +180,12 @@ object NotificationHelper {
     internal const val BACKUP_CHANNEL = "flowmessage_backup"
 
     internal fun ensureBackupChannel(context: Context, manager: NotificationManager) {
-        val name = context.getString(R.string.automatic_backup)
-        if (manager.getNotificationChannel(BACKUP_CHANNEL)?.name != name) {
-            manager.createNotificationChannel(NotificationChannel(BACKUP_CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT))
-        }
+        val name = context.notificationResources().getString(R.string.automatic_backup)
+        val existing = manager.getNotificationChannel(BACKUP_CHANNEL)
+        if (existing?.name == name) return
+        val channel = existing ?: NotificationChannel(BACKUP_CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT)
+        channel.name = name
+        manager.createNotificationChannel(channel)
     }
 
     internal fun ensureReminderChannel(context: Context, manager: NotificationManager) {
@@ -314,7 +316,9 @@ object NotificationHelper {
                 it.id != SUMMARY_NOTIFICATION_ID && it.notification.group == GROUP_KEY
             }
 
-            if (activeChildren.size >= 2) {
+            // Cancelling a posted Android group summary also cancels its remaining children.
+            val hasSummary = activeNotifications.any { it.id == SUMMARY_NOTIFICATION_ID && it.tag == null }
+            if (activeChildren.size >= 2 || (hasSummary && activeChildren.isNotEmpty())) {
                 val summaryIntent = Intent(context, MainActivity::class.java).apply {
                     action = Intent.ACTION_MAIN
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP

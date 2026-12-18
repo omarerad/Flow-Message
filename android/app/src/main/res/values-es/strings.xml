@@ -38,6 +38,7 @@
     <string name="incoming_messages_description">Notificaciones de mensajes entrantes</string>
     <string name="notification_default_settings">Ajustes predeterminados</string>
     <string name="notification_silent_messages">Mensajes bloqueados y silenciados</string>
+    <string name="menu_scheduled">Programados</string>
     <string name="scheduled_messages">Mensajes programados</string>
     <string name="notifications">Notificación</string>
     <string name="privacy">Privacidad</string>

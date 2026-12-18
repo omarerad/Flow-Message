@@ -20,7 +20,7 @@ object BlocklistEvaluator {
      * Preserves leading '+' for international standard and alphanumeric sender IDs.
      */
     fun normalizePhoneNumber(raw: String): String {
-        val trimmed = raw.trim()
+        val trimmed = BlockAddress.asciiDigits(raw.trim())
         if (trimmed.isEmpty()) return ""
         if (trimmed.startsWith("+")) {
             return "+" + trimmed.substring(1).replace(nonDigitsRegex, "")
@@ -37,35 +37,26 @@ object BlocklistEvaluator {
         return existingNumbers.any { normalizePhoneNumber(it).lowercase() == normalizedTest }
     }
 
-    /**
-     * Filter evaluation with Exception Priority:
-     * If a number exists in both the blocklist and exceptions list,
-     * the exception MUST take priority (returns isBlocked = false).
-     */
+    /** Report both policies so callers can apply manual blocking before automatic protection. */
     fun evaluateSmsBlockStatus(
         senderOrNumber: String,
         blockedEntries: List<BlockedEntry>,
-        exceptionEntries: List<ExceptionEntry>
+        exceptionEntries: List<ExceptionEntry>,
+        region: String? = null
     ): BlockEvaluationResult {
-        val norm = normalizePhoneNumber(senderOrNumber).lowercase()
-        val rawLower = senderOrNumber.trim().lowercase()
+        fun addressKey(value: String): String =
+            if (region == null) BlockAddress.number(value) ?: value.trim().lowercase(java.util.Locale.ROOT)
+            else BlockAddress.key(value, region)
+        val key = addressKey(senderOrNumber)
+        if (key.isBlank()) return BlockEvaluationResult(false)
 
         val matchedException = exceptionEntries.firstOrNull { entry ->
-            (norm.isNotEmpty() && normalizePhoneNumber(entry.number).lowercase() == norm) ||
-                (!entry.name.isNullOrBlank() && entry.name.trim().lowercase() == rawLower)
-        }
-        if (matchedException != null) {
-            return BlockEvaluationResult(isBlocked = false, matchedException = matchedException)
+            addressKey(entry.number) == key
         }
 
         val matchedBlock = blockedEntries.firstOrNull { entry ->
-            (norm.isNotEmpty() && normalizePhoneNumber(entry.number).lowercase() == norm) ||
-                (!entry.name.isNullOrBlank() && entry.name.trim().lowercase() == rawLower)
+            entry.e164 == key || addressKey(entry.number) == key
         }
-        if (matchedBlock != null) {
-            return BlockEvaluationResult(isBlocked = true, matchedBlock = matchedBlock)
-        }
-
-        return BlockEvaluationResult(isBlocked = false)
+        return BlockEvaluationResult(matchedBlock != null, matchedException, matchedBlock)
     }
 }

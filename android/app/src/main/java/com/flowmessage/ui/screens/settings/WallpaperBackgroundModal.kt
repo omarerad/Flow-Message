@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,14 +47,14 @@ internal fun WallpaperBackgroundModal(
                 )
                 if (hasCustomPicture) {
                     SettingsModalActionCard(
-                        title = "Reset Picture",
+                        title = stringResource(R.string.wallpaper_reset),
                         onClick = onResetPicture
                     )
                 }
             } else {
                 SettingsSelectionCard(
-                    title = "Use System Wallpaper",
-                    description = "Show your device wallpaper in Messaging.",
+                    title = stringResource(R.string.wallpaper_use_system),
+                    description = stringResource(R.string.wallpaper_use_system_description),
                     isSelected = wallpaperEnabled && !customSelected,
                     onClick = {
                         onUseSystem()
@@ -59,8 +62,8 @@ internal fun WallpaperBackgroundModal(
                     }
                 ) {}
                 SettingsSelectionCard(
-                    title = "Use Custom Picture",
-                    description = "Choose or reset a picture.",
+                    title = stringResource(R.string.wallpaper_use_custom),
+                    description = stringResource(R.string.wallpaper_use_custom_description),
                     isSelected = wallpaperEnabled && customSelected,
                     onClick = {
                         if (hasCustomPicture && (!wallpaperEnabled || !customSelected)) onUseSaved()

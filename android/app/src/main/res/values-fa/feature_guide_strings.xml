@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">صندوق ورودی را به سلیقهٔ خودتان بچینید.</string>
+    <string name="guide_tabs_description">برای افزودن و مدیریت زبانه‌ها، نوار زبانه‌ها را لمس کنید و نگه دارید.</string>
+    <string name="guide_chat_title">امکانات گفتگو را کشف کنید.</string>
+    <string name="guide_chat_description">گفتگویی را باز کنید تا راه‌های دیگری برای مدیریت پیام‌ها ببینید.</string>
+    <string name="guide_chat_waiting">وقتی گفتگویی در دسترس بود، آن را باز کنید. راهنما از همان‌جا ادامه می‌یابد.</string>
+    <string name="guide_quick_messages_title">پاسخ‌ها را آماده نگه دارید.</string>
+    <string name="guide_quick_messages_description">روی یک پاسخ ذخیره‌شده در نوار پیام‌های سریع بزنید تا به پیش‌نویس اضافه شود.</string>
+    <string name="guide_quick_messages_options">برای افزودن، ویرایش یا انتخاب پاسخ‌های نوار، روی سه نقطه بزنید.</string>
+    <string name="guide_quick_messages_unavailable">برای امتحان کردن نوار، گفتگویی را باز کنید که بتوانید در آن پیام بفرستید یا به مرحلهٔ بعد بروید.</string>
+    <string name="guide_quick_messages_example">خیلی خوبه!</string>
+    <string name="guide_schedule_title">بعداً بفرستید.</string>
+    <string name="guide_schedule_description">برای زمان‌بندی پیام، دکمهٔ ارسال را لمس کنید و نگه دارید.</string>
+    <string name="guide_schedule_type">ابتدا پیش‌نویس کوتاهی بنویسید. می‌توانید زمان‌بندی را بدون ارسال پیام ببندید.</string>
+    <string name="guide_schedule_unavailable">در گفتگویی که در آن می‌توانید پیامک بفرستید امتحان کنید یا به مرحلهٔ بعد بروید.</string>
+    <string name="guide_reminder_title">کارهای مهم را فراموش نکنید.</string>
+    <string name="guide_reminder_description">برای کاری که می‌خواهید بعداً پیگیری کنید یادآور تنظیم کنید.</string>
+    <string name="guide_reminder_hold">پیام را لمس کنید و نگه دارید، سپس «افزودن یادآور» را انتخاب کنید.</string>
+    <string name="guide_reminder_choose">«افزودن یادآور» را انتخاب کنید تا انتخابگر یادآور باز شود.</string>
+    <string name="guide_reminder_manage">برای دیدن گزینه‌ها، «مدیریت یادآور» را انتخاب کنید.</string>
+    <string name="guide_reminder_unavailable">در گفتگویی که پیام ارسالی یا دریافتی دارد امتحان کنید یا به مرحلهٔ بعد بروید.</string>
+    <string name="guide_note_title">فکرهای مهم را یادداشت کنید.</string>
+    <string name="guide_note_description">بدون خروج از گفتگو به‌سرعت یادداشتی اضافه کنید.</string>
+    <string name="guide_note_hold">پیام را لمس کنید و نگه دارید، سپس «افزودن به یادداشت» را انتخاب کنید.</string>
+    <string name="guide_note_choose">«افزودن به یادداشت» را انتخاب کنید تا پیش‌نویس باز شود. می‌توانید آن را بدون ذخیره ببندید.</string>
+    <string name="guide_note_unavailable">در گفتگویی که پیام متنی دارد امتحان کنید یا به مرحلهٔ بعد بروید.</string>
+    <string name="guide_note_draft">پیش‌نویس</string>
+    <string name="guide_note_save_failed">یادداشت ذخیره نشد. دوباره تلاش کنید.</string>
+    <string name="guide_complete_title">همه‌چیز آماده است.</string>
+    <string name="guide_complete_description">امکانات پیام‌رسانی را به روش خودتان کشف کنید.</string>
+    <string name="guide_next">بعدی</string>
+    <string name="guide_skip">رد کردن راهنما</string>
+    <string name="guide_step_indicator">%1$d از %2$d</string>
+    <string name="guide_replay">دیدن دوبارهٔ راهنمای امکانات</string>
+</resources>

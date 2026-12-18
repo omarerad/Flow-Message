@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">اختصارات التطبيق</string>
+    <string name="recent_conversation_shortcuts">اختصارات المحادثات الأخيرة</string>
+    <string name="recent_conversation_shortcuts_summary">عرض ما يصل إلى ثلاث محادثات عند لمس أيقونة FlowMessage مطولًا.</string>
+    <string name="shortcut_conversation_selection">اختيار المحادثات</string>
+    <string name="shortcut_conversation_selection_summary">اختَر المحادثات التي تظهر ضمن اختصارات التطبيق.</string>
+    <string name="shortcut_recently_messaged">الأحدث مراسلةً</string>
+    <string name="shortcut_recently_messaged_summary">عرض المحادثات ذات النشاط الأحدث.</string>
+    <string name="shortcut_frequently_messaged">الأكثر مراسلةً</string>
+    <string name="shortcut_frequently_messaged_summary">عرض المحادثات التي تستخدمها أكثر خلال آخر ٣٠ يومًا.</string>
+    <string name="shortcut_contact_photos">صور جهات الاتصال</string>
+    <string name="shortcut_contact_photos_summary">استخدام الصور لاختصارات المحادثات.</string>
+    <string name="shortcut_conversation_unavailable">المحادثة غير متاحة</string>
+</resources>

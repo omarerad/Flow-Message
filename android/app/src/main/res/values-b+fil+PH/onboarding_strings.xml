@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Bagong paraan ng pagmemensahe.</string>
+    <string name="onboarding_personalization_title">Gawing sarili mong estilo.</string>
+    <string name="onboarding_personalization_description">Pumili ng hitsurang bagay sa iyo.</string>
+    <string name="onboarding_messaging_title">Lahat ng mensahe mo\nsa iisang lugar.</string>
+    <string name="onboarding_messaging_description">Gawing default na SMS app ang Flow Message para makapagpadala at makatanggap ng SMS at MMS.</string>
+    <string name="onboarding_messaging_action">Gawing default na SMS app</string>
+    <string name="onboarding_notifications_action">Payagan ang mga notification</string>
+    <string name="onboarding_contacts">Mga contact</string>
+    <string name="onboarding_contacts_description">Hanapin at padalhan ng mensahe ang mga contact</string>
+    <string name="onboarding_background_description">Tumutulong para tuloy-tuloy na matanggap ang mga mensahe</string>
+    <string name="onboarding_background_action">Payagan ang aktibidad sa background</string>
+    <string name="onboarding_get_started">Magsimula</string>
+    <string name="onboarding_next">Susunod</string>
+    <string name="onboarding_skip">Laktawan</string>
+    <string name="onboarding_finish">Magsimulang magpadala ng mensahe</string>
+    <string name="onboarding_back">Bumalik</string>
+    <string name="onboarding_light_mode">Lumipat sa light mode</string>
+    <string name="onboarding_dark_mode">Lumipat sa dark mode</string>
+    <string name="onboarding_step">Hakbang %1$d sa %2$d</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="compose_recipient_required">Enter or select at least one recipient.</string>
+    <string name="compose_message_required">Enter a message first.</string>
+    <string name="compose_shorten_for_contact">Shorten the draft before adding this contact.</string>
+    <string name="compose_shorten_for_location">Shorten the draft before adding your location.</string>
+    <string name="compose_schedule_sms_only">Scheduling is only supported for SMS messages.</string>
+    <string name="chat_wait_for_mms">Wait for the current MMS to finish.</string>
+    <string name="privacy_lock_chat_failed">Could not lock this conversation.</string>
+    <string name="privacy_chat_lock_removed">Chat lock removed.</string>
+    <string name="media_saved_to_device">Saved to device</string>
+    <string name="media_save_failed">Could not save media</string>
+    <string name="media_attachment_share_failed">Cannot share attachment</string>
+    <string name="media_share_failed">Unable to share media</string>
+    <string name="appearance_choose_font_file">Select a TTF or OTF font file.</string>
+    <string name="appearance_choose_blur">Select Blur or Frosted Blur.</string>
+    <string name="appearance_custom_theme_solid">Custom themes use Solid material.</string>
+    <string name="appearance_material_choose_another">Choose another theme to change the material.</string>
+    <string name="appearance_choose_solid_first">Select Solid style first.</string>
+    <string name="profile_details_copied">Profile details copied.</string>
+    <string name="profile_qr_saved">QR image saved.</string>
+    <string name="profile_image_destination_failed">Could not open a place to save the image.</string>
+    <string name="profile_field_missing">Not added</string>
+    <string name="profile_format_summary">Choose how your information appears in the message.</string>
+    <string name="profile_save_format_failed">Could not save the message format.</string>
+    <string name="advanced_sms_active">FlowMessage is your default SMS app.</string>
+    <string name="advanced_sms_set">Set FlowMessage as the default SMS app.</string>
+    <string name="advanced_sms_default_badge">Default</string>
+    <string name="advanced_sms_not_default_badge">Not default</string>
+    <string name="advanced_sms_active_prompt">FlowMessage is your default SMS app. Open Android Settings to review or change it?</string>
+    <string name="schedule_failed_missed">Failed or missed</string>
+</resources>

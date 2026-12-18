@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">gaya</string>
+    <string name="onboarding_themes_short">tema</string>
+    <string name="onboarding_theme_preview">Pratinjau tema %1$d dari %2$d</string>
+    <string name="onboarding_plan_title">Rencanakan dari sekarang.</string>
+    <string name="onboarding_plan_description">Buat catatan, atur pengingat, dan jadwalkan pesan untuk dikirim nanti.</string>
+    <string name="onboarding_note">Catatan</string>
+    <string name="onboarding_note_title">Rencana akhir pekan</string>
+    <string name="onboarding_note_body">Beli biji kopi dalam perjalanan.</string>
+    <string name="onboarding_reminder">Pengingat pesan</string>
+    <string name="onboarding_reminder_body">Bisa bawa kunci cadangan?</string>
+    <string name="onboarding_reminder_time">Besok, 09.00</string>
+    <string name="onboarding_schedules_status">Pesan terjadwal</string>
+    <string name="onboarding_schedules_body">Selamat ulang tahun! Semoga harimu menyenangkan.</string>
+    <string name="onboarding_schedules_time">Besok, 08.30</string>
+    <string name="onboarding_privacy_title">Jaga privasi Anda.</string>
+    <string name="onboarding_privacy_description">Kunci aplikasi atau chat tertentu, lalu atur yang ditampilkan di notifikasi.</string>
+    <string name="onboarding_privacy_notifications">Konten notifikasi</string>
+    <string name="onboarding_widgets_title">Langsung dari layar utama.</string>
+    <string name="onboarding_widgets_description">Lihat percakapan favorit langsung di layar utama.</string>
+    <string name="onboarding_connected_title">Tetap terhubung.</string>
+    <string name="onboarding_connected_description">Berikan beberapa izin agar berkirim pesan lebih lancar.</string>
+    <string name="onboarding_read_sms">Baca pesan SMS</string>
+    <string name="onboarding_read_sms_description">Tampilkan pesan yang sudah ada di kotak masuk</string>
+    <string name="home_allow_sms_access">Izinkan akses SMS</string>
+    <string name="home_finish_permission_setup">Selesaikan penyiapan izin</string>
+    <string name="home_allow_contacts">Izinkan akses kontak</string>
+    <string name="home_allow_sim_access">Izinkan akses SIM</string>
+    <string name="home_xiaomi_permission_title">Notifikasi layar kunci dan pop-up HyperOS</string>
+    <string name="home_xiaomi_permission_action">Buka pengaturan izin HyperOS</string>
+    <string name="onboarding_ready_title">Semua siap.</string>
+    <string name="onboarding_ready_description">Mulai mengobrol dengan lancar.</string>
+</resources>

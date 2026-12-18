@@ -9,7 +9,7 @@ import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 
-internal enum class GuideTarget { TAB, CONVERSATION, QUICK_MESSAGE_OPTIONS, SEND, MESSAGE, MESSAGE_ACTION }
+internal enum class GuideTarget { TAB, CONVERSATION, QUICK_MESSAGE_OPTIONS, TRANSLATE, TRANSLATE_ATTACHMENT, SEND, MESSAGE, MESSAGE_ACTION }
 
 internal class CoachTargets {
     private val positions = mutableStateMapOf<TargetNode, TargetPosition>()

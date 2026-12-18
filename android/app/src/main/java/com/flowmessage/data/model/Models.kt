@@ -596,7 +596,8 @@ data class BlockedEntry(
     val id: String,
     val number: String,
     val name: String? = null,
-    val addedAt: String
+    val addedAt: String,
+    val e164: String? = null
 )
 
 @Serializable
@@ -608,42 +609,42 @@ data class ExceptionEntry(
 )
 
 @Serializable
-enum class ContactAvatarStyle(val id: String, val label: String, val description: String) {
+enum class ContactAvatarStyle(val id: String, @StringRes val labelRes: Int, @StringRes val descriptionRes: Int) {
     @SerialName("initials")
-    INITIALS("initials", "Initials", "Letter-based contact initials"),
+    INITIALS("initials", R.string.avatar_initials, R.string.avatar_initials_description),
 
     @SerialName("abstract")
-    ABSTRACT("abstract", "Abstract", "Organic and geometric patterns"),
+    ABSTRACT("abstract", R.string.avatar_abstract, R.string.avatar_abstract_description),
 
     @SerialName("illustrated")
-    ILLUSTRATED("illustrated", "Illustrated", "Minimalist illustrated characters"),
+    ILLUSTRATED("illustrated", R.string.avatar_illustrated, R.string.avatar_illustrated_description),
 
     @SerialName("minimal")
-    MINIMAL("minimal", "Minimal", "Clean person silhouettes"),
+    MINIMAL("minimal", R.string.avatar_minimal, R.string.avatar_minimal_description),
 
     @SerialName("avataaars")
-    AVATAAARS("avataaars", "Avataaars", "Friendly cartoon human portraits"),
+    AVATAAARS("avataaars", R.string.avatar_avataaars, R.string.avatar_avataaars_description),
 
     @SerialName("lorelei")
-    LORELEI("lorelei", "Lorelei", "Illustrated portrait avatars"),
+    LORELEI("lorelei", R.string.avatar_lorelei, R.string.avatar_lorelei_description),
 
     @SerialName("personas")
-    PERSONAS("personas", "Personas", "Clean, modern character portraits"),
+    PERSONAS("personas", R.string.avatar_personas, R.string.avatar_personas_description),
 
     @SerialName("notionists")
-    NOTIONISTS("notionists", "Notionists", "Hand-drawn illustration style"),
+    NOTIONISTS("notionists", R.string.avatar_notionists, R.string.avatar_notionists_description),
 
     @SerialName("adventurer")
-    ADVENTURER("adventurer", "Adventurer", "Playful illustrated characters"),
+    ADVENTURER("adventurer", R.string.avatar_adventurer, R.string.avatar_adventurer_description),
 
     @SerialName("bottts")
-    BOTTTS("bottts", "Bottts", "Friendly robot avatars"),
+    BOTTTS("bottts", R.string.avatar_bottts, R.string.avatar_bottts_description),
 
     @SerialName("pixel-art")
-    PIXEL_ART("pixel-art", "Pixel Art", "Retro pixel-style characters"),
+    PIXEL_ART("pixel-art", R.string.avatar_pixel_art, R.string.avatar_pixel_art_description),
 
     @SerialName("randomized")
-    RANDOMIZED("randomized", "Randomized", "Varied illustration style per contact");
+    RANDOMIZED("randomized", R.string.avatar_randomized, R.string.avatar_randomized_description);
 
     val isGeneratedIllustrationStyle: Boolean
         get() = this != INITIALS && this != ABSTRACT && this != ILLUSTRATED && this != MINIMAL
@@ -731,6 +732,9 @@ data class AppSettings(
     val blockedEntries: List<BlockedEntry> = emptyList(),
     val exceptionEntries: List<ExceptionEntry> = emptyList(),
     val blocklistNotifications: BlocklistNotificationOption = BlocklistNotificationOption.ALL,
+    val translation: TranslationOptions = TranslationOptions(),
+    val spamProtection: Boolean = false,
+    val spamSensitivity: SpamSensitivity = SpamSensitivity.CONSERVATIVE,
     val lastBackupTimestamp: String? = null,
     val lastImportTimestamp: String? = null,
     val autoBackup: AutoBackupSettings = AutoBackupSettings(),
@@ -818,7 +822,12 @@ enum class AppLanguageOption(val tag: String, val label: String) {
     CHINESE_SIMPLIFIED("zh-Hans", "简体中文"),
     CHINESE_TRADITIONAL("zh-Hant", "繁體中文"),
     JAPANESE("ja", "日本語"),
-    KOREAN("ko", "한국어")
+    KOREAN("ko", "한국어"),
+    MALAY("ms-MY", "Bahasa Melayu"),
+    INDONESIAN("id-ID", "Bahasa Indonesia"),
+    FILIPINO("fil-PH", "Filipino"),
+    PERSIAN("fa-IR", "فارسی"),
+    ARABIC("ar", "العربية")
 }
 
 @Serializable

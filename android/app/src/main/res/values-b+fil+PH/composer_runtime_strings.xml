@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Mag-type ng pangalan o numero ng telepono</string>
+    <string name="recipient_add_more">Magdagdag pa…</string>
+    <string name="compose_sms_hint">Text na mensahe (SMS)</string>
+    <string name="compose_mms_hint">Multimedia na mensahe (MMS)</string>
+    <string name="chat_reading_message">Binabasa nang malakas ang mensahe…</string>
+    <string name="chat_stop_reading">Ihinto ang pagbasa</string>
+    <string name="chat_read_aloud_stop">Ihinto</string>
+    <string name="chat_results_count">Mga resulta: %1$d</string>
+    <string name="schedule_empty_description">Mag-type ng mensahe sa pag-uusap, pagkatapos ay pindutin nang matagal ang Ipadala para iiskedyul ito.</string>
+    <string name="schedule_delete_multiple_title">Burahin ang mga nakaiskedyul na mensahe?</string>
+    <string name="schedule_delete_multiple_description">Burahin ang mga napiling mensahe (%1$d)? Makakansela ang pagpapadala sa mga ito.</string>
+    <string name="schedule_send_now_title">Ipadala na ang mensahe?</string>
+    <string name="schedule_send_now_description">Ipadala na kay %1$s ang nakaiskedyul na mensaheng ito?</string>
+    <string name="schedule_cancel_title">Kanselahin ang nakaiskedyul na mensahe?</string>
+    <string name="schedule_cancel_description">Kanselahin ang nakaiskedyul na pagpapadala kay %1$s? Hindi awtomatikong maipapadala ang mensahe.</string>
+    <string name="schedule_delete_title">Burahin ang nakaiskedyul na mensahe?</string>
+    <string name="schedule_delete_description">Tuluyang mabubura ang rekord ng nakaiskedyul na mensaheng ito.</string>
+    <string name="schedule_scheduled_at">Nakaiskedyul: %1$s</string>
+    <string name="schedule_edit_message">I-edit ang mensahe</string>
+</resources>

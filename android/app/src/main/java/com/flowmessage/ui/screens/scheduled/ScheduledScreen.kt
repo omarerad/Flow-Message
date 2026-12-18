@@ -1,6 +1,7 @@
 package com.flowmessage.ui.screens.scheduled
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
 import com.flowmessage.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.combinedClickable
@@ -183,7 +184,7 @@ fun ScheduledScreen(
                         .background(containerBg)
                 ) {
                     SettingsPageLayout(
-                        title = "Scheduled Messages",
+                        title = stringResource(R.string.scheduled_messages),
                         onBack = onBack,
                         showHeader = !selecting,
                         rightAction = {
@@ -237,7 +238,14 @@ fun ScheduledScreen(
                                     }
                                     val isSelected = uiState.activeFilter == filter
                                     FilterTabPill(
-                                        label = filter.label,
+                                        label = stringResource(
+                                            when (filter) {
+                                                ScheduledFilter.ALL -> R.string.home_all
+                                                ScheduledFilter.PENDING -> R.string.widget_reminder_pending
+                                                ScheduledFilter.SENT -> R.string.chat_message_sent
+                                                ScheduledFilter.FAILED -> R.string.schedule_failed_missed
+                                            }
+                                        ),
                                         count = count,
                                         selected = isSelected,
                                         onClick = { viewModel.setFilter(filter) }
@@ -267,7 +275,7 @@ fun ScheduledScreen(
                                         }
                                         Spacer(modifier = Modifier.height(18.dp))
                                         Text(
-                                            text = "No scheduled messages",
+                                            text = stringResource(R.string.widget_no_scheduled_messages),
                                             color = theme.textPrimary,
                                             fontSize = scaledSp(18f),
                                             fontWeight = FontWeight.Bold,
@@ -275,7 +283,7 @@ fun ScheduledScreen(
                                         )
                                         Spacer(modifier = Modifier.height(8.dp))
                                         Text(
-                                            text = "To schedule a text message, type your message in any conversation and long-press the Send button.",
+                                            text = stringResource(R.string.schedule_empty_description),
                                             color = theme.textSecondary,
                                             fontSize = scaledSp(14f),
                                             lineHeight = scaledSp(20f),
@@ -322,11 +330,12 @@ fun ScheduledScreen(
                         }
                     }
 
+                    val resources = LocalResources.current
                     BatchDeleteActions(
                         ids = selectedIds,
-                        title = "Delete scheduled messages?",
+                        title = stringResource(R.string.schedule_delete_multiple_title),
                         description = { count ->
-                            "Delete $count scheduled ${if (count == 1) "message" else "messages"}? Pending delivery for these messages will be cancelled."
+                            resources.getString(R.string.schedule_delete_multiple_description, count)
                         },
                         backdrop = selectionBackdrop,
                         onDelete = viewModel::deleteSelectedItems
@@ -364,9 +373,9 @@ fun ScheduledScreen(
                                 ?: action.item.recipientAddress
                             ActionConfirmDialog(
                                 visible = confirmAction != null,
-                                title = "Send message now?",
-                                description = "Send this scheduled message to $targetName immediately?",
-                                confirmLabel = "Send now",
+                                title = stringResource(R.string.schedule_send_now_title),
+                                description = stringResource(R.string.schedule_send_now_description, targetName),
+                                confirmLabel = stringResource(R.string.send_now),
                                 isDestructive = false,
                                 icon = ConfirmIconType.ALERT,
                                 onConfirm = {
@@ -381,9 +390,9 @@ fun ScheduledScreen(
                                 ?: action.item.recipientAddress
                             ActionConfirmDialog(
                                 visible = confirmAction != null,
-                                title = "Cancel scheduled message?",
-                                description = "Cancel the scheduled delivery to $targetName? The message will not be sent automatically.",
-                                confirmLabel = "Cancel schedule",
+                                title = stringResource(R.string.schedule_cancel_title),
+                                description = stringResource(R.string.schedule_cancel_description, targetName),
+                                confirmLabel = stringResource(R.string.cancel_schedule),
                                 isDestructive = true,
                                 icon = ConfirmIconType.CLEAR,
                                 onConfirm = {
@@ -396,9 +405,9 @@ fun ScheduledScreen(
                         is ScheduledConfirmAction.Delete -> {
                             ActionConfirmDialog(
                                 visible = confirmAction != null,
-                                title = "Delete scheduled message?",
-                                description = "This scheduled message record will be permanently deleted.",
-                                confirmLabel = "Delete",
+                                title = stringResource(R.string.schedule_delete_title),
+                                description = stringResource(R.string.schedule_delete_description),
+                                confirmLabel = stringResource(R.string.delete),
                                 isDestructive = true,
                                 icon = ConfirmIconType.TRASH,
                                 onConfirm = {
@@ -516,7 +525,7 @@ private fun ScheduledMessageCard(
                 enabled = canSelect,
                 hapticFeedbackEnabled = false,
                 onClick = { if (selecting) onSelect() },
-                onLongClickLabel = "Select message",
+                onLongClickLabel = stringResource(R.string.notes_select_item),
                 onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onSelect()
@@ -630,7 +639,7 @@ private fun ScheduledMessageCard(
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        text = "Scheduled: ${formatScheduledTimestamp(item.scheduledTime)}",
+                        text = stringResource(R.string.schedule_scheduled_at, formatScheduledTimestamp(item.scheduledTime)),
                         color = theme.textSecondary,
                         fontSize = scaledSp(12f),
                         fontWeight = FontWeight.Medium
@@ -663,7 +672,7 @@ private fun ScheduledMessageCard(
                     if (isActionable) {
                         SmallActionPill(
                             icon = Icons.AutoMirrored.Outlined.Send,
-                            label = "Send now",
+                            label = stringResource(R.string.send_now),
                             bgColor = if (theme.isMonochrome) theme.hoverBg else theme.accent.copy(alpha = 0.14f),
                             contentColor = if (theme.isMonochrome) theme.textPrimary else theme.accent,
                             enabled = !selecting,
@@ -671,7 +680,7 @@ private fun ScheduledMessageCard(
                         )
                         SmallActionPill(
                             icon = Icons.Outlined.CalendarMonth,
-                            label = "Reschedule",
+                            label = stringResource(R.string.reschedule),
                             bgColor = theme.hoverBg,
                             contentColor = theme.textPrimary,
                             enabled = !selecting,
@@ -679,7 +688,7 @@ private fun ScheduledMessageCard(
                         )
                         SmallActionPill(
                             icon = Icons.Outlined.Edit,
-                            label = "Edit",
+                            label = stringResource(R.string.schedule_edit),
                             bgColor = theme.hoverBg,
                             contentColor = theme.textPrimary,
                             enabled = !selecting,
@@ -689,7 +698,7 @@ private fun ScheduledMessageCard(
                         if (item.status == ScheduledMessageStatus.SCHEDULED) {
                             SmallIconAction(
                                 icon = Icons.Outlined.Cancel,
-                                contentDescription = "Cancel scheduled message",
+                                contentDescription = stringResource(R.string.cancel_schedule),
                                 tint = theme.dangerColor,
                                 bgColor = theme.dangerColor.copy(alpha = 0.10f),
                                 enabled = !selecting,
@@ -698,7 +707,7 @@ private fun ScheduledMessageCard(
                         }
                         SmallIconAction(
                             icon = Icons.Outlined.DeleteOutline,
-                            contentDescription = "Delete scheduled message",
+                            contentDescription = stringResource(R.string.schedule_delete_title),
                             tint = theme.dangerColor,
                             bgColor = theme.dangerColor.copy(alpha = 0.10f),
                             onClick = onDelete
@@ -707,7 +716,7 @@ private fun ScheduledMessageCard(
                         Spacer(modifier = Modifier.weight(1f))
                         SmallActionPill(
                             icon = Icons.Outlined.DeleteOutline,
-                            label = "Delete",
+                            label = stringResource(R.string.delete),
                             bgColor = theme.dangerColor.copy(alpha = 0.10f),
                             contentColor = theme.dangerColor,
                             enabled = canSelect,
@@ -807,7 +816,7 @@ private fun EditScheduledBody(
     val theme = LocalFlowTheme.current
     Column(modifier = modifier.padding(24.dp)) {
         Text(
-            text = "Edit Message",
+            text = stringResource(R.string.schedule_edit_message),
             color = theme.textPrimary,
             fontSize = scaledSp(19f),
             fontWeight = FontWeight.Bold
@@ -816,7 +825,7 @@ private fun EditScheduledBody(
         OutlinedTextField(
             value = bodyText,
             onValueChange = onBodyChange,
-            placeholder = { Text("Message body") },
+            placeholder = { Text(stringResource(R.string.quick_message_body)) },
             minLines = 3,
             maxLines = 6,
             colors = OutlinedTextFieldDefaults.colors(
@@ -866,43 +875,43 @@ private fun resolveStatusBadge(item: ScheduledMessage): StatusBadgeSpec {
 
     return when (item.status) {
         ScheduledMessageStatus.SCHEDULED -> StatusBadgeSpec(
-            label = if (item.attemptCount > 0) "Attempt ${item.attemptCount}/${item.maxAttempts}" else "Scheduled",
+            label = if (item.attemptCount > 0) stringResource(R.string.schedule_attempt, item.attemptCount, item.maxAttempts) else stringResource(R.string.chat_message_scheduled),
             bgColor = if (isMono) monoBg else Color(0xFF38BDF8).copy(alpha = 0.16f),
             contentColor = if (isMono) monoText else Color(0xFF38BDF8),
             icon = Icons.Outlined.Schedule
         )
         ScheduledMessageStatus.SENDING -> StatusBadgeSpec(
-            label = if (item.attemptCount > 0) "Sending (${item.attemptCount}/${item.maxAttempts})" else "Sending",
+            label = if (item.attemptCount > 0) stringResource(R.string.schedule_sending_attempt, item.attemptCount, item.maxAttempts) else stringResource(R.string.chat_message_sending),
             bgColor = if (isMono) monoBg else Color(0xFFFACC15).copy(alpha = 0.16f),
             contentColor = if (isMono) theme.textPrimary else Color(0xFFEAB308),
             icon = Icons.Outlined.Refresh
         )
         ScheduledMessageStatus.SENT -> StatusBadgeSpec(
-            label = "Sent",
+            label = stringResource(R.string.chat_message_sent),
             bgColor = if (isMono) monoBg else Color(0xFF22C55E).copy(alpha = 0.16f),
             contentColor = if (isMono) monoText else Color(0xFF22C55E),
             icon = Icons.Outlined.CheckCircle
         )
         ScheduledMessageStatus.DELIVERED -> StatusBadgeSpec(
-            label = "Delivered",
+            label = stringResource(R.string.chat_message_delivered),
             bgColor = if (isMono) monoBg else Color(0xFF10B981).copy(alpha = 0.20f),
             contentColor = if (isMono) theme.textPrimary else Color(0xFF10B981),
             icon = Icons.Outlined.CheckCircle
         )
         ScheduledMessageStatus.FAILED -> StatusBadgeSpec(
-            label = "Failed (Attempt ${item.attemptCount.coerceAtLeast(item.maxAttempts)}/${item.maxAttempts})",
+            label = stringResource(R.string.schedule_failed_attempt, item.attemptCount.coerceAtLeast(item.maxAttempts), item.maxAttempts),
             bgColor = if (isMono) monoBg else Color(0xFFEF4444).copy(alpha = 0.16f),
             contentColor = if (isMono) monoText else Color(0xFFEF4444),
             icon = Icons.Outlined.ErrorOutline
         )
         ScheduledMessageStatus.MISSED -> StatusBadgeSpec(
-            label = "Missed",
+            label = stringResource(R.string.chat_message_missed),
             bgColor = if (isMono) monoBg else Color(0xFFF97316).copy(alpha = 0.16f),
             contentColor = if (isMono) theme.textSecondary else Color(0xFFF97316),
             icon = Icons.Outlined.ErrorOutline
         )
         ScheduledMessageStatus.CANCELLED -> StatusBadgeSpec(
-            label = "Cancelled",
+            label = stringResource(R.string.schedule_cancelled),
             bgColor = if (isMono) monoBg else Color(0xFF94A3B8).copy(alpha = 0.16f),
             contentColor = theme.textMuted,
             icon = Icons.Outlined.Cancel

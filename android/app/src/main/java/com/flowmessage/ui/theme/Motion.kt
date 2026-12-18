@@ -259,6 +259,12 @@ internal fun LazyItemScope.motionItem(motion: MotionConfig): Modifier =
         placementSpec = MotionSprings.navSlide()
     )
 
+private const val ListItemExitDurationMillis = 110
+private const val ListItemExitStaggerMillis = 15
+private const val ListItemExitMaxStaggerIndex = 7
+internal const val MaxListItemExitDurationMillis =
+    ListItemExitDurationMillis + ListItemExitStaggerMillis * ListItemExitMaxStaggerIndex
+
 internal fun LazyItemScope.removableListItem(
     motion: MotionConfig,
     viewportIndex: Int,
@@ -267,8 +273,10 @@ internal fun LazyItemScope.removableListItem(
 ): Modifier = if (!motion.allowsMovement) Modifier else Modifier.animateItem(
     fadeInSpec = null,
     fadeOutSpec = tween(
-        durationMillis = 110,
-        delayMillis = if (stagger) viewportIndex.coerceIn(0, 7) * 15 else 0
+        durationMillis = ListItemExitDurationMillis,
+        delayMillis = if (stagger) {
+            viewportIndex.coerceIn(0, ListItemExitMaxStaggerIndex) * ListItemExitStaggerMillis
+        } else 0
     ),
     placementSpec = if (animatePlacement) MotionSprings.navSlide() else null
 )

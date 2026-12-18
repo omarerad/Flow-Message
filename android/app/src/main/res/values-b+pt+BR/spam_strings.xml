@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Proteção contra spam</string>
+    <string name="spam_protection_switch">Proteção automática contra spam</string>
+    <string name="spam_protection_description">Analise mensagens recebidas offline e veja avisos nas conversas.</string>
+    <string name="spam_sensitivity">Sensibilidade da detecção</string>
+    <string name="spam_conservative">Conservadora</string>
+    <string name="spam_balanced">Equilibrada</string>
+    <string name="spam_aggressive">Alta</string>
+    <string name="spam_conservative_description">Avise quando vários sinais claros de golpe aparecerem juntos.</string>
+    <string name="spam_balanced_description">Avise também sobre alguns links e pedidos suspeitos.</string>
+    <string name="spam_aggressive_description">Avise sobre mais padrões suspeitos. Algumas mensagens legítimas podem exibir um aviso.</string>
+    <string name="spam_folder">Denúncias de spam</string>
+    <string name="spam_folder_empty">Nenhuma mensagem marcada como spam.</string>
+    <string name="spam_warning">Esta mensagem pode ser spam.</string>
+    <string name="spam_warning_link">Esta mensagem contém um link possivelmente suspeito.</string>
+    <string name="spam_report">Marcar como spam</string>
+    <string name="spam_not_spam">Não é spam</string>
+    <string name="spam_update_failed">Não foi possível atualizar a denúncia.</string>
+    <string name="spam_unknown_sender">Remetente desconhecido</string>
+    <string name="spam_allowed_explanation">Remetentes permitidos ficam isentos dos avisos automáticos. Bloqueios manuais continuam valendo.</string>
+    <string name="spam_always_allow">Sempre permitir remetente</string>
+    <string name="spam_protection_summary">Detecção e avisos offline</string>
+</resources>

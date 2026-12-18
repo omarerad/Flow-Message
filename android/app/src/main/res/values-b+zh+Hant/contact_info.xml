@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">傳訊息</string>
+    <string name="info_add">新增聯絡人</string>
+    <string name="info_total">總計</string>
+    <string name="info_received">已接收</string>
+    <string name="info_first">第一則訊息</string>
+    <string name="info_last">最近訊息</string>
+    <string name="info_activity">對話動態</string>
+    <string name="info_call">撥打電話</string>
+    <string name="info_edit">編輯</string>
+    <string name="info_sent">已傳送</string>
+</resources>

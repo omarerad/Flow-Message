@@ -48,16 +48,16 @@ internal fun AppIcon(
         }
     }
 
-    if (imageVector == null) return
-    val retroAsset = if (retro) retroIconResource(imageVector) else null
+    val retroAsset = if (retro) imageVector?.let(::retroIconResource) ?: retroDrawable(hugeIcon) else null
     if (retroAsset == null) {
-        Icon(imageVector, contentDescription, modifier, tint)
+        if (imageVector != null) Icon(imageVector, contentDescription, modifier, tint)
+        else if (hugeIcon != 0) Icon(painterResource(hugeIcon), contentDescription, modifier, tint)
         return
     }
 
     val bitmap = ImageBitmap.imageResource(retroAsset)
     val painter = remember(bitmap) { BitmapPainter(bitmap, filterQuality = FilterQuality.None) }
-    val iconModifier = modifier.size(imageVector.defaultWidth, imageVector.defaultHeight)
+    val iconModifier = modifier.size(imageVector?.defaultWidth ?: 24.dp, imageVector?.defaultHeight ?: 24.dp)
     Image(
         painter = painter,
         contentDescription = contentDescription,

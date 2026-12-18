@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Protection contre le spam</string>
+    <string name="spam_protection_switch">Protection automatique contre le spam</string>
+    <string name="spam_protection_description">Analysez les messages reçus hors connexion et affichez des avertissements dans les conversations.</string>
+    <string name="spam_sensitivity">Sensibilité de détection</string>
+    <string name="spam_conservative">Prudente</string>
+    <string name="spam_balanced">Équilibrée</string>
+    <string name="spam_aggressive">Élevée</string>
+    <string name="spam_conservative_description">Avertir lorsque plusieurs signes évidents de fraude se cumulent.</string>
+    <string name="spam_balanced_description">Avertir aussi de certains liens et demandes suspects.</string>
+    <string name="spam_aggressive_description">Détecter davantage de signaux suspects. Des messages légitimes peuvent déclencher un avertissement.</string>
+    <string name="spam_folder">Signalements de spam</string>
+    <string name="spam_folder_empty">Aucun message signalé comme spam.</string>
+    <string name="spam_warning">Ce message pourrait être du spam.</string>
+    <string name="spam_warning_link">Ce message contient un lien potentiellement suspect.</string>
+    <string name="spam_report">Signaler comme spam</string>
+    <string name="spam_not_spam">Pas un spam</string>
+    <string name="spam_update_failed">Impossible de mettre à jour le signalement.</string>
+    <string name="spam_unknown_sender">Expéditeur inconnu</string>
+    <string name="spam_allowed_explanation">Les expéditeurs autorisés sont exemptés des avertissements automatiques. Les blocages manuels restent actifs.</string>
+    <string name="spam_always_allow">Toujours autoriser cet expéditeur</string>
+    <string name="spam_protection_summary">Détection et alertes hors connexion</string>
+</resources>

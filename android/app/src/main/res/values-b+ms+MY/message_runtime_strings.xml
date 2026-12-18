@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Tiada mesej sepadan</string>
+    <string name="chat_try_search">Cuba frasa carian lain.</string>
+    <string name="chat_start_message">Hantar mesej untuk memulakan perbualan ini.</string>
+    <string name="notes_title">Nota</string>
+    <string name="notes_search">Cari nota…</string>
+    <string name="notes_no_matches">Tiada nota sepadan</string>
+    <string name="notes_empty">Belum ada nota</string>
+    <string name="notes_no_matching_query">Tiada nota sepadan dengan “%1$s”.</string>
+    <string name="notes_empty_description">Catat idea, draf dan peringatan yang disimpan secara automatik.</string>
+    <string name="notes_create">Cipta nota</string>
+    <string name="notes_new">Nota baharu</string>
+    <string name="notes_delete">Padam nota</string>
+    <string name="notes_untitled">Nota tanpa tajuk</string>
+    <string name="notes_no_content">Tiada kandungan</string>
+    <string name="notes_select_item">Pilih item</string>
+    <string name="notes_send_as_message">Hantar sebagai mesej</string>
+    <string name="reminders_empty_description">Tetapkan peringatan daripada mana-mana mesej untuk dimaklumkan pada masa yang sesuai.</string>
+    <string name="reminders_delete">Padam peringatan</string>
+    <string name="reminders_active">Aktif</string>
+    <string name="reminders_attention">Perlu perhatian</string>
+    <string name="reminders_completed">Selesai</string>
+</resources>

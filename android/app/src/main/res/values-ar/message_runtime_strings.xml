@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">لا توجد رسائل مطابقة</string>
+    <string name="chat_try_search">جرِّب عبارة بحث أخرى.</string>
+    <string name="chat_start_message">أرسِل رسالة لبدء هذه المحادثة.</string>
+    <string name="notes_title">الملاحظات</string>
+    <string name="notes_search">البحث في الملاحظات…</string>
+    <string name="notes_no_matches">لا توجد ملاحظات مطابقة</string>
+    <string name="notes_empty">لا توجد ملاحظات بعد</string>
+    <string name="notes_no_matching_query">لم يُعثر على ملاحظات تطابق «%1$s».</string>
+    <string name="notes_empty_description">دوّن أفكارك ومسوداتك وتذكيراتك لتحفظها تلقائيًا.</string>
+    <string name="notes_create">إنشاء ملاحظة</string>
+    <string name="notes_new">ملاحظة جديدة</string>
+    <string name="notes_delete">حذف الملاحظة</string>
+    <string name="notes_untitled">ملاحظة بلا عنوان</string>
+    <string name="notes_no_content">لا يوجد محتوى</string>
+    <string name="notes_select_item">تحديد العنصر</string>
+    <string name="notes_send_as_message">إرسال كرسالة</string>
+    <string name="reminders_empty_description">اضبط تذكيرًا من أي رسالة ليصلك تنبيه في الوقت المناسب.</string>
+    <string name="reminders_delete">حذف التذكير</string>
+    <string name="reminders_active">نشط</string>
+    <string name="reminders_attention">يتطلّب الانتباه</string>
+    <string name="reminders_completed">مكتمل</string>
+</resources>

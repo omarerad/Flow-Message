@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">دستگاه و اجرای برنامه</string>
+    <string name="advanced_restart">راه‌اندازی دوبارهٔ برنامه</string>
+    <string name="advanced_restart_summary">برنامه و سرویس‌های آن را دوباره راه‌اندازی کنید.</string>
+    <string name="advanced_clear_temporary">پاک کردن داده‌های موقت</string>
+    <string name="advanced_clear_temporary_summary">فایل‌های موقت حافظهٔ نهان (%1$s) را بدون حذف پیام‌ها یا تنظیمات پاک کنید.</string>
+    <string name="advanced_reset_settings">بازنشانی تنظیمات برنامه</string>
+    <string name="advanced_reset_settings_summary">همهٔ ترجیحات را بدون حذف داده‌ها به مقدار پیش‌فرض برگردانید.</string>
+    <string name="advanced_restart_title">FlowMessage دوباره راه‌اندازی شود؟</string>
+    <string name="advanced_restart_prompt">برنامه دوباره راه‌اندازی شود؟ پیام‌ها، یادداشت‌ها و موارد زمان‌بندی‌شده حفظ می‌شوند.</string>
+    <string name="advanced_reset_title">همهٔ تنظیمات بازنشانی شوند؟</string>
+    <string name="advanced_reset_prompt">ترجیحات پیام‌رسانی، ظاهر و صدا به پیش‌فرض برگردند؟ گفتگوها، یادداشت‌ها و پیام‌های زمان‌بندی‌شده حفظ می‌شوند.</string>
+    <string name="advanced_reset_defaults">بازنشانی به پیش‌فرض</string>
+    <string name="advanced_clear_prompt">%1$s فایل موقت عکس مخاطب، پیش‌نمایش پیوند و تصویر زمینه پاک شود؟ پیام‌ها، پیوست‌ها، تنظیمات، نسخه‌های پشتیبان و شماره‌های مسدودشده حفظ می‌شوند.</string>
+    <string name="common_clear">پاک کردن</string>
+    <string name="common_reset">بازنشانی</string>
+</resources>

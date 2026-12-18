@@ -1,6 +1,8 @@
 package com.flowmessage.ui.components
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
+import android.content.res.Resources
 import com.flowmessage.R
 import com.flowmessage.ui.theme.contentSwap
 import com.flowmessage.ui.theme.LocalMotionConfig
@@ -135,7 +137,8 @@ internal fun ScheduleSheet(
     }
 
     val timezoneLabel = remember { DateFormatter.getTimezoneOffsetString() }
-    val presets = remember(use24HourTime, visible) { buildSchedulePresets(use24HourTime) }
+    val resources = LocalResources.current
+    val presets = remember(use24HourTime, visible, resources) { buildSchedulePresets(resources, use24HourTime) }
 
     BackHandler(enabled = visible) {
         when (step) {
@@ -170,7 +173,7 @@ internal fun ScheduleSheet(
                             .padding(horizontal = 22.dp)
                     ) {
                         Text(
-                            text = reminder?.title ?: "Schedule message",
+                            text = reminder?.title ?: stringResource(R.string.schedule_message_title),
                             color = theme.textPrimary,
                             fontSize = scaledSp(20f),
                             fontWeight = FontWeight.Bold
@@ -185,7 +188,7 @@ internal fun ScheduleSheet(
                         Spacer(modifier = Modifier.height(8.dp))
                         if (reminder != null) ReminderSourceCard(reminder.source)
                         else Text(
-                            text = "To send, keep your phone on and connected to Wi-Fi or mobile data.",
+                            text = stringResource(R.string.schedule_keep_phone_online),
                             color = theme.textSecondary,
                             fontSize = scaledSp(13f),
                             lineHeight = scaledSp(18f)
@@ -213,7 +216,7 @@ internal fun ScheduleSheet(
 
                         SchedulePresetRow(
                             icon = Icons.Outlined.CalendarMonth,
-                            label = "Pick date and time",
+                            label = stringResource(R.string.schedule_pick_datetime),
                             onClick = {
                                 selectValue()
                                 pastTimeError = null
@@ -273,7 +276,7 @@ internal fun ScheduleSheet(
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Select date",
+                                    text = stringResource(R.string.schedule_pick_date),
                                     color = theme.textPrimary,
                                     fontSize = scaledSp(20f),
                                     fontWeight = FontWeight.Bold
@@ -327,7 +330,7 @@ internal fun ScheduleSheet(
                                     contentColor = accentContent
                                 )
                             ) {
-                                Text("Next", fontWeight = FontWeight.Bold)
+                                Text(stringResource(R.string.onboarding_next), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -380,7 +383,7 @@ internal fun ScheduleSheet(
                             }
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Select time",
+                                    text = stringResource(R.string.schedule_pick_time),
                                     color = theme.textPrimary,
                                     fontSize = scaledSp(20f),
                                     fontWeight = FontWeight.Bold
@@ -452,7 +455,7 @@ internal fun ScheduleSheet(
                                     }
                                     val candidateMillis = candidateCal.timeInMillis
                                     if (candidateMillis <= System.currentTimeMillis() + 15_000L) {
-                                        pastTimeError = "Please select a time at least a minute in the future."
+                                        pastTimeError = resources.getString(R.string.schedule_future_time)
                                     } else {
                                         pastTimeError = null
                                         if (reminder == null) {
@@ -472,7 +475,7 @@ internal fun ScheduleSheet(
                                     contentColor = accentContent
                                 )
                             ) {
-                                Text(if (reminder == null) "Schedule" else "Use this time", fontWeight = FontWeight.Bold)
+                                Text(if (reminder == null) stringResource(R.string.schedule_action) else stringResource(R.string.schedule_use_time), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -488,6 +491,8 @@ internal fun ScheduleModal(
     visible: Boolean,
     onDismiss: () -> Unit,
     onHidden: (() -> Unit)? = null,
+    sheetModifier: Modifier = Modifier,
+    bottomPadding: androidx.compose.ui.unit.Dp = 20.dp,
     content: @Composable () -> Unit
 ) {
     val transitionState = remember { MutableTransitionState(false) }
@@ -507,7 +512,7 @@ internal fun ScheduleModal(
     ) {
         overlayTransition.OverlayScrim(Color.Black.copy(alpha = 0.45f), onDismiss, sheet = true)
 
-        overlayTransition.OverlaySheet {
+        overlayTransition.OverlaySheet(modifier = sheetModifier) {
             ThemedMaterial(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -526,7 +531,7 @@ internal fun ScheduleModal(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(top = 12.dp, bottom = 20.dp)
+                        .padding(top = 12.dp, bottom = bottomPadding)
                 ) {
                     Box(
                         modifier = Modifier
@@ -588,7 +593,7 @@ internal fun SchedulePresetRow(
     }
 }
 
-private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
+private fun buildSchedulePresets(resources: Resources, use24HourTime: Boolean): List<SchedulePreset> {
     val now = Calendar.getInstance()
     val hour = now.get(Calendar.HOUR_OF_DAY)
 
@@ -602,9 +607,8 @@ private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
         }.timeInMillis
     }
 
-    fun formatPreset(prefix: String, millis: Long): String {
-        return "$prefix, ${DateFormatter.formatTime(millis, use24HourTime)}"
-    }
+    fun formatPreset(label: Int, millis: Long): String =
+        resources.getString(label, DateFormatter.formatTime(millis, use24HourTime, resources.configuration.locales[0]))
 
     return when {
         hour < 8 -> {
@@ -612,9 +616,9 @@ private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
             val t13 = makeCal(0, 13)
             val t18 = makeCal(0, 18)
             listOf(
-                SchedulePreset(formatPreset("Later today", t8), t8, isNight = false),
-                SchedulePreset(formatPreset("Later today", t13), t13, isNight = false),
-                SchedulePreset(formatPreset("Later today", t18), t18, isNight = true)
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t8), t8, isNight = false),
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t13), t13, isNight = false),
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t18), t18, isNight = true)
             )
         }
         hour < 13 -> {
@@ -622,9 +626,9 @@ private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
             val t18 = makeCal(0, 18)
             val tm8 = makeCal(1, 8)
             listOf(
-                SchedulePreset(formatPreset("Later today", t13), t13, isNight = false),
-                SchedulePreset(formatPreset("Later today", t18), t18, isNight = true),
-                SchedulePreset(formatPreset("Tomorrow", tm8), tm8, isNight = false)
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t13), t13, isNight = false),
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t18), t18, isNight = true),
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm8), tm8, isNight = false)
             )
         }
         hour < 18 -> {
@@ -632,9 +636,9 @@ private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
             val tm8 = makeCal(1, 8)
             val tm13 = makeCal(1, 13)
             listOf(
-                SchedulePreset(formatPreset("Later today", t18), t18, isNight = true),
-                SchedulePreset(formatPreset("Tomorrow", tm8), tm8, isNight = false),
-                SchedulePreset(formatPreset("Tomorrow", tm13), tm13, isNight = false)
+                SchedulePreset(formatPreset(R.string.schedule_later_today, t18), t18, isNight = true),
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm8), tm8, isNight = false),
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm13), tm13, isNight = false)
             )
         }
         else -> {
@@ -642,9 +646,9 @@ private fun buildSchedulePresets(use24HourTime: Boolean): List<SchedulePreset> {
             val tm13 = makeCal(1, 13)
             val tm18 = makeCal(1, 18)
             listOf(
-                SchedulePreset(formatPreset("Tomorrow", tm8), tm8, isNight = false),
-                SchedulePreset(formatPreset("Tomorrow", tm13), tm13, isNight = false),
-                SchedulePreset(formatPreset("Tomorrow", tm18), tm18, isNight = true)
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm8), tm8, isNight = false),
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm13), tm13, isNight = false),
+                SchedulePreset(formatPreset(R.string.widget_reminders_tomorrow, tm18), tm18, isNight = true)
             )
         }
     }

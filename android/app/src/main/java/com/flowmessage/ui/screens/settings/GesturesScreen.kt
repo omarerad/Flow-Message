@@ -76,7 +76,7 @@ fun GesturesScreen(
             .fillMaxSize()
             .background(containerBg)
     ) {
-        SettingsPageLayout(title = "Swipe Gestures", onBack = onBack) { headerPadding ->
+        SettingsPageLayout(title = stringResource(R.string.swipe_gestures), onBack = onBack) { headerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -87,7 +87,7 @@ fun GesturesScreen(
                 verticalArrangement = Arrangement.spacedBy(SettingsDimensions.BetweenSectionsSpacing)
             ) {
                 SettingsSectionCard(
-                    title = "Swipe Actions",
+                    title = stringResource(R.string.gesture_swipe_actions),
                     contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
                 ) {
                     SwipeBetweenTabsRow(
@@ -96,8 +96,8 @@ fun GesturesScreen(
                     )
                     SettingsRow(
                         hugeIcon = R.drawable.hi_arrow_right02,
-                        title = "Swipe Right (Left Action)",
-                        subtitle = settings.leftSwipeAction.label,
+                        title = stringResource(R.string.gesture_swipe_right),
+                        subtitle = stringResource(settings.leftSwipeAction.localizedLabelRes()),
                         enabled = !settings.swipeBetweenHomeTabs,
                         icon = Icons.AutoMirrored.Outlined.ArrowForward,
                         iconColor = Color(0xFF10B981),
@@ -109,8 +109,8 @@ fun GesturesScreen(
                     )
                     SettingsRow(
                         hugeIcon = R.drawable.hi_arrow_left02,
-                        title = "Swipe Left (Right Action)",
-                        subtitle = settings.rightSwipeAction.label,
+                        title = stringResource(R.string.gesture_swipe_left),
+                        subtitle = stringResource(settings.rightSwipeAction.localizedLabelRes()),
                         enabled = !settings.swipeBetweenHomeTabs,
                         icon = Icons.AutoMirrored.Outlined.ArrowBack,
                         iconColor = Color(0xFFEF4444),
@@ -136,7 +136,7 @@ fun GesturesScreen(
             SettingsSelectionModal(
                 visible = modalTarget != null && !settings.swipeBetweenHomeTabs,
                 title = if (side == SwipeTargetSide.LEFT) "Swipe Right Action" else "Swipe Left Action",
-                subtitle = "Choose the action triggered when swiping a conversation.",
+                subtitle = stringResource(R.string.gesture_choose_swipe),
                 onDismiss = { modalTarget = null },
                 topContent = {
                     val actionColor = if (theme.isMonochrome) theme.accent else parseColorHex(currentAction.colorHex)
@@ -245,7 +245,7 @@ fun GesturesScreen(
                     items(SwipeAction.entries, key = { it.id }) { action ->
                         val isSelected = currentAction == action
                         SettingsSelectionCard(
-                            title = action.label,
+                            title = stringResource(action.localizedLabelRes()),
                             description = if (side == SwipeTargetSide.LEFT) "Triggered on right swipe" else "Triggered on left swipe",
                             isSelected = isSelected,
                             showSelectedBorder = false,
@@ -283,4 +283,19 @@ internal fun SwipeBetweenTabsRow(
         enabled = enabled,
         showDivider = showDivider
     )
+}
+
+private fun SwipeAction.localizedLabelRes(): Int = when (this) {
+    SwipeAction.CALL -> R.string.gesture_call
+    SwipeAction.SMS -> R.string.gesture_open_chat
+    SwipeAction.BLOCK -> R.string.gesture_block_sms
+    SwipeAction.FAVORITE -> R.string.gesture_favorite
+    SwipeAction.VIEW_CONTACT -> R.string.gesture_contact
+    SwipeAction.WHATSAPP -> R.string.chat_open_whatsapp
+    SwipeAction.MARK_AS_READ -> R.string.mark_as_read
+    SwipeAction.ARCHIVE -> R.string.archive
+    SwipeAction.PIN -> R.string.gesture_pin
+    SwipeAction.MUTE -> R.string.gesture_mute
+    SwipeAction.DELETE -> R.string.delete
+    SwipeAction.NONE -> R.string.gesture_none
 }

@@ -5,6 +5,8 @@
 
 # Flow Message
 
+Optional on-device message translation is powered by [Google Translate](https://cloud.google.com/translate). Enable **Settings → Translate**, select a target, and approve the required language packs. Long-press a message to translate it or choose Translate in the attachment picker to preview a draft. Machine translations may contain errors. [Privacy details](PRIVACY.md).
+
 <p align="center"><strong>Make your inbox yours.</strong></p>
 
 <p align="center">

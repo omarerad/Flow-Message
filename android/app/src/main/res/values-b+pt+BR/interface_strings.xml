@@ -39,7 +39,7 @@
     <string name="additional_settings">Mais configurações</string>
     <string name="settings_additional_summary">Tela de bloqueio, relatórios de entrega e recursos inteligentes</string>
     <string name="settings_privacy_summary">Bloqueio do app, de conversas e privacidade das mensagens</string>
-    <string name="blocklist_spam">Números bloqueados e spam</string>
+    <string name="blocked_numbers">Números bloqueados</string>
     <string name="settings_storage_summary">Exporte, restaure ou programe backups de mensagens</string>
     <string name="advanced_options">Opções avançadas</string>
     <string name="settings_advanced_summary">App de SMS padrão, limpeza, reinício e redefinição</string>
@@ -367,7 +367,6 @@
     <string name="backup_record_auto">Automático</string>
     <string name="backup_record_manual">Manual</string>
     <string name="backup_schedule_pending">Aguardando o agendamento do backup automático.</string>
-    <string name="mms_service">Serviço de mensagens multimídia (MMS)</string>
     <string name="mms_download_section">Downloads</string>
     <string name="mms_download_auto">Baixar MMS automaticamente</string>
     <string name="mms_download_auto_desc">Baixe automaticamente as mensagens multimídia recebidas.</string>

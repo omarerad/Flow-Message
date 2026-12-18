@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Mga shortcut sa app</string>
+    <string name="recent_conversation_shortcuts">Mga shortcut sa kamakailang pag-uusap</string>
+    <string name="recent_conversation_shortcuts_summary">Magpakita ng hanggang tatlong pag-uusap kapag pinindot nang matagal ang icon ng FlowMessage.</string>
+    <string name="shortcut_conversation_selection">Pagpili ng mga pag-uusap</string>
+    <string name="shortcut_conversation_selection_summary">Piliin kung aling mga pag-uusap ang lalabas sa mga shortcut ng app.</string>
+    <string name="shortcut_recently_messaged">Kamakailang napadalhan</string>
+    <string name="shortcut_recently_messaged_summary">Ipakita ang mga pag-uusap na may pinakabagong mensahe.</string>
+    <string name="shortcut_frequently_messaged">Pinakamadalas padalhan</string>
+    <string name="shortcut_frequently_messaged_summary">Ipakita ang mga pag-uusap na pinakamadalas mong gamitin sa nakalipas na 30 araw.</string>
+    <string name="shortcut_contact_photos">Mga larawan ng contact</string>
+    <string name="shortcut_contact_photos_summary">Gumamit ng mga larawan sa mga shortcut ng pag-uusap.</string>
+    <string name="shortcut_conversation_unavailable">Hindi available ang pag-uusap</string>
+</resources>

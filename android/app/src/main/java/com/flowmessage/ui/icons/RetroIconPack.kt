@@ -112,5 +112,76 @@ internal fun retroIconResource(icon: ImageVector): Int? = when (icon.name.substr
     "VolumeUp" -> R.drawable.dos_volume_up
     "WarningAmber" -> R.drawable.dos_warning_amber
     "WbSunny" -> R.drawable.dos_wb_sunny
+    "Translate" -> R.drawable.dos_language
+    "Policy" -> R.drawable.dos_shield
+    "BugReport" -> R.drawable.dos_error_outline
+    "History" -> R.drawable.dos_schedule
+    "Update" -> R.drawable.dos_refresh
+    "PersonOutline" -> R.drawable.dos_person
+    "Forum" -> R.drawable.dos_chat_bubble_outline
+    "Subject" -> R.drawable.dos_description
+    "Delete" -> R.drawable.dos_delete_outline
+    "Lock" -> R.drawable.dos_screen_lock_portrait
+    "Widgets" -> R.drawable.dos_dashboard
+    "Apps" -> R.drawable.dos_dashboard
+    "Contacts" -> R.drawable.dos_account_box
+    "NotificationsNone" -> R.drawable.dos_notifications
+    "Upload" -> R.drawable.dos_upload_file
+    "Timer" -> R.drawable.dos_schedule
+    "Wallpaper" -> R.drawable.dos_image
+    "Face" -> R.drawable.dos_account_circle
+    "ShortText" -> R.drawable.dos_text_fields
+    "Email" -> R.drawable.dos_mark_email_read
+    "NavigateBefore" -> R.drawable.dos_arrow_back
+    "Shuffle" -> R.drawable.dos_swap_horiz
+    "ExpandLess" -> R.drawable.dos_keyboard_arrow_up
+    "FormatLineSpacing" -> R.drawable.dos_format_size
+    "LocationOn" -> R.drawable.dos_push_pin
+    "Label" -> R.drawable.dos_bookmark_border
+    else -> null
+}
+
+// Some settings rows and banners supply only a drawable, without a Material vector.
+@DrawableRes
+internal fun retroDrawable(@DrawableRes asset: Int): Int? = when (asset) {
+    R.drawable.hi_information_circle -> R.drawable.dos_info
+    R.drawable.hi_language_circle -> R.drawable.dos_language
+    R.drawable.hi_delivered_sent -> R.drawable.dos_done_all
+    R.drawable.hi_magic_wand01 -> R.drawable.dos_auto_awesome
+    R.drawable.hi_notification_circle -> R.drawable.dos_notifications
+    R.drawable.hi_message_blocked -> R.drawable.dos_block
+    R.drawable.hi_phone_lock -> R.drawable.dos_screen_lock_portrait
+    R.drawable.hi_dashboard_square01 -> R.drawable.dos_dashboard
+    R.drawable.hi_link_square01 -> R.drawable.dos_open_in_new
+    R.drawable.hi_vibrate -> R.drawable.dos_vibration
+    R.drawable.hi_sliders_horizontal -> R.drawable.dos_tune
+    R.drawable.hi_mic01 -> R.drawable.dos_record_voice_over
+    R.drawable.hi_share01 -> R.drawable.dos_share
+    R.drawable.hi_file_download -> R.drawable.dos_download
+    R.drawable.hi_file_import -> R.drawable.dos_upload_file
+    R.drawable.hi_cloud_backup -> R.drawable.dos_backup
+    R.drawable.hi_calendar_clock -> R.drawable.dos_schedule
+    R.drawable.hi_inbox_download -> R.drawable.dos_archive
+    R.drawable.hi_sent -> R.drawable.dos_send
+    R.drawable.hi_message_edit01 -> R.drawable.dos_edit
+    R.drawable.hi_archive_restore -> R.drawable.dos_unarchive
+    R.drawable.hi_layers01 -> R.drawable.dos_layers
+    R.drawable.hi_moon02 -> R.drawable.dos_dark_mode
+    R.drawable.hi_sun01 -> R.drawable.dos_wb_sunny
+    R.drawable.hi_paint_board -> R.drawable.dos_palette
+    R.drawable.hi_message01 -> R.drawable.dos_chat_bubble_outline
+    R.drawable.hi_message02 -> R.drawable.dos_sms
+    R.drawable.hi_battery_full -> R.drawable.dos_speed
+    R.drawable.hi_grid_view -> R.drawable.dos_dashboard
+    R.drawable.hi_cloud_download -> R.drawable.dos_cloud_download
+    R.drawable.hi_checkmark_circle02 -> R.drawable.dos_check_circle
+    R.drawable.hi_text_align_left -> R.drawable.dos_description
+    R.drawable.hi_unavailable -> R.drawable.dos_block
+    R.drawable.hi_image01 -> R.drawable.dos_image
+    R.drawable.hi_user_group -> R.drawable.dos_group
+    R.drawable.hi_global -> R.drawable.dos_public
+    R.drawable.hi_settings01 -> R.drawable.dos_settings
+    R.drawable.hi_clock01 -> R.drawable.dos_schedule
+    R.drawable.hi_shield01 -> R.drawable.dos_shield
     else -> null
 }

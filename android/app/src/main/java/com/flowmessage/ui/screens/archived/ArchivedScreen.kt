@@ -1,6 +1,7 @@
 package com.flowmessage.ui.screens.archived
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
 import com.flowmessage.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -78,6 +79,7 @@ fun ArchivedScreen(
     onShowToast: (String, ToastType) -> Unit,
     viewModel: ArchivedViewModel = hiltViewModel()
 ) {
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val theme = LocalFlowTheme.current
     var contextConv by remember { mutableStateOf<Conversation?>(null) }
@@ -139,7 +141,7 @@ fun ArchivedScreen(
                         )
                     }
                     Text(
-                        text = "${uiState.selectedIds.size} selected",
+                        text = resources.getString(R.string.blocking_selected, uiState.selectedIds.size),
                         color = theme.textPrimary,
                         fontSize = scaledSp(16f),
                         fontWeight = FontWeight.Bold,
@@ -159,7 +161,7 @@ fun ArchivedScreen(
                     IconButton(onClick = viewModel::unarchiveSelected) {
                         Icon(
                             imageVector = Icons.Outlined.Unarchive,
-                            contentDescription = "Unarchive selected",
+                            contentDescription = resources.getString(R.string.archive_unarchive_selected),
                             tint = theme.accent
                         )
                     }
@@ -167,9 +169,9 @@ fun ArchivedScreen(
                         onClick = {
                             val count = uiState.selectedIds.size
                             confirmState = ArchivedConfirmDialogState(
-                                title = "Delete conversations",
-                                description = "Delete $count selected conversation${if (count > 1) "s" else ""}? The messages will move to Trash.",
-                                confirmLabel = "Delete",
+                                title = resources.getString(R.string.home_delete_selected_title),
+                                description = resources.getString(R.string.home_delete_selected_threads, count),
+                                confirmLabel = resources.getString(R.string.delete),
                                 icon = ConfirmIconType.TRASH,
                                 isDestructive = true,
                                 onConfirm = {
@@ -181,7 +183,7 @@ fun ArchivedScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = "Delete selected",
+                            contentDescription = resources.getString(R.string.delete_selected),
                             tint = theme.dangerColor
                         )
                     }
@@ -228,7 +230,7 @@ fun ArchivedScreen(
                 FlowSearchBar(
                     value = uiState.searchQuery,
                     onValueChange = viewModel::setSearchQuery,
-                    placeholder = "Search archived",
+                    placeholder = resources.getString(R.string.archive_search),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp, vertical = 6.dp)
@@ -322,9 +324,9 @@ fun ArchivedScreen(
                                     SwipeAction.ARCHIVE -> viewModel.unarchiveConversation(target, fromSwipe = true)
                                     SwipeAction.DELETE -> {
                                         confirmState = ArchivedConfirmDialogState(
-                                            title = "Delete conversation",
-                                            description = "Delete conversation with ${target.title}? The messages will move to Trash.",
-                                            confirmLabel = "Delete conversation",
+                                            title = resources.getString(R.string.chat_delete_conversation),
+                                            description = resources.getString(R.string.home_delete_named_thread, target.title),
+                                            confirmLabel = resources.getString(R.string.chat_delete_conversation),
                                             icon = ConfirmIconType.TRASH,
                                             isDestructive = true,
                                             onConfirm = {
@@ -361,9 +363,9 @@ fun ArchivedScreen(
                 val target = uiState.conversations.firstOrNull { it.id == id }
                 val name = target?.title ?: "this contact"
                 confirmState = ArchivedConfirmDialogState(
-                    title = "Delete conversation",
-                    description = "Delete conversation with $name? The messages will move to Trash.",
-                    confirmLabel = "Delete conversation",
+                    title = resources.getString(R.string.chat_delete_conversation),
+                    description = resources.getString(R.string.home_delete_named_thread, name),
+                    confirmLabel = resources.getString(R.string.chat_delete_conversation),
                     icon = ConfirmIconType.TRASH,
                     isDestructive = true,
                     onConfirm = {

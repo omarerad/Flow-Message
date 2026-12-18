@@ -441,7 +441,7 @@ private fun TrashItemRow(
             ) {
                 Icon(
                     imageVector = Icons.Filled.Check,
-                    contentDescription = "Selected",
+                    contentDescription = stringResource(R.string.privacy_lock_selected),
                     tint = theme.accentText,
                     modifier = Modifier.size(22.dp)
                 )

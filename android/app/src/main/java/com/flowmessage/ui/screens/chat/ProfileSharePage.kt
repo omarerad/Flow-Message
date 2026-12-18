@@ -1,5 +1,7 @@
 package com.flowmessage.ui.screens.chat
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +52,23 @@ import com.flowmessage.ui.theme.LocalFlowTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
+private fun ProfileMessageFormat.labelRes(): Int = when (this) {
+    ProfileMessageFormat.FORMATTED -> R.string.profile_format_formatted
+    ProfileMessageFormat.PLAIN_TEXT -> R.string.profile_format_plain
+}
+
+private fun ProfileField.labelRes(): Int = when (this) {
+    ProfileField.NAME -> R.string.profile_name
+    ProfileField.PHONE -> R.string.profile_phone
+    ProfileField.EMAIL -> R.string.profile_email
+    ProfileField.ADDRESS -> R.string.profile_address
+    ProfileField.COMPANY -> R.string.profile_company
+    ProfileField.JOB_TITLE -> R.string.profile_job_title
+    ProfileField.WEBSITE -> R.string.profile_website
+    ProfileField.SOCIAL_LINKS -> R.string.profile_social_links
+    ProfileField.ADDITIONAL_INFO -> R.string.profile_additional
+}
+
 @Composable
 internal fun ProfileSharePage(
     pageHeight: Dp,
@@ -64,6 +83,7 @@ internal fun ProfileSharePage(
     onToast: (String, ToastType) -> Unit
 ) {
     val theme = LocalFlowTheme.current
+    val formatFailure = stringResource(R.string.profile_save_format_failed)
     val scope = rememberCoroutineScope()
     var selection by remember(choosingFields) { mutableStateOf(emptySet<ProfileField>()) }
     var busy by remember { mutableStateOf(false) }
@@ -90,7 +110,7 @@ internal fun ProfileSharePage(
     }
     Column(Modifier.fillMaxWidth().heightIn(max = pageHeight)) {
         PanelHeader(
-            if (choosingFields) "Share Selectable Info" else "Share Personal Info",
+            if (choosingFields) stringResource(R.string.profile_share_selectable) else "Share Personal Info",
             onBack = { if (!busy) onBack() },
             backLabel = if (choosingFields) "Back to Share Personal Info" else "Back to attachments"
         )
@@ -100,7 +120,7 @@ internal fun ProfileSharePage(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (choosingFields) {
-                Text("Message Format · ${format.label}", style = MaterialTheme.typography.bodyMedium, color = theme.textSecondary)
+                Text(stringResource(R.string.profile_message_format_value, stringResource(format.labelRes())), style = MaterialTheme.typography.bodyMedium, color = theme.textSecondary)
                 val groups = listOf(
                     "Basic Information" to ProfileField.basic,
                     "Additional Information" to ProfileField.entries.filterNot { it in ProfileField.basic }
@@ -124,12 +144,12 @@ internal fun ProfileSharePage(
                             Checkbox(checked, onCheckedChange = null, enabled = available && !busy)
                             Column(Modifier.padding(start = 12.dp)) {
                                 Text(
-                                    field.label,
+                                    stringResource(field.labelRes()),
                                     color = if (available) theme.textPrimary else theme.textMuted,
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 Text(
-                                    value.ifEmpty { "Not added" },
+                                    value.ifEmpty { stringResource(R.string.profile_field_missing) },
                                     color = if (available) theme.textSecondary else theme.textMuted,
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 2,
@@ -140,9 +160,9 @@ internal fun ProfileSharePage(
                     }
                 }
             } else {
-                Text("Message Format", style = MaterialTheme.typography.titleSmall, color = theme.textPrimary)
+                Text(stringResource(R.string.profile_message_format), style = MaterialTheme.typography.titleSmall, color = theme.textPrimary)
                 Text(
-                    "Choose how your information appears in the message.",
+                    stringResource(R.string.profile_format_summary),
                     style = MaterialTheme.typography.bodySmall,
                     color = theme.textSecondary
                 )
@@ -152,11 +172,11 @@ internal fun ProfileSharePage(
                 ) {
                     ProfileMessageFormat.entries.forEach { option ->
                         SegmentedTabPill(
-                            label = option.label,
+                            label = stringResource(option.labelRes()),
                             selected = format == option,
                             onClick = {
                                 if (option != format) {
-                                    perform("Could not save the message format.") { onSaveFormat(option) }
+                                    perform(formatFailure) { onSaveFormat(option) }
                                 }
                             },
                             modifier = Modifier.weight(1f).semantics { selected = format == option }
@@ -164,15 +184,15 @@ internal fun ProfileSharePage(
                     }
                 }
                 SettingsSelectionCard(
-                    title = "Share Basic Info",
-                    description = "Share your name, phone number, email, and address.",
+                    title = stringResource(R.string.profile_share_basic),
+                    description = stringResource(R.string.profile_share_basic_description),
                     isSelected = false,
                     onClick = { insert(ProfileField.basic, basicOnly = true) },
                     leadingContent = { ProfileShareIcon(Icons.Outlined.Contacts, R.drawable.hi_contact01) }
                 )
                 SettingsSelectionCard(
-                    title = "Share Selectable Info",
-                    description = "Choose which personal details you want to share.",
+                    title = stringResource(R.string.profile_share_selectable),
+                    description = stringResource(R.string.profile_share_select_description),
                     isSelected = false,
                     onClick = { if (!busy) onChooseFields() },
                     leadingContent = { ProfileShareIcon(Icons.Outlined.Person, R.drawable.hi_user_square) }
@@ -191,7 +211,7 @@ internal fun ProfileSharePage(
                     onClick = { insert(selection, basicOnly = false) },
                     enabled = !busy,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text("Share Selected Info") }
+                ) { Text(stringResource(R.string.profile_share_selected)) }
             }
         }
     }
@@ -200,6 +220,7 @@ internal fun ProfileSharePage(
 @Composable
 private fun ProfileShareIcon(icon: ImageVector, hugeIcon: Int) {
     val theme = LocalFlowTheme.current
+    val formatFailure = stringResource(R.string.profile_save_format_failed)
     Box(
         Modifier.size(40.dp).clip(CircleShape).background(theme.accent.copy(alpha = 0.13f)),
         contentAlignment = Alignment.Center

@@ -1,5 +1,6 @@
 package com.flowmessage.ui.avatar
 
+import com.flowmessage.R
 import com.flowmessage.data.model.ContactAvatarStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -19,13 +20,19 @@ class OfflineAvatarEngineTest {
             ContactAvatarStyle.ILLUSTRATED,
             ContactAvatarStyle.MINIMAL
         )
-        assertEquals(listOf("Initials", "Abstract", "Illustrated", "Minimal"), existing.map { it.label })
+        assertEquals(
+            listOf(R.string.avatar_initials, R.string.avatar_abstract, R.string.avatar_illustrated, R.string.avatar_minimal),
+            existing.map { it.labelRes }
+        )
         existing.forEach { assertFalse(it.isGeneratedIllustrationStyle) }
 
         val additional = ContactAvatarStyle.ADDITIONAL_ILLUSTRATION_STYLES
         assertEquals(
-            listOf("Avataaars", "Lorelei", "Personas", "Notionists", "Adventurer", "Bottts", "Pixel Art"),
-            additional.map { it.label }
+            listOf(
+                R.string.avatar_avataaars, R.string.avatar_lorelei, R.string.avatar_personas,
+                R.string.avatar_notionists, R.string.avatar_adventurer, R.string.avatar_bottts, R.string.avatar_pixel_art
+            ),
+            additional.map { it.labelRes }
         )
         additional.forEach { assertTrue(it.isGeneratedIllustrationStyle) }
         assertTrue(ContactAvatarStyle.RANDOMIZED.isGeneratedIllustrationStyle)

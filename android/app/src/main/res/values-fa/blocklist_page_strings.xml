@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">فقط پیام‌ها</string>
+    <string name="blocking_system_tab">مسدودشده در اندروید</string>
+    <string name="blocking_local_list_desc">پیام‌های این فرستندگان در Flow Message مسدود می‌شوند. تماس‌ها تحت تأثیر قرار نمی‌گیرند.</string>
+    <string name="blocking_system_list_desc">اندروید تماس‌ها و پیام‌های این شماره‌ها را مسدود می‌کند.</string>
+    <string name="blocking_empty_local">فرستندهٔ مسدودشده‌ای وجود ندارد</string>
+    <string name="blocking_empty_system">شمارهٔ مسدودشده‌ای وجود ندارد</string>
+    <string name="blocking_no_matches">نتیجه‌ای یافت نشد</string>
+    <string name="blocking_system_count">شماره‌های مسدودشده (%1$d)</string>
+    <string name="blocking_system_heading">شماره‌های مسدودشده</string>
+    <string name="blocking_add_short">افزودن</string>
+    <string name="blocking_exceptions_heading">استثناها</string>
+    <string name="blocking_allowed_senders">فرستندگان مجاز</string>
+    <string name="blocking_allowed_desc">قواعد مسدودسازی محلی Flow Message برای این فرستندگان اعمال نمی‌شوند. اندروید ممکن است پیام‌های شماره‌های مسدودشده در سیستم را قبل از رسیدن به Flow Message حذف کند.</string>
+    <string name="blocking_alert_all">همهٔ اعلان‌ها</string>
+    <string name="blocking_alert_all_desc">برای هر پیام اعلان بده</string>
+    <string name="blocking_alert_badge">فقط نشان</string>
+    <string name="blocking_alert_badge_desc">بدون صدا یا لرزش</string>
+    <string name="blocking_alert_silent">بی‌صدا</string>
+    <string name="blocking_alert_silent_desc">پنهان کردن اعلان پیام‌های مسدودشده</string>
+    <string name="blocking_contact_pick_error">شمارهٔ مخاطب باز نشد. می‌توانید آن را دستی وارد کنید.</string>
+    <string name="blocking_exception_invalid">شماره یا شناسهٔ فرستندهٔ معتبر وارد کنید</string>
+    <string name="blocking_exception_duplicate">این استثنا از قبل وجود دارد</string>
+    <string name="blocking_exception_added">استثنا افزوده شد</string>
+    <string name="blocking_exception_removed">استثنا حذف شد</string>
+    <string name="blocking_search">جستجوی نام یا شماره</string>
+    <string name="blocking_contacts">انتخاب از مخاطبان</string>
+    <string name="blocking_select_all">انتخاب همهٔ موارد نمایش‌داده‌شده</string>
+    <string name="blocking_deselect_all">لغو همهٔ انتخاب‌ها</string>
+    <string name="blocking_selected">%1$d مورد انتخاب شد</string>
+    <string name="blocking_unblock">رفع مسدودیت</string>
+    <string name="blocking_unblock_named">رفع مسدودیت %1$s</string>
+    <string name="blocking_unblock_prompt">%1$d مورد انتخاب‌شده از «%2$s» حذف شود؟</string>
+    <string name="blocking_system_unavailable">مسدودسازی سیستمی در این دستگاه در دسترس نیست. می‌توانید پیام‌ها را در Flow Message مسدود کنید.</string>
+    <string name="blocking_sms_required">برای مدیریت شماره‌های مسدود در اندروید، Flow Message را برنامهٔ پیش‌فرض پیامک کنید.</string>
+    <string name="blocking_request_role">تنظیم به‌عنوان برنامهٔ پیش‌فرض پیامک</string>
+    <string name="blocking_result">%1$d تغییر · %2$d از قبل اعمال شده · %3$d ناموفق</string>
+    <string name="blocking_busy">در حال اعمال تغییرات…</string>
+    <string name="blocked_numbers">شماره‌های مسدود</string>
+    <string name="block_senders_count">فرستندگان مسدودشده (%1$d)</string>
+    <string name="block_notification_policy">اعلان پیام‌های مسدودشده</string>
+    <string name="block_add_exception">افزودن استثنا</string>
+    <string name="block_empty_exceptions">استثنایی وجود ندارد</string>
+    <string name="block_sender">شماره یا شناسهٔ فرستنده</string>
+    <string name="block_number_hint">شماره تلفن یا کد کوتاه</string>
+    <string name="block_sender_label">نام یا برچسب (اختیاری)</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d استثنا</item>
+        <item quantity="other">%d استثنا</item>
+    </plurals>
+</resources>

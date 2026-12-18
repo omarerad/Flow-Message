@@ -8,6 +8,7 @@ Flow Message is an Android SMS and MMS app. Its core messaging features use Andr
 - When you grant Contacts access, the app uses the device’s address book to resolve senders and help you select recipients. It also uses permitted phone and SIM information to display subscription details and route messages.
 - Notes, reminders, scheduled texts, conversation organization, and preferences are stored on the device. Notification content and lock-screen visibility depend on your Android and in-app privacy settings. A conversation lock controls access in Flow Message. Other apps with Android SMS access may still be able to read carrier messages.
 - Device location is requested only for the location-sharing action. If you send the resulting message, its recipient receives the shared location.
+- Optional spam protection analyzes incoming SMS and available MMS text on the device. The app keeps spam reports, corrections, and assessment metadata in its private database. The classifier sends no message text, links, sender information, or feedback to a server.
 
 ## Backups, retention, and deletion
 
@@ -21,4 +22,6 @@ Stored messages remain in the device’s messaging provider until deleted. Flow 
 - The GitHub distribution can check the public Flow Message Releases API. This request does not include messages, contacts, conversation contents, or device identifiers. GitHub receives ordinary network information. You can disable automatic checks on the updates screen. APK downloads and installation start only from your explicit actions.
 - Sharing the app or opening the repository, issue forms, or release pages hands your chosen action to Android or your browser. The app does not automatically attach logs or your conversations. Long-pressing the version label copies only the diagnostics shown in that action to your clipboard.
 
-Flow Message includes AndroidX, networking and media libraries, and Google Play services location support. The app does not add advertising, analytics, or telemetry SDKs. See the About screen’s third-party notices for credits and component information.
+Optional message translation uses Google ML Kit for language identification and translation on the device. Message text and translations are not sent to a translation server. Google may receive language model download and update requests, compatibility checks, and SDK usage and performance metrics. See [ML Kit terms and privacy](https://developers.google.com/ml-kit/terms). Android network state is checked for Wi-Fi download preferences. Downloaded models remain until removed. Translation preferences include hashed conversation identifiers. Translation results are held in memory. Text you choose to replace in a draft or copy follows ordinary draft and clipboard behavior.
+
+Flow Message includes AndroidX, networking and media libraries, Google ML Kit, and Google Play services location support. See the About screen’s third-party notices for credits and component information.

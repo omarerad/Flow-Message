@@ -61,6 +61,14 @@ class NotificationActionReceiver : BroadcastReceiver() {
         val notificationTag = intent.getStringExtra(EXTRA_NOTIFICATION_TAG)
         val threadId = intent.getStringExtra(EXTRA_THREAD_ID)
             ?: notificationTag?.takeIf { it.startsWith("conversation_") }?.removePrefix("conversation_").orEmpty()
+        if (action == OtpNotification.ACTION) {
+            receiveAsync {
+                OtpNotification.copy(context, intent, threadId) {
+                    showToast(context, context.notificationResources().getString(R.string.notification_copied))
+                }
+            }
+            return
+        }
         val protection = context.flowPrivacy().state.value
         if (!protection.allowNotificationAction(threadId) || (threadId.isBlank() && protection.hasLockedChats)) return
 

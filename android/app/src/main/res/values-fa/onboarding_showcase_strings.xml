@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">سبک</string>
+    <string name="onboarding_themes_short">پوسته</string>
+    <string name="onboarding_theme_preview">پیش‌نمایش پوستهٔ %1$d از %2$d</string>
+    <string name="onboarding_plan_title">از قبل برنامه‌ریزی کنید.</string>
+    <string name="onboarding_plan_description">یادداشت بنویسید، یادآور بگذارید و پیام‌ها را برای بعد زمان‌بندی کنید.</string>
+    <string name="onboarding_note">یادداشت</string>
+    <string name="onboarding_note_title">برنامهٔ آخر هفته</string>
+    <string name="onboarding_note_body">سر راه دانهٔ قهوه بخر.</string>
+    <string name="onboarding_reminder">یادآور پیام</string>
+    <string name="onboarding_reminder_body">می‌تونی کلید یدکی رو بیاری؟</string>
+    <string name="onboarding_reminder_time">فردا، ۹:۰۰ صبح</string>
+    <string name="onboarding_schedules_status">پیام زمان‌بندی‌شده</string>
+    <string name="onboarding_schedules_body">تولدت مبارک! امیدوارم روز خوبی داشته باشی.</string>
+    <string name="onboarding_schedules_time">فردا، ۸:۳۰ صبح</string>
+    <string name="onboarding_privacy_title">حریم خصوصی‌تان را حفظ کنید.</string>
+    <string name="onboarding_privacy_description">برنامه یا گفتگوهای جداگانه را قفل کنید و محتوای اعلان‌ها را کنترل کنید.</string>
+    <string name="onboarding_privacy_notifications">محتوای اعلان</string>
+    <string name="onboarding_widgets_title">فراتر از برنامه.</string>
+    <string name="onboarding_widgets_description">گفتگوهای برگزیده، درست روی صفحهٔ اصلی.</string>
+    <string name="onboarding_connected_title">در ارتباط بمانید.</string>
+    <string name="onboarding_connected_description">برای پیام‌رسانی روان‌تر، چند مجوز را فعال کنید.</string>
+    <string name="onboarding_read_sms">خواندن پیامک‌ها</string>
+    <string name="onboarding_read_sms_description">نمایش پیام‌های موجود در صندوق ورودی</string>
+    <string name="home_allow_sms_access">اجازهٔ دسترسی به پیامک</string>
+    <string name="home_finish_permission_setup">تکمیل تنظیم مجوزها</string>
+    <string name="home_allow_contacts">اجازهٔ دسترسی به مخاطبان</string>
+    <string name="home_allow_sim_access">اجازهٔ دسترسی به سیم‌کارت</string>
+    <string name="home_xiaomi_permission_title">صفحهٔ قفل و اعلان‌های بازشو در HyperOS</string>
+    <string name="home_xiaomi_permission_action">باز کردن مجوزهای HyperOS</string>
+    <string name="onboarding_ready_title">همه‌چیز آماده است.</string>
+    <string name="onboarding_ready_description">گفتگویی را شروع کنید.</string>
+</resources>

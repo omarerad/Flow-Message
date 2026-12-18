@@ -183,7 +183,7 @@ internal fun AboutScreen(onBack: () -> Unit, updates: UpdateManager, openUpdates
                                     }
                                 }
                                 AboutPage.Changes -> {
-                                    DocumentCard(stringResource(R.string.about_version, installed.name, installed.code))
+                                    DocumentCard(stringResource(R.string.about_version, installed.name))
                                     OfflineDocument("about/CHANGELOG.md")
                                 }
                                 AboutPage.Updates -> UpdatesPanel(updates) { showUpdateDetails = true }
@@ -242,17 +242,17 @@ private fun AboutIdentity(installed: InstalledApp) {
         Text(stringResource(R.string.about_app_name), color = theme.textPrimary,
             fontSize = scaledSp(24f), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(stringResource(R.string.about_tagline), color = theme.textSecondary, textAlign = TextAlign.Center)
-        Text(stringResource(R.string.about_version, installed.name, installed.code), color = theme.textSecondary,
+        Text(stringResource(R.string.about_version, installed.name), color = theme.textSecondary,
             textAlign = TextAlign.Center, modifier = Modifier.combinedClickable(
                 onClick = {},
                 onLongClickLabel = copyLabel,
                 onLongClick = {
                     val diagnostics = listOf(
-                        "Flow Message ${installed.name} (${installed.code})",
+                        "Flow Message ${installed.name}",
                         "Distribution: ${BuildConfig.DISTRIBUTION}",
                         "Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
                         "Device: ${Build.MANUFACTURER} ${Build.MODEL}"
-                    ) + listOfNotNull(BuildConfig.BUILD_COMMIT.takeIf(String::isNotBlank)?.let { "Build: $it" })
+                    )
                     context.getSystemService(ClipboardManager::class.java)
                         ?.setPrimaryClip(ClipData.newPlainText("Flow Message diagnostics", diagnostics.joinToString("\n")))
                     Toast.makeText(context, R.string.about_diagnostics_copied, Toast.LENGTH_SHORT).show()
@@ -486,7 +486,7 @@ internal fun UpgradeNotice(updates: UpdateManager) {
         changelogNotes(changes, version.name)
     }
     SettingsSelectionModal(true, stringResource(R.string.about_upgraded),
-        stringResource(R.string.about_version, version.name, version.code), onDismiss = updates::dismissUpgrade,
+        stringResource(R.string.about_version, version.name), onDismiss = updates::dismissUpgrade,
         maxSheetHeight = 600.dp,
         bottomContent = {
             SettingsModalActionCard(

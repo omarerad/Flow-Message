@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <issue id="MissingTranslation">
+        <!-- These locales currently translate the blocklist page only. -->
+        <ignore regexp=" is not translated in &quot;ar&quot; \(Arabic\) or &quot;fa&quot; \(Persian\)$" />
+    </issue>
+</lint>

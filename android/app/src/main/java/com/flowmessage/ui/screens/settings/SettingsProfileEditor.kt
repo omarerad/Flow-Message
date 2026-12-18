@@ -154,7 +154,7 @@ internal fun SettingsProfileEditor(
                         ) {
                             ContactAvatar(address = PROFILE_AVATAR_SEED, name = null, styleOverride = option)
                             Text(
-                                text = option.label,
+                                text = stringResource(option.labelRes),
                                 textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = if (selected) theme.accent else theme.textSecondary

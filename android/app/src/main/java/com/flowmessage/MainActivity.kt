@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.IntSize
 import androidx.core.content.ContextCompat
@@ -383,9 +384,15 @@ class MainActivity : AppCompatActivity() {
 
             val configuration = LocalConfiguration.current
             val localizedResources = remember(configuration) { AppLocales.localizedContext(this).resources }
+            val layoutDirection = if (localizedResources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL) {
+                androidx.compose.ui.unit.LayoutDirection.Rtl
+            } else {
+                androidx.compose.ui.unit.LayoutDirection.Ltr
+            }
             CompositionLocalProvider(
                 LocalResources provides localizedResources,
-                LocalConfiguration provides localizedResources.configuration
+                LocalConfiguration provides localizedResources.configuration,
+                LocalLayoutDirection provides layoutDirection
             ) {
                 ProvideInteractionFeedback(interactionFeedback) {
                     RootApp(
@@ -695,7 +702,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             "sms", "smsto", "mms", "mmsto" -> {
-                val rawPart = dataUri.schemeSpecificPart.orEmpty()
+                val rawPart = dataUri.encodedSchemeSpecificPart.orEmpty()
                 val recipientPart = rawPart.substringBefore("?").let(Uri::decode).trim()
                 val queryBody = runCatching {
                     val q = rawPart.substringAfter("?", "")

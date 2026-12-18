@@ -1,8 +1,5 @@
 package com.flowmessage.ui.screens.home
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.os.PersistableBundle
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,6 +20,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.flowmessage.R
@@ -86,6 +85,7 @@ internal fun OtpMessageRow(
             )
             Text(
                 message.text,
+                style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
                 color = theme.textSecondary,
                 fontSize = scaledSp(13f),
                 maxLines = 2,
@@ -101,19 +101,20 @@ internal fun OtpMessageRow(
         }
         message.code?.let { code ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(code, color = theme.accent, fontSize = scaledSp(13f), fontWeight = FontWeight.SemiBold)
+                Text(
+                    code,
+                    style = LocalTextStyle.current.copy(textDirection = TextDirection.Ltr),
+                    color = theme.accent,
+                    fontSize = scaledSp(13f),
+                    fontWeight = FontWeight.SemiBold
+                )
                 IconButton(onClick = {
-                    val clip = ClipData.newPlainText("Verification code", code)
-                    clip.description.extras = PersistableBundle().apply {
-                        putBoolean("android.content.extra.IS_SENSITIVE", true)
-                    }
-                    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+                    com.flowmessage.system.OtpClipboard.copy(context, code, onCopied)
                     feedback?.feedback(HapticAction.BUTTON_TAP)
-                    onCopied()
                 }) {
                     AppIcon(
                         Icons.Outlined.ContentCopy,
-                        "Copy code",
+                        androidx.compose.ui.res.stringResource(R.string.chat_copy_code),
                         tint = theme.accent,
                         hugeIcon = R.drawable.hi_copy01,
                         modifier = Modifier.size(19.dp)

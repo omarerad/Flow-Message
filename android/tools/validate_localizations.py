@@ -8,8 +8,32 @@ import xml.etree.ElementTree as ET
 
 
 RES = Path(__file__).resolve().parents[1] / "app/src/main/res"
+MODELS = RES.parent / "java/com/flowmessage/data/model/Models.kt"
 ANDROID = "{http://schemas.android.com/apk/res/android}"
+REVIEWED_LOCALES = {"ms-MY", "id-ID", "fil-PH", "fa-IR", "ar"}
+# Android's resource loader uses the historical Indonesian qualifier.
+RESOURCE_QUALIFIERS = {"id-ID": "in-rID", "fa-IR": "fa"}
+MIXED_TERMINOLOGY = {
+    "ms-MY": re.compile(r"\b(perangkat|pengaturan|telepon|nomor|percakapan|unduh)\b", re.IGNORECASE),
+    "id-ID": re.compile(r"\b(peranti|tetapan|telefon|nombor|perbualan|mesej|muat turun)\b", re.IGNORECASE),
+}
+# These strings previously lived in widget code as English fallbacks.
+LEGACY_FALLBACK_FILES = {"widget_runtime_strings.xml", "message_runtime_strings.xml", "composer_runtime_strings.xml"}
+RETAINED_ENGLISH = {
+    # Names, identifiers, and conventional loanwords.
+    "about_copyright", "about_github_releases", "home_otp_verification",
+    "message_status", "backup_record_manual", "widget_material_you",
+    "chat", "home", "layout", "privacy", "storage", "about_legal", "profile_email",
+    "profile_address", "profile_website", "quick_message_shortcut", "guide_note_draft",
+    "haptic_feedback", "settings_smart_messaging", "widget_profile_default_name",
+    "widget_reminders_attachment", "catalog_widget_inbox", "widget_preview_online",
+    "launcher_default_name", "widget_profile", "widget_relative_minutes",
+    # Appearance names retained where familiar.
+    "style_retro", "style_blur", "style_frosted", "style_mono", "theme_cream",
+    "theme_midnight_blue", "theme_charcoal",
+}
 PLURAL_QUANTITIES = {"zero", "one", "two", "few", "many", "other"}
+REQUIRED_QUANTITIES = {"values-ar": PLURAL_QUANTITIES, "values-fa": {"one", "other"}}
 PLACEHOLDER = re.compile(r"%%|%(?:(\d+)\$)?([a-zA-Z])")
 LANGUAGE_TAG = re.compile(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?")
 
@@ -48,6 +72,9 @@ def read_catalog(directory, errors):
                 if ("other" not in quantities or set(quantities) - PLURAL_QUANTITIES
                         or len(quantities) != len(set(quantities))):
                     errors.append(f"{where}: invalid plural quantities")
+                missing_quantities = REQUIRED_QUANTITIES.get(directory.name, set()) - set(quantities)
+                if missing_quantities:
+                    errors.append(f"{where}: missing plural quantities {', '.join(sorted(missing_quantities))}")
                 items = entry
             elif entry.tag == "string-array":
                 items = entry
@@ -61,34 +88,41 @@ def read_catalog(directory, errors):
                 if "\ufffd" in value:
                     errors.append(f"{where}: Unicode replacement character")
             formats = [format_arguments(value) for value in values]
-            catalog[key] = (entry.get("translatable") != "false", formats)
+            catalog[key] = (entry.get("translatable") != "false", formats, values, path.name)
     return catalog
 
 
 def validate(allow_missing):
     errors = []
     fallback = read_catalog(RES / "values", errors)
-    required = {key for key, (translatable, _) in fallback.items() if translatable}
+    required = {key for key, (translatable, _, _, _) in fallback.items() if translatable}
     config = ET.parse(RES / "xml/locales_config.xml").getroot()
     tags = [node.get(f"{ANDROID}name", "") for node in config]
     if "en-US" not in tags or len(tags) != len(set(tags)) or any(
         not LANGUAGE_TAG.fullmatch(tag) for tag in tags
     ):
         errors.append("Locale configuration must include en-US and use unique BCP 47 tags")
+    picker = MODELS.read_text(encoding="utf-8").split("enum class AppLanguageOption", 1)[1].split("}", 1)[0]
+    picker_tags = set(re.findall(r'\b[A-Z_]+\("([^"]+)",', picker)) - {"system"}
+    if set(tags) != picker_tags or not REVIEWED_LOCALES <= picker_tags:
+        errors.append("Android locale configuration and the app language picker must list the same locales")
     if errors:
         print("\n".join(errors))
         return 1
 
+    reviewed_catalogs = {}
     for tag in tags:
         if tag == "en-US":
             continue
-        qualifier = f"b+{tag.replace('-', '+')}" if "-" in tag else tag
+        qualifier = RESOURCE_QUALIFIERS.get(tag, f"b+{tag.replace('-', '+')}" if "-" in tag else tag)
         path = RES / f"values-{qualifier}"
         if not path.is_dir():
             errors.append(f"{tag}: expected directory {path.name}")
             continue
         translated = read_catalog(path, errors)
-        for key, (_, formats) in translated.items():
+        if tag in REVIEWED_LOCALES:
+            reviewed_catalogs[tag] = translated
+        for key, (_, formats, values, _) in translated.items():
             if key not in required:
                 errors.append(f"{tag}: unexpected resource {key[1]}")
                 continue
@@ -99,16 +133,37 @@ def validate(allow_missing):
             )
             if not same_arguments:
                 errors.append(f"{tag}: {key[1]} has inconsistent format arguments")
+            if tag in REVIEWED_LOCALES and values == fallback[key][2]:
+                name = key[1]
+                if (name not in RETAINED_ENGLISH
+                        and not name.startswith(("retro_", "collection_"))
+                        and not all(value.startswith("@string/") for value in values)):
+                    errors.append(f"{tag}: review English text retained in {name}")
+            mixups = MIXED_TERMINOLOGY.get(tag)
+            if mixups and any(mixups.search(value) for value in values):
+                print(f"{tag}: review possible mixed terminology in {key[1]}")
         missing = required - translated.keys()
+        if tag not in REVIEWED_LOCALES:
+            missing = {key for key in missing if fallback[key][3] not in LEGACY_FALLBACK_FILES}
+        if tag not in {"fa-IR", "ar"}:
+            # These labels previously existed as English literals in Kotlin.
+            missing = {key for key in missing if not fallback[key][3].endswith("_extracted_strings.xml")}
         print(f"{tag}: {len(translated)}/{len(required)} translatable resources")
         if missing and tag != "en-GB":
             message = f"{tag} falls back to English for {len(missing)} resources: " + ", ".join(
                 key[1] for key in sorted(missing)
             )
-            if allow_missing:
+            if allow_missing and tag not in REVIEWED_LOCALES:
                 print(message)
             else:
                 errors.append(message)
+    malay = reviewed_catalogs.get("ms-MY", {})
+    indonesian = reviewed_catalogs.get("id-ID", {})
+    for key in sorted(malay.keys() & indonesian.keys() & fallback.keys()):
+        values = malay[key][2]
+        if (values == indonesian[key][2] and values != fallback[key][2]
+                and sum(len(value) for value in values) >= 60):
+            print(f"ms-MY/id-ID: review shared longer translation in {key[1]}")
     print("\n".join(errors))
     return int(bool(errors))
 

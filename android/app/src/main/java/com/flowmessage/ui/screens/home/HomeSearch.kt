@@ -400,7 +400,6 @@ private fun Modifier.searchSurface(): Modifier {
         .height(SearchFieldHeight)
         .clip(CircleShape)
         .background(theme.searchBg)
-        .border(1.dp, theme.border, CircleShape)
 }
 
 @Composable

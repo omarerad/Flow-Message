@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">پیام</string>
+    <string name="info_add">افزودن مخاطب</string>
+    <string name="info_total">مجموع</string>
+    <string name="info_received">دریافتی</string>
+    <string name="info_first">اولین پیام</string>
+    <string name="info_last">آخرین پیام</string>
+    <string name="info_activity">فعالیت گفتگو</string>
+    <string name="info_call">تماس</string>
+    <string name="info_edit">ویرایش</string>
+    <string name="info_sent">ارسالی</string>
+</resources>

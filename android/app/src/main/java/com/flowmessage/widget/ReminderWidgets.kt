@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.core.content.ContextCompat
+import com.flowmessage.R
 import com.flowmessage.system.AppLocales
 import com.flowmessage.data.local.DeletedTombstoneDao
 import com.flowmessage.data.local.MessageReminder
@@ -97,24 +98,25 @@ internal class ReminderWidgets @Inject constructor(
     }
 
     private fun designed(id: Int, config: WidgetConfig, data: ReminderWidgetData): android.widget.RemoteViews {
+        val localized = AppLocales.localizedContext(context)
         val row = data.rows.firstOrNull()
         val content = WidgetContent(
             rows = listOfNotNull(row?.let {
                 WidgetEntry(
-                    title = when (it.status) {
-                        ReminderWidgetStatus.UPCOMING -> "Upcoming"
-                        ReminderWidgetStatus.DUE -> "Due"
-                        ReminderWidgetStatus.OVERDUE -> "Overdue"
-                    },
-                    body = it.reminder.body.ifBlank { context.getString(com.flowmessage.R.string.widget_reminders_attachment) },
+                    title = localized.getString(when (it.status) {
+                        ReminderWidgetStatus.UPCOMING -> R.string.widget_reminder_upcoming
+                        ReminderWidgetStatus.DUE -> R.string.widget_reminders_due
+                        ReminderWidgetStatus.OVERDUE -> R.string.widget_reminders_overdue
+                    }),
+                    body = it.reminder.body.ifBlank { localized.getString(R.string.widget_reminders_attachment) },
                     at = it.at
                 )
             }),
-            empty = data.unavailable?.let { context.getString(it) } ?: "No reminders"
+            empty = localized.getString(data.unavailable ?: R.string.widget_reminders_empty)
         )
         val kind = WidgetKind.REMINDERS
         return DesignedWidgetViews.forHost(context, kind, id) { extent ->
-            DesignedWidgetViews(AppLocales.localizedContext(context), kind, config, content, extent, id, row).render()
+            DesignedWidgetViews(localized, kind, config, content, extent, id, row).render()
         }
     }
 

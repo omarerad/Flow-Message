@@ -7,7 +7,8 @@ import com.flowmessage.data.model.QuickMessage
 internal data class QuickMessageExpansion(
     val start: Int,
     val expanded: String,
-    val shortcut: String
+    val shortcut: String,
+    val translation: Boolean = false
 ) {
     private val end: Int get() = start + expanded.length
 

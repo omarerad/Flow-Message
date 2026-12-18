@@ -1,5 +1,7 @@
 package com.flowmessage.ui.screens.settings
 
+import com.flowmessage.data.model.ChannelImportanceLevel
+
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.flowmessage.R
@@ -164,11 +166,18 @@ fun SoundScreen(
                             title = stringResource(R.string.sound_incoming_channel),
                             subtitle = if (diagnostics?.channelExists == true) {
                                 stringResource(R.string.notification_channel_status,
-                                    diagnostics?.channelImportanceLevel?.name.orEmpty(),
+                                    stringResource(when (diagnostics?.channelImportanceLevel) {
+                                        ChannelImportanceLevel.HIGH -> R.string.notification_importance_high
+                                        ChannelImportanceLevel.DEFAULT -> R.string.notification_importance_default
+                                        ChannelImportanceLevel.LOW -> R.string.notification_importance_low
+                                        ChannelImportanceLevel.MIN -> R.string.notification_importance_min
+                                        ChannelImportanceLevel.NONE -> R.string.notification_importance_none
+                                        else -> R.string.notification_importance_unknown
+                                    }),
                                     boolLabel(diagnostics?.channelSoundConfigured),
                                     boolLabel(diagnostics?.channelVibration))
                             } else {
-                                "Configure channel sound, vibration & floating pop-ups"
+                                stringResource(R.string.notification_channel_setup)
                             },
                             icon = Icons.Outlined.Notifications,
                             iconColor = Color(0xFF10B981),
@@ -230,7 +239,7 @@ fun SoundScreen(
                             title = stringResource(R.string.haptic_feedback_style),
                             subtitle = stringResource(R.string.haptic_feedback_style_description),
                             type = SettingsRowType.VALUE,
-                            value = settings.hapticStyle.label,
+                            value = stringResource(settings.hapticStyle.labelRes),
                             showDivider = false,
                             feedbackAction = HapticAction.MODAL_OPEN,
                             onClick = { showHapticStyles = true }
@@ -477,7 +486,7 @@ private fun NotificationDiagnosticsCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "App Notifications",
+                    text = stringResource(R.string.sound_app_notifications),
                     color = theme.textPrimary,
                     fontSize = scaledSp(12f),
                     fontWeight = FontWeight.SemiBold,
@@ -504,7 +513,7 @@ private fun NotificationDiagnosticsCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "App Info & Battery",
+                    text = stringResource(R.string.sound_app_info_battery),
                     color = theme.textPrimary,
                     fontSize = scaledSp(12f),
                     fontWeight = FontWeight.SemiBold,

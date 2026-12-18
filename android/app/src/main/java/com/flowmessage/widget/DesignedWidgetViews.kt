@@ -25,11 +25,13 @@ import android.text.style.StyleSpan
 import android.util.LruCache
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
 import android.widget.RemoteViews
 import com.flowmessage.MainActivity
 import com.flowmessage.R
 import java.util.Date
 import java.util.Locale
+import java.text.NumberFormat
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -78,6 +80,10 @@ internal class DesignedWidgetViews(
     private val insetX = ((totalW - width * scale) / 2).roundToInt()
     private val insetY = ((totalH - height * scale) / 2).roundToInt()
     private val preview = id == AppWidgetManager.INVALID_APPWIDGET_ID
+    private val isRtl = context.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+    private val numberFormat = NumberFormat.getIntegerInstance(context.resources.configuration.locales[0]).apply {
+        isGroupingUsed = false
+    }
     private val colors = WidgetDesignColors(context, kind, design, dark)
     private val root = RemoteViews(context.packageName, R.layout.widget_design)
 
@@ -109,7 +115,8 @@ internal class DesignedWidgetViews(
         val avatarY = when { material -> 16; mono -> 26; else -> 76 }
         val avatarSize = if (material) 83 else if (mono) 99 else 81
         if (mono) divider(130, 17, 1, 130)
-        text(content.heading.orEmpty(), textLeft, 14, 161, 21, 13, if (material) colors.accent else colors.secondary)
+        val greeting = if (preview) context.getString(R.string.greeting_afternoon) else content.heading.orEmpty()
+        text(greeting, textLeft, 14, 161, 21, 13, if (material) colors.accent else colors.secondary)
         if (!mono) {
             val date = if (preview) Calendar.getInstance().apply {
                 clear()
@@ -129,13 +136,13 @@ internal class DesignedWidgetViews(
         text(row?.title.orEmpty().ifBlank { content.empty.orEmpty() }, textLeft, if (material) 55 else 35,
             if (material) 188 else width - textLeft - 16, 35, if (mono) 19 else 25, bold = !mono)
         if (row == null) {
-            pill("Set up profile", R.drawable.hi_user, 20, 126, 153, 34, colors.tile, colors.ink, route("profile"))
+            pill(context.getString(R.string.widget_profile_set_up), R.drawable.hi_user, 20, 126, 153, 34, colors.tile, colors.ink, route("profile"))
             return
         }
         avatar(row, avatarX, avatarY, avatarSize, dot = !mono, online = true)
         if (content.shareText.isBlank()) {
             val actionX = when { material -> 20; mono -> 139; else -> 120 }
-            pill("Set up profile", R.drawable.hi_user, actionX, 122, 153, 34, colors.tile, colors.ink, route("profile"))
+            pill(context.getString(R.string.widget_profile_set_up), R.drawable.hi_user, actionX, 122, 153, 34, colors.tile, colors.ink, route("profile"))
             return
         }
         val fieldX = when { material -> 20; mono -> 139; else -> 121 }
@@ -187,7 +194,7 @@ internal class DesignedWidgetViews(
         text(time(row), 215, 31, 70, 24, 11, colors.secondary, align = Gravity.RIGHT)
         text(row.body, textX, 61, 189, 48, 15, lines = 2)
         if (mono) { shape(16, 119, 288, 38, 10, colors.tile); divider(160, 124, 1, 28) }
-        pill("Mark read", R.drawable.hi_tick_double01, 21, 120, 130, 34, if (mono || solid) Color.TRANSPARENT else colors.accentTile,
+        pill(context.getString(R.string.widget_mark_read_short), R.drawable.hi_tick_double01, 21, 120, 130, 34, if (mono || solid) Color.TRANSPARENT else colors.accentTile,
             colors.ink, rowAction("read", row))
         pill(context.getString(R.string.reply), R.drawable.widget_icon_reply, 167, 120, 115, 34, if (mono || solid) Color.TRANSPARENT else colors.accent,
             if (mono || solid) colors.ink else colors.onAccent, rowAction("reply", row))
@@ -197,17 +204,17 @@ internal class DesignedWidgetViews(
             val index = start + offset
             val x = (width - shown * 20) / 2 + offset * 20
             shape(x + 6, 176, 8, 8, 4, if (index == selected) colors.activeDot else colors.divider)
-            click(x, 165, 20, 30, "Unread message ${index + 1}", page(rows[index]))
+            click(x, 165, 20, 30, context.getString(R.string.widget_unread_at_position, index + 1), page(rows[index]))
         }
         if (rows.size > 1) {
             if (mono) icon(R.drawable.hi_arrow_right01, 277, 169, 20, colors.secondary)
-            click(281, 24, 39, if (mono) 171 else 137, "Next unread message", page(rows[(selected + 1) % rows.size]))
+            click(281, 24, 39, if (mono) 171 else 137, context.getString(R.string.widget_unread_next), page(rows[(selected + 1) % rows.size]))
         }
-        click(textX, 26, 180, 88, "Open message from ${row.title}", rowAction("open", row))
+        click(textX, 26, 180, 88, context.getString(R.string.widget_open_from_sender, row.title), rowAction("open", row))
     }
 
     private fun inbox() {
-        heading("Inbox")
+        heading(context.getString(R.string.catalog_widget_inbox))
         val count = content.total.toString()
         when {
             material || frost -> pill("$count unread", null, 219, 14, 83, 26, colors.accentTile, colors.ink, font = 12)
@@ -230,12 +237,12 @@ internal class DesignedWidgetViews(
                 pill(row.count.coerceAtMost(99).toString(), null, 300 - badgeWidth, y + 28, badgeWidth, 20,
                     colors.accent, colors.onAccent, font = 12)
             }
-            click(14, y + 1, 292, 66, "Open conversation with ${row.title}", rowAction("open", row))
+            click(14, y + 1, 292, 66, context.getString(R.string.widget_open_named_conversation, row.title), rowAction("open", row))
         }
     }
 
     private fun favourites() {
-        heading("Favourite")
+        heading(context.getString(R.string.catalog_widget_favorites))
         icon(R.drawable.hi_star, 272, 19, 25, colors.ink)
         if (!solid && !blur) divider(20, 51, 280, 1)
         if (content.rows.isEmpty()) { empty(kind.artwork, headingShown = true, configLink = true); return }
@@ -244,30 +251,33 @@ internal class DesignedWidgetViews(
             val avatarY = if (mono) 77 else if (material) 69 else 76
             avatar(row, x + 8, avatarY, if (mono) 53 else 57, dot = if (preview) i % 2 == 0 else row.count > 0)
             text(row.title.substringBefore(' '), x, 139, 73, 26, 13, align = Gravity.CENTER_HORIZONTAL)
-            click(x, 65, 73, 106, "Open conversation with ${row.title}", rowAction("open", row))
+            click(x, 65, 73, 106, context.getString(R.string.widget_open_named_conversation, row.title), rowAction("open", row))
         }
     }
 
     private fun conversation() {
         val rows = content.rows.take(2).asReversed()
         val last = rows.lastOrNull()
-        val name = content.heading.orEmpty().ifBlank { "Conversation" }
+        val name = content.heading.orEmpty().ifBlank { context.getString(R.string.catalog_widget_conversation) }
         val showAvatar = frost || material
         if (showAvatar && last != null) avatar(last, 19, 16, 40)
         val left = if (showAvatar) 69 else if (blur) 55 else 21
-        if (blur) icon(R.drawable.hi_arrow_left01, 20, 23, 19, colors.ink)
+        if (blur) {
+            val backArrow = if (isRtl) R.drawable.hi_arrow_right01 else R.drawable.hi_arrow_left01
+            icon(backArrow, 20, 23, 19, colors.ink)
+        }
         text(name, left, 14, 173, 27, 18, bold = true)
         if (last != null) {
-            val status = if (preview) "Online" else last.address
+            val status = if (preview) context.getString(R.string.widget_preview_online) else last.address
             if (preview && !mono && (blur || material)) shape(left, 46, 8, 8, 4, colors.online)
             text(status, left + if (preview && (blur || material)) 13 else 0, 42, 163, 20, 12, colors.secondary)
             val call = last.address.takeIf { it.isNotBlank() }?.let { dial(it) }
-            if (frost || material || blur) pill("", R.drawable.hi_call02, 254, 17, 36, 36, colors.tile, colors.ink, call, "Call")
+            if (frost || material || blur) pill("", R.drawable.hi_call02, 254, 17, 36, 36, colors.tile, colors.ink, call, context.getString(R.string.widget_call))
             else icon(R.drawable.hi_call02, 260, 24, 20, colors.ink)
             if (!frost) {
-                if (!blur && !material) click(250, 15, 35, 39, "Call", call)
+                if (!blur && !material) click(250, 15, 35, 39, context.getString(R.string.widget_call), call)
                 icon(R.drawable.hi_more_vertical, 291, 22, 17, colors.ink)
-                click(285, 12, 34, 42, "Open conversation", rowAction("open", last))
+                click(285, 12, 34, 42, context.getString(R.string.widget_reminders_contact), rowAction("open", last))
             }
         }
         if (mono || material) divider(17, 66, 286, 1)
@@ -291,76 +301,87 @@ internal class DesignedWidgetViews(
             text(row.body, x + 10, y + 1, bubbleWidth - timeWidth - 12, 34, 13, ink)
             text(stamp, x + bubbleWidth - timeWidth, y + 1, timeWidth - if (row.outgoing) 23 else 9, 34, 10, ink, align = Gravity.RIGHT)
             if (row.outgoing) icon(R.drawable.hi_tick_double01, x + bubbleWidth - 20, y + 12, 11, ink)
-            click(x, y, bubbleWidth, 36, "Open message", rowAction("open", row))
+            click(x, y, bubbleWidth, 36, context.getString(R.string.widget_reminders_view), rowAction("open", row))
         }
         shape(16, 158, 288, 39, if (mono) 12 else 20, colors.tile)
         if (mono) outline(16, 158, 288, 39, 12)
         icon(R.drawable.hi_message02, 27, 169, 17, colors.secondary)
-        text("Reply to ${name.substringBefore(' ')}…", 52, 159, 201, 36, 14, colors.secondary)
+        val replyHint = context.getString(R.string.widget_reply_to, name.substringBefore(' '))
+        text("$replyHint…", 52, 159, 201, 36, 14, colors.secondary)
         pill("", R.drawable.hi_sent, 264, 160, 37, 35, if (mono || solid) Color.TRANSPARENT else colors.accent,
             if (mono || solid) colors.ink else colors.onAccent, rowAction("reply", last), context.getString(R.string.reply))
-        click(16, 158, 245, 39, "Reply to $name", rowAction("reply", last))
+        click(16, 158, 245, 39, context.getString(R.string.widget_reply_to, name), rowAction("reply", last))
     }
 
     private fun reminder() {
         val row = content.rows.firstOrNull()
         if (mono) {
             icon(R.drawable.hi_calendar01, 18, 17, 24, colors.ink)
-            dotText("REMINDER", 55, 13, 165, 30, 20)
+            dotText(context.getString(R.string.widget_reminder_heading).uppercase(context.resources.configuration.locales[0]), 55, 13, 165, 30, 20)
             divider(17, 53, 285, 1)
         } else if (!solid) {
             pill("", R.drawable.hi_notification01, 18, 14, 37, 34, if (blur) Color.TRANSPARENT else colors.accentTile, colors.ink)
-            text("Reminder", 66, 14, 150, 34, 18, bold = true)
+            text(context.getString(R.string.widget_reminder_heading), 66, 14, 150, 34, 18, bold = true)
         } else pill("", R.drawable.hi_calendar01, 18, 14, 38, 37, colors.accent, colors.onAccent)
 
         if (row == null) { empty(kind.artwork, headingShown = true); return }
-        val status = row.title.ifBlank { "Upcoming" }
-        if (solid || mono || material) pill(if (mono && status == "Upcoming") "Pending" else status, null,
+        val status = row.title.takeUnless { preview }.orEmpty().ifBlank {
+            context.getString(if (mono) R.string.widget_reminder_pending else R.string.widget_reminder_upcoming)
+        }
+        if (solid || mono || material) pill(status, null,
             216, 16, 86, 24, colors.accentTile, colors.ink, font = 11)
         else pill(status, null, 216, 111, 86, 24, colors.accentTile, colors.ink, font = 11)
         if (blur) shape(20, 60, 3, 42, 2, colors.accent)
         text(row.body, if (blur) 37 else 21, 56, 279, 50, if (solid) 20 else 17, bold = solid || frost, lines = 2)
         icon(R.drawable.hi_calendar01, 21, 114, 17, colors.secondary)
         text(reminderTime(row), 47, 108, 166, 29, 14, colors.secondary)
-        click(18, 56, 282, 52, "Open reminder", reminderAction(ReminderWidgetClickActivity.OPEN))
+        click(18, 56, 282, 52, context.getString(R.string.widget_reminder_open), reminderAction(ReminderWidgetClickActivity.OPEN))
         if (mono) divider(17, 146, 286, 1)
         val done = reminderAction(ReminderWidgetClickActivity.DONE)
         val open = reminderAction(ReminderWidgetClickActivity.OPEN)
         val snooze = reminder?.reminder?.alertToken?.let { reminderAction(ReminderWidgetClickActivity.SNOOZE) }
         when {
             material || solid -> {
-                pill("", R.drawable.hi_tick02, 211, 148, 41, 39, colors.tile, colors.ink, done, "Mark done")
+                pill("", R.drawable.hi_tick02, 211, 148, 41, 39, colors.tile, colors.ink, done, context.getString(R.string.widget_mark_done_short))
                 pill("", if (solid) R.drawable.hi_more_vertical else R.drawable.hi_pencil_edit02,
-                    262, 148, 41, 39, colors.tile, colors.ink, open, "Open reminder")
+                    262, 148, 41, 39, colors.tile, colors.ink, open, context.getString(R.string.widget_reminder_open))
             }
             frost -> {
-                pill("", R.drawable.hi_tick02, 40, 148, 48, 39, colors.tile, colors.ink, done, "Mark done")
-                pill("", R.drawable.hi_pencil_edit02, 135, 148, 48, 39, colors.tile, colors.ink, open, "Open reminder")
+                pill("", R.drawable.hi_tick02, 40, 148, 48, 39, colors.tile, colors.ink, done, context.getString(R.string.widget_mark_done_short))
+                pill("", R.drawable.hi_pencil_edit02, 135, 148, 48, 39, colors.tile, colors.ink, open, context.getString(R.string.widget_reminder_open))
                 pill("", if (snooze != null || preview) R.drawable.hi_clock01 else R.drawable.hi_arrow_right01,
-                    229, 148, 48, 39, colors.tile, colors.ink, snooze ?: open, if (snooze != null || preview) context.getString(R.string.widget_reminders_snooze) else "Open reminder")
+                    229, 148, 48, 39, colors.tile, colors.ink, snooze ?: open, if (snooze != null || preview) context.getString(R.string.widget_reminders_snooze) else context.getString(R.string.widget_reminder_open))
             }
             else -> {
-                pill(if (mono) "Done" else "Mark done", R.drawable.hi_tick02, 18, 149, 123, 37, colors.tile, colors.ink, done)
-                pill(if (mono) { if (preview || snooze != null) context.getString(R.string.widget_reminders_snooze) else "Open" } else context.getString(R.string.reschedule),
+                pill(if (mono) context.getString(R.string.done) else context.getString(R.string.widget_mark_done_short), R.drawable.hi_tick02, 18, 149, 123, 37, colors.tile, colors.ink, done)
+                pill(if (mono) { if (preview || snooze != null) context.getString(R.string.widget_reminders_snooze) else context.getString(R.string.widget_open) } else context.getString(R.string.reschedule),
                     R.drawable.hi_calendar_clock, 151, 149, 151, 37, colors.tile, colors.ink, if (mono) snooze ?: open else open)
             }
         }
     }
 
     private fun counter() {
-        val count = content.total.let { if (it > 99) "99+" else it.toString().padStart(2, '0') }
+        val count = if (content.total > 99) {
+            "${numberFormat.format(99)}+"
+        } else {
+            numberFormat.minimumIntegerDigits = 2
+            numberFormat.format(content.total)
+        }
         if (mono) dotText(count, 17, 17, 139, 75, if (count.length == 2) 73 else 57)
         else text(count, 16, if (material) 35 else 17, 139, 71, if (count.length > 2) 42 else 62, bold = solid || frost || material)
-        text(if (content.total == 0 && content.empty != null && content.empty != "All caught up") "Open app\nto view" else "Unread\nmessages",
-            19, if (material) 99 else 93, 144, 55, if (mono) 15 else 17, colors.secondary, lines = 2)
+        val labelMaxWidth = if (isRtl && !mono && !material) 91 else 144
+        text(if (content.accessRequired) {
+            context.getString(R.string.widget_unlock_counter)
+        } else context.getString(R.string.widget_counter_label),
+            19, if (material) 99 else 93, labelMaxWidth, 55, if (mono) 15 else 17, colors.secondary, lines = 2)
         if (mono || solid) shape(142, 15, 10, 10, 5, colors.accent)
         if (!mono) pill("", R.drawable.hi_message02, if (material) 110 else 113, if (material) 15 else 113,
-            43, 41, colors.accent, colors.onAccent, route("home"), "Open inbox")
+            43, 41, colors.accent, colors.onAccent, route("home"), context.getString(R.string.widget_open_inbox))
     }
 
     private fun quickActions() {
         val icons = listOf(R.drawable.hi_pencil_edit02, R.drawable.hi_search01, R.drawable.widget_icon_archive, R.drawable.hi_user)
-        val labels = listOf("Compose", "Search", "Archive", "Profile")
+        val labels = listOf(context.getString(R.string.widget_compose), context.getString(R.string.widget_search), context.getString(R.string.archived), context.getString(R.string.widget_profile))
         val routes = listOf("compose", "search", "archived", "profile")
         labels.forEachIndexed { i, label ->
             val x = 9 + 77 * i
@@ -382,17 +403,23 @@ internal class DesignedWidgetViews(
     private fun empty(glyph: Int, headingShown: Boolean = false, configLink: Boolean = false) {
         val y = if (headingShown) height / 2 - 18 else height / 2 - 44
         icon(glyph, width / 2 - 13, y, 26, colors.secondary)
-        text(content.empty.orEmpty().ifBlank { "Nothing to show yet" }, 18, y + 33, width - 36, 42, 15,
+        text(content.empty.orEmpty().ifBlank { context.getString(R.string.widget_nothing_to_show) }, 18, y + 33, width - 36, 42, 15,
             colors.secondary, align = Gravity.CENTER_HORIZONTAL, lines = 2)
         if (configLink) click(17, y, width - 34, 77, context.getString(R.string.widget_configure_named, context.getString(kind.titleRes)), configure())
     }
 
     private fun reminderTime(row: WidgetEntry): String {
-        if (preview) return "Today, 4:30 PM"
+        if (preview) {
+            val sample = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 16)
+                set(Calendar.MINUTE, 30)
+            }
+            return context.getString(R.string.widget_reminders_today, DateFormat.getTimeFormat(context).format(sample.time))
+        }
         val date = Date(row.at)
         val clock = DateFormat.getTimeFormat(context).format(date)
         val formatter = DateFormat.getMediumDateFormat(context)
-        return if (formatter.format(date) == formatter.format(Date())) "Today, $clock"
+        return if (formatter.format(date) == formatter.format(Date())) context.getString(R.string.widget_reminders_today, clock)
         else "${formatter.format(date)} · $clock"
     }
 
@@ -401,10 +428,10 @@ internal class DesignedWidgetViews(
         if (row.at <= 0) return ""
         val minutes = (System.currentTimeMillis() - row.at) / 60_000
         if (relative && minutes >= 0) return when {
-            minutes < 1 -> "Now"
-            minutes < 60 -> "${minutes}m"
-            minutes < 1440 -> "${minutes / 60}h"
-            else -> "${minutes / 1440}d"
+            minutes < 1 -> context.getString(R.string.widget_now)
+            minutes < 60 -> context.getString(R.string.widget_relative_minutes, minutes)
+            minutes < 1440 -> context.getString(R.string.widget_relative_hours, minutes / 60)
+            else -> context.getString(R.string.widget_relative_days, minutes / 1440)
         }
         return DateFormat.getTimeFormat(context).format(Date(row.at))
     }
@@ -436,6 +463,10 @@ internal class DesignedWidgetViews(
             else -> if (mono) R.layout.widget_design_mono else R.layout.widget_design_text
         }
         layer(layout, x, y, w, h) {
+            if (isRtl && align != Gravity.CENTER_HORIZONTAL) {
+                val gravity = if (align == Gravity.RIGHT) Gravity.LEFT else Gravity.RIGHT
+                setInt(R.id.widget_element, "setGravity", gravity or Gravity.CENTER_VERTICAL)
+            }
             setTextViewText(R.id.widget_element, styled)
             setTextColor(R.id.widget_element, ink)
             setTextViewTextSize(R.id.widget_element, TypedValue.COMPLEX_UNIT_PX, max(1f, font * scale))
@@ -444,6 +475,10 @@ internal class DesignedWidgetViews(
     }
 
     private fun dotText(value: String, x: Int, y: Int, w: Int, h: Int, font: Int) {
+        if (isRtl) {
+            text(value, x, y, w, h, font)
+            return
+        }
         val bitmap = cachedArt("dots/$value/$w/$h/$font/${colors.ink}", w * 2, h * 2) { canvas, paint ->
             canvas.scale(2f, 2f)
             val mask = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
@@ -506,7 +541,7 @@ internal class DesignedWidgetViews(
                 canvas.drawText(initials, 56f, 56f - (paint.ascent() + paint.descent()) / 2, paint)
             }
         }
-        image(bmp, x, y, size, size, if (kind == WidgetKind.PROFILE) "Profile picture" else null)
+        image(bmp, x, y, size, size, if (kind == WidgetKind.PROFILE) context.getString(R.string.widget_profile_picture) else null)
         if (dot) {
             val dx = x + size - 11
             val dy = if (mono || blur) y + 1 else y + size - 11
@@ -553,16 +588,17 @@ internal class DesignedWidgetViews(
 
     private fun shape(x: Int, y: Int, w: Int, h: Int, radius: Int, fill: Int, tail: Int = 0) {
         if (fill == Color.TRANSPARENT) return
-        val bitmap = cachedArt("shape/$w/$h/$radius/$fill/$tail", w * 2, h * 2) { canvas, paint ->
+        val tailDirection = if (isRtl) -tail else tail
+        val bitmap = cachedArt("shape/$w/$h/$radius/$fill/$tailDirection", w * 2, h * 2) { canvas, paint ->
             canvas.scale(2f, 2f)
             paint.color = fill
             canvas.drawRoundRect(RectF(0f, 0f, w.toFloat(), h.toFloat()), radius.toFloat(), radius.toFloat(), paint)
-            if (tail != 0) {
-                val edge = if (tail < 0) 0f else w.toFloat()
+            if (tailDirection != 0) {
+                val edge = if (tailDirection < 0) 0f else w.toFloat()
                 canvas.drawPath(Path().apply {
                     moveTo(edge, h.toFloat())
                     lineTo(edge, h - 15f)
-                    lineTo(edge - tail * 15, h - 4f)
+                    lineTo(edge - tailDirection * 15, h - 4f)
                     close()
                 }, paint)
             }
@@ -629,10 +665,11 @@ internal class DesignedWidgetViews(
 
     private fun layer(layout: Int, x: Int, y: Int, w: Int, h: Int, configure: RemoteViews.() -> Unit) {
         val layer = RemoteViews(context.packageName, layout)
+        val left = if (isRtl) width - x - w else x
         fun horizontal(value: Int) = (insetX + value * scale).roundToInt()
         fun vertical(value: Int) = (insetY + value * scale).roundToInt()
-        layer.setViewPadding(R.id.widget_layer, horizontal(x), vertical(y),
-            (totalW - horizontal(x + w)).coerceAtLeast(0), (totalH - vertical(y + h)).coerceAtLeast(0))
+        layer.setViewPadding(R.id.widget_layer, horizontal(left), vertical(y),
+            (totalW - horizontal(left + w)).coerceAtLeast(0), (totalH - vertical(y + h)).coerceAtLeast(0))
         layer.configure()
         root.addView(R.id.widget_design_root, layer)
     }

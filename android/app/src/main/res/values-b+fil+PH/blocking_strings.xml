@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Mga mensahe lang</string>
+    <string name="blocking_system_tab">Naka-block sa Android</string>
+    <string name="blocking_local_title">I-block ang mga mensahe lang</string>
+    <string name="blocking_system_title">I-block ang mga tawag at mensahe</string>
+    <string name="blocking_local_list_desc">Naka-block sa Flow Message ang mga mensahe mula sa mga nagpadalang ito. Papasok pa rin ang mga tawag.</string>
+    <string name="blocking_system_list_desc">Bina-block ng Android ang mga tawag at mensahe mula sa mga numerong ito.</string>
+    <string name="blocking_local_desc">I-block ang mga mensahe mula sa numerong ito sa Flow Message. Papasok pa rin ang mga tawag.</string>
+    <string name="blocking_system_desc">Idagdag ang numerong ito sa listahan ng mga naka-block sa Android. Maba-block ang mga tawag at mensahe nito sa device na ito.</string>
+    <string name="blocking_system_delivery">Maaaring itapon ng Android ang mga naka-block na mensahe bago makarating sa Flow Message.</string>
+    <string name="blocking_system_unavailable">Hindi available ang pag-block sa Android sa device na ito. Puwede pa ring mag-block ng mga mensahe sa Flow Message.</string>
+    <string name="blocking_sms_required">Gawing default na SMS app ang Flow Message para mapamahalaan ang mga naka-block na numero sa Android.</string>
+    <string name="blocking_request_role">Gawing default na SMS app</string>
+    <string name="blocking_empty_local">Walang naka-block na nagpadala</string>
+    <string name="blocking_empty_system">Walang naka-block na numero</string>
+    <string name="blocking_no_matches">Walang tumugmang resulta</string>
+    <string name="blocking_system_count">Mga naka-block na numero (%1$d)</string>
+    <string name="blocking_system_heading">Mga naka-block na numero</string>
+    <string name="blocking_add_short">Idagdag</string>
+    <string name="blocking_exceptions_heading">Mga pagbubukod</string>
+    <string name="blocking_allowed_senders">Mga pinapayagang nagpadala</string>
+    <string name="blocking_allowed_desc">Hindi saklaw ng pag-block sa Flow Message ang mga nagpadalang ito. Maaaring itapon ng Android ang mga mensahe mula sa mga numerong bina-block nito bago makarating sa Flow Message.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d na pagbubukod</item>
+        <item quantity="other">%d na pagbubukod</item>
+    </plurals>
+    <string name="blocking_alert_all">Lahat ng notification</string>
+    <string name="blocking_alert_all_desc">Magbigay ng notification sa bawat mensahe</string>
+    <string name="blocking_alert_badge">Badge lang</string>
+    <string name="blocking_alert_badge_desc">Walang tunog o pag-vibrate</string>
+    <string name="blocking_alert_silent">Tahimik</string>
+    <string name="blocking_alert_silent_desc">Itago ang mga alerto para sa naka-block na mensahe</string>
+    <string name="blocking_contact_pick_error">Hindi mabuksan ang numero ng contact. Puwede itong ilagay nang mano-mano.</string>
+    <string name="blocking_exception_invalid">Maglagay ng wastong numero o ID ng nagpadala</string>
+    <string name="blocking_exception_duplicate">Naidagdag na ang pagbubukod na ito</string>
+    <string name="blocking_exception_added">Naidagdag ang pagbubukod</string>
+    <string name="blocking_exception_removed">Inalis ang pagbubukod</string>
+    <string name="blocking_search">Maghanap ng pangalan o numero</string>
+    <string name="blocking_add">Magdagdag ng numero</string>
+    <string name="blocking_manual">Maglagay ng numero nang mano-mano</string>
+    <string name="blocking_contacts">Pumili mula sa mga contact</string>
+    <string name="blocking_conversations">Pumili mula sa mga pag-uusap</string>
+    <string name="blocking_participants">Pumili ng mga kalahok</string>
+    <string name="blocking_group_hint">Piliin ang bawat kalahok na gusto mong i-block.</string>
+    <string name="blocking_group_local">I-block ang mga mensahe sa grupong ito</string>
+    <string name="blocking_group_local_desc">I-filter ang panggrupong pag-uusap na ito sa Flow Message.</string>
+    <string name="blocking_group_unblock">I-unblock ang grupong ito</string>
+    <string name="blocking_contact_permission">Payagan ang access sa mga contact para makapili ng numero mula sa listahan.</string>
+    <string name="blocking_allow_contacts">Payagan ang access sa mga contact</string>
+    <string name="blocking_select_all">Piliin lahat ng nakikita</string>
+    <string name="blocking_deselect_all">Alisin ang lahat ng pinili</string>
+    <string name="blocking_selected">%1$d ang napili</string>
+    <string name="blocking_conversations_selected">%1$d pag-uusap ang napili</string>
+    <string name="blocking_already_label">Naka-block na</string>
+    <string name="blocking_input_label">Mga numero o ID ng nagpadala</string>
+    <string name="blocking_input_hint">Paghiwalayin ang mga entry gamit ang bagong linya, kuwit, o tuldok-kuwit.</string>
+    <string name="blocking_entry_count">%1$d ang inilagay · %2$d bago · %3$d naka-block na</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d na dobleng entry</item>
+        <item quantity="other">%d na dobleng entry</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d na di-wastong entry</item>
+        <item quantity="other">%d na di-wastong entry</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d na hindi suportadong entry</item>
+        <item quantity="other">%d na hindi suportadong entry</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Suriin ang napiling paraan, mga entry na may sarili mong numero, at mga pagbubukod sa Flow Message.</string>
+    <string name="blocking_review_more">Suriin ang %1$d pa</string>
+    <string name="blocking_limit">Maglagay ng hanggang %1$d numero sa bawat batch, na may hanggang 100,000 character.</string>
+    <string name="blocking_block">I-block</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">I-block ang %d na numero</item>
+        <item quantity="other">I-block ang %d na numero</item>
+    </plurals>
+    <string name="blocking_edit_title">I-block o i-unblock</string>
+    <string name="blocking_unblock_local">I-unblock ang mga mensahe</string>
+    <string name="blocking_unblock_system">Alisin sa listahan ng naka-block sa Android</string>
+    <string name="blocking_unblock_both">I-unblock sa parehong listahan</string>
+    <string name="blocking_unblock">I-unblock</string>
+    <string name="blocking_unblock_named">I-unblock si %1$s</string>
+    <string name="blocking_unblock_prompt">Alisin ang %1$d napiling entry sa %2$s?</string>
+    <string name="blocking_both_status">Naka-block sa parehong listahan</string>
+    <string name="blocking_local_status">Naka-block sa Flow Message</string>
+    <string name="blocking_system_status">Naka-block sa Android</string>
+    <string name="blocking_result">%1$d binago · %2$d nailapat na · %3$d nabigo</string>
+    <string name="blocking_role_unavailable">Hindi mabuksan ng Android ang kahilingang palitan ang default na SMS app.</string>
+    <string name="blocking_busy">Inilalapat ang mga pagbabago…</string>
+</resources>

@@ -1,5 +1,13 @@
 package com.flowmessage.ui.screens.chat
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.flowmessage.R
+import com.flowmessage.system.AppLocales
+import dagger.hilt.android.qualifiers.ApplicationContext
+import com.flowmessage.system.withAllowedSenders
+import com.flowmessage.util.SearchText
+
 import com.flowmessage.data.model.findConversationForRoute
 
 import com.flowmessage.data.model.ProfileField
@@ -166,6 +174,7 @@ private data class ChatInputs(
 @OptIn(FlowPreview::class)
 @HiltViewModel
 class ChatViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val savedStateHandle: SavedStateHandle,
     private val smsRepository: SmsRepository,
     private val scheduledSmsRepository: ScheduledSmsRepository,
@@ -180,14 +189,30 @@ class ChatViewModel @Inject constructor(
     drafts: ChatDrafts,
     private val mmsCapabilityChecker: MmsCapabilityChecker,
     private val replyCapabilityStore: ReplyCapabilityStore,
-    val reminders: com.flowmessage.system.MessageReminderManager
+    val reminders: com.flowmessage.system.MessageReminderManager,
+    private val spamDao: com.flowmessage.data.local.SpamMetadataDao,
+    private val spamProtection: com.flowmessage.system.SpamProtection
 ) : ViewModel() {
+    private fun localizedString(@StringRes id: Int, vararg args: Any): String =
+        AppLocales.localizedContext(context).getString(id, *args)
 
     private val route = savedStateHandle.toRoute<Route.Chat>()
     private var entrySendId = savedStateHandle.remove<String>("sentMessageId")
     internal fun takeEntrySendId(): String? = entrySendId.also { entrySendId = null }
 
     val initialThreadId: String = route.threadId
+    internal fun spamMetadata(threadId: String) = spamDao.observeThread(threadId)
+
+    internal suspend fun alwaysAllowSender(sender: String, region: String?) {
+        settingsRepository.updateSettings { it.withAllowedSenders(listOf(sender), null, region) }
+    }
+
+    internal suspend fun reviewSpam(threadId: String, message: Message, address: String?, report: Boolean) {
+        if (message.sender != MessageSender.ME && message.dateTimestamp > 0) {
+            spamProtection.feedback(message.id, message.dateTimestamp, threadId,
+                message.senderAddress ?: address.orEmpty(), report)
+        }
+    }
     val fromCompose: Boolean = route.fromCompose
     val focusedMessageId: String? = route.focusMessageId ?: route.reminderMessageId
     val focusedMessageTime: Long? = route.focusMessageTime ?: route.reminderMessageTime
@@ -211,6 +236,10 @@ class ChatViewModel @Inject constructor(
     private val inputText = draft.editor
     internal val editorValue = inputText.asStateFlow()
     private var expansionUndo by mutableStateOf<QuickMessageExpansion?>(null)
+    internal val isTranslationUndo get() = expansionUndo?.translation == true
+    internal fun clearTranslationUndo() {
+        if (isTranslationUndo) expansionUndo = null
+    }
     internal val canUndoQuickMessage: Boolean get() = expansionUndo != null
     private val isSearchActive = MutableStateFlow(false)
     private val searchQuery = MutableStateFlow("")
@@ -308,7 +337,7 @@ class ChatViewModel @Inject constructor(
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                _events.tryEmit(ChatUiEvent.ShowToast("Could not save reply preferences", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_reply_preferences_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -335,7 +364,8 @@ class ChatViewModel @Inject constructor(
 
     private val timeline = combine(chronologicalTimeline, searchQuery.map(String::trim).distinctUntilChanged()) { messages, q ->
         val filtered = if (q.isNotEmpty()) {
-            messages.filter { it.text.contains(q, ignoreCase = true) }
+            val query = SearchText(q)
+            messages.filter { query.matches(it.text) }
         } else {
             messages
         }
@@ -585,6 +615,16 @@ class ChatViewModel @Inject constructor(
         updateEditorValue(TextFieldValue(text, TextRange(text.length)))
     }
 
+    internal fun updateTranslation(change: (com.flowmessage.data.model.TranslationOptions) -> com.flowmessage.data.model.TranslationOptions) {
+        viewModelScope.launch { settingsRepository.updateSettings { it.copy(translation = change(it.translation)) } }
+    }
+
+    internal fun replaceTranslation(original: String, translated: String) {
+        if (inputText.value.text != original || translated.isBlank()) return
+        storeEditorValue(TextFieldValue(translated, TextRange(translated.length)))
+        expansionUndo = QuickMessageExpansion(0, translated, original, translation = true)
+    }
+
     internal fun updateEditorValue(value: TextFieldValue) {
         expansionUndo = expansionUndo?.afterEdit(inputText.value.text, value.text)
         storeEditorValue(value)
@@ -614,7 +654,7 @@ class ChatViewModel @Inject constructor(
         val edit = expansionUndo ?: return
         val value = edit.undo(inputText.value) ?: return
         expansionUndo = null
-        inputText.value = value
+        storeEditorValue(value)
     }
 
     fun toggleSearch(active: Boolean) {
@@ -626,21 +666,20 @@ class ChatViewModel @Inject constructor(
         searchQuery.value = query
     }
 
-    fun selectSim(slot: Int, remember: Boolean) {
+    fun selectSim(slot: Int) {
+        val threadId = uiState.value.threadId
         selectedSimOverride.value = slot
         hapticController.feedback(HapticAction.RADIO_SELECTION)
-        if (remember) {
-            viewModelScope.launch {
-                smsRepository.setSimSlot(uiState.value.threadId, slot)
-            }
+        viewModelScope.launch {
+            smsRepository.setSimSlot(threadId, slot)
         }
         refreshMmsCapabilities()
-        _events.tryEmit(ChatUiEvent.ShowToast("Switched to SIM $slot", ChatToastKind.INFO))
+        _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_switched_sim, slot), ChatToastKind.INFO))
     }
 
     private fun refreshMmsCapabilities() {
         viewModelScope.launch {
-            val slot = uiState.value.activeSim
+            val slot = selectedSimOverride.value ?: uiState.value.activeSim
             val subId = uiState.value.simCards.firstOrNull { (it.slotIndex + 1) == slot }?.subId ?: -1
             mmsCapabilities.value = runCatching { smsRepository.getMmsCapabilities(subId) }
                 .getOrDefault(MmsCapabilities(isSupported = true))
@@ -651,7 +690,7 @@ class ChatViewModel @Inject constructor(
 
     fun addAttachments(uris: List<Uri>, action: HapticAction? = null) {
         if (uris.isEmpty()) return
-        val slot = uiState.value.activeSim
+        val slot = selectedSimOverride.value ?: uiState.value.activeSim
         val subId = uiState.value.simCards.firstOrNull { (it.slotIndex + 1) == slot }?.subId ?: -1
         val settings = uiState.value.settings
         isStagingMedia.value = true
@@ -672,7 +711,7 @@ class ChatViewModel @Inject constructor(
                 }
             }.onFailure { err ->
                 hapticController.feedback(HapticAction.UNSUPPORTED_FILE)
-                _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "Could not attach file", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_attach_file_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -714,7 +753,7 @@ class ChatViewModel @Inject constructor(
                     hapticController.feedback(HapticAction.GENERATE_VCARD)
                 }.onFailure { err ->
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "Could not attach contact", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_attach_contact_failed), ChatToastKind.ERROR))
                 }
             } finally {
                 isStagingMedia.value = false
@@ -736,7 +775,7 @@ class ChatViewModel @Inject constructor(
     private fun appendContactText(text: String): Boolean {
         val result = listOf(inputText.value.text.trimEnd(), text).filter(String::isNotEmpty).joinToString("\n\n")
         if (result.length > 1000) {
-            _events.tryEmit(ChatUiEvent.ShowToast("Shorten the draft before adding this contact", ChatToastKind.INFO))
+            _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_shorten_to_add_contact), ChatToastKind.INFO))
             return false
         }
         onInputTextChange(result)
@@ -765,17 +804,17 @@ class ChatViewModel @Inject constructor(
 
     fun retryMmsDownload(mmsId: String) {
         hapticController.click()
-        val slot = uiState.value.activeSim
+        val slot = selectedSimOverride.value ?: uiState.value.activeSim
         val subId = uiState.value.simCards.firstOrNull { (it.slotIndex + 1) == slot }?.subId ?: -1
         viewModelScope.launch {
             smsRepository.retrieveMms(mmsId, subId)
                 .onSuccess {
                     loadMessages(forceRefresh = true)
-                    _events.tryEmit(ChatUiEvent.ShowToast("Downloading MMS...", ChatToastKind.INFO))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_mms_downloading), ChatToastKind.INFO))
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "MMS download failed", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_mms_download_failed), ChatToastKind.ERROR))
                 }
         }
     }
@@ -800,7 +839,7 @@ class ChatViewModel @Inject constructor(
 
         val conv = uiState.value.conversation
         val recipient = conv?.phoneNumber ?: conv?.subtitle ?: conv?.title ?: initialThreadId
-        val slot = uiState.value.activeSim
+        val slot = selectedSimOverride.value ?: uiState.value.activeSim
         val subId = uiState.value.simCards.firstOrNull { (it.slotIndex + 1) == slot }?.subId ?: -1
         val now = System.currentTimeMillis()
         val tempId = "pending-${UUID.randomUUID()}"
@@ -824,7 +863,7 @@ class ChatViewModel @Inject constructor(
             val caps = mmsCapabilities.value
             if (!caps.isSupported) {
                 hapticController.error()
-                _events.tryEmit(ChatUiEvent.ShowToast(caps.reasonIfUnsupported ?: "MMS not supported", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(caps.reasonIfUnsupported ?: localizedString(R.string.feedback_mms_unsupported), ChatToastKind.ERROR))
                 return null
             }
 
@@ -883,7 +922,7 @@ class ChatViewModel @Inject constructor(
                         subjectText.value = subject
                         pendingAttachments.value = attachments
                     }
-                    val message = err.message ?: "Failed to send MMS"
+                    val message = err.message ?: localizedString(R.string.feedback_mms_send_failed)
                     _events.tryEmit(ChatUiEvent.ShowToast(
                         if (canRestoreContact) "$message. You can use the contact as text." else message,
                         ChatToastKind.ERROR
@@ -917,7 +956,7 @@ class ChatViewModel @Inject constructor(
                     list.map { if (it.id == tempId) it.copy(status = MessageStatus.FAILED) else it }
                 }
                 _events.tryEmit(
-                    ChatUiEvent.ShowToast(err.message ?: "Failed to send SMS", ChatToastKind.ERROR)
+                    ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_sms_send_failed), ChatToastKind.ERROR)
                 )
             }
         }
@@ -939,8 +978,8 @@ class ChatViewModel @Inject constructor(
         if (body.isEmpty()) return
         val conv = uiState.value.conversation
         val recipient = conv?.phoneNumber ?: conv?.subtitle ?: conv?.title ?: initialThreadId
-        val slot = uiState.value.activeSim
-        val subId = uiState.value.simCards.firstOrNull { it.slotIndex == slot }?.subId ?: -1
+        val slot = selectedSimOverride.value ?: uiState.value.activeSim
+        val subId = uiState.value.simCards.firstOrNull { it.slotIndex + 1 == slot }?.subId ?: -1
 
         hapticController.click()
         viewModelScope.launch {
@@ -958,10 +997,10 @@ class ChatViewModel @Inject constructor(
                 typingLinkPreview.value = null
                 _events.tryEmit(ChatUiEvent.ScrollToBottom())
                 val timeStr = DateFormatter.formatTime(scheduledTimeMs, uiState.value.settings.use24HourTime)
-                _events.tryEmit(ChatUiEvent.ShowToast("Scheduled for $timeStr", ChatToastKind.CLOCK))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.chat_message_scheduled_for, timeStr), ChatToastKind.CLOCK))
             }.onFailure { err ->
                 hapticController.error()
-                _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "Could not schedule message", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_schedule_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -971,11 +1010,11 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             scheduledSmsRepository.sendScheduledSmsNow(scheduledId)
                 .onSuccess {
-                    _events.tryEmit(ChatUiEvent.ShowToast("Sending scheduled message...", ChatToastKind.SEND))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_sending), ChatToastKind.SEND))
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "Failed to send scheduled SMS", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_scheduled_send_failed), ChatToastKind.ERROR))
                 }
         }
     }
@@ -986,11 +1025,11 @@ class ChatViewModel @Inject constructor(
             scheduledSmsRepository.rescheduleSms(scheduledId, newTimeMs)
                 .onSuccess {
                     val timeStr = DateFormatter.formatTime(newTimeMs, uiState.value.settings.use24HourTime)
-                    _events.tryEmit(ChatUiEvent.ShowToast("Rescheduled for $timeStr", ChatToastKind.CLOCK))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_rescheduled_for, timeStr), ChatToastKind.CLOCK))
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: "Failed to reschedule message", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_reschedule_failed), ChatToastKind.ERROR))
                 }
         }
     }
@@ -1000,9 +1039,9 @@ class ChatViewModel @Inject constructor(
         viewModelScope.launch {
             val ok = scheduledSmsRepository.cancelScheduledSms(scheduledId)
             if (ok) {
-                _events.tryEmit(ChatUiEvent.ShowToast("Scheduled message cancelled", ChatToastKind.DELETE))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_cancelled), ChatToastKind.DELETE))
             } else {
-                _events.tryEmit(ChatUiEvent.ShowToast("Could not cancel scheduled message", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_cancel_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -1053,20 +1092,20 @@ class ChatViewModel @Inject constructor(
                 val schedId = message.scheduledId ?: message.id
                 if (scheduledSmsRepository.deleteScheduledSms(schedId)) {
                     hapticController.feedback(HapticAction.MESSAGE_DELETED)
-                    _events.tryEmit(ChatUiEvent.ShowToast("Scheduled message deleted", ChatToastKind.DELETE))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_deleted), ChatToastKind.DELETE))
                 } else {
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast("Failed to delete scheduled message", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_delete_failed), ChatToastKind.ERROR))
                 }
             } else {
                 val ok = smsRepository.deleteMessage(uiState.value.threadId, message.id)
                 if (ok) {
                     regularMessages.update { list -> list.filterNot { it.id == message.id } }
                     hapticController.feedback(HapticAction.MESSAGE_DELETED)
-                    _events.tryEmit(ChatUiEvent.ShowToast("Message deleted", ChatToastKind.DELETE))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_message_deleted), ChatToastKind.DELETE))
                 } else {
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast("Failed to delete message", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_message_delete_failed), ChatToastKind.ERROR))
                 }
             }
         }
@@ -1088,13 +1127,13 @@ class ChatViewModel @Inject constructor(
             val scheduledDeleted = scheduledIds.map { scheduledSmsRepository.deleteScheduledSms(it) }.all { it }
             if (!scheduledDeleted) {
                 hapticController.error()
-                _events.tryEmit(ChatUiEvent.ShowToast("Failed to delete scheduled messages", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_batch_delete_failed), ChatToastKind.ERROR))
                 return@launch
             }
             if (regularIds.isNotEmpty()) {
                 if (!smsRepository.deleteMessages(uiState.value.threadId, regularIds)) {
                     hapticController.error()
-                    _events.tryEmit(ChatUiEvent.ShowToast("Failed to delete messages", ChatToastKind.ERROR))
+                    _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_messages_delete_failed), ChatToastKind.ERROR))
                     return@launch
                 }
                 regularMessages.update { list -> list.filterNot { it.id in regularIds } }
@@ -1115,10 +1154,10 @@ class ChatViewModel @Inject constructor(
             if (ok) {
                 regularMessages.value = emptyList()
                 hapticController.feedback(HapticAction.DELETE_MULTIPLE_MESSAGES)
-                _events.tryEmit(ChatUiEvent.ShowToast("Messages cleared", ChatToastKind.DELETE))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_messages_cleared), ChatToastKind.DELETE))
             } else {
                 hapticController.error()
-                _events.tryEmit(ChatUiEvent.ShowToast("Failed to clear messages", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_clear_messages_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -1128,11 +1167,11 @@ class ChatViewModel @Inject constructor(
             val ok = smsRepository.deleteConversation(uiState.value.threadId)
             if (ok) {
                 hapticController.feedback(HapticAction.DELETE_CONVERSATION)
-                _events.tryEmit(ChatUiEvent.ShowToast("Conversation deleted", ChatToastKind.DELETE))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_conversation_deleted), ChatToastKind.DELETE))
                 _events.tryEmit(ChatUiEvent.NavigateBackAfterDelete)
             } else {
                 hapticController.error()
-                _events.tryEmit(ChatUiEvent.ShowToast("Failed to delete conversation", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_conversation_delete_failed), ChatToastKind.ERROR))
             }
         }
     }
@@ -1181,7 +1220,7 @@ class ChatViewModel @Inject constructor(
     fun readMessageAloud(text: String) {
         val clean = text.trim()
         if (clean.isEmpty()) {
-            _events.tryEmit(ChatUiEvent.ShowToast("This message contains no readable text", ChatToastKind.INFO))
+            _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_message_no_readable_text), ChatToastKind.INFO))
             return
         }
         hapticController.click()
@@ -1210,9 +1249,9 @@ class ChatViewModel @Inject constructor(
         hapticController.click()
         viewModelScope.launch {
             runCatching { notesRepository.upsertNote(note) }.onSuccess {
-                _events.tryEmit(ChatUiEvent.ShowToast("Added to note", ChatToastKind.NOTE))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_added_to_note), ChatToastKind.NOTE))
             }.onFailure {
-                _events.tryEmit(ChatUiEvent.ShowToast("Failed to add note", ChatToastKind.ERROR))
+                _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_add_note_failed), ChatToastKind.ERROR))
             }
         }
     }

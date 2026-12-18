@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Spam protection</string>
+    <string name="spam_protection_switch">Automatic spam protection</string>
+    <string name="spam_protection_description">Analyse incoming messages offline and show warnings in your conversations.</string>
+    <string name="spam_sensitivity">Detection sensitivity</string>
+    <string name="spam_conservative">Conservative</string>
+    <string name="spam_balanced">Balanced</string>
+    <string name="spam_aggressive">Aggressive</string>
+    <string name="spam_conservative_description">Warn when several clear scam signs appear together.</string>
+    <string name="spam_balanced_description">Also warn about some suspicious links and requests.</string>
+    <string name="spam_aggressive_description">Warn about more suspicious patterns. Some legitimate messages may show a warning.</string>
+    <string name="spam_folder">Spam reports</string>
+    <string name="spam_folder_empty">No messages marked as spam.</string>
+    <string name="spam_warning">This message may be spam.</string>
+    <string name="spam_warning_link">This message contains a potentially suspicious link.</string>
+    <string name="spam_report">Mark as spam</string>
+    <string name="spam_not_spam">Not spam</string>
+    <string name="spam_update_failed">Could not update the spam report.</string>
+    <string name="spam_unknown_sender">Unknown sender</string>
+    <string name="spam_allowed_explanation">Allowed senders are exempt from automatic spam warnings. Manual blocks still apply.</string>
+    <string name="spam_always_allow">Always allow sender</string>
+    <string name="spam_protection_summary">Offline detection and warnings</string>
+</resources>

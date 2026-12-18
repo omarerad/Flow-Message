@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -52,8 +55,8 @@ internal fun HapticStyleModal(
         LocalDensity.current.fontScale.coerceAtLeast(1f)
     SettingsSelectionModal(
         visible = visible,
-        title = "Haptic Feedback Style",
-        subtitle = "Choose your preferred vibration experience.",
+        title = stringResource(R.string.haptic_feedback_style),
+        subtitle = stringResource(R.string.haptic_choose_style),
         onDismiss = {
             feedback?.feedback(HapticAction.MODAL_CLOSE)
             onDismiss()
@@ -73,7 +76,7 @@ internal fun HapticStyleModal(
                 }
                 val ink = if (theme.isMonochrome) theme.accent else tint
                 SettingsSelectionCard(
-                    title = style.label,
+                    title = stringResource(style.labelRes),
                     description = description,
                     isSelected = style == selectedStyle,
                     showSelectedBorder = true,
@@ -118,7 +121,7 @@ internal fun CustomHapticModal(
 
     SettingsSelectionModal(
         visible = visible,
-        title = category?.label ?: "Custom Haptic Feedback",
+        title = stringResource(category?.labelRes ?: R.string.haptic_custom_title),
         subtitle = if (category == null) "Customize vibration for individual FlowMessage interactions." else "",
         fixedHeight = true,
         onNavigateBack = if (category != null) {
@@ -147,7 +150,7 @@ internal fun CustomHapticModal(
                     items(HapticCategory.entries, key = { it.name }) { item ->
                         SettingsGroupCard(contentPadding = PaddingValues(0.dp)) {
                             SettingsRow(
-                                title = item.label,
+                                title = stringResource(item.labelRes),
                                 showDivider = false,
                                 feedbackAction = HapticAction.OPEN_SUBMENU,
                                 onClick = { category = item }
@@ -185,7 +188,7 @@ internal fun CustomHapticModal(
             TextButton(onClick = {
                 feedback?.feedback(HapticAction.BUTTON_TAP)
                 onSave(draft)
-            }) { Text("Save Preferences") }
+            }) { Text(stringResource(R.string.haptic_save_preferences)) }
         }
     }
 }
@@ -201,38 +204,38 @@ private fun HapticActionCard(
     var advanced by rememberSaveable { mutableStateOf(false) }
     SettingsGroupCard(contentPadding = PaddingValues(vertical = 4.dp)) {
         SettingsRow(
-            title = action.label,
+            title = stringResource(action.labelRes),
             type = SettingsRowType.TOGGLE,
             isEnabled = config.enabled,
             onToggle = { onChange(config.copy(enabled = it)) }
         )
-        HapticSlider("Intensity", "%", config.intensity, 0..100) { onChange(config.copy(intensity = it)) }
-        HapticSlider("Duration", " ms", config.durationMs, 5..200) { onChange(config.copy(durationMs = it)) }
+        HapticSlider(stringResource(R.string.haptic_intensity), "%", config.intensity, 0..100) { onChange(config.copy(intensity = it)) }
+        HapticSlider(stringResource(R.string.haptic_duration), " ms", config.durationMs, 5..200) { onChange(config.copy(durationMs = it)) }
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween) {
             TextButton(
                 enabled = masterEnabled && config.enabled && config.intensity > 0,
                 onClick = { feedback?.preview(action, config) }
-            ) { Text("Test Vibration") }
+            ) { Text(stringResource(R.string.haptic_test_vibration)) }
             TextButton(onClick = {
                 feedback?.feedback(if (advanced) HapticAction.COLLAPSE_SECTION else HapticAction.EXPAND_SECTION)
                 advanced = !advanced
-            }) { Text(if (advanced) "Hide Pattern" else "Advanced Pattern") }
+            }) { Text(if (advanced) stringResource(R.string.haptic_hide_pattern) else stringResource(R.string.haptic_advanced_pattern)) }
         }
         if (advanced) {
             val label = when (config.pulseCount) {
-                1 -> "Single pulse"
-                2 -> "Double pulse"
-                3 -> "Multiple pulses"
-                else -> "Action default"
+                1 -> stringResource(R.string.haptic_single_pulse)
+                2 -> stringResource(R.string.haptic_double_pulse)
+                3 -> stringResource(R.string.haptic_multiple_pulses)
+                else -> stringResource(R.string.haptic_action_default)
             }
             SettingsRow(
-                title = "Pulse pattern", value = label, type = SettingsRowType.VALUE,
+                title = stringResource(R.string.haptic_pulse_pattern), value = label, type = SettingsRowType.VALUE,
                 feedbackAction = HapticAction.DROPDOWN_SELECTION,
                 onClick = { onChange(config.copy(pulseCount = (config.pulseCount + 1) % 4)) }
             )
             if (config.pulseCount > 1 || (config.pulseCount == 0 && action.pattern.shares.size > 1)) {
-                HapticSlider("Inter-pulse delay", " ms",
+                HapticSlider(stringResource(R.string.haptic_pulse_delay), " ms",
                     config.gapMs ?: action.pattern.gapMs.takeIf { it > 0 } ?: 45, 0..100) {
                     onChange(config.copy(gapMs = it))
                 }

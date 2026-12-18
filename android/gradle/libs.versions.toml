@@ -27,6 +27,8 @@ junit = "4.13.2"
 coroutinesTest = "1.10.2"
 
 [libraries]
+mlkit-translate = { module = "com.google.mlkit:translate", version = "17.0.3" }
+mlkit-identify = { module = "com.google.mlkit:language-id", version = "17.0.6" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 google-play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 # Compose BOM & UI

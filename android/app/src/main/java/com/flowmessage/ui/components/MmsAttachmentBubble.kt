@@ -1,5 +1,8 @@
 package com.flowmessage.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -177,7 +180,7 @@ fun MmsMessageContent(
 
         if (message.groupRecipients.size > 1) {
             Text(
-                text = "Group MMS • ${message.groupRecipients.size} recipients",
+                text = stringResource(R.string.media_group_mms, message.groupRecipients.size),
                 color = mutedColor,
                 fontSize = scaledSp(10.5f),
                 fontWeight = FontWeight.Medium
@@ -242,13 +245,13 @@ private fun MmsRetrievalCard(
                     )
                     MmsRetrievalStatus.FAILED -> Icon(
                         imageVector = Icons.Outlined.Refresh,
-                        contentDescription = "Retry download",
+                        contentDescription = stringResource(R.string.media_retry_download),
                         tint = theme.dangerColor,
                         modifier = Modifier.size(18.dp)
                     )
                     else -> Icon(
                         imageVector = Icons.Outlined.CloudDownload,
-                        contentDescription = "Download MMS",
+                        contentDescription = stringResource(R.string.media_download_mms),
                         tint = theme.accent,
                         modifier = Modifier.size(18.dp)
                     )
@@ -447,7 +450,7 @@ private fun MmsVideoCard(
         ) {
             Icon(
                 imageVector = Icons.Filled.PlayArrow,
-                contentDescription = "Play video",
+                contentDescription = stringResource(R.string.media_play_video),
                 tint = Color.White,
                 modifier = Modifier.size(26.dp)
             )

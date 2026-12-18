@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Atur kotak masuk sesuai keinginan.</string>
+    <string name="guide_tabs_description">Sentuh dan tahan bilah tab untuk menambah dan mengelola tab khusus.</string>
+    <string name="guide_chat_title">Jelajahi fitur di dalam chat.</string>
+    <string name="guide_chat_description">Buka percakapan apa saja untuk melihat cara lain mengelola pesan.</string>
+    <string name="guide_chat_waiting">Buka percakapan jika sudah tersedia. Panduan akan berlanjut di sana.</string>
+    <string name="guide_quick_messages_title">Siapkan balasan dari sekarang.</string>
+    <string name="guide_quick_messages_description">Ketuk balasan tersimpan di bilah Pesan cepat untuk memasukkannya ke draf.</string>
+    <string name="guide_quick_messages_options">Ketuk tiga titik untuk menambah, mengedit, atau memilih balasan yang muncul di bilah.</string>
+    <string name="guide_quick_messages_unavailable">Buka chat tempat Anda bisa mengirim pesan untuk mencoba bilah ini, atau lanjut ke langkah berikutnya.</string>
+    <string name="guide_quick_messages_example">Siap!</string>
+    <string name="guide_schedule_title">Kirim nanti.</string>
+    <string name="guide_schedule_description">Sentuh dan tahan tombol Kirim untuk menjadwalkan pesan.</string>
+    <string name="guide_schedule_type">Ketik draf singkat dulu. Penjadwal bisa ditutup tanpa mengirim pesan.</string>
+    <string name="guide_schedule_unavailable">Coba di chat tempat Anda bisa mengirim SMS, atau lanjut ke langkah berikutnya.</string>
+    <string name="guide_reminder_title">Ingat hal penting.</string>
+    <string name="guide_reminder_description">Atur pengingat untuk hal yang ingin Anda lihat kembali nanti.</string>
+    <string name="guide_reminder_hold">Sentuh dan tahan pesan, lalu pilih Tambah pengingat.</string>
+    <string name="guide_reminder_choose">Pilih Tambah pengingat untuk membuka pemilih pengingat.</string>
+    <string name="guide_reminder_manage">Pilih Kelola pengingat untuk melihat opsinya.</string>
+    <string name="guide_reminder_unavailable">Coba di percakapan yang sudah berisi pesan terkirim atau diterima, atau lanjut ke langkah berikutnya.</string>
+    <string name="guide_note_title">Catat hal penting.</string>
+    <string name="guide_note_description">Tambahkan catatan dengan cepat tanpa keluar dari percakapan.</string>
+    <string name="guide_note_hold">Sentuh dan tahan pesan, lalu pilih Tambahkan ke catatan.</string>
+    <string name="guide_note_choose">Pilih Tambahkan ke catatan untuk membuka draf. Draf bisa ditutup tanpa disimpan.</string>
+    <string name="guide_note_unavailable">Coba di percakapan yang berisi pesan teks, atau lanjut ke langkah berikutnya.</string>
+    <string name="guide_note_draft">Draf</string>
+    <string name="guide_note_save_failed">Catatan tidak bisa disimpan. Coba lagi.</string>
+    <string name="guide_complete_title">Semua siap.</string>
+    <string name="guide_complete_description">Jelajahi fitur perpesanan sesuai kebutuhan Anda.</string>
+    <string name="guide_next">Berikutnya</string>
+    <string name="guide_skip">Lewati panduan</string>
+    <string name="guide_step_indicator">%1$d dari %2$d</string>
+    <string name="guide_replay">Lihat lagi panduan fitur</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Paalala sa mensahe</string>
+    <string name="widget_reminders_description">Tingnan at pamahalaan ang mga paalala para sa mga mensahe.</string>
+    <string name="widget_reminders_empty">Walang paalala</string>
+    <string name="widget_reminders_caught_up">Tapos na ang lahat ng paalala.</string>
+    <string name="widget_reminders_manage">Pamahalaan ang mga paalala</string>
+    <string name="widget_reminders_contact">Buksan ang pag-uusap</string>
+    <string name="widget_reminders_next">Susunod na paalala</string>
+    <string name="widget_reminders_view">Tingnan ang mensahe</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Ipagpaliban</string>
+    <string name="widget_reminders_due">Oras na para sa paalala</string>
+    <string name="widget_reminders_overdue">Lampas na sa oras</string>
+    <string name="widget_reminders_today">Ngayong araw, %1$s</string>
+    <string name="widget_reminders_tomorrow">Bukas, %1$s</string>
+    <string name="widget_reminders_protected">Buksan ang FlowMessage para makita ang mga paalala</string>
+    <string name="widget_reminders_unavailable">Buksan ang FlowMessage para payagan ang access sa mga mensahe</string>
+    <string name="widget_reminders_attachment">Attachment</string>
+</resources>

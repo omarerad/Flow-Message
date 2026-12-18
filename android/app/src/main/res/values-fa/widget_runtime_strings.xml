@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">خوانده شد</string>
+    <string name="widget_unread_at_position">پیام خوانده‌نشدهٔ %1$d</string>
+    <string name="widget_unread_next">پیام خوانده‌نشدهٔ بعدی</string>
+    <string name="widget_open_from_sender">باز کردن پیام از %1$s</string>
+    <string name="widget_open_named_conversation">باز کردن گفتگو با %1$s</string>
+    <string name="widget_preview_online">آنلاین</string>
+    <string name="widget_call">تماس</string>
+    <string name="widget_reply_to">پاسخ به %1$s</string>
+    <string name="widget_reminder_heading">یادآور</string>
+    <string name="widget_reminder_upcoming">پیش رو</string>
+    <string name="widget_reminder_pending">در انتظار</string>
+    <string name="widget_reminder_open">باز کردن یادآور</string>
+    <string name="widget_mark_done_short">انجام شد</string>
+    <string name="widget_open">باز کردن</string>
+    <string name="widget_unlock_counter">برای دیدن، برنامه را باز کنید</string>
+    <string name="widget_open_inbox">باز کردن صندوق ورودی</string>
+    <string name="widget_compose">نوشتن</string>
+    <string name="widget_search">جستجو</string>
+    <string name="widget_profile">نمایه</string>
+    <string name="widget_nothing_to_show">هنوز چیزی برای نمایش نیست</string>
+    <string name="widget_now">اکنون</string>
+    <string name="widget_relative_minutes">%1$d دقیقه</string>
+    <string name="widget_relative_hours">%1$d ساعت</string>
+    <string name="widget_relative_days">%1$d روز</string>
+    <string name="widget_profile_picture">عکس نمایه</string>
+    <string name="widget_open_protected">برای دیدن اطلاعات محافظت‌شده، FlowMessage را باز کنید.</string>
+    <string name="widget_choose_shortcuts">انتخاب میانبرها</string>
+    <string name="widget_no_unread_conversations">گفتگوی خوانده‌نشده‌ای وجود ندارد</string>
+    <string name="widget_add_favorites">افزودن برگزیده‌ها</string>
+    <string name="widget_choose_contact">انتخاب مخاطب</string>
+    <string name="widget_no_messages_yet">هنوز پیامی وجود ندارد</string>
+    <string name="widget_choose_message">انتخاب پیام</string>
+    <string name="widget_message_unavailable">این پیام در دسترس نیست</string>
+    <string name="widget_no_saved_messages">پیام ذخیره‌شده‌ای وجود ندارد</string>
+    <string name="widget_no_recent_attachments">پیوست تازه‌ای وجود ندارد</string>
+    <string name="widget_no_drafts">پیش‌نویسی وجود ندارد</string>
+    <string name="widget_no_scheduled_messages">پیام زمان‌بندی‌شده‌ای وجود ندارد</string>
+    <string name="widget_counter_label">پیام‌های خوانده‌نشده</string>
+</resources>

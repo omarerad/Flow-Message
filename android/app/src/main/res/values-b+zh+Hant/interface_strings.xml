@@ -39,7 +39,7 @@
     <string name="additional_settings">更多設定</string>
     <string name="settings_additional_summary">鎖定畫面、送達報告和智慧訊息功能</string>
     <string name="settings_privacy_summary">應用程式鎖定、對話鎖定和訊息隱私</string>
-    <string name="blocklist_spam">封鎖的號碼與垃圾訊息</string>
+    <string name="blocked_numbers">封鎖的號碼</string>
     <string name="settings_storage_summary">匯出、還原或自動備份訊息</string>
     <string name="advanced_options">進階選項</string>
     <string name="settings_advanced_summary">預設簡訊應用程式、清理、重新啟動和重設</string>
@@ -366,7 +366,6 @@
     <string name="backup_record_auto">自動備份</string>
     <string name="backup_record_manual">手動備份</string>
     <string name="backup_schedule_pending">正在等待排程自動備份。</string>
-    <string name="mms_service">多媒體訊息服務（MMS）</string>
     <string name="mms_download_section">下載</string>
     <string name="mms_download_auto">自動下載多媒體訊息</string>
     <string name="mms_download_auto_desc">自動下載收到的多媒體訊息。</string>

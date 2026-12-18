@@ -50,7 +50,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.NavigateBefore
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import com.flowmessage.ui.icons.AppIcon as Icon
-import com.flowmessage.ui.icons.LocalRetroIcons
 import androidx.compose.material3.Text
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -132,6 +131,7 @@ internal fun SettingsPageLayout(
     titleMaxLines: Int = 1,
     rightAction: (@Composable RowScope.() -> Unit)? = null,
     showHeader: Boolean = true,
+    headerBottomPadding: Dp = ChatHeaderBottomPadding,
     content: @Composable (headerPadding: Dp) -> Unit
 ) {
     val backdropKey = remember { Any() }
@@ -139,7 +139,7 @@ internal fun SettingsPageLayout(
     val headerPadding = if (showHeader) {
         statusBars.asPaddingValues().calculateTopPadding() +
             ChatHeaderTopPadding + settingsHeaderRowHeight(titleMaxLines, useChatDimensions = true) +
-            ChatHeaderBottomPadding
+            headerBottomPadding
     } else 0.dp
     val backdropSource = if (showHeader) {
         Modifier.fadeTimelineUnderAdaptiveGlass(headerPadding)
@@ -167,7 +167,8 @@ internal fun SettingsPageLayout(
                 drawBackground = false,
                 useChatDimensions = true,
                 titleMaxLines = titleMaxLines,
-                titleSize = 18f
+                titleSize = 18f,
+                chatBottomPadding = headerBottomPadding
             )
         }
     }
@@ -190,7 +191,7 @@ fun SettingsSectionTitle(
         ),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (icon != null && !LocalRetroIcons.current) {
+        if (icon != null) {
             Icon(icon, null, tint = if (iconTint == Color.Unspecified) theme.textSecondary else iconTint,
                 modifier = Modifier.padding(end = 6.dp).size(15.dp))
         }
@@ -209,10 +210,10 @@ fun SettingsSectionTitle(
 fun SettingsGroupCard(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(SettingsDimensions.SectionCardRadius),
     content: @Composable ColumnScope.() -> Unit
 ) {
     val theme = LocalFlowTheme.current
-    val shape = RoundedCornerShape(SettingsDimensions.SectionCardRadius)
     val glass = catalogGlassSurface(shape = shape, scrollContainer = true)
     val cardBg = theme.collectionColors?.card ?: if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
         if (theme.isDark) Color.White.copy(alpha = 0.045f) else Color.Black.copy(alpha = 0.03f)
@@ -261,6 +262,7 @@ fun SettingsBannerCard(
     hugeIcon: Int = 0,
     trailingIconTint: Color = Color.White.copy(alpha = 0.85f),
     fadePreview: Boolean = true,
+    switchChecked: Boolean? = null,
     previewContent: @Composable () -> Unit
 ) {
     val theme = LocalFlowTheme.current
@@ -302,7 +304,7 @@ fun SettingsBannerCard(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 96.dp)
+                    .padding(end = if (switchChecked == null) 96.dp else SettingsDimensions.ModalListItemSpacing)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(contentDescription = null, tint = primaryText,
@@ -326,7 +328,8 @@ fun SettingsBannerCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Icon(
+            if (switchChecked != null) com.flowmessage.ui.components.StyledSwitch(switchChecked, { onClick() })
+            else Icon(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
                 tint = trailingIconTint,
@@ -603,7 +606,7 @@ fun SettingsSelectionCard(
 }
 
 @Composable
-private fun SettingsSelectionIndicator(isSelected: Boolean, secondaryText: Color) {
+internal fun SettingsSelectionIndicator(isSelected: Boolean, secondaryText: Color) {
     val theme = LocalFlowTheme.current
     if (isSelected) {
         Box(
@@ -643,6 +646,7 @@ fun SettingsSelectionModal(
     onNavigateBack: (() -> Unit)? = null,
     fixedHeight: Boolean = false,
     dismissOnHandleDrag: Boolean = false,
+    readableSurface: Boolean = false,
     drawShadow: Boolean = true,
     bottomContent: (@Composable () -> Unit)? = null,
     onHidden: (() -> Unit)? = null,
@@ -698,6 +702,7 @@ fun SettingsSelectionModal(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .then(if (readableSurface) Modifier.background((theme.collectionColors?.modal ?: theme.surfaceSolid).copy(alpha = 1f), sheetShape) else Modifier)
                         .then(
                             if (fixedHeight) Modifier.height(maxSheetHeight)
                             else Modifier.heightIn(max = maxSheetHeight)

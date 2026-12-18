@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">تذكير برسالة</string>
+    <string name="widget_reminders_description">اعرض تذكيرات رسائلك وأدِرها.</string>
+    <string name="widget_reminders_empty">لا توجد تذكيرات</string>
+    <string name="widget_reminders_caught_up">لا توجد تذكيرات متبقّية.</string>
+    <string name="widget_reminders_manage">إدارة التذكيرات</string>
+    <string name="widget_reminders_contact">فتح المحادثة</string>
+    <string name="widget_reminders_next">التذكير التالي</string>
+    <string name="widget_reminders_view">عرض الرسالة</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">تأجيل</string>
+    <string name="widget_reminders_due">حان موعد التذكير</string>
+    <string name="widget_reminders_overdue">متأخّر</string>
+    <string name="widget_reminders_today">اليوم، %1$s</string>
+    <string name="widget_reminders_tomorrow">غدًا، %1$s</string>
+    <string name="widget_reminders_protected">افتح FlowMessage لعرض التذكيرات</string>
+    <string name="widget_reminders_unavailable">افتح FlowMessage للسماح بالوصول إلى الرسائل</string>
+    <string name="widget_reminders_attachment">مرفق</string>
+</resources>

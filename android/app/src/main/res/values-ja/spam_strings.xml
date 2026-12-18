@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">迷惑メッセージ対策</string>
+    <string name="spam_protection_switch">自動迷惑メッセージ対策</string>
+    <string name="spam_protection_description">受信メッセージをオフラインで分析し、会話に警告を表示します。</string>
+    <string name="spam_sensitivity">検出感度</string>
+    <string name="spam_conservative">控えめ</string>
+    <string name="spam_balanced">標準</string>
+    <string name="spam_aggressive">高</string>
+    <string name="spam_conservative_description">明らかな詐欺の兆候が複数ある場合に警告します。</string>
+    <string name="spam_balanced_description">一部の不審なリンクや要求にも警告します。</string>
+    <string name="spam_aggressive_description">さらに多くの不審なパターンを検出します。正当なメッセージにも警告が出る場合があります。</string>
+    <string name="spam_folder">迷惑メッセージの報告</string>
+    <string name="spam_folder_empty">迷惑メッセージとして報告されたメッセージはありません。</string>
+    <string name="spam_warning">このメッセージは迷惑メッセージの可能性があります。</string>
+    <string name="spam_warning_link">このメッセージには不審な可能性のあるリンクが含まれます。</string>
+    <string name="spam_report">迷惑メッセージとして報告</string>
+    <string name="spam_not_spam">迷惑メッセージではない</string>
+    <string name="spam_update_failed">報告を更新できませんでした。</string>
+    <string name="spam_unknown_sender">不明な送信者</string>
+    <string name="spam_allowed_explanation">許可した送信者には自動警告が表示されません。手動のブロックは有効です。</string>
+    <string name="spam_always_allow">この送信者を常に許可</string>
+    <string name="spam_protection_summary">オフライン検出と警告</string>
+</resources>

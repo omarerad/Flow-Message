@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">仅屏蔽消息</string>
+    <string name="blocking_system_tab">系统拦截</string>
+    <string name="blocking_local_list_desc">Flow Message 会屏蔽这些发件人的消息，不影响来电。</string>
+    <string name="blocking_system_list_desc">Android 会拦截这些号码的来电和消息。</string>
+    <string name="blocking_empty_local">没有被屏蔽的发件人</string>
+    <string name="blocking_empty_system">没有被拦截的号码</string>
+    <string name="blocking_no_matches">未找到匹配结果</string>
+    <string name="blocking_system_count">已拦截的号码（%1$d）</string>
+    <string name="blocking_system_heading">已拦截的号码</string>
+    <string name="blocking_add_short">添加</string>
+    <string name="blocking_exceptions_heading">例外</string>
+    <string name="blocking_allowed_senders">允许的发件人</string>
+    <string name="blocking_allowed_desc">Flow Message 的本地屏蔽规则不适用于这些发件人。系统拦截的号码发来的消息可能会被 Android 丢弃。</string>
+    <string name="blocking_alert_all">所有通知</string>
+    <string name="blocking_alert_all_desc">收到每条消息时通知</string>
+    <string name="blocking_alert_badge">仅角标</string>
+    <string name="blocking_alert_badge_desc">无声音或振动</string>
+    <string name="blocking_alert_silent">静默</string>
+    <string name="blocking_alert_silent_desc">隐藏被屏蔽消息的提醒</string>
+    <string name="blocking_contact_pick_error">无法打开联系人号码。你可以手动输入。</string>
+    <string name="blocking_exception_invalid">请输入有效的号码或发件人 ID</string>
+    <string name="blocking_exception_duplicate">该例外已存在</string>
+    <string name="blocking_exception_added">已添加例外</string>
+    <string name="blocking_exception_removed">已移除例外</string>
+    <string name="blocking_search">搜索名称或号码</string>
+    <string name="blocking_contacts">从联系人中选择</string>
+    <string name="blocking_select_all">全选当前结果</string>
+    <string name="blocking_deselect_all">取消全选</string>
+    <string name="blocking_selected">已选 %1$d 项</string>
+    <string name="blocking_unblock">取消屏蔽</string>
+    <string name="blocking_unblock_named">取消屏蔽 %1$s</string>
+    <string name="blocking_unblock_prompt">要从「%2$s」移除选中的 %1$d 项吗？</string>
+    <string name="blocking_system_unavailable">此设备无法使用系统拦截。你仍然可以在 Flow Message 中屏蔽消息。</string>
+    <string name="blocking_sms_required">将 Flow Message 设为默认短信应用即可管理 Android 拦截的号码。</string>
+    <string name="blocking_request_role">设为默认短信应用</string>
+    <string name="blocking_result">已更改 %1$d 项 · 已应用 %2$d 项 · 失败 %3$d 项</string>
+    <string name="blocking_busy">正在应用更改…</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="other">%d 个例外</item>
+    </plurals>
+</resources>

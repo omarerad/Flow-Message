@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Ayusin ang inbox ayon sa gusto mo.</string>
+    <string name="guide_tabs_description">Pindutin nang matagal ang tab bar para magdagdag at mamahala ng mga custom na tab.</string>
+    <string name="guide_chat_title">Tuklasin ang mga puwedeng gawin sa chat.</string>
+    <string name="guide_chat_description">Magbukas ng anumang pag-uusap para makita ang iba pang paraan ng pag-aayos ng mga mensahe.</string>
+    <string name="guide_chat_waiting">Magbukas ng pag-uusap kapag mayroon na. Doon magpapatuloy ang gabay.</string>
+    <string name="guide_quick_messages_title">Maghanda ng mga sagot.</string>
+    <string name="guide_quick_messages_description">I-tap ang isang naka-save na sagot sa bar ng Mga mabilisang mensahe para idagdag ito sa draft.</string>
+    <string name="guide_quick_messages_options">I-tap ang tatlong tuldok para magdagdag, mag-edit, o pumili ng mga sagot na lalabas sa bar.</string>
+    <string name="guide_quick_messages_unavailable">Magbukas ng chat kung saan puwede kang magpadala ng mensahe para subukan ang bar, o magpatuloy sa susunod na hakbang.</string>
+    <string name="guide_quick_messages_example">Sige!</string>
+    <string name="guide_schedule_title">Ipadala mamaya.</string>
+    <string name="guide_schedule_description">Pindutin nang matagal ang Ipadala para mag-iskedyul ng mensahe.</string>
+    <string name="guide_schedule_type">Mag-type muna ng maikling draft. Puwedeng isara ang pang-iskedyul nang hindi nagpapadala.</string>
+    <string name="guide_schedule_unavailable">Subukan ito sa chat kung saan puwedeng magpadala ng SMS, o magpatuloy sa susunod na hakbang.</string>
+    <string name="guide_reminder_title">Huwag kalimutan ang mahalaga.</string>
+    <string name="guide_reminder_description">Magtakda ng paalala para sa bagay na gusto mong balikan.</string>
+    <string name="guide_reminder_hold">Pindutin nang matagal ang mensahe, saka piliin ang Magdagdag ng paalala.</string>
+    <string name="guide_reminder_choose">Piliin ang Magdagdag ng paalala para mabuksan ang pagpipilian.</string>
+    <string name="guide_reminder_manage">Piliin ang Pamahalaan ang paalala para makita ang mga opsyon.</string>
+    <string name="guide_reminder_unavailable">Subukan ito sa pag-uusap na may naipadala o natanggap nang mensahe, o magpatuloy sa susunod na hakbang.</string>
+    <string name="guide_note_title">Itala ang mahahalagang bagay.</string>
+    <string name="guide_note_description">Mabilis na magdagdag ng tala habang nasa pag-uusap.</string>
+    <string name="guide_note_hold">Pindutin nang matagal ang mensahe, saka piliin ang Idagdag sa tala.</string>
+    <string name="guide_note_choose">Piliin ang Idagdag sa tala para magbukas ng draft. Puwede itong isara nang hindi sine-save.</string>
+    <string name="guide_note_unavailable">Subukan ito sa pag-uusap na may text na mensahe, o magpatuloy sa susunod na hakbang.</string>
+    <string name="guide_note_draft">Draft</string>
+    <string name="guide_note_save_failed">Hindi na-save ang tala. Subukan ulit.</string>
+    <string name="guide_complete_title">Handa ka na.</string>
+    <string name="guide_complete_description">Tuklasin kung paano gawing mas angkop sa iyo ang pagmemensahe.</string>
+    <string name="guide_next">Susunod</string>
+    <string name="guide_skip">Laktawan ang gabay</string>
+    <string name="guide_step_indicator">%1$d sa %2$d</string>
+    <string name="guide_replay">Ulitin ang gabay sa mga feature</string>
+</resources>

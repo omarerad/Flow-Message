@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">النظام والتشغيل</string>
+    <string name="advanced_restart">إعادة تشغيل التطبيق</string>
+    <string name="advanced_restart_summary">أعِد تشغيل التطبيق وخدماته بأمان.</string>
+    <string name="advanced_clear_temporary">محو البيانات المؤقتة</string>
+    <string name="advanced_clear_temporary_summary">أزِل الملفات المؤقتة المخزّنة (%1$s) بدون حذف الرسائل أو الإعدادات.</string>
+    <string name="advanced_reset_settings">إعادة ضبط إعدادات التطبيق</string>
+    <string name="advanced_reset_settings_summary">استعِد الإعدادات التلقائية لكل التفضيلات بدون حذف البيانات.</string>
+    <string name="advanced_restart_title">هل تريد إعادة تشغيل FlowMessage؟</string>
+    <string name="advanced_restart_prompt">هل تريد إعادة تشغيل التطبيق؟ ستبقى الرسائل والملاحظات والعناصر المجدولة محفوظة.</string>
+    <string name="advanced_reset_title">هل تريد إعادة ضبط كل الإعدادات؟</string>
+    <string name="advanced_reset_prompt">هل تريد استعادة تفضيلات المراسلة والمظهر والصوت التلقائية؟ ستبقى المحادثات والملاحظات والرسائل المجدولة محفوظة.</string>
+    <string name="advanced_reset_defaults">استعادة الإعدادات التلقائية</string>
+    <string name="advanced_clear_prompt">هل تريد إزالة %1$s من ملفات الصور الرمزية ومعاينات الروابط والخلفيات المؤقتة؟ ستبقى الرسائل والمرفقات والإعدادات والنسخ الاحتياطية والأرقام المحظورة محفوظة.</string>
+    <string name="common_clear">محو</string>
+    <string name="common_reset">إعادة ضبط</string>
+</resources>

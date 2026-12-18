@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">垃圾訊息防護</string>
+    <string name="spam_protection_switch">自動垃圾訊息防護</string>
+    <string name="spam_protection_description">離線分析收到的簡訊，並在對話中顯示警告。</string>
+    <string name="spam_sensitivity">偵測靈敏度</string>
+    <string name="spam_conservative">保守</string>
+    <string name="spam_balanced">均衡</string>
+    <string name="spam_aggressive">高</string>
+    <string name="spam_conservative_description">同時出現多個明顯詐騙跡象時發出警告。</string>
+    <string name="spam_balanced_description">也會針對部分可疑連結和請求發出警告。</string>
+    <string name="spam_aggressive_description">針對更多可疑模式發出警告。部分正常訊息也可能出現警告。</string>
+    <string name="spam_folder">垃圾訊息檢舉</string>
+    <string name="spam_folder_empty">沒有標記為垃圾訊息的訊息。</string>
+    <string name="spam_warning">這則訊息可能是垃圾訊息。</string>
+    <string name="spam_warning_link">這則訊息含有可能可疑的連結。</string>
+    <string name="spam_report">標記為垃圾訊息</string>
+    <string name="spam_not_spam">不是垃圾訊息</string>
+    <string name="spam_update_failed">無法更新檢舉。</string>
+    <string name="spam_unknown_sender">未知寄件者</string>
+    <string name="spam_allowed_explanation">允許的寄件者不會觸發自動警告。手動封鎖仍然有效。</string>
+    <string name="spam_always_allow">一律允許此寄件者</string>
+    <string name="spam_protection_summary">離線偵測與警告</string>
+</resources>

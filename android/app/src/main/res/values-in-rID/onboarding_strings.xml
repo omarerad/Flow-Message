@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Cara baru berkirim pesan.</string>
+    <string name="onboarding_personalization_title">Sesuaikan dengan selera Anda.</string>
+    <string name="onboarding_personalization_description">Pilih tampilan yang sesuai dengan selera Anda.</string>
+    <string name="onboarding_messaging_title">Semua pesan Anda\ndi satu tempat.</string>
+    <string name="onboarding_messaging_description">Jadikan Flow Message aplikasi SMS bawaan untuk mengirim dan menerima SMS serta MMS.</string>
+    <string name="onboarding_messaging_action">Jadikan aplikasi SMS bawaan</string>
+    <string name="onboarding_notifications_action">Izinkan notifikasi</string>
+    <string name="onboarding_contacts">Kontak</string>
+    <string name="onboarding_contacts_description">Cari dan kirim pesan ke kontak</string>
+    <string name="onboarding_background_description">Membantu pesan masuk dengan lancar</string>
+    <string name="onboarding_background_action">Izinkan aktivitas di latar belakang</string>
+    <string name="onboarding_get_started">Mulai</string>
+    <string name="onboarding_next">Berikutnya</string>
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_finish">Mulai berkirim pesan</string>
+    <string name="onboarding_back">Kembali</string>
+    <string name="onboarding_light_mode">Beralih ke mode terang</string>
+    <string name="onboarding_dark_mode">Beralih ke mode gelap</string>
+    <string name="onboarding_step">Langkah %1$d dari %2$d</string>
+</resources>

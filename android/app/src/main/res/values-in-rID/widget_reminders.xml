@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Pengingat pesan</string>
+    <string name="widget_reminders_description">Lihat dan kelola pengingat pesan.</string>
+    <string name="widget_reminders_empty">Belum ada pengingat</string>
+    <string name="widget_reminders_caught_up">Semua pengingat sudah selesai.</string>
+    <string name="widget_reminders_manage">Kelola pengingat</string>
+    <string name="widget_reminders_contact">Buka percakapan</string>
+    <string name="widget_reminders_next">Pengingat berikutnya</string>
+    <string name="widget_reminders_view">Lihat pesan</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Tunda</string>
+    <string name="widget_reminders_due">Waktunya pengingat</string>
+    <string name="widget_reminders_overdue">Terlambat</string>
+    <string name="widget_reminders_today">Hari ini, %1$s</string>
+    <string name="widget_reminders_tomorrow">Besok, %1$s</string>
+    <string name="widget_reminders_protected">Buka FlowMessage untuk melihat pengingat</string>
+    <string name="widget_reminders_unavailable">Buka FlowMessage untuk mengizinkan akses pesan</string>
+    <string name="widget_reminders_attachment">Lampiran</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Markahang nabasa</string>
+    <string name="widget_unread_at_position">Hindi pa nababasang mensahe %1$d</string>
+    <string name="widget_unread_next">Susunod na hindi pa nababasang mensahe</string>
+    <string name="widget_open_from_sender">Buksan ang mensahe mula kay %1$s</string>
+    <string name="widget_open_named_conversation">Buksan ang pag-uusap kay %1$s</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Tumawag</string>
+    <string name="widget_reply_to">Tumugon kay %1$s</string>
+    <string name="widget_reminder_heading">Paalala</string>
+    <string name="widget_reminder_upcoming">Paparating</string>
+    <string name="widget_reminder_pending">Nakabinbin</string>
+    <string name="widget_reminder_open">Buksan ang paalala</string>
+    <string name="widget_mark_done_short">Markahang tapos</string>
+    <string name="widget_open">Buksan</string>
+    <string name="widget_unlock_counter">Buksan ang app para makita</string>
+    <string name="widget_open_inbox">Buksan ang inbox</string>
+    <string name="widget_compose">Bumuo</string>
+    <string name="widget_search">Hanapin</string>
+    <string name="widget_profile">Profile</string>
+    <string name="widget_nothing_to_show">Wala pang maipapakita</string>
+    <string name="widget_now">Ngayon</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d oras</string>
+    <string name="widget_relative_days">%1$d araw</string>
+    <string name="widget_profile_picture">Larawan sa profile</string>
+    <string name="widget_open_protected">Buksan ang FlowMessage para makita ang protektadong impormasyon.</string>
+    <string name="widget_choose_shortcuts">Pumili ng mga shortcut</string>
+    <string name="widget_no_unread_conversations">Walang pag-uusap na hindi pa nababasa</string>
+    <string name="widget_add_favorites">Magdagdag ng mga paborito</string>
+    <string name="widget_choose_contact">Pumili ng contact</string>
+    <string name="widget_no_messages_yet">Wala pang mensahe</string>
+    <string name="widget_choose_message">Pumili ng mensahe</string>
+    <string name="widget_message_unavailable">Hindi available ang mensaheng ito</string>
+    <string name="widget_no_saved_messages">Walang naka-save na mensahe</string>
+    <string name="widget_no_recent_attachments">Walang kamakailang attachment</string>
+    <string name="widget_no_drafts">Walang draft</string>
+    <string name="widget_no_scheduled_messages">Walang nakaiskedyul na mensahe</string>
+    <string name="widget_counter_label">Hindi pa nababasang mensahe</string>
+</resources>

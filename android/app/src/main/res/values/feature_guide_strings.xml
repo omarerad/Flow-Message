@@ -34,4 +34,10 @@
     <string name="guide_skip">Skip guide</string>
     <string name="guide_step_indicator">%1$d of %2$d</string>
     <string name="guide_replay">Replay feature guide</string>
+    <string name="guide_translate_title">Translate a message.</string>
+    <string name="guide_translate_description">Tap Translate above the composer to preview a draft in another language. Touch and hold it to open translation settings.</string>
+    <string name="guide_translate_setup">If translation is off, tapping the button opens settings so you can turn it on.</string>
+    <string name="guide_translate_attachment_title">Translate from attachments.</string>
+    <string name="guide_translate_attachment_description">With translation on, tap + and choose Translate to preview your draft. You can replace the text or keep the original.</string>
+    <string name="guide_translate_received">To translate a received message, touch and hold it and choose Translate.</string>
 </resources>

@@ -39,7 +39,7 @@
     <string name="additional_settings">その他の設定</string>
     <string name="settings_additional_summary">ロック画面、配信確認、便利なメッセージ機能</string>
     <string name="settings_privacy_summary">アプリロック、会話ロック、メッセージのプライバシー</string>
-    <string name="blocklist_spam">ブロック中の番号と迷惑メッセージ</string>
+    <string name="blocked_numbers">ブロック中の番号</string>
     <string name="settings_storage_summary">メッセージの書き出し、復元、自動バックアップ</string>
     <string name="advanced_options">詳細設定</string>
     <string name="settings_advanced_summary">既定のSMSアプリ、クリーンアップ、再起動、リセット</string>
@@ -366,7 +366,6 @@
     <string name="backup_record_auto">自動</string>
     <string name="backup_record_manual">手動</string>
     <string name="backup_schedule_pending">自動バックアップのスケジュールを設定しています。</string>
-    <string name="mms_service">マルチメディアメッセージサービス（MMS）</string>
     <string name="mms_download_section">ダウンロード</string>
     <string name="mms_download_auto">MMSを自動ダウンロード</string>
     <string name="mms_download_auto_desc">受信したMMSを自動でダウンロードします。</string>

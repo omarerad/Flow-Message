@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Kartu profil</string>
+    <string name="catalog_widget_sliding">Geser untuk melihat pesan yang belum dibaca</string>
+    <string name="catalog_widget_favorites">Kontak favorit</string>
+    <string name="catalog_widget_conversation">Percakapan</string>
+    <string name="catalog_widget_inbox">Kotak masuk</string>
+    <string name="catalog_widget_actions">Tindakan cepat</string>
+    <string name="catalog_widget_counter">Jumlah pesan belum dibaca</string>
+    <string name="catalog_widget_pinned">Pesan yang disematkan</string>
+    <string name="catalog_widget_contact">Pintasan kontak</string>
+    <string name="catalog_widget_saved">Pesan tersimpan</string>
+    <string name="catalog_widget_media">Media terbaru</string>
+    <string name="catalog_widget_drafts">Draf</string>
+    <string name="catalog_widget_scheduled">Pesan terjadwal</string>
+</resources>

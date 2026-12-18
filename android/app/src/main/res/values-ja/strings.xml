@@ -38,6 +38,7 @@
     <string name="incoming_messages_description">メッセージの受信通知</string>
     <string name="notification_default_settings">既定の設定</string>
     <string name="notification_silent_messages">ブロック・ミュートしたメッセージ</string>
+    <string name="menu_scheduled">予約済み</string>
     <string name="scheduled_messages">予約メッセージ</string>
     <string name="notifications">通知</string>
     <string name="privacy">プライバシー</string>

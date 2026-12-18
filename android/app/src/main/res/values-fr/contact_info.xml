@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">Message</string>
+    <string name="info_add">Ajouter un contact</string>
+    <string name="info_total">Total</string>
+    <string name="info_received">Reçus</string>
+    <string name="info_first">Premier message</string>
+    <string name="info_last">Dernier message</string>
+    <string name="info_activity">Activité de la conversation</string>
+    <string name="info_call">Appeler</string>
+    <string name="info_edit">Modifier</string>
+    <string name="info_sent">Envoyés</string>
+</resources>

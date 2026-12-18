@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.chat
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import android.os.Build
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputConnectionWrapper
@@ -7,6 +10,8 @@ import android.view.inputmethod.TextAttribute
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +46,7 @@ import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.PlatformTextInputInterceptor
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,7 +89,7 @@ internal fun QuickMessageTextField(
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
-            textStyle = textStyle,
+            textStyle = textStyle.copy(textDirection = TextDirection.Content),
             onTextLayout = onTextLayout,
             cursorBrush = cursorBrush,
             maxLines = 5,
@@ -119,7 +125,11 @@ internal fun QuickMessageBar(
     messages: List<QuickMessage>,
     onInsert: (QuickMessage) -> Unit,
     onOpenSettings: () -> Unit,
-    optionsCoachTarget: Modifier = Modifier
+    optionsCoachTarget: Modifier,
+    showMessages: Boolean,
+    onTranslate: (() -> Unit)?,
+    onTranslationSettings: () -> Unit,
+    translateCoachTarget: Modifier
 ) {
     val theme = LocalFlowTheme.current
     val feedback = LocalInteractionFeedback.current
@@ -127,14 +137,15 @@ internal fun QuickMessageBar(
     val pillHeight = 44.dp
     val pillSpacing = 8.dp
     val pillShape = RoundedCornerShape(percent = 50)
-    Box(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-        Row(
+    Row(Modifier.fillMaxWidth().padding(bottom = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(pillSpacing, Alignment.End),
+        verticalAlignment = Alignment.CenterVertically) {
+        if (showMessages) Row(
             modifier = Modifier
-                .fillMaxWidth()
+                .weight(1f)
                 .horizontalFadingEdges(scroll)
                 .horizontalScroll(scroll)
-                // The inset scrolls with the pills, leaving the last pill fully visible at the end.
-                .padding(end = pillHeight + pillSpacing),
+                .padding(end = pillSpacing),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(pillSpacing)
         ) {
@@ -166,9 +177,33 @@ internal fun QuickMessageBar(
                 }
             }
         }
-        ThemedMaterial(
-            modifier = Modifier.align(Alignment.CenterEnd)
-                .background(theme.surfaceSolid.copy(alpha = 1f), pillShape),
+        if (onTranslate != null) ThemedMaterial(
+            modifier = Modifier.background(theme.surfaceSolid.copy(alpha = 1f), pillShape),
+            shape = pillShape,
+            allowLiquidGlass = true,
+            glassBackdropWallpaperOnly = true
+        ) {
+            Box(
+                Modifier.size(pillHeight).then(translateCoachTarget).combinedClickable(
+                    role = Role.Button,
+                    onLongClickLabel = stringResource(R.string.tr_section),
+                    onLongClick = {
+                        feedback?.feedback(HapticAction.OPEN_SETTINGS)
+                        onTranslationSettings()
+                    },
+                    onClick = {
+                        feedback?.feedback(HapticAction.BUTTON_TAP)
+                        onTranslate()
+                    }
+                ),
+                contentAlignment = Alignment.Center
+            ) {
+                AppIcon(Icons.Outlined.Translate, stringResource(R.string.tr_title),
+                    Modifier.size(22.dp), theme.accent, R.drawable.hi_language_circle)
+            }
+        }
+        if (showMessages) ThemedMaterial(
+            modifier = Modifier.background(theme.surfaceSolid.copy(alpha = 1f), pillShape),
             shape = pillShape,
             allowLiquidGlass = true,
             glassBackdropWallpaperOnly = true
@@ -182,7 +217,7 @@ internal fun QuickMessageBar(
             ) {
                 AppIcon(
                     imageVector = Icons.Outlined.MoreHoriz,
-                    contentDescription = "Quick Messages settings",
+                    contentDescription = stringResource(R.string.quick_message_settings),
                     tint = theme.textPrimary,
                     modifier = Modifier.size(22.dp)
                 )

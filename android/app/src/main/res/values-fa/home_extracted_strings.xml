@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">باز کردن تنظیمات</string>
+    <string name="home_block_number_prompt">%1$s مسدود شود؟ پیام‌های این شماره به بخش جداگانه منتقل می‌شوند.</string>
+    <string name="home_delete_named_thread">گفتگو با %1$s حذف شود؟ گفتگو و پیام‌های آن به سطل زباله منتقل می‌شوند.</string>
+    <string name="home_delete_selected_title">حذف گفتگوها</string>
+    <string name="home_delete_selected_threads">گفتگوهای انتخاب‌شده (%1$d) و پیام‌هایشان به سطل زباله منتقل شوند؟</string>
+    <string name="home_hide_otp">پنهان کردن از کدهای تأیید</string>
+    <string name="home_hide_otp_prompt">از کدهای تأیید پنهان شود؟</string>
+    <string name="home_hide_otp_hint">این پیام همچنان در گفتگوی اصلی پیدا می‌شود.</string>
+    <string name="common_hide">پنهان کردن</string>
+    <string name="archive_unarchive_selected">خارج کردن انتخاب‌شده‌ها از بایگانی</string>
+    <string name="archive_search">جستجوی گفتگوهای بایگانی‌شده</string>
+</resources>

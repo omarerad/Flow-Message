@@ -18,6 +18,7 @@ import com.flowmessage.ui.screens.notes.NotesViewModel
 
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.material.icons.outlined.Notifications
 import com.flowmessage.data.local.ReminderSource
 import com.flowmessage.ui.components.ReminderFlow
@@ -26,6 +27,7 @@ import com.flowmessage.ui.navigation.Route
 
 
 import com.flowmessage.R
+import com.flowmessage.ui.screens.settings.BlockingSheet
 import com.flowmessage.ui.theme.expandExit
 import com.flowmessage.ui.theme.expandEnter
 import android.net.Uri
@@ -98,6 +100,9 @@ import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Translate
+import com.flowmessage.translation.original
+import com.flowmessage.translation.eligible
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Info
@@ -131,6 +136,10 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -272,6 +281,7 @@ fun ChatScreen(
     onBackToHome: () -> Unit,
     onOpenScheduled: () -> Unit,
     onOpenQuickMessages: () -> Unit,
+    onOpenTranslate: () -> Unit,
     onForwardMessage: (String) -> Unit,
     onOpenReminderChat: (Route.Chat) -> Unit,
     onShowToast: (String, ToastType) -> Unit,
@@ -280,7 +290,11 @@ fun ChatScreen(
     onGuideInbox: () -> Unit = onBackToHome,
     viewModel: ChatViewModel = hiltViewModel()
 ) {
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val spamFlow = remember(viewModel, uiState.threadId) { viewModel.spamMetadata(uiState.threadId) }
+    val spamRows by spamFlow.collectAsStateWithLifecycle(initialValue = null)
+    val spamMetadata = remember(spamRows) { spamRows.orEmpty().associateBy { it.messageId to it.messageTime } }
     val editorValue by viewModel.editorValue.collectAsStateWithLifecycle()
     val guide = LocalFeatureGuide.current
     val guideStep = guide?.step?.takeIf { guideActive }
@@ -372,6 +386,7 @@ fun ChatScreen(
     var contextAnchor by remember { mutableStateOf<Rect?>(null) }
     var contextMsg by remember { mutableStateOf<Message?>(null) }
     var detailsMsg by remember { mutableStateOf<Message?>(null) }
+    var showBlocking by rememberSaveable { mutableStateOf(false) }
     var confirmDialog by remember { mutableStateOf<ChatConfirmDialogState?>(null) }
     var showAttachmentPicker by remember { mutableStateOf(false) }
     var openAttachmentsAfterIme by remember { mutableStateOf(false) }
@@ -413,7 +428,7 @@ fun ChatScreen(
             cameraLauncher.launch(uri)
         }.onFailure {
             pendingCameraUri = null
-            onShowToast("Unable to launch camera", ToastType.ERROR)
+            onShowToast(resources.getString(R.string.chat_camera_launch_failed), ToastType.ERROR)
         }
     }
 
@@ -507,9 +522,9 @@ fun ChatScreen(
                 }
                 ChatUiEvent.TtsSpeakFailed -> {
                     confirmDialog = ChatConfirmDialogState(
-                        title = "Text-to-Speech Error",
-                        description = "Unable to start speech using Android default Text-to-Speech. Would you like to check your voice and language settings?",
-                        confirmLabel = "TTS Settings",
+                        title = resources.getString(R.string.chat_tts_error),
+                        description = resources.getString(R.string.chat_tts_error_description),
+                        confirmLabel = resources.getString(R.string.sound_voice_settings),
                         icon = ConfirmIconType.ALERT,
                         isDestructive = false,
                         onConfirm = {
@@ -573,7 +588,65 @@ fun ChatScreen(
         }
     }
 
+    var showContactInfo by remember(uiState.threadId) { mutableStateOf(false) }
     val conversation = uiState.conversation
+    val translation = rememberChatTranslation(uiState.threadId, conversation, uiState.settings.translation, uiState.invertedMessages)
+    LaunchedEffect(translation == null) {
+        if (translation == null) viewModel.clearTranslationUndo()
+    }
+    val guideAttachment = guideStep == GuideStep.TRANSLATE_ATTACHMENT && !uiState.replyComposer.disabled
+    LaunchedEffect(guideAttachment) {
+        if (guideAttachment) {
+            focusManager.clearFocus()
+            keyboardController?.hide()
+            openAttachmentsAfterIme = false
+            showAttachmentPicker = false
+        }
+    }
+    fun openTranslationSettings() {
+        focusManager.clearFocus()
+        keyboardController?.hide()
+        onOpenTranslate()
+    }
+    // The shortcut can compose before the chat reaches RESUMED and creates its session.
+    val currentTranslation by rememberUpdatedState(translation)
+    val translateDraft: () -> Unit = {
+        val session = currentTranslation
+        showAttachmentPicker = false
+        openAttachmentsAfterIme = false
+        if (guideAttachment) guide?.advance(GuideStep.TRANSLATE_ATTACHMENT)
+        when {
+            !uiState.settings.translation.enabled -> openTranslationSettings()
+            editorValue.text.isBlank() -> onShowToast(resources.getString(R.string.tr_enter), ToastType.INFO)
+            session != null -> {
+                focusManager.clearFocus()
+                keyboardController?.hide()
+                session.draft = editorValue.text
+            }
+        }
+    }
+    fun copyText(text: String) {
+        clipboardManager.setText(AnnotatedString(text))
+        interactionFeedback?.feedback(HapticAction.MESSAGE_COPIED)
+        onShowToast(resources.getString(R.string.notification_copied), ToastType.COPY)
+    }
+    translation?.identity?.let { id ->
+        if (translation.overrideOpen) com.flowmessage.ui.screens.settings.OverrideSheet(
+            translation.prefs.overrides[id], { translation.overrideOpen = false }, identifier = id.take(8)
+        ) { value ->
+            translation.overrideOpen = false
+            viewModel.updateTranslation { it.copy(overrides = if (value == null) it.overrides - id else it.overrides + (id to value)) }
+        }
+    }
+    translation?.draft?.let { original ->
+        if (editorValue.text == original) {
+            translation.DraftPreview(original, viewModel::replaceTranslation) { code ->
+                translation.identity?.let { id -> viewModel.updateTranslation { it.copy(outgoing = it.outgoing + (id to code)) } }
+            }
+        } else LaunchedEffect(original) { translation.draft = null }
+    }
+    translation?.VisibleMessages(listState, uiState.invertedMessages)
+    translation?.Actions(::copyText) { onShowToast(resources.getString(it), ToastType.INFO) }
     val bubbleAppearance = uiState.settings.chatBubbleAppearance
     val avatarBubbleColor = rememberBubbleAvatarColor(
         enabled = bubbleAppearance.useAvatarColors && conversation != null,
@@ -588,8 +661,8 @@ fun ChatScreen(
     val safeTitle = conversation?.title ?: analysis?.displayName ?: uiState.threadId
     val safeSubtitle = analysis?.secondaryText ?: when (analysis?.recipientType) {
         RecipientType.SERVICE -> "Service SMS"
-        RecipientType.SHORTCODE -> "Shortcode"
-        else -> analysis?.dialableNumber ?: "Mobile"
+        RecipientType.SHORTCODE -> resources.getString(R.string.chat_shortcode)
+        else -> analysis?.dialableNumber ?: resources.getString(R.string.chat_mobile_number)
     }
 
     val density = LocalDensity.current
@@ -620,9 +693,9 @@ fun ChatScreen(
     val guideNeedsText = uiState.inputText.isBlank()
     fun openMessageScheduler(fromAttachments: Boolean) {
         if (uiState.pendingAttachments.isNotEmpty() || uiState.subjectText.isNotBlank()) {
-            onShowToast("Scheduling is only supported for SMS messages", ToastType.INFO)
+            onShowToast(resources.getString(R.string.compose_schedule_sms_only), ToastType.INFO)
         } else if (uiState.inputText.isBlank()) {
-            onShowToast("Enter a message first before scheduling", ToastType.INFO)
+            onShowToast(resources.getString(R.string.chat_type_before_scheduling), ToastType.INFO)
         } else {
             if (fromAttachments) showAttachmentPicker = false
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -676,8 +749,8 @@ fun ChatScreen(
                     it.id == messageId && it.dateTimestamp == viewModel.focusedMessageTime
                 }
                 if (index < 0) {
-                    val details = if (viewModel.openedFromReminder) " Its saved preview is in Reminders." else ""
-                    onShowToast("The original message is unavailable.$details", ToastType.INFO)
+                    val notice = if (viewModel.openedFromReminder) R.string.chat_original_unavailable_reminder else R.string.chat_original_unavailable
+                    onShowToast(resources.getString(notice), ToastType.INFO)
                 } else {
                     listState.scrollToItem(index)
                     highlightedMessageId = messageId
@@ -770,8 +843,15 @@ fun ChatScreen(
                             }
                         }
                     }
-                    val previewUrl = remember(msg.text, uiState.settings.showLinkPreviews) {
-                        if (uiState.settings.showLinkPreviews) viewModel.messagePreviewUrl(msg.text) else null
+                    val assessment = spamMetadata[msg.id to msg.dateTimestamp]
+                    val warn = assessment?.showWarning == true &&
+                        (uiState.settings.spamProtection || assessment.feedback == com.flowmessage.data.local.SpamMetadata.REPORTED)
+                    val previewEnabled = !msg.isOtp && uiState.settings.showLinkPreviews &&
+                        (msg.sender == MessageSender.ME ||
+                            (!uiState.settings.spamProtection || spamRows != null) &&
+                            assessment?.showWarning != true)
+                    val previewUrl = remember(msg.text, previewEnabled) {
+                        if (previewEnabled) viewModel.messagePreviewUrl(msg.text) else null
                     }
                     var linkPreview by remember(previewUrl) {
                         mutableStateOf(previewUrl?.let(viewModel::cachedMessageLinkPreview))
@@ -781,14 +861,27 @@ fun ChatScreen(
                             linkPreview = viewModel.loadMessageLinkPreview(previewUrl)
                         }
                     }
+                    if (warn) {
+                        Text(
+                            text = stringResource(
+                                if ("DECEPTIVE_LINK" in assessment.indicators.split(',')) {
+                                    R.string.spam_warning_link
+                                } else R.string.spam_warning
+                            ),
+                            color = theme.warningColor,
+                            fontSize = scaledSp(12f),
+                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 4.dp)
+                        )
+                    }
                     MessageBubble(
                             message = msg,
+                            translation = translation,
                             sendFlight = sendFlight,
                             hasPendingLinkPreview = previewUrl != null,
                             dateFormat = uiState.settings.dateFormat,
                             use24HourTime = uiState.settings.use24HourTime,
                             smartMessaging = uiState.settings.smartMessaging,
-                            showLinkPreviews = uiState.settings.showLinkPreviews,
+                            showLinkPreviews = previewEnabled,
                             deliveryReportsEnabled = uiState.settings.deliveryReportsEnabled,
                             simSlot = uiState.activeSim,
                             isSelected = isHighlighted,
@@ -809,13 +902,9 @@ fun ChatScreen(
                             linkPreview = linkPreview,
                             allowLinkPreviewUpdates = allowPreviewUpdates,
                             onOpenReminder = openReminder.takeUnless { uiState.isSelectionMode },
-                            onClick = { anchor ->
+                            onClick = {
                                 if (uiState.isSelectionMode) {
                                     viewModel.toggleMessageSelection(msg.id)
-                                } else {
-                                    contextAnchor = anchor
-                                    messageMenuPresent = true
-                                    contextMsg = msg
                                 }
                             },
                             onLongPress = { anchor ->
@@ -828,7 +917,7 @@ fun ChatScreen(
                                 }
                             },
                             onCopyOtp = {
-                                onShowToast("Code copied to clipboard", ToastType.COPY)
+                                onShowToast(resources.getString(R.string.notification_copied), ToastType.COPY)
                             },
                             onOpenMediaViewer = { attachments, idx ->
                                 mediaViewerState = attachments to idx
@@ -862,9 +951,9 @@ fun ChatScreen(
                 ) {
                     Text(
                         text = if (uiState.isSearchActive && uiState.searchQuery.isNotBlank()) {
-                            "No matching messages"
+                            stringResource(R.string.chat_no_matches)
                         } else {
-                            "No messages yet"
+                            stringResource(R.string.widget_no_messages_yet)
                         },
                         color = theme.textPrimary,
                         fontSize = scaledSp(16f),
@@ -873,9 +962,9 @@ fun ChatScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (uiState.isSearchActive && uiState.searchQuery.isNotBlank()) {
-                            "Try another search phrase."
+                            stringResource(R.string.chat_try_search)
                         } else {
-                            "Send a message to start this conversation."
+                            stringResource(R.string.chat_start_message)
                         },
                         color = theme.textSecondary,
                         fontSize = scaledSp(13f),
@@ -910,9 +999,9 @@ fun ChatScreen(
                             if (uiState.settings.confirmBeforeDeleting) {
                                 val count = uiState.selectedMessageIds.size
                                 confirmDialog = ChatConfirmDialogState(
-                                    title = "Delete messages",
-                                    description = "Delete $count selected message${if (count > 1) "s" else ""}? The selected messages will move to Trash.",
-                                    confirmLabel = "Delete",
+                                    title = resources.getString(R.string.chat_delete_messages),
+                                    description = resources.getString(R.string.chat_delete_selected_prompt, count),
+                                    confirmLabel = resources.getString(R.string.delete),
                                     icon = ConfirmIconType.TRASH,
                                     isDestructive = true,
                                     onConfirm = {
@@ -948,6 +1037,7 @@ fun ChatScreen(
                         activeSim = uiState.activeSim,
                         isBlocked = conversation?.isBlocked == true,
                         onBack = handleNavigateBack,
+                        onAvatarClick = if (conversation == null || conversation.isGroup) null else ({ showContactInfo = true }),
                         onSimClick = { showSimDialog = true },
                         onSearchClick = {
                             interactionFeedback?.feedback(HapticAction.SEARCH_CONVERSATION)
@@ -989,7 +1079,7 @@ fun ChatScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "Reading message aloud...",
+                                text = stringResource(R.string.chat_reading_message),
                                 color = theme.textPrimary,
                                 fontSize = scaledSp(13f),
                                 fontWeight = FontWeight.SemiBold
@@ -1009,7 +1099,7 @@ fun ChatScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Tune,
-                                    contentDescription = "TTS settings",
+                                    contentDescription = stringResource(R.string.sound_voice_settings),
                                     tint = theme.textSecondary,
                                     modifier = Modifier.size(14.dp)
                                 )
@@ -1025,12 +1115,12 @@ fun ChatScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Outlined.Stop,
-                                    contentDescription = "Stop reading",
+                                    contentDescription = stringResource(R.string.chat_stop_reading),
                                     tint = Color.White,
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
-                                    text = "Stop",
+                                    text = stringResource(R.string.chat_read_aloud_stop),
                                     color = Color.White,
                                     fontSize = scaledSp(11f),
                                     fontWeight = FontWeight.Bold
@@ -1070,6 +1160,11 @@ fun ChatScreen(
                 onCommitSpace = viewModel::commitQuickMessageSpace,
                 quickMessageBarEnabled = uiState.settings.quickMessageBarEnabled || guideStep == GuideStep.QUICK_MESSAGES,
                 quickMessages = barMessages,
+                onTranslate = if (uiState.settings.translation.showShortcut) translateDraft else null,
+                onTranslationSettings = ::openTranslationSettings,
+                translateCoachTarget = if (guideStep == GuideStep.TRANSLATE) {
+                    guideTargets.target(GuideTarget.TRANSLATE)
+                } else Modifier,
                 onOpenQuickMessages = {
                     focusManager.clearFocus()
                     keyboardController?.hide()
@@ -1077,6 +1172,7 @@ fun ChatScreen(
                     onOpenQuickMessages()
                 },
                 onInsertQuickMessage = viewModel::insertSavedQuickMessage,
+                translationUndo = viewModel.isTranslationUndo,
                 onUndoQuickMessage = if (viewModel.canUndoQuickMessage) viewModel::undoQuickMessage else null,
                 activeSim = uiState.activeSim,
                 typingLinkPreview = uiState.typingLinkPreview,
@@ -1112,10 +1208,15 @@ fun ChatScreen(
                 onSendLongPress = { openMessageScheduler(fromAttachments = false) }
             )
             ChatAttachmentPanel(
-                visible = showAttachmentPicker && !uiState.replyComposer.disabled,
+                translateCoachTarget = if (guideAttachment) guideTargets.target(GuideTarget.TRANSLATE_ATTACHMENT) else Modifier,
+                onTranslate = if (translation != null || guideAttachment) translateDraft else null,
+                visible = (showAttachmentPicker || guideAttachment) && !uiState.replyComposer.disabled,
                 recipient = safeTitle,
                 canAttachVCard = uiState.mmsCapabilities.isSupported,
-                onDismiss = { showAttachmentPicker = false },
+                onDismiss = {
+                    showAttachmentPicker = false
+                    if (guideAttachment) guide?.advance(GuideStep.TRANSLATE_ATTACHMENT)
+                },
                 onCamera = {
                     interactionFeedback?.feedback(HapticAction.OPEN_CAMERA)
                     if (uiState.mmsCapabilities.isSupported) {
@@ -1127,7 +1228,7 @@ fun ChatScreen(
                 onFiles = {
                     if (uiState.mmsCapabilities.isSupported) {
                         runCatching { fileLauncher.launch(arrayOf("*/*")) }.onFailure {
-                            onShowToast("Unable to open files", ToastType.ERROR)
+                            onShowToast(resources.getString(R.string.chat_open_files_failed), ToastType.ERROR)
                         }
                     } else {
                         onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
@@ -1137,7 +1238,7 @@ fun ChatScreen(
                     if (uiState.mmsCapabilities.isSupported) {
                         runCatching {
                             mediaLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
-                        }.onFailure { onShowToast("Unable to open media", ToastType.ERROR) }
+                        }.onFailure { onShowToast(resources.getString(R.string.chat_open_media_failed), ToastType.ERROR) }
                     } else {
                         onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
                     }
@@ -1145,7 +1246,7 @@ fun ChatScreen(
                 onAudio = {
                     if (uiState.mmsCapabilities.isSupported) {
                         runCatching { audioLauncher.launch("audio/*") }.onFailure {
-                            onShowToast("Unable to open audio", ToastType.ERROR)
+                            onShowToast(resources.getString(R.string.chat_open_audio_failed), ToastType.ERROR)
                         }
                     } else {
                         onShowToast(uiState.mmsCapabilities.reasonIfUnsupported ?: mmsUnavailable, ToastType.WARNING)
@@ -1166,7 +1267,7 @@ fun ChatScreen(
                 },
                 onLocation = { location ->
                     if (uiState.isSendingMms) {
-                        onShowToast("Wait for the current MMS to finish", ToastType.INFO)
+                        onShowToast(resources.getString(R.string.chat_wait_for_mms), ToastType.INFO)
                     } else {
                         showAttachmentPicker = false
                         viewModel.sendMessage(location.mapsUrl())?.let { id ->
@@ -1218,7 +1319,12 @@ fun ChatScreen(
     )
 
     // Overflow Menu Popup
+    val noBlockableSender = stringResource(R.string.blocking_no_matches)
     ChatOverflowMenuPopup(
+        onTranslate = if (translation?.identity != null) ({
+            showMenu = false
+            translation.overrideOpen = true
+        }) else null,
         anchorRect = menuAnchor,
         visible = showMenu,
         isDialable = analysis?.isDialable == true,
@@ -1261,33 +1367,16 @@ fun ChatScreen(
         },
         onToggleBlock = {
             showMenu = false
-            val isCurrentlyBlocked = uiState.conversation?.isBlocked == true
-            if (!isCurrentlyBlocked && uiState.settings.confirmBeforeBlocking) {
-                val numberLabel = uiState.conversation?.phoneNumber?.takeIf { it.isNotBlank() }
-                    ?: uiState.conversation?.title
-                    ?: "this number"
-                confirmDialog = ChatConfirmDialogState(
-                    title = "Block number",
-                    description = "Block $numberLabel? Messages from this number will be quarantined.",
-                    confirmLabel = "Block",
-                    icon = ConfirmIconType.ALERT,
-                    isDestructive = true,
-                    onConfirm = {
-                        confirmDialog = null
-                        viewModel.toggleBlockConversation()
-                    }
-                )
-            } else {
-                viewModel.toggleBlockConversation()
-            }
+            if (conversation != null) showBlocking = true
+            else onShowToast(noBlockableSender, ToastType.ERROR)
         },
         onClearMessages = {
             showMenu = false
             if (uiState.settings.confirmBeforeDeleting) {
                 confirmDialog = ChatConfirmDialogState(
-                    title = "Clear messages",
-                    description = "Move all messages in this conversation to Trash?",
-                    confirmLabel = "Clear messages",
+                    title = resources.getString(R.string.chat_clear_messages),
+                    description = resources.getString(R.string.chat_clear_messages_prompt),
+                    confirmLabel = resources.getString(R.string.chat_clear_messages),
                     icon = ConfirmIconType.CLEAR,
                     isDestructive = true,
                     onConfirm = {
@@ -1303,9 +1392,9 @@ fun ChatScreen(
             showMenu = false
             if (uiState.settings.confirmBeforeDeleting) {
                 confirmDialog = ChatConfirmDialogState(
-                    title = "Delete conversation",
-                    description = "Delete this entire conversation? The conversation and its messages will move to Trash.",
-                    confirmLabel = "Delete conversation",
+                    title = resources.getString(R.string.chat_delete_conversation),
+                    description = resources.getString(R.string.chat_delete_conversation_prompt),
+                    confirmLabel = resources.getString(R.string.chat_delete_conversation),
                     icon = ConfirmIconType.TRASH,
                     isDestructive = true,
                     onConfirm = {
@@ -1318,6 +1407,29 @@ fun ChatScreen(
             }
         }
     )
+
+    if (showContactInfo && conversation != null) {
+        com.flowmessage.ui.components.ContactInfoSheet(
+            conversation, onShowToast, onHidden = { showContactInfo = false }
+        )
+    }
+
+    var blockSession by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(showBlocking) {
+        if (!showBlocking) {
+            kotlinx.coroutines.delay(400)
+            blockSession++
+        }
+    }
+    androidx.compose.runtime.key(blockSession) {
+        BlockingSheet(
+            visible = showBlocking,
+            conversations = conversation?.let(::listOf),
+            singleConversation = true,
+            onDismiss = { showBlocking = false },
+            onMessage = { message, success -> onShowToast(message, if (success) ToastType.INFO else ToastType.ERROR) }
+        )
+    }
 
     ReminderFlow(
         selectedPage = reminderPage,
@@ -1335,10 +1447,51 @@ fun ChatScreen(
     )
 
     // Message Long-Press Context Popup
+    val spamSender = contextMsg?.let { it.senderAddress ?: conversation?.phoneNumber }?.takeIf {
+        com.flowmessage.system.BlockAddress.number(it) != null || com.flowmessage.system.BlockAddress.isSender(it)
+    }
+    val spamUpdateFailed = stringResource(R.string.spam_update_failed)
+    val senderAllowed = stringResource(R.string.blocking_exception_added)
     MessageContextPopup(
         anchorRect = contextAnchor,
         visible = contextMsg != null,
         message = contextMsg,
+        onTranslate = if (translation != null && contextMsg?.eligible() == true && !uiState.isSelectionMode) ({
+            contextMsg?.let { translation.open(it.original()) }
+            contextMsg = null
+        }) else null,
+        isSuspectedSpam = contextMsg?.let { spamMetadata[it.id to it.dateTimestamp]?.showWarning } == true,
+        onAlwaysAllow = spamSender?.let { sender ->
+            {
+                contextMsg = null
+                coroutineScope.launch {
+                    try {
+                        viewModel.alwaysAllowSender(sender, com.flowmessage.system.BlockAddress.region(context))
+                        onShowToast(senderAllowed, ToastType.INFO)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        onShowToast(spamUpdateFailed, ToastType.ERROR)
+                    }
+                }
+                Unit
+            }
+        },
+        onSpamFeedback = { report ->
+            val message = contextMsg
+            val threadId = uiState.threadId
+            val address = conversation?.phoneNumber
+            contextMsg = null
+            if (message != null) coroutineScope.launch {
+                try {
+                    viewModel.reviewSpam(threadId, message, address, report)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    onShowToast(spamUpdateFailed, ToastType.ERROR)
+                }
+            }
+        },
         hasReminder = contextMsg?.id?.let(activeReminders::containsKey) == true,
         guideAction = guideMenuAction,
         guideTarget = guideTargets.target(GuideTarget.MESSAGE_ACTION),
@@ -1370,10 +1523,10 @@ fun ChatScreen(
                         part.fileName?.takeIf { it.isNotBlank() } ?: part.mimeType.substringBefore('/').replaceFirstChar { it.uppercase() }
                     }
                 ).distinct().joinToString("\n").ifBlank {
-                    if (message.isMms) "Multimedia message" else "Empty message"
+                    if (message.isMms) resources.getString(R.string.chat_multimedia_message) else resources.getString(R.string.chat_empty_message)
                 }
                 coroutineScope.launch {
-                    val sender = if (outgoing) "Me" else address?.let {
+                    val sender = if (outgoing) resources.getString(R.string.notification_you) else address?.let {
                         viewModel.reminders.contactName(it)
                     } ?: address ?: safeTitle
                     if (contextMsg?.id == message.id) {
@@ -1436,10 +1589,10 @@ fun ChatScreen(
         },
         onCopy = {
             val active = contextMsg ?: return@MessageContextPopup
-            clipboardManager.setText(AnnotatedString(active.text))
-            interactionFeedback?.feedback(HapticAction.MESSAGE_COPIED)
             contextMsg = null
-            onShowToast("Message copied to clipboard", ToastType.COPY)
+            if (translation != null && translation.session[active.original()] != null)
+                translation.open(active.original(), R.string.tr_copy)
+            else copyText(active.text)
         },
         onForward = {
             val active = contextMsg ?: return@MessageContextPopup
@@ -1463,9 +1616,9 @@ fun ChatScreen(
             contextMsg = null
             if (uiState.settings.confirmBeforeDeleting) {
                 confirmDialog = ChatConfirmDialogState(
-                    title = "Delete message",
-                    description = "Delete this message? This message will move to Trash.",
-                    confirmLabel = "Delete",
+                    title = resources.getString(R.string.chat_delete_message),
+                    description = resources.getString(R.string.chat_delete_message_prompt),
+                    confirmLabel = resources.getString(R.string.delete),
                     icon = ConfirmIconType.TRASH,
                     isDestructive = true,
                     onConfirm = {
@@ -1494,9 +1647,7 @@ fun ChatScreen(
         visible = showSimDialog,
         activeSim = uiState.activeSim,
         simCards = uiState.simCards,
-        onSelectSim = { slot, rememberChoice ->
-            viewModel.selectSim(slot, rememberChoice)
-        },
+        onSelectSim = viewModel::selectSim,
         onDismiss = { showSimDialog = false }
     )
 
@@ -1533,8 +1684,8 @@ fun ChatScreen(
         visible = activeConfirm != null,
         title = activeConfirm?.title.orEmpty(),
         description = activeConfirm?.description.orEmpty(),
-        confirmLabel = activeConfirm?.confirmLabel ?: "Confirm",
-        cancelLabel = "Back",
+        confirmLabel = activeConfirm?.confirmLabel ?: resources.getString(R.string.confirm),
+        cancelLabel = resources.getString(R.string.back),
         isDestructive = activeConfirm?.isDestructive ?: true,
         icon = activeConfirm?.icon ?: ConfirmIconType.TRASH,
         onConfirm = { activeConfirm?.onConfirm?.invoke() },
@@ -1554,7 +1705,8 @@ fun ChatScreen(
 
     if (guide != null) {
         val featureOpen = showScheduleSheet || exploringSchedule || reminderPage != null || reminderClosing ||
-            rescheduleTarget != null || showSimDialog || showAttachmentPicker || guideNoteDraft != null
+            rescheduleTarget != null || showSimDialog || showAttachmentPicker || guideNoteDraft != null ||
+            translation?.draft != null || translation?.key != null
         val coachStep = guideStep?.takeIf {
             uiState.isLoaded && !featureOpen && (!messageMenuPresent || guideMenuAction != null) &&
                 !showMenu && !uiState.isSearchActive && !uiState.isSelectionMode && detailsMsg == null &&
@@ -1562,6 +1714,10 @@ fun ChatScreen(
         }
         val coachRole = when (coachStep) {
             GuideStep.QUICK_MESSAGES -> GuideTarget.QUICK_MESSAGE_OPTIONS.takeUnless { uiState.replyComposer.disabled }
+            GuideStep.TRANSLATE -> GuideTarget.TRANSLATE.takeIf {
+                uiState.settings.translation.showShortcut && !uiState.replyComposer.disabled
+            }
+            GuideStep.TRANSLATE_ATTACHMENT -> GuideTarget.TRANSLATE_ATTACHMENT.takeIf { guideAttachment }
             GuideStep.SCHEDULE -> GuideTarget.SEND.takeIf { guideCanSchedule }
             GuideStep.REMINDER, GuideStep.NOTE ->
                 if (guideMenuAction != null) GuideTarget.MESSAGE_ACTION else GuideTarget.MESSAGE
@@ -1575,6 +1731,8 @@ fun ChatScreen(
             } else {
                 R.string.guide_quick_messages_options
             }
+            GuideStep.TRANSLATE -> if (uiState.settings.translation.enabled) 0 else R.string.guide_translate_setup
+            GuideStep.TRANSLATE_ATTACHMENT -> R.string.guide_translate_received
             GuideStep.SCHEDULE -> when {
                 !guideCanSchedule -> R.string.guide_schedule_unavailable
                 guideNeedsText -> R.string.guide_schedule_type
@@ -1639,6 +1797,7 @@ fun ChatScreen(
 
 @Composable
 private fun ChatNormalHeader(
+    onAvatarClick: (() -> Unit)?,
     title: String,
     subtitle: String?,
     address: String?,
@@ -1690,6 +1849,7 @@ private fun ChatNormalHeader(
                 photoUri = photoUri,
                 avatarBg = avatarBg,
                 size = 38.dp,
+                modifier = if (onAvatarClick == null) Modifier else Modifier.clickable(onClick = onAvatarClick),
                 hasOtp = hasOtp,
                 isSmartMessaging = smartMessaging
             )
@@ -1716,9 +1876,10 @@ private fun ChatNormalHeader(
                             .padding(horizontal = 5.dp, vertical = 1.dp)
                     ) {
                         Text(
-                            text = "SIM $activeSim",
+                            text = stringResource(R.string.chat_sim_number, activeSim),
                             color = theme.textSecondary,
                             fontSize = 9.sp,
+                            lineHeight = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -1811,7 +1972,7 @@ private fun ChatSelectionHeader(
                     )
                 }
                 Text(
-                    text = "$selectedCount selected",
+                    text = stringResource(R.string.blocking_selected, selectedCount),
                     color = theme.textPrimary,
                     fontSize = scaledSp(15f),
                     fontWeight = FontWeight.Bold
@@ -1830,7 +1991,7 @@ private fun ChatSelectionHeader(
                         .padding(horizontal = 10.dp, vertical = 5.dp)
                 ) {
                     Text(
-                        text = if (allSelected) "Deselect" else "All",
+                        text = stringResource(if (allSelected) R.string.chat_deselect else R.string.home_all),
                         color = theme.textPrimary,
                         fontSize = scaledSp(11.5f),
                         fontWeight = FontWeight.Bold
@@ -1919,7 +2080,7 @@ private fun ChatSearchHeader(
             }
             if (query.isNotEmpty()) {
                 Text(
-                    text = "$resultCount found",
+                    text = stringResource(R.string.chat_results_count, resultCount),
                     color = theme.textMuted,
                     fontSize = scaledSp(11.5f),
                     fontWeight = FontWeight.SemiBold
@@ -1943,7 +2104,7 @@ private fun ChatSearchHeader(
 @Composable
 internal fun OneWayComposer() {
     val theme = LocalFlowTheme.current
-    val caption = "Replies aren't available for this sender"
+    val caption = stringResource(R.string.chat_replies_unavailable)
     ThemedMaterial(
         variant = MaterialVariant.SURFACE,
         allowLiquidGlass = true,
@@ -1977,9 +2138,13 @@ private fun ChatInputBar(
     onInputTextChange: (TextFieldValue) -> Unit,
     onCommitSpace: () -> Boolean,
     quickMessageBarEnabled: Boolean,
+    onTranslate: (() -> Unit)?,
+    onTranslationSettings: () -> Unit,
+    translateCoachTarget: Modifier,
     quickMessages: List<QuickMessage>,
     onOpenQuickMessages: () -> Unit,
     onInsertQuickMessage: (QuickMessage) -> Unit,
+    translationUndo: Boolean,
     onUndoQuickMessage: (() -> Unit)?,
     activeSim: Int,
     typingLinkPreview: com.flowmessage.data.model.LinkPreviewData?,
@@ -2109,11 +2274,12 @@ private fun ChatInputBar(
 
         if (onUndoQuickMessage != null) {
             TextButton(onClick = onUndoQuickMessage, modifier = Modifier.align(Alignment.End)) {
-                Text(stringResource(R.string.undo_shortcut))
+                Text(stringResource(if (translationUndo) R.string.tr_undo else R.string.undo_shortcut))
             }
         }
-        if (quickMessageBarEnabled) {
-            QuickMessageBar(quickMessages, onInsertQuickMessage, onOpenQuickMessages, quickMessageCoachTarget)
+        if (quickMessageBarEnabled || onTranslate != null) {
+            QuickMessageBar(quickMessages, onInsertQuickMessage, onOpenQuickMessages, quickMessageCoachTarget,
+                quickMessageBarEnabled, onTranslate, onTranslationSettings, translateCoachTarget)
         }
 
         Row(
@@ -2186,7 +2352,7 @@ private fun ChatInputBar(
                 val inputStyle = TextStyle(color = textColor, fontSize = scaledSp(15f))
                 if (inputText.isEmpty()) {
                     Text(
-                        text = if (isMmsActive) "Text message (MMS)" else "Text message (SMS)",
+                        text = stringResource(if (isMmsActive) R.string.compose_mms_hint else R.string.compose_sms_hint),
                         color = placeholderColor,
                         style = inputStyle,
                         modifier = if (sendLayout == null) Modifier else Modifier.graphicsLayer {
@@ -2341,7 +2507,7 @@ private fun ChatSelectionOverflowMenuPopup(
                         icon = Icons.Outlined.Lightbulb,
                         iconColor = theme.accent,
                         hugeIcon = R.drawable.hi_bulb,
-                        label = "Add to Keep",
+                        label = stringResource(R.string.chat_add_to_keep),
                         labelColor = theme.textPrimary,
                         onClick = onAddToKeep
                     )
@@ -2353,6 +2519,7 @@ private fun ChatSelectionOverflowMenuPopup(
 
 @Composable
 private fun ChatOverflowMenuPopup(
+    onTranslate: (() -> Unit)?,
     visible: Boolean,
     anchorRect: Rect?,
     isDialable: Boolean,
@@ -2430,12 +2597,16 @@ private fun ChatOverflowMenuPopup(
                             onClick = onCall
                         )
                     }
+                    onTranslate?.let {
+                        ChatMenuItemRow(Icons.Outlined.Translate, theme.accent, stringResource(R.string.tr_title),
+                            theme.textPrimary, hugeIcon = R.drawable.hi_language_circle, onClick = it)
+                    }
                     if (isWhatsAppEligible) {
                         ChatMenuItemRow(
                             icon = Icons.Outlined.ChatBubbleOutline,
                             iconColor = theme.accent,
                             hugeIcon = R.drawable.hi_whatsapp,
-                            label = "Open in WhatsApp",
+                            label = stringResource(R.string.chat_open_whatsapp),
                             labelColor = theme.textPrimary,
                             onClick = onWhatsApp
                         )
@@ -2444,7 +2615,7 @@ private fun ChatOverflowMenuPopup(
                         icon = Icons.Outlined.Schedule,
                         iconColor = theme.accent,
                         hugeIcon = R.drawable.hi_calendar_clock,
-                        label = stringResource(R.string.scheduled_messages),
+                        label = stringResource(R.string.menu_scheduled),
                         labelColor = theme.textPrimary,
                         onClick = onScheduled
                     )
@@ -2453,7 +2624,7 @@ private fun ChatOverflowMenuPopup(
                             icon = Icons.Outlined.Lock,
                             iconColor = theme.accent,
                             hugeIcon = if (replyComposer.manuallyEnabled) R.drawable.hi_magic_wand01 else R.drawable.hi_square_unlock01,
-                            label = if (replyComposer.manuallyEnabled) "Use automatic detection" else "Enable replies anyway",
+                            label = if (replyComposer.manuallyEnabled) stringResource(R.string.chat_replies_use_automatic) else stringResource(R.string.chat_replies_enable_anyway),
                             labelColor = theme.textPrimary,
                             onClick = { onReplyOverride(!replyComposer.manuallyEnabled) }
                         )
@@ -2470,7 +2641,7 @@ private fun ChatOverflowMenuPopup(
                         icon = Icons.AutoMirrored.Outlined.VolumeUp,
                         iconColor = theme.accent,
                         hugeIcon = if (isReadOutLoudEnabled) R.drawable.hi_volume_high else R.drawable.hi_volume_mute01,
-                        label = if (isReadOutLoudEnabled) "Read aloud: On" else "Read aloud: Off",
+                        label = if (isReadOutLoudEnabled) stringResource(R.string.chat_read_aloud_on) else stringResource(R.string.chat_read_aloud_off),
                         labelColor = theme.textPrimary,
                         onClick = onToggleReadOutLoud
                     )
@@ -2478,7 +2649,7 @@ private fun ChatOverflowMenuPopup(
                         icon = if (isBlocked) Icons.Outlined.VerifiedUser else Icons.Outlined.Block,
                         iconColor = if (isBlocked) theme.accent else theme.dangerColor,
                         hugeIcon = if (isBlocked) R.drawable.hi_shield_check else R.drawable.hi_unavailable,
-                        label = if (isBlocked) "Unblock this contact" else "Block this contact",
+                        label = stringResource(R.string.blocking_edit_title),
                         labelColor = if (isBlocked) theme.textPrimary else theme.dangerColor,
                         onClick = onToggleBlock
                     )
@@ -2486,7 +2657,7 @@ private fun ChatOverflowMenuPopup(
                         icon = Icons.Outlined.DeleteOutline,
                         iconColor = theme.dangerColor,
                         hugeIcon = R.drawable.hi_clean,
-                        label = "Clear messages",
+                        label = stringResource(R.string.chat_clear_messages),
                         labelColor = theme.dangerColor,
                         onClick = onClearMessages
                     )
@@ -2494,7 +2665,7 @@ private fun ChatOverflowMenuPopup(
                         icon = Icons.Outlined.DeleteOutline,
                         iconColor = theme.dangerColor,
                         hugeIcon = R.drawable.hi_delete02,
-                        label = "Delete conversation",
+                        label = stringResource(R.string.chat_delete_conversation),
                         labelColor = theme.dangerColor,
                         onClick = onDeleteConversation
                     )
@@ -2508,6 +2679,9 @@ private fun ChatOverflowMenuPopup(
 private fun MessageContextPopup(
     visible: Boolean,
     message: Message?,
+    isSuspectedSpam: Boolean,
+    onAlwaysAllow: (() -> Unit)?,
+    onSpamFeedback: (Boolean) -> Unit,
     anchorRect: Rect?,
     onDismiss: () -> Unit,
     hasReminder: Boolean,
@@ -2521,6 +2695,7 @@ private fun MessageContextPopup(
     onAddToKeep: () -> Unit,
     onReadAloud: () -> Unit,
     onAddToNote: () -> Unit,
+    onTranslate: (() -> Unit)?,
     onCopy: () -> Unit,
     onForward: () -> Unit,
     onViewDetails: () -> Unit,
@@ -2583,6 +2758,7 @@ private fun MessageContextPopup(
             else -> anchor.right - menuWidthPx
         }
         val xOffset = preferredX.coerceIn(marginPx, maxXPx).roundToInt()
+        val menuScroll = rememberScrollState()
         overlayTransition.OverlayMenu(onDismiss) {
             AnchoredMenuSurface(
                 shape = RoundedCornerShape(24.dp),
@@ -2604,7 +2780,23 @@ private fun MessageContextPopup(
                             indication = null,
                             onClick = {}
                         )
-                        .verticalScroll(rememberScrollState())
+                        .drawWithContent {
+                            drawContent()
+                            val range = menuScroll.maxValue
+                            if (range > 0 && range != Int.MAX_VALUE) {
+                                val inset = 16.dp.toPx()
+                                val track = size.height - 2 * inset
+                                if (track > 0f) {
+                                    val thumb = track * size.height / (size.height + range)
+                                    val top = inset + (track - thumb) * menuScroll.value / range
+                                    val edge = 4.dp.toPx()
+                                    val x = if (layoutDirection == LayoutDirection.Rtl) edge else size.width - edge
+                                    drawLine(theme.textSecondary.copy(alpha = 0.45f), Offset(x, top),
+                                        Offset(x, top + thumb), strokeWidth = 1.5.dp.toPx(), cap = StrokeCap.Round)
+                                }
+                            }
+                        }
+                        .verticalScroll(menuScroll)
                         .padding(8.dp)
                 ) {
                     Text(
@@ -2642,41 +2834,9 @@ private fun MessageContextPopup(
                         )
                     }
 
-                    ChatMenuItemRow(
-                        icon = Icons.Outlined.Lightbulb,
-                        iconColor = theme.accent,
-                        hugeIcon = R.drawable.hi_bulb,
-                        label = "Add to Keep",
-                        labelColor = theme.textPrimary,
-                        onClick = onAddToKeep
-                    )
-                    ChatMenuItemRow(
-                        icon = Icons.AutoMirrored.Outlined.VolumeUp,
-                        iconColor = theme.accent,
-                        hugeIcon = R.drawable.hi_volume_high,
-                        label = stringResource(R.string.read_aloud),
-                        labelColor = theme.textPrimary,
-                        onClick = onReadAloud
-                    )
-                    ChatMenuItemRow(
-                        icon = Icons.Outlined.Description,
-                        iconColor = theme.accent,
-                        hugeIcon = R.drawable.hi_note_add,
-                        label = stringResource(R.string.add_to_note),
-                        labelColor = theme.textPrimary,
-                        coachTarget = guideTarget.takeIf { guideAction == GuideStep.NOTE },
-                        onClick = onAddToNote
-                    )
-                    if (activeMessage.supportsChatReminder()) {
-                        ChatMenuItemRow(
-                            icon = Icons.Outlined.Notifications,
-                            iconColor = theme.accent,
-                            hugeIcon = R.drawable.hi_notification01,
-                            label = if (cachedHasReminder) "Manage reminder" else "Add reminder",
-                            labelColor = theme.textPrimary,
-                            coachTarget = guideTarget.takeIf { guideAction == GuideStep.REMINDER },
-                            onClick = onReminder
-                        )
+                    onTranslate?.let {
+                        ChatMenuItemRow(Icons.Outlined.Translate, theme.accent, stringResource(R.string.tr_title),
+                            theme.textPrimary, hugeIcon = R.drawable.hi_language_circle, onClick = it)
                     }
                     ChatMenuItemRow(
                         icon = Icons.Outlined.ContentCopy,
@@ -2695,6 +2855,42 @@ private fun MessageContextPopup(
                         onClick = onForward
                     )
                     ChatMenuItemRow(
+                        icon = Icons.AutoMirrored.Outlined.VolumeUp,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_volume_high,
+                        label = stringResource(R.string.read_aloud),
+                        labelColor = theme.textPrimary,
+                        onClick = onReadAloud
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Lightbulb,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_bulb,
+                        label = stringResource(R.string.chat_add_to_keep),
+                        labelColor = theme.textPrimary,
+                        onClick = onAddToKeep
+                    )
+                    ChatMenuItemRow(
+                        icon = Icons.Outlined.Description,
+                        iconColor = theme.accent,
+                        hugeIcon = R.drawable.hi_note_add,
+                        label = stringResource(R.string.add_to_note),
+                        labelColor = theme.textPrimary,
+                        coachTarget = guideTarget.takeIf { guideAction == GuideStep.NOTE },
+                        onClick = onAddToNote
+                    )
+                    if (activeMessage.supportsChatReminder()) {
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Notifications,
+                            iconColor = theme.accent,
+                            hugeIcon = R.drawable.hi_notification01,
+                            label = if (cachedHasReminder) stringResource(R.string.chat_manage_reminder) else stringResource(R.string.chat_add_reminder),
+                            labelColor = theme.textPrimary,
+                            coachTarget = guideTarget.takeIf { guideAction == GuideStep.REMINDER },
+                            onClick = onReminder
+                        )
+                    }
+                    ChatMenuItemRow(
                         icon = Icons.Outlined.Info,
                         iconColor = theme.accent,
                         hugeIcon = R.drawable.hi_information_circle,
@@ -2710,6 +2906,37 @@ private fun MessageContextPopup(
                         labelColor = theme.textPrimary,
                         onClick = onSelect
                     )
+                    HorizontalDivider(color = theme.border, thickness = 0.5.dp)
+                    if (activeMessage.sender != MessageSender.ME && activeMessage.dateTimestamp > 0) {
+                        if (isSuspectedSpam) {
+                            ChatMenuItemRow(
+                                icon = Icons.Outlined.CheckBox,
+                                iconColor = theme.accent,
+                                hugeIcon = R.drawable.hi_shield_check,
+                                label = stringResource(R.string.spam_not_spam),
+                                labelColor = theme.textPrimary,
+                                onClick = { onSpamFeedback(false) }
+                            )
+                            if (onAlwaysAllow != null) {
+                                ChatMenuItemRow(
+                                    icon = Icons.Outlined.Info,
+                                    iconColor = theme.accent,
+                                    hugeIcon = R.drawable.hi_shield_check,
+                                    label = stringResource(R.string.spam_always_allow),
+                                    labelColor = theme.textPrimary,
+                                    onClick = onAlwaysAllow
+                                )
+                            }
+                        }
+                        ChatMenuItemRow(
+                            icon = Icons.Outlined.Info,
+                            iconColor = theme.warningColor,
+                            hugeIcon = R.drawable.hi_information_circle,
+                            label = stringResource(R.string.spam_report),
+                            labelColor = theme.textPrimary,
+                            onClick = { onSpamFeedback(true) }
+                        )
+                    }
                     ChatMenuItemRow(
                         icon = Icons.Outlined.DeleteOutline,
                         iconColor = deleteColor,
@@ -2792,11 +3019,11 @@ private fun MessageDetailsDialog(
     val theme = LocalFlowTheme.current
     val labelColor = if (theme.isDark) Color(0xFF94A3B8) else Color(0xFF64748B)
     val statusText = when {
-        activeMessage.isScheduled -> "Scheduled (${activeMessage.scheduledStatus?.name?.lowercase() ?: "pending"})"
-        activeMessage.status == MessageStatus.DELIVERED || activeMessage.status == MessageStatus.READ -> "Delivered successfully"
-        activeMessage.status == MessageStatus.FAILED -> activeMessage.lastError ?: "Delivery failed"
-        activeMessage.status == MessageStatus.SENDING -> "Sending..."
-        else -> "Sent"
+        activeMessage.isScheduled -> stringResource(R.string.chat_message_scheduled)
+        activeMessage.status == MessageStatus.DELIVERED || activeMessage.status == MessageStatus.READ -> stringResource(R.string.chat_message_delivered)
+        activeMessage.status == MessageStatus.FAILED -> activeMessage.lastError ?: stringResource(R.string.chat_message_failed)
+        activeMessage.status == MessageStatus.SENDING -> stringResource(R.string.chat_message_sending)
+        else -> stringResource(R.string.chat_message_sent)
     }
 
     BackHandler(enabled = transitionState.targetState) { onDismiss() }
@@ -2853,9 +3080,9 @@ private fun MessageDetailsDialog(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         DetailRow(
-                            label = "From / Contact",
+                            label = stringResource(R.string.chat_message_from),
                             value = if (activeMessage.sender == MessageSender.ME) {
-                                "Me (Outgoing)"
+                                stringResource(R.string.chat_outgoing_me)
                             } else if (!contactSubtitle.isNullOrBlank() && contactSubtitle != contactTitle) {
                                 "$contactTitle ($contactSubtitle)"
                             } else {
@@ -2866,7 +3093,7 @@ private fun MessageDetailsDialog(
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         DetailRow(
-                            label = if (activeMessage.sender == MessageSender.ME) "Sent Time" else "Received Time",
+                            label = if (activeMessage.sender == MessageSender.ME) stringResource(R.string.chat_sent_time) else stringResource(R.string.chat_received_time),
                             value = activeMessage.dateLabel ?: activeMessage.timestamp,
                             labelColor = labelColor,
                             valueColor = theme.textPrimary
@@ -2891,9 +3118,10 @@ private fun MessageDetailsDialog(
                             if (activeMessage.attachments.isNotEmpty() || (activeMessage.mmsSize ?: 0L) > 0L) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 val sizeLabel = activeMessage.mmsSize?.takeIf { it > 0L }?.let { formatAttachmentSize(it) }
+                                val attachmentCount = stringResource(R.string.chat_attachment_count, activeMessage.attachments.size)
                                 val attLabel = buildString {
                                     if (activeMessage.attachments.isNotEmpty()) {
-                                        append("${activeMessage.attachments.size} attachment${if (activeMessage.attachments.size == 1) "" else "s"}")
+                                        append(attachmentCount)
                                     }
                                     if (sizeLabel != null) {
                                         if (isNotEmpty()) append(" • ")
@@ -2910,7 +3138,7 @@ private fun MessageDetailsDialog(
                             if (activeMessage.groupRecipients.size > 1) {
                                 Spacer(modifier = Modifier.height(12.dp))
                                 DetailRow(
-                                    label = "Group Recipients (${activeMessage.groupRecipients.size})",
+                                    label = stringResource(R.string.chat_group_recipients, activeMessage.groupRecipients.size),
                                     value = activeMessage.groupRecipients.joinToString(", "),
                                     labelColor = labelColor,
                                     valueColor = theme.textPrimary

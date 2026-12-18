@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">estilo</string>
+    <string name="onboarding_themes_short">tema</string>
+    <string name="onboarding_theme_preview">Preview ng tema %1$d sa %2$d</string>
+    <string name="onboarding_plan_title">Magplano nang maaga.</string>
+    <string name="onboarding_plan_description">Gumawa ng mga tala, magtakda ng mga paalala, at mag-iskedyul ng mensahe para mamaya.</string>
+    <string name="onboarding_note">Tala</string>
+    <string name="onboarding_note_title">Plano sa weekend</string>
+    <string name="onboarding_note_body">Bumili ng butil ng kape sa daan.</string>
+    <string name="onboarding_reminder">Paalala sa mensahe</string>
+    <string name="onboarding_reminder_body">Puwede mo bang dalhin ang ekstrang susi?</string>
+    <string name="onboarding_reminder_time">Bukas, 9:00 AM</string>
+    <string name="onboarding_schedules_status">Nakaiskedyul na mensahe</string>
+    <string name="onboarding_schedules_body">Maligayang kaarawan! Sana maging masaya ang araw mo.</string>
+    <string name="onboarding_schedules_time">Bukas, 8:30 AM</string>
+    <string name="onboarding_privacy_title">Ingatan ang privacy mo.</string>
+    <string name="onboarding_privacy_description">I-lock ang app o mga piling chat at kontrolin kung ano ang makikita sa mga notification.</string>
+    <string name="onboarding_privacy_notifications">Nilalaman ng notification</string>
+    <string name="onboarding_widgets_title">Direkta sa Home screen.</string>
+    <string name="onboarding_widgets_description">Makita ang mga paboritong pag-uusap sa Home screen.</string>
+    <string name="onboarding_connected_title">Manatiling konektado.</string>
+    <string name="onboarding_connected_description">Magbigay ng ilang pahintulot para mas maayos ang pagmemensahe.</string>
+    <string name="onboarding_read_sms">Basahin ang mga SMS</string>
+    <string name="onboarding_read_sms_description">Ipakita sa inbox ang mga kasalukuyang mensahe</string>
+    <string name="home_allow_sms_access">Payagan ang access sa SMS</string>
+    <string name="home_finish_permission_setup">Tapusin ang pag-set up ng mga pahintulot</string>
+    <string name="home_allow_contacts">Payagan ang access sa mga contact</string>
+    <string name="home_allow_sim_access">Payagan ang access sa SIM</string>
+    <string name="home_xiaomi_permission_title">Mga alerto sa lock screen at pop-up ng HyperOS</string>
+    <string name="home_xiaomi_permission_action">Buksan ang mga pahintulot sa HyperOS</string>
+    <string name="onboarding_ready_title">Handa ka na.</string>
+    <string name="onboarding_ready_description">Simulan na ang pag-uusap.</string>
+</resources>

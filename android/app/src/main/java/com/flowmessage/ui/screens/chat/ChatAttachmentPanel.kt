@@ -72,6 +72,7 @@ import com.flowmessage.data.model.ProfileField
 import com.flowmessage.data.model.ProfileMessageFormat
 import com.flowmessage.data.model.UserProfile
 import com.flowmessage.R
+import androidx.compose.material.icons.outlined.Translate
 import com.flowmessage.system.SharedContact
 import com.flowmessage.system.SharedLocation
 import com.flowmessage.system.approximateAddress
@@ -108,6 +109,8 @@ private data class AttachmentOption(
 
 @Composable
 internal fun ChatAttachmentPanel(
+    translateCoachTarget: Modifier = Modifier,
+    onTranslate: (() -> Unit)? = null,
     visible: Boolean,
     recipient: String?,
     canAttachVCard: Boolean,
@@ -160,6 +163,8 @@ internal fun ChatAttachmentPanel(
                     when (shown) {
                         AttachmentPage.GRID -> Column(Modifier.fillMaxWidth()) {
                             AttachmentGrid(
+                                translateCoachTarget = translateCoachTarget,
+                                onTranslate = onTranslate,
                                 expanded = expanded,
                                 onExpanded = { expanded = it },
                                 onCamera = onCamera,
@@ -208,6 +213,8 @@ internal fun ChatAttachmentPanel(
 
 @Composable
 private fun AttachmentGrid(
+    translateCoachTarget: Modifier,
+    onTranslate: (() -> Unit)?,
     expanded: Boolean,
     onExpanded: (Boolean) -> Unit,
     onCamera: () -> Unit,
@@ -224,7 +231,8 @@ private fun AttachmentGrid(
     val motion = LocalMotionConfig.current
     val density = LocalDensity.current
     val rowHeight = 94.dp
-    val travelPx = with(density) { (rowHeight * 2).toPx() }
+    val rows = if (onTranslate == null) 3 else 4
+    val travelPx = with(density) { (rowHeight * (rows - 1)).toPx() }
     var revealPx by remember(travelPx) { mutableFloatStateOf(if (expanded) travelPx else 0f) }
     var settleJob by remember { mutableStateOf<Job?>(null) }
     val scope = rememberCoroutineScope()
@@ -265,7 +273,7 @@ private fun AttachmentGrid(
     ) {
         Box(Modifier.size(36.dp, 4.dp).clip(CircleShape).background(theme.textMuted.copy(alpha = 0.5f)))
     }
-    val options = listOf(
+    val options = listOfNotNull(
         AttachmentOption(Icons.Outlined.PhotoCamera, "Camera", onCamera),
         AttachmentOption(Icons.Outlined.AttachFile, "Files", onFiles),
         AttachmentOption(Icons.Outlined.Collections, "Media", onMedia),
@@ -278,7 +286,9 @@ private fun AttachmentGrid(
             subtitle = stringResource(R.string.share_my_info_description),
             hugeIcon = R.drawable.hi_user_square
         ),
-        AttachmentOption(Icons.Outlined.Lightbulb, "Keep Notes", onKeep)
+        AttachmentOption(Icons.Outlined.Lightbulb, "Keep Notes", onKeep),
+        onTranslate?.let { AttachmentOption(Icons.Outlined.Translate, stringResource(R.string.tr_title), it,
+            hugeIcon = R.drawable.hi_language_circle) }
     )
     Box(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp)
@@ -286,11 +296,12 @@ private fun AttachmentGrid(
             .clipToBounds()
     ) {
         Column(Modifier.wrapContentHeight(Alignment.Top, unbounded = true)) {
-            val visibleRows = if (expanded || revealPx > 0f) 3 else 1
+            val visibleRows = if (expanded || revealPx > 0f) rows else 1
             options.chunked(3).take(visibleRows).forEach { row ->
                 Row(Modifier.fillMaxWidth().height(rowHeight)) {
                     row.forEach { option ->
-                        AttachmentTile(option, Modifier.weight(1f))
+                        val target = if (option.hugeIcon == R.drawable.hi_language_circle) translateCoachTarget else Modifier
+                        AttachmentTile(option, Modifier.weight(1f).then(target))
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                 }

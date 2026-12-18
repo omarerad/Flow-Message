@@ -1,5 +1,10 @@
 package com.flowmessage.ui.screens.compose
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.flowmessage.R
+import com.flowmessage.system.AppLocales
+import dagger.hilt.android.qualifiers.ApplicationContext
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -137,6 +142,7 @@ private data class ComposeInputs(
 @OptIn(FlowPreview::class)
 @HiltViewModel
 class ComposeViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
     private val smsRepository: SmsRepository,
     private val scheduledSmsRepository: ScheduledSmsRepository,
@@ -145,6 +151,8 @@ class ComposeViewModel @Inject constructor(
     private val hapticController: HapticController,
     private val attachmentStager: AttachmentStager
 ) : ViewModel() {
+    private fun localizedString(@StringRes id: Int, vararg args: Any): String =
+        AppLocales.localizedContext(context).getString(id, *args)
 
     private val route = savedStateHandle.toRoute<Route.Compose>()
 
@@ -388,7 +396,7 @@ class ComposeViewModel @Inject constructor(
         if (norm.length < 3) {
             if (emitFeedback) {
                 hapticController.feedback(HapticAction.INVALID_PHONE)
-                _events.tryEmit(ComposeUiEvent.ShowToast("Please enter a valid phone number or contact", ComposeToastKind.ERROR))
+                _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_recipient_invalid), ComposeToastKind.ERROR))
             }
             return false
         }
@@ -399,7 +407,7 @@ class ComposeViewModel @Inject constructor(
         if (alreadyExists) {
             if (emitFeedback) {
                 hapticController.error()
-                _events.tryEmit(ComposeUiEvent.ShowToast("$nameOrPhone is already added", ComposeToastKind.INFO))
+                _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_recipient_already_added, nameOrPhone), ComposeToastKind.INFO))
             }
             return false
         }
@@ -443,7 +451,7 @@ class ComposeViewModel @Inject constructor(
             mmsCapabilities.value = runCatching { smsRepository.getMmsCapabilities(subId) }
                 .getOrDefault(MmsCapabilities(isSupported = true))
         }
-        _events.tryEmit(ComposeUiEvent.ShowToast("Switched to SIM $slot", ComposeToastKind.INFO))
+        _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_switched_sim, slot), ComposeToastKind.INFO))
     }
 
     fun createCameraCaptureUri(): Uri = attachmentStager.createCameraCaptureTarget().first
@@ -471,7 +479,7 @@ class ComposeViewModel @Inject constructor(
                 }
             }.onFailure { err ->
                 hapticController.feedback(HapticAction.UNSUPPORTED_FILE)
-                _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: "Could not attach media", ComposeToastKind.ERROR))
+                _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_attach_media_failed), ComposeToastKind.ERROR))
             }
         }
     }
@@ -511,7 +519,7 @@ class ComposeViewModel @Inject constructor(
                     hapticController.feedback(HapticAction.GENERATE_VCARD)
                 }.onFailure { err ->
                     hapticController.error()
-                    _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: "Could not attach contact", ComposeToastKind.ERROR))
+                    _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_attach_contact_failed), ComposeToastKind.ERROR))
                 }
             } finally {
                 isStagingMedia.value = false
@@ -525,7 +533,7 @@ class ComposeViewModel @Inject constructor(
         if (appendSharedText(text)) {
             removeAttachment(attachmentId)
         } else {
-            _events.tryEmit(ComposeUiEvent.ShowToast("Shorten the draft before adding this contact"))
+            _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_shorten_to_add_contact)))
         }
     }
 
@@ -607,17 +615,17 @@ class ComposeViewModel @Inject constructor(
                             smsRepository.createOrGetThreadId(recipientAddrs.first())
                         }.getOrNull()
                         if (!singleTid.isNullOrBlank()) {
-                            _events.tryEmit(ComposeUiEvent.ShowToast("MMS sending...", ComposeToastKind.SEND))
+                            _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_mms_sending), ComposeToastKind.SEND))
                             _events.tryEmit(ComposeUiEvent.NavigateToChat(singleTid, sent.id))
                             return@onSuccess
                         }
                     }
-                    _events.tryEmit(ComposeUiEvent.ShowToast("MMS sending...", ComposeToastKind.SEND))
+                    _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_mms_sending), ComposeToastKind.SEND))
                     _events.tryEmit(ComposeUiEvent.NavigateBack)
                 }.onFailure { err ->
                     isSending.value = false
                     hapticController.feedback(HapticAction.MESSAGE_SEND_FAILED)
-                    _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: "Failed to send MMS", ComposeToastKind.ERROR))
+                    _events.tryEmit(ComposeUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_mms_send_failed), ComposeToastKind.ERROR))
                 }
                 return@launch
             }
@@ -650,22 +658,22 @@ class ComposeViewModel @Inject constructor(
 
             if (successCount > 0 && failCount == 0) {
                 if (targets.size == 1 && !singleThreadId.isNullOrBlank()) {
-                    _events.tryEmit(ComposeUiEvent.ShowToast("Message sent", ComposeToastKind.SEND))
+                    _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_message_sent), ComposeToastKind.SEND))
                     _events.tryEmit(ComposeUiEvent.NavigateToChat(singleThreadId, sentMessageId))
                 } else {
                     _events.tryEmit(
-                        ComposeUiEvent.ShowToast("Messages sent to $successCount recipients", ComposeToastKind.SEND)
+                        ComposeUiEvent.ShowToast(localizedString(R.string.feedback_messages_sent, successCount), ComposeToastKind.SEND)
                     )
                     _events.tryEmit(ComposeUiEvent.NavigateBack)
                 }
             } else if (successCount > 0) {
                 _events.tryEmit(
-                    ComposeUiEvent.ShowToast("Sent to $successCount of ${targets.size} recipients", ComposeToastKind.WARNING)
+                    ComposeUiEvent.ShowToast(localizedString(R.string.feedback_messages_partially_sent, successCount, targets.size), ComposeToastKind.WARNING)
                 )
                 _events.tryEmit(ComposeUiEvent.NavigateBack)
             } else {
                 isSending.value = false
-                _events.tryEmit(ComposeUiEvent.ShowToast("Failed to send messages", ComposeToastKind.ERROR))
+                _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_messages_send_failed), ComposeToastKind.ERROR))
             }
         }
     }
@@ -677,7 +685,7 @@ class ComposeViewModel @Inject constructor(
         if (targets.isEmpty() || body.isEmpty()) return
 
         val slot = activeSim.value
-        val subId = simCards.value.firstOrNull { it.slotIndex == slot }?.subId ?: -1
+        val subId = simCards.value.firstOrNull { it.slotIndex + 1 == slot }?.subId ?: -1
 
         isSending.value = true
         hapticController.click()
@@ -710,18 +718,18 @@ class ComposeViewModel @Inject constructor(
             if (scheduledCount > 0) {
                 hapticController.success()
                 if (targets.size == 1 && !singleThreadId.isNullOrBlank()) {
-                    _events.tryEmit(ComposeUiEvent.ShowToast("Scheduled for $timeStr", ComposeToastKind.CLOCK))
+                    _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.chat_message_scheduled_for, timeStr), ComposeToastKind.CLOCK))
                     _events.tryEmit(ComposeUiEvent.NavigateToChat(singleThreadId))
                 } else {
                     _events.tryEmit(
-                        ComposeUiEvent.ShowToast("Scheduled for $timeStr ($scheduledCount recipients)", ComposeToastKind.CLOCK)
+                        ComposeUiEvent.ShowToast(localizedString(R.string.feedback_scheduled_for_recipients, timeStr, scheduledCount), ComposeToastKind.CLOCK)
                     )
                     _events.tryEmit(ComposeUiEvent.NavigateBack)
                 }
             } else {
                 isSending.value = false
                 hapticController.error()
-                _events.tryEmit(ComposeUiEvent.ShowToast("Could not schedule message", ComposeToastKind.ERROR))
+                _events.tryEmit(ComposeUiEvent.ShowToast(localizedString(R.string.feedback_schedule_failed), ComposeToastKind.ERROR))
             }
         }
     }

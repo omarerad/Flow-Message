@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">发消息</string>
+    <string name="info_add">添加联系人</string>
+    <string name="info_total">总计</string>
+    <string name="info_received">已接收</string>
+    <string name="info_first">首条消息</string>
+    <string name="info_last">最近消息</string>
+    <string name="info_activity">会话动态</string>
+    <string name="info_call">拨打电话</string>
+    <string name="info_edit">编辑</string>
+    <string name="info_sent">已发送</string>
+</resources>

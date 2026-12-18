@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">Mensahe</string>
+    <string name="info_add">Magdagdag ng contact</string>
+    <string name="info_total">Kabuuan</string>
+    <string name="info_received">Natanggap</string>
+    <string name="info_first">Unang mensahe</string>
+    <string name="info_last">Huling mensahe</string>
+    <string name="info_activity">Aktibidad sa pag-uusap</string>
+    <string name="info_call">Tumawag</string>
+    <string name="info_edit">I-edit</string>
+    <string name="info_sent">Naipadala</string>
+</resources>

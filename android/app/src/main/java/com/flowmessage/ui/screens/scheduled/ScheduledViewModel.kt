@@ -1,5 +1,10 @@
 package com.flowmessage.ui.screens.scheduled
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.flowmessage.R
+import com.flowmessage.system.AppLocales
+import dagger.hilt.android.qualifiers.ApplicationContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.flowmessage.data.model.ScheduledMessage
@@ -37,9 +42,12 @@ data class ScheduledUiState(
 
 @HiltViewModel
 class ScheduledViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val scheduledSmsRepository: ScheduledSmsRepository,
     private val hapticController: HapticController
 ) : ViewModel() {
+    private fun localizedString(@StringRes id: Int, vararg args: Any): String =
+        AppLocales.localizedContext(context).getString(id, *args)
 
     private val _activeFilter = MutableStateFlow(ScheduledFilter.ALL)
     internal val selection = ItemSelection()
@@ -100,11 +108,11 @@ class ScheduledViewModel @Inject constructor(
             scheduledSmsRepository.sendScheduledSmsNow(id)
                 .onSuccess {
                     hapticController.success()
-                    _toastMessage.value = "Sending scheduled message..."
+                    _toastMessage.value = localizedString(R.string.feedback_scheduled_sending)
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _toastMessage.value = err.message ?: "Failed to send message now"
+                    _toastMessage.value = err.message ?: localizedString(R.string.feedback_send_now_failed)
                 }
         }
     }
@@ -117,11 +125,11 @@ class ScheduledViewModel @Inject constructor(
             scheduledSmsRepository.updateScheduledSms(id, trimmed, scheduledTimeMs)
                 .onSuccess {
                     hapticController.success()
-                    _toastMessage.value = "Scheduled message updated"
+                    _toastMessage.value = localizedString(R.string.feedback_scheduled_updated)
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _toastMessage.value = err.message ?: "Failed to update message"
+                    _toastMessage.value = err.message ?: localizedString(R.string.feedback_update_message_failed)
                 }
         }
     }
@@ -132,11 +140,11 @@ class ScheduledViewModel @Inject constructor(
             scheduledSmsRepository.rescheduleSms(id, newTimeMs)
                 .onSuccess {
                     hapticController.success()
-                    _toastMessage.value = "Message rescheduled"
+                    _toastMessage.value = localizedString(R.string.feedback_message_rescheduled)
                 }
                 .onFailure { err ->
                     hapticController.error()
-                    _toastMessage.value = err.message ?: "Failed to reschedule message"
+                    _toastMessage.value = err.message ?: localizedString(R.string.feedback_reschedule_failed)
                 }
         }
     }
@@ -146,10 +154,10 @@ class ScheduledViewModel @Inject constructor(
         viewModelScope.launch {
             val ok = scheduledSmsRepository.cancelScheduledSms(id)
             if (ok) {
-                _toastMessage.value = "Scheduled message cancelled"
+                _toastMessage.value = localizedString(R.string.feedback_scheduled_cancelled)
             } else {
                 hapticController.error()
-                _toastMessage.value = "Failed to cancel scheduled message"
+                _toastMessage.value = localizedString(R.string.feedback_cancel_scheduled_failed)
             }
         }
     }
@@ -160,10 +168,10 @@ class ScheduledViewModel @Inject constructor(
             val ok = scheduledSmsRepository.deleteScheduledSms(id)
             if (ok) {
                 hapticController.success()
-                _toastMessage.value = "Scheduled message deleted"
+                _toastMessage.value = localizedString(R.string.feedback_scheduled_deleted)
             } else {
                 hapticController.error()
-                _toastMessage.value = "Failed to delete scheduled message"
+                _toastMessage.value = localizedString(R.string.feedback_scheduled_delete_failed)
             }
         }
     }

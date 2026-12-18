@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -86,6 +87,7 @@ internal fun ProfileCardActions(
     ink: Color
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val theme = LocalFlowTheme.current
     val colors = ButtonDefaults.textButtonColors(contentColor = ink, disabledContentColor = ink.copy(alpha = 0.5f))
@@ -121,7 +123,7 @@ internal fun ProfileCardActions(
                         }
                     }
                     checkNotNull(context.getSystemService(ClipboardManager::class.java)).setPrimaryClip(clip)
-                    onToast("Profile details copied successfully.", ToastType.COPY)
+                    onToast(resources.getString(R.string.profile_details_copied), ToastType.COPY)
                 }
             }
         ) {
@@ -187,6 +189,7 @@ internal fun ProfileCardActions(
 @Composable
 internal fun ProfileQrScreen(bitmap: Bitmap, onBack: () -> Unit, onToast: (String, ToastType) -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val theme = LocalFlowTheme.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
@@ -208,7 +211,7 @@ internal fun ProfileQrScreen(bitmap: Bitmap, onBack: () -> Unit, onToast: (Strin
         if (uri != null) {
             export("Could not save QR image.") {
                 saveProfileQr(context, uri, bitmap)
-                onToast("QR image saved.", ToastType.SUCCESS)
+                onToast(resources.getString(R.string.profile_qr_saved), ToastType.SUCCESS)
             }
         } else {
             busy = false
@@ -237,7 +240,7 @@ internal fun ProfileQrScreen(bitmap: Bitmap, onBack: () -> Unit, onToast: (Strin
                         busy = true
                         runCatching { save.launch(PROFILE_QR_FILENAME) }.onFailure {
                             busy = false
-                            onToast("Could not open an image destination.", ToastType.ERROR)
+                            onToast(resources.getString(R.string.profile_image_destination_failed), ToastType.ERROR)
                         }
                     }
                 ) {

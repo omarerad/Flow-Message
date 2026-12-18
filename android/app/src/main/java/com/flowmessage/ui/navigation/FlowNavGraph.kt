@@ -1,5 +1,8 @@
 package com.flowmessage.ui.navigation
 
+import com.flowmessage.ui.screens.settings.SpamScreen
+import com.flowmessage.ui.screens.settings.SpamProtectionScreen
+
 import com.flowmessage.data.model.HapticAction
 import com.flowmessage.data.model.Conversation
 import com.flowmessage.data.model.findConversationForRoute
@@ -79,6 +82,7 @@ import com.flowmessage.ui.screens.settings.PrivacyScreen
 import com.flowmessage.ui.screens.settings.LockedChatsScreen
 import com.flowmessage.ui.screens.settings.PrivacyViewModel
 import com.flowmessage.ui.screens.settings.BlocklistScreen
+import com.flowmessage.ui.screens.settings.AllowedSendersScreen
 import com.flowmessage.ui.screens.settings.DisplayScreen
 import com.flowmessage.ui.screens.settings.GeneralScreen
 import com.flowmessage.ui.screens.settings.QuickMessagesScreen
@@ -411,6 +415,8 @@ fun FlowNavGraph(
                     onOpenAdditional = { open(Route.SettingsAdditional) },
                     onOpenMms = { open(Route.SettingsMms) },
                     onOpenBlocklist = { open(Route.SettingsBlocklist) },
+                    onOpenSpamProtection = { open(Route.SettingsSpamProtection) },
+                    onOpenTranslate = { open(Route.SettingsTranslate) },
                     onOpenStorage = { open(Route.SettingsStorage) },
                     onOpenAdvanced = { open(Route.SettingsAdvanced) },
                     onOpenAbout = { open(Route.SettingsAbout) },
@@ -542,6 +548,7 @@ fun FlowNavGraph(
                             }
                         },
                         onOpenScheduled = { navController.navigate(Route.Scheduled) },
+                        onOpenTranslate = { navController.navigate(Route.SettingsTranslate) { launchSingleTop = true } },
                         onOpenQuickMessages = {
                             navController.navigate(Route.SettingsQuickMessages) { launchSingleTop = true }
                         },
@@ -569,20 +576,20 @@ fun FlowNavGraph(
                     )
                 }
                 if (route.protectedDraft || route.prefillText != null) {
-                    ProtectedDestination(navController, entry, title = "Protected draft", content = showComposer)
+                    ProtectedDestination(navController, entry, title = stringResource(R.string.privacy_protected_draft), content = showComposer)
                 } else {
                     showComposer()
                 }
             }
 
             composable<Route.Scheduled> { entry ->
-                ProtectedDestination(navController, entry, title = "Protected scheduled messages") {
+                ProtectedDestination(navController, entry, title = stringResource(R.string.privacy_protected_scheduled)) {
                     ScheduledScreen(onBack = { navController.popBackStack() }, enableInlineEdit = !currentDual)
                 }
             }
 
             composable<Route.Archived> { entry ->
-                PrivatePageDestination(navController, entry, title = "Protected archive") {
+                PrivatePageDestination(navController, entry, title = stringResource(R.string.privacy_protected_archive)) {
                     ArchivedScreen(
                         onBack = { navController.popBackStack() },
                         onOpenChat = { threadId -> openChat(Route.Chat(threadId = threadId)) },
@@ -592,14 +599,14 @@ fun FlowNavGraph(
             }
 
             composable<Route.Trash> { entry ->
-                PrivatePageDestination(navController, entry, title = "Protected Trash") {
+                PrivatePageDestination(navController, entry, title = stringResource(R.string.privacy_protected_trash)) {
                     val protection = LocalPrivacyState.current
                     val trash: @Composable () -> Unit = {
                         TrashScreen(onBack = { navController.popBackStack() }, onShowToast = onShowToast)
                     }
                     // Trash has full previews. The page gate also verifies Chat Lock when they share a PIN.
                     if (protection.hasLockedChats && !(protection.options.privatePagesLocked && protection.sharedPin)) {
-                        ProtectedDestination(navController, entry, title = "Protected Trash", content = trash)
+                        ProtectedDestination(navController, entry, title = stringResource(R.string.privacy_protected_trash), content = trash)
                     } else {
                         trash()
                     }
@@ -635,7 +642,7 @@ fun FlowNavGraph(
 
             composable<Route.ReminderDetail> { entry ->
                 val route = entry.toRoute<Route.ReminderDetail>()
-                ProtectedDestination(navController, entry, title = "Protected reminders",
+                ProtectedDestination(navController, entry, title = stringResource(R.string.notes_protected_reminders),
                     initialGrant = remindersGrant, onVerified = { remindersGrant = it }) {
                     val notes = hiltViewModel<NotesViewModel>()
                     var reminderPage by remember(route.reminderId) {
@@ -652,7 +659,7 @@ fun FlowNavGraph(
             composable<Route.NoteEditor> { backStackEntry ->
                 val route = backStackEntry.toRoute<Route.NoteEditor>()
                 val hasLocks = LocalPrivacyState.current.hasLockedChats
-                PrivatePageDestination(navController, backStackEntry, title = "Protected note",
+                PrivatePageDestination(navController, backStackEntry, title = stringResource(R.string.privacy_protected_note),
                     initialGrant = notesGrant, onVerified = { notesGrant = it }) {
                     val editor = hiltViewModel<NotesViewModel>()
                     DisposableEffect(editor) {
@@ -718,7 +725,7 @@ fun FlowNavGraph(
             }
 
             composable<Route.LockedChats> { entry ->
-                ProtectedDestination(navController, entry, title = "Locked conversations", management = true) {
+                ProtectedDestination(navController, entry, title = stringResource(R.string.locked_conversations), management = true) {
                     LockedChatsScreen(
                         onBack = { navController.popBackStack() },
                         onOpenChat = { openChat(Route.Chat(threadId = it)) }
@@ -747,11 +754,38 @@ fun FlowNavGraph(
             }
 
             composable<Route.SettingsBlocklist> {
-                BlocklistScreen(onBack = { navController.popBackStack() })
+                BlocklistScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenExceptions = { navController.navigate(Route.SettingsAllowedSenders) { launchSingleTop = true } }
+                )
+            }
+
+            composable<Route.SettingsSpamProtection> {
+                SpamProtectionScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenReports = { navController.navigate(Route.Spam) { launchSingleTop = true } }
+                )
+            }
+
+            composable<Route.Spam> {
+                SpamScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenMessage = { entry ->
+                        openChat(Route.Chat(entry.threadId, focusMessageId = entry.messageId, focusMessageTime = entry.messageTime))
+                    }
+                )
+            }
+
+            composable<Route.SettingsAllowedSenders> {
+                AllowedSendersScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable<Route.SettingsTranslate> {
+                com.flowmessage.ui.screens.settings.TranslateScreen { navController.popBackStack() }
             }
 
             composable<Route.SettingsStorage> { entry ->
-                PrivatePageDestination(navController, entry, title = "Protected backup and storage") {
+                PrivatePageDestination(navController, entry, title = stringResource(R.string.privacy_protected_storage)) {
                     StorageScreen(onBack = { navController.popBackStack() })
                 }
             }
@@ -785,7 +819,7 @@ fun FlowNavGraph(
             PrivacyPinModal(
                 controller = privacyController,
                 credential = PrivacyCredential.CHAT,
-                title = "Locked chat",
+                title = stringResource(R.string.privacy_locked_chat),
                 contactName = challenge.contactName?.takeUnless { privacy.options.hideChatPreviews },
                 allowBiometrics = true,
                 onCancel = { chatChallenge = null },
@@ -813,7 +847,9 @@ private fun NavBackStackEntry.settingsCategory(previous: NavBackStackEntry?): Ro
     destination.hasRoute<Route.SettingsDisplay>() -> Route.SettingsDisplay
     destination.hasRoute<Route.SettingsAdditional>() -> Route.SettingsAdditional
     destination.hasRoute<Route.SettingsMms>() -> Route.SettingsMms
-    destination.hasRoute<Route.SettingsBlocklist>() -> Route.SettingsBlocklist
+    destination.hasRoute<Route.SettingsBlocklist>() || destination.hasRoute<Route.SettingsAllowedSenders>() -> Route.SettingsBlocklist
+    destination.hasRoute<Route.SettingsSpamProtection>() || destination.hasRoute<Route.Spam>() -> Route.SettingsSpamProtection
+    destination.hasRoute<Route.SettingsTranslate>() -> Route.SettingsTranslate
     destination.hasRoute<Route.SettingsStorage>() -> Route.SettingsStorage
     destination.hasRoute<Route.SettingsAdvanced>() -> Route.SettingsAdvanced
     destination.hasRoute<Route.SettingsAbout>() -> Route.SettingsAbout
@@ -849,7 +885,7 @@ private fun ProtectedDestination(
     navController: NavHostController,
     entry: NavBackStackEntry,
     threadId: String? = null,
-    title: String = "Locked chat",
+    title: String = stringResource(R.string.privacy_locked_chat),
     management: Boolean = false,
     initialGrant: Long = -1L,
     onVerified: (Long) -> Unit = {},

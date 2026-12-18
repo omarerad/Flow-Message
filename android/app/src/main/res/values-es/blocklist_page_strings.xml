@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Solo mensajes</string>
+    <string name="blocking_system_tab">Bloqueados por Android</string>
+    <string name="blocking_local_list_desc">Flow Message bloquea los mensajes de estos remitentes. Las llamadas no se ven afectadas.</string>
+    <string name="blocking_system_list_desc">Android bloquea las llamadas y los mensajes de estos números.</string>
+    <string name="blocking_empty_local">No hay remitentes bloqueados</string>
+    <string name="blocking_empty_system">No hay números bloqueados</string>
+    <string name="blocking_no_matches">No hay resultados</string>
+    <string name="blocking_system_count">Números bloqueados (%1$d)</string>
+    <string name="blocking_system_heading">Números bloqueados</string>
+    <string name="blocking_add_short">Añadir</string>
+    <string name="blocking_exceptions_heading">Excepciones</string>
+    <string name="blocking_allowed_senders">Remitentes permitidos</string>
+    <string name="blocking_allowed_desc">Estos remitentes quedan exentos del bloqueo local de Flow Message. Android puede descartar los mensajes de números bloqueados por el sistema antes de que lleguen a Flow Message.</string>
+    <string name="blocking_alert_all">Todas las notificaciones</string>
+    <string name="blocking_alert_all_desc">Avisar de cada mensaje</string>
+    <string name="blocking_alert_badge">Solo insignia</string>
+    <string name="blocking_alert_badge_desc">Sin sonido ni vibración</string>
+    <string name="blocking_alert_silent">Silencio</string>
+    <string name="blocking_alert_silent_desc">Ocultar avisos de mensajes bloqueados</string>
+    <string name="blocking_contact_pick_error">No se pudo abrir un número del contacto. Puedes introducirlo manualmente.</string>
+    <string name="blocking_exception_invalid">Introduce un número o ID de remitente válido</string>
+    <string name="blocking_exception_duplicate">La excepción ya existe</string>
+    <string name="blocking_exception_added">Excepción añadida</string>
+    <string name="blocking_exception_removed">Excepción eliminada</string>
+    <string name="blocking_search">Buscar nombres o números</string>
+    <string name="blocking_contacts">Seleccionar de los contactos</string>
+    <string name="blocking_select_all">Seleccionar todos los visibles</string>
+    <string name="blocking_deselect_all">Deseleccionar todo</string>
+    <string name="blocking_selected">Seleccionados: %1$d</string>
+    <string name="blocking_unblock">Desbloquear</string>
+    <string name="blocking_unblock_named">Desbloquear %1$s</string>
+    <string name="blocking_unblock_prompt">¿Quitar %1$d entradas seleccionadas de «%2$s»?</string>
+    <string name="blocking_system_unavailable">El bloqueo del sistema no está disponible en este dispositivo. Puedes bloquear mensajes en Flow Message.</string>
+    <string name="blocking_sms_required">Configura Flow Message como app de SMS predeterminada para gestionar los números bloqueados de Android.</string>
+    <string name="blocking_request_role">Usar como app de SMS predeterminada</string>
+    <string name="blocking_result">Cambios: %1$d · Ya aplicados: %2$d · Fallidos: %3$d</string>
+    <string name="blocking_busy">Aplicando cambios…</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d excepción</item>
+        <item quantity="other">%d excepciones</item>
+    </plurals>
+</resources>

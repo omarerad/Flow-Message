@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">یادآور پیام</string>
+    <string name="widget_reminders_description">یادآورهای پیام‌ها را ببینید و مدیریت کنید.</string>
+    <string name="widget_reminders_empty">یادآوری وجود ندارد</string>
+    <string name="widget_reminders_caught_up">یادآوری برای پیگیری نمانده است.</string>
+    <string name="widget_reminders_manage">مدیریت یادآورها</string>
+    <string name="widget_reminders_contact">باز کردن گفتگو</string>
+    <string name="widget_reminders_next">یادآور بعدی</string>
+    <string name="widget_reminders_view">دیدن پیام</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">تعویق</string>
+    <string name="widget_reminders_due">زمان یادآور رسیده است</string>
+    <string name="widget_reminders_overdue">از موعد گذشته</string>
+    <string name="widget_reminders_today">امروز، %1$s</string>
+    <string name="widget_reminders_tomorrow">فردا، %1$s</string>
+    <string name="widget_reminders_protected">برای دیدن یادآورها FlowMessage را باز کنید</string>
+    <string name="widget_reminders_unavailable">برای اجازهٔ دسترسی به پیام‌ها، FlowMessage را باز کنید</string>
+    <string name="widget_reminders_attachment">پیوست</string>
+</resources>

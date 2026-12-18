@@ -1,7 +1,5 @@
 package com.flowmessage.util
 
-import java.util.regex.Pattern
-
 data class OtpExtractionResult(
     val isOtp: Boolean,
     val otpCode: String? = null,
@@ -9,10 +7,6 @@ data class OtpExtractionResult(
 )
 
 object OtpExtractor {
-
-    private val OTP_PATTERN: Pattern = Pattern.compile(
-        "(?i)\\b(\\d{4,8})\\b.*?(otp|code|verification|verify|pin)|(?i)(otp|code|verification|verify|pin).*?\\b(\\d{4,8})\\b"
-    )
 
     private val FRAUD_KEYWORDS = listOf(
         "do not share",
@@ -29,14 +23,7 @@ object OtpExtractor {
     fun extractOtp(body: String?): OtpExtractionResult {
         if (body.isNullOrBlank()) return OtpExtractionResult(isOtp = false)
 
-        val matcher = OTP_PATTERN.matcher(body)
-        if (!matcher.find()) {
-            return OtpExtractionResult(isOtp = false)
-        }
-
-        val group1 = matcher.group(1)
-        val group4 = matcher.group(4)
-        val code = group1?.takeIf { it.isNotBlank() } ?: group4?.takeIf { it.isNotBlank() }
+        val code = com.flowmessage.system.OtpExtractor.detectOtp(body).otpCode
 
         return OtpExtractionResult(
             isOtp = !code.isNullOrBlank(),

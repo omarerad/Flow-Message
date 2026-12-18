@@ -3,7 +3,7 @@
     <string name="about_title">Sobre</string>
     <string name="about_summary">Versão, atualizações e informações do projeto</string>
     <string name="about_tagline">Mensagens, reinventadas.</string>
-    <string name="about_version">Versão %1$s (%2$d)</string>
+    <string name="about_version">Versão %1$s</string>
     <string name="about_copy_diagnostics">Copiar diagnóstico</string>
     <string name="about_diagnostics_copied">Diagnóstico copiado</string>
     <string name="about_application">Aplicativo</string>

@@ -11,6 +11,18 @@ import java.util.TimeZone
 import kotlin.math.abs
 
 object DateFormatter {
+    private class RegionalDateFormats(val locale: Locale, val zoneId: String) {
+        val byPattern = mutableMapOf<String, android.icu.text.SimpleDateFormat>()
+        // Keep an explicit calendar preference and set clear defaults for the two locales.
+        val displayLocale = if (locale.getUnicodeLocaleType("ca") == null) {
+            val calendar = if (locale.language == "fa") "persian" else "gregory"
+            Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("ca", calendar).build()
+        } else {
+            locale
+        }
+    }
+
+    private val regionalDateFormats = ThreadLocal<RegionalDateFormats>()
 
     private val MONTH_NAMES = listOf(
         "January", "February", "March", "April", "May", "June",
@@ -33,6 +45,27 @@ object DateFormatter {
         format: DateFormatOption,
         locale: Locale = Locale.getDefault()
     ): String {
+        if (locale.language == "fa" || locale.language == "ar") {
+            val pattern = when (format) {
+                DateFormatOption.DD_DOT_MM_DOT_YYYY -> "dd.MM.yyyy"
+                DateFormatOption.DD_SLASH_MM_SLASH_YYYY -> "dd/MM/yyyy"
+                DateFormatOption.MM_SLASH_DD_SLASH_YYYY -> "MM/dd/yyyy"
+                DateFormatOption.DD_DASH_MM_DASH_YYYY -> "dd-MM-yyyy"
+                DateFormatOption.MM_DASH_DD_DASH_YYYY -> "MM-dd-yyyy"
+                DateFormatOption.YYYY_DASH_MM_DASH_DD -> "yyyy-MM-dd"
+                DateFormatOption.DD_MONTH_YYYY -> "dd MMMM yyyy"
+                DateFormatOption.MONTH_DD_YYYY -> "MMMM dd، yyyy"
+            }
+            val zoneId = TimeZone.getDefault().id
+            val formats = regionalDateFormats.get()?.takeIf { it.locale == locale && it.zoneId == zoneId }
+                ?: RegionalDateFormats(locale, zoneId).also(regionalDateFormats::set)
+            val formatter = formats.byPattern.getOrPut(pattern) {
+                android.icu.text.SimpleDateFormat(pattern, formats.displayLocale).apply {
+                    timeZone = android.icu.util.TimeZone.getTimeZone(zoneId)
+                }
+            }
+            return formatter.format(date)
+        }
         val cal = Calendar.getInstance().apply { time = date }
         val day = cal.get(Calendar.DAY_OF_MONTH).toString().padStart(2, '0')
         val monthIdx = cal.get(Calendar.MONTH)

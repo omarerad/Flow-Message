@@ -53,6 +53,10 @@ import com.flowmessage.ui.icons.AppIcon as Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
+import android.content.res.Resources
+import com.flowmessage.R
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -135,6 +139,7 @@ fun NotesListScreen(
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
+    val resources = LocalResources.current
     val focusManager = LocalFocusManager.current
     val allNotes by viewModel.notes.collectAsState()
     val filteredNotes by viewModel.filteredNotes.collectAsState()
@@ -237,7 +242,7 @@ fun NotesListScreen(
                 modifier = Modifier.statusBarsPadding(),
                 verticalPadding = 4.dp
             ) else SettingsHeader(
-                title = "Notes & Reminders",
+                title = resources.getString(R.string.notes_reminders),
                 onBack = onBack,
                 rightAction = if (!remindersTab && notesAllowed && allNotes.isNotEmpty()) {
                     {
@@ -265,7 +270,7 @@ fun NotesListScreen(
             )
 
             SegmentedTabRow(Modifier.selectableGroup().padding(horizontal = 20.dp, vertical = 8.dp)) {
-                listOf("Notes", "Reminders").forEachIndexed { index, label ->
+                listOf(stringResource(R.string.notes_title), stringResource(R.string.reminders)).forEachIndexed { index, label ->
                     val selectedTab = pagerState.currentPage == index
                     SegmentedTabPill(label, selectedTab, {
                         if (!selectedTab) openTab(index)
@@ -301,7 +306,7 @@ fun NotesListScreen(
                             FlowSearchBar(
                                 value = searchQuery,
                                 onValueChange = viewModel::setSearchQuery,
-                                placeholder = "Search notes...",
+                                placeholder = stringResource(R.string.notes_search),
                                 showFocusBorder = false
                             )
                         }
@@ -310,11 +315,11 @@ fun NotesListScreen(
                             val isSearching = searchQuery.trim().isNotEmpty()
                             NotesEmptyState(
                                 icon = if (isSearching) Icons.Outlined.Search else Icons.Outlined.Description,
-                                title = if (isSearching) "No matching notes" else "No notes yet",
+                                title = if (isSearching) stringResource(R.string.notes_no_matches) else stringResource(R.string.notes_empty),
                                 description = if (isSearching) {
-                                    "No notes found matching \"$searchQuery\"."
+                                    stringResource(R.string.notes_no_matching_query, searchQuery)
                                 } else {
-                                    "Capture thoughts, drafts, and reminders that save automatically."
+                                    stringResource(R.string.notes_empty_description)
                                 },
                                 modifier = Modifier.weight(1f)
                             ) {
@@ -335,7 +340,7 @@ fun NotesListScreen(
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = "Create note",
+                                            text = stringResource(R.string.notes_create),
                                             fontSize = scaledSp(14.5f),
                                             fontWeight = FontWeight.SemiBold
                                         )
@@ -376,7 +381,7 @@ fun NotesListScreen(
                                                 viewModel.triggerClickHaptic()
                                                 val text = note.content.trim()
                                                 if (text.isEmpty()) {
-                                                    viewModel.showToast("Note has no content to send")
+                                                    viewModel.showToast(resources.getString(R.string.notes_empty_send))
                                                 } else {
                                                     onSendAsMessage(text)
                                                 }
@@ -405,7 +410,7 @@ fun NotesListScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(Icons.Filled.Add, contentDescription = null, tint = foreground, modifier = Modifier.size(20.dp))
-                    Text("New note", color = foreground, fontSize = scaledSp(14.5f), fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.notes_new), color = foreground, fontSize = scaledSp(14.5f), fontWeight = FontWeight.SemiBold)
                 }
             }
             if (selectionBackdrop != null) {
@@ -432,12 +437,12 @@ fun NotesListScreen(
 
         BatchDeleteActions(
             ids = if (tabAllowed) selectedIds else emptySet(),
-            title = if (remindersTab) "Delete selected reminders?" else "Delete selected notes?",
+            title = if (remindersTab) resources.getString(R.string.notes_delete_selected_reminders) else resources.getString(R.string.notes_delete_selected_notes),
             description = { count ->
                 if (remindersTab) {
-                    "Delete $count selected ${if (count == 1) "reminder" else "reminders"}? Remaining reminder alerts will be cancelled."
+                    resources.getString(R.string.notes_delete_reminders_prompt, count)
                 } else {
-                    "Delete $count selected ${if (count == 1) "note" else "notes"}?"
+                    resources.getString(R.string.notes_delete_notes_prompt, count)
                 }
             },
             backdrop = selectionBackdrop,
@@ -446,9 +451,9 @@ fun NotesListScreen(
 
         ActionConfirmDialog(
             visible = !remindersTab && notesAllowed && deleteTarget != null,
-            title = "Delete note",
-            description = "Delete \"${deleteTarget?.title?.trim()?.ifEmpty { "Untitled note" } ?: "Untitled note"}\"? This note will be permanently removed.",
-            confirmLabel = "Delete note",
+            title = stringResource(R.string.notes_delete),
+            description = resources.getString(R.string.notes_delete_named_prompt, deleteTarget?.title?.trim()?.takeIf { it.isNotEmpty() } ?: resources.getString(R.string.notes_untitled)),
+            confirmLabel = stringResource(R.string.notes_delete),
             isDestructive = true,
             icon = ConfirmIconType.TRASH,
             onConfirm = {
@@ -471,7 +476,7 @@ fun NotesListScreen(
             ChatPrivacyGate(
                 credential = if (remindersTab) PrivacyCredential.CHAT else PrivacyCredential.APP,
                 required = true,
-                title = if (remindersTab) "Protected reminders" else "Protected notes",
+                title = if (remindersTab) resources.getString(R.string.notes_protected_reminders) else resources.getString(R.string.notes_protected_notes),
                 onVerified = if (remindersTab) ({
                     localRemindersGrant = it
                     onRemindersVerified(it)
@@ -494,10 +499,12 @@ private fun NoteCardItem(
     onSendAsMessage: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    val title = note.title.trim().ifEmpty { "Untitled note" }
-    val snippet = note.content.trim().ifEmpty { "No content" }
-    val dateLabel = remember(note.updatedAt) { formatNoteRelativeDate(note.updatedAt) }
-    NotesCard(title, snippet, listOf(dateLabel), "Delete note", onClick, onDeleteClick, onSendAsMessage,
+    val untitled = stringResource(R.string.notes_untitled)
+    val title = note.title.trim().ifEmpty { untitled }
+    val snippet = note.content.trim().ifEmpty { stringResource(R.string.notes_no_content) }
+    val resources = LocalResources.current
+    val dateLabel = remember(note.updatedAt, resources.configuration.locales) { formatNoteRelativeDate(resources, note.updatedAt) }
+    NotesCard(title, snippet, listOf(dateLabel), stringResource(R.string.notes_delete), onClick, onDeleteClick, onSendAsMessage,
         selected = selected, selecting = selecting, onSelect = onSelect)
 }
 
@@ -516,6 +523,7 @@ private fun NotesCard(
     onSelect: () -> Unit
 ) {
     val theme = LocalFlowTheme.current
+    val resources = LocalResources.current
     val haptic = LocalHapticFeedback.current
     ThemedMaterial(
         modifier = Modifier
@@ -524,7 +532,7 @@ private fun NotesCard(
             .combinedClickable(
                 onClick = onClick,
                 hapticFeedbackEnabled = false,
-                onLongClickLabel = "Select item",
+                onLongClickLabel = stringResource(R.string.notes_select_item),
                 onLongClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     onSelect()
@@ -575,7 +583,7 @@ private fun NotesCard(
                 if (onSendAsMessage != null) IconButton(onClick = onSendAsMessage) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Outlined.Send,
-                        contentDescription = "Send as message",
+                        contentDescription = stringResource(R.string.notes_send_as_message),
                         tint = theme.accent,
                         modifier = Modifier.size(18.dp)
                     )
@@ -602,6 +610,7 @@ private fun NotesEmptyState(
     action: @Composable () -> Unit = {}
 ) {
     val theme = LocalFlowTheme.current
+    val resources = LocalResources.current
     Box(modifier.fillMaxWidth().padding(horizontal = 36.dp), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
@@ -637,10 +646,11 @@ private fun ReminderList(
     onDelete: (String) -> Unit
 ) {
     val theme = LocalFlowTheme.current
+    val resources = LocalResources.current
     val motion = LocalMotionConfig.current
     if (reminders.isEmpty()) {
-        NotesEmptyState(Icons.Outlined.Notifications, "No reminders yet",
-            "Set a reminder from any message to be notified at the right time.", Modifier.fillMaxSize())
+        NotesEmptyState(Icons.Outlined.Notifications, stringResource(R.string.widget_reminders_empty),
+            stringResource(R.string.reminders_empty_description), Modifier.fillMaxSize())
         return
     }
 
@@ -649,10 +659,10 @@ private fun ReminderList(
         val (pending, completed) = healthy.partition { it.active }
         val (upcoming, active) = pending.sortedBy { it.nextAt }.partition { it.nextIndex == 0 }
         listOf(
-            "Upcoming" to upcoming,
-            "Active" to active,
-            "Needs attention" to attention.sortedBy { it.nextAt },
-            "Completed" to completed.sortedByDescending { it.completedAt }
+            R.string.widget_reminder_upcoming to upcoming,
+            R.string.reminders_active to active,
+            R.string.reminders_attention to attention.sortedBy { it.nextAt },
+            R.string.reminders_completed to completed.sortedByDescending { it.completedAt }
         ).filter { it.second.isNotEmpty() }
     }
     LazyColumn(
@@ -663,21 +673,21 @@ private fun ReminderList(
     ) {
         sections.forEach { (title, entries) ->
             item(key = title) {
-                Text(title, color = theme.textSecondary, fontSize = scaledSp(14f), fontWeight = FontWeight.SemiBold,
+                Text(stringResource(title), color = theme.textSecondary, fontSize = scaledSp(14f), fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = 2.dp, vertical = 4.dp))
             }
             items(entries, key = { it.id }) { entry ->
                 val lines = buildList {
-                    val time = entry.nextAt?.let { "Next reminder: ${reminderDate(it, settings)}" }
-                        ?: entry.completedAt?.let { reminderDate(it, settings) }
+                    val time = entry.nextAt?.let { resources.getString(R.string.reminder_next_line, reminderDate(resources, it, settings)) }
+                        ?: entry.completedAt?.let { reminderDate(resources, it, settings) }
                     if (time != null) add(time)
-                    add(reminderRepeat(entry.count, entry.intervalMinutes))
-                    val status = entry.statusLabel()
-                    add(if (entry.active && entry.delivered > 0) "$status · ${entry.delivered} of ${entry.count} delivered" else status)
+                    add(reminderRepeat(resources, entry.count, entry.intervalMinutes))
+                    val status = entry.statusLabel(resources)
+                    add(if (entry.active && entry.delivered > 0) resources.getString(R.string.reminder_delivery_progress, status, entry.delivered, entry.count) else status)
                     entry.schedulingError?.let { add(it) }
                 }
                 Box(motionItem(motion)) {
-                    NotesCard(entry.sender, entry.body, lines, "Delete reminder",
+                    NotesCard(entry.sender, entry.body, lines, stringResource(R.string.reminders_delete),
                         onClick = { if (selectedIds.isEmpty()) onOpen(entry.id) else onSelect(entry.id) },
                         onDeleteClick = { onDelete(entry.id) },
                         reminder = true,
@@ -691,11 +701,11 @@ private fun ReminderList(
     }
 }
 
-private fun formatNoteRelativeDate(timestampMs: Long): String {
+private fun formatNoteRelativeDate(resources: Resources, timestampMs: Long): String {
     val nowMs = System.currentTimeMillis()
     val diffMs = nowMs - timestampMs
-    if (diffMs < 60_000L) return "Just now"
-    if (diffMs < 3_600_000L) return "${(diffMs / 60_000L).coerceAtLeast(1)}m ago"
+    if (diffMs < 60_000L) return resources.getString(R.string.notes_just_now)
+    if (diffMs < 3_600_000L) return resources.getString(R.string.notes_minutes_ago, (diffMs / 60_000L).coerceAtLeast(1))
 
     val dateCal = Calendar.getInstance().apply { timeInMillis = timestampMs }
     val nowCal = Calendar.getInstance().apply { timeInMillis = nowMs }
@@ -703,7 +713,7 @@ private fun formatNoteRelativeDate(timestampMs: Long): String {
     val sameDay = sameYear && dateCal.get(Calendar.DAY_OF_YEAR) == nowCal.get(Calendar.DAY_OF_YEAR)
 
     val timeStr = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(timestampMs))
-    if (sameDay) return "Today, $timeStr"
+    if (sameDay) return resources.getString(R.string.widget_reminders_today, timeStr)
 
     val yesterdayCal = Calendar.getInstance().apply {
         timeInMillis = nowMs
@@ -711,7 +721,7 @@ private fun formatNoteRelativeDate(timestampMs: Long): String {
     }
     val isYesterday = dateCal.get(Calendar.YEAR) == yesterdayCal.get(Calendar.YEAR) &&
         dateCal.get(Calendar.DAY_OF_YEAR) == yesterdayCal.get(Calendar.DAY_OF_YEAR)
-    if (isYesterday) return "Yesterday, $timeStr"
+    if (isYesterday) return resources.getString(R.string.relative_yesterday_time, timeStr)
 
     val pattern = if (sameYear) "MMM d" else "MMM d, yyyy"
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(timestampMs))

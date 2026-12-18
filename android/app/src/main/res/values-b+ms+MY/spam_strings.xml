@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Perlindungan spam</string>
+    <string name="spam_protection_switch">Perlindungan spam automatik</string>
+    <string name="spam_protection_description">Semak mesej masuk tanpa internet dan paparkan amaran dalam perbualan.</string>
+    <string name="spam_sensitivity">Kepekaan pengesanan</string>
+    <string name="spam_conservative">Rendah</string>
+    <string name="spam_balanced">Seimbang</string>
+    <string name="spam_aggressive">Tinggi</string>
+    <string name="spam_conservative_description">Beri amaran apabila beberapa tanda penipuan yang jelas dikesan serentak.</string>
+    <string name="spam_balanced_description">Beri amaran juga untuk sesetengah pautan dan permintaan yang mencurigakan.</string>
+    <string name="spam_aggressive_description">Beri amaran untuk lebih banyak corak yang mencurigakan. Sesetengah mesej yang sah mungkin turut diberi amaran.</string>
+    <string name="spam_folder">Laporan spam</string>
+    <string name="spam_folder_empty">Tiada mesej ditandakan sebagai spam.</string>
+    <string name="spam_warning">Mesej ini mungkin spam.</string>
+    <string name="spam_warning_link">Mesej ini mengandungi pautan yang mungkin mencurigakan.</string>
+    <string name="spam_report">Tandakan sebagai spam</string>
+    <string name="spam_not_spam">Bukan spam</string>
+    <string name="spam_update_failed">Laporan spam tidak dapat dikemas kini.</string>
+    <string name="spam_unknown_sender">Pengirim tidak dikenali</string>
+    <string name="spam_allowed_explanation">Amaran spam automatik tidak dipaparkan untuk pengirim yang dibenarkan. Sekatan manual masih berkuat kuasa.</string>
+    <string name="spam_always_allow">Sentiasa benarkan pengirim</string>
+    <string name="spam_protection_summary">Pengesanan dan amaran tanpa internet</string>
+</resources>

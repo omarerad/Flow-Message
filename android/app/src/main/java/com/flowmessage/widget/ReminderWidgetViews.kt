@@ -164,7 +164,7 @@ internal class ReminderWidgetViews(
                 setTextColor(R.id.reminder_status, if (row.status == ReminderWidgetStatus.DUE) colors.due else colors.overdue)
             }
             setTextViewText(R.id.reminder_name, name)
-            setTextViewText(R.id.reminder_preview, reminder.body.take(400)
+            setTextViewText(R.id.reminder_preview, reminder.body.takeUnless { com.flowmessage.system.OtpExtractor.detectOtp(it).isOtp }.orEmpty().take(400)
                 .ifBlank { context.getString(R.string.widget_reminders_attachment) })
             setInt(R.id.reminder_preview, "setMaxLines", maxLines)
             setTextViewText(R.id.reminder_time, timeLabel(row.at))

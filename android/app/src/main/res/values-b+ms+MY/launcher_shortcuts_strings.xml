@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Pintasan aplikasi</string>
+    <string name="recent_conversation_shortcuts">Pintasan perbualan terkini</string>
+    <string name="recent_conversation_shortcuts_summary">Paparkan sehingga tiga perbualan apabila ikon FlowMessage ditekan lama.</string>
+    <string name="shortcut_conversation_selection">Pilihan perbualan</string>
+    <string name="shortcut_conversation_selection_summary">Pilih perbualan yang dipaparkan dalam pintasan aplikasi.</string>
+    <string name="shortcut_recently_messaged">Mesej terkini</string>
+    <string name="shortcut_recently_messaged_summary">Paparkan perbualan dengan aktiviti mesej terkini.</string>
+    <string name="shortcut_frequently_messaged">Paling kerap dihubungi</string>
+    <string name="shortcut_frequently_messaged_summary">Paparkan perbualan paling aktif dalam 30 hari terakhir.</string>
+    <string name="shortcut_contact_photos">Foto kenalan</string>
+    <string name="shortcut_contact_photos_summary">Gunakan foto untuk pintasan perbualan.</string>
+    <string name="shortcut_conversation_unavailable">Perbualan tidak tersedia</string>
+</resources>

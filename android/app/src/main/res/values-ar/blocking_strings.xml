@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_title">حظر الرسائل فقط</string>
+    <string name="blocking_system_title">حظر المكالمات والرسائل</string>
+    <string name="blocking_local_desc">أوقِف رسائل هذا الرقم في Flow Message. ستظل مكالماته تصلك.</string>
+    <string name="blocking_system_desc">أضِف الرقم إلى قائمة الأرقام المحظورة في Android. ستُحظر مكالماته ورسائله على هذا الجهاز.</string>
+    <string name="blocking_system_delivery">قد يستبعد Android الرسائل المحظورة قبل وصولها إلى Flow Message.</string>
+    <string name="blocking_add">إضافة رقم</string>
+    <string name="blocking_manual">إدخال الأرقام يدويًا</string>
+    <string name="blocking_conversations">اختيار من المحادثات</string>
+    <string name="blocking_participants">تحديد المشاركين</string>
+    <string name="blocking_group_hint">اختَر كل مشارك تريد حظره.</string>
+    <string name="blocking_group_local">حظر رسائل هذه المجموعة</string>
+    <string name="blocking_group_local_desc">فلترة هذه المحادثة الجماعية في Flow Message.</string>
+    <string name="blocking_group_unblock">إلغاء حظر هذه المجموعة</string>
+    <string name="blocking_contact_permission">اسمح بالوصول إلى جهات الاتصال لاختيار أرقام الهواتف من قائمتك.</string>
+    <string name="blocking_allow_contacts">السماح بالوصول إلى جهات الاتصال</string>
+    <string name="blocking_conversations_selected">المحادثات المحددة: %1$d</string>
+    <string name="blocking_already_label">محظور مسبقًا</string>
+    <string name="blocking_input_label">الأرقام أو معرّفات المرسِلين</string>
+    <string name="blocking_input_hint">افصل العناصر بسطر جديد أو فاصلة أو فاصلة منقوطة.</string>
+    <string name="blocking_entry_count">أُدخل: %1$d · جديد: %2$d · محظور مسبقًا: %3$d</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="zero">العناصر المكرّرة: %d</item>
+        <item quantity="one">العناصر المكرّرة: %d</item>
+        <item quantity="two">العناصر المكرّرة: %d</item>
+        <item quantity="few">العناصر المكرّرة: %d</item>
+        <item quantity="many">العناصر المكرّرة: %d</item>
+        <item quantity="other">العناصر المكرّرة: %d</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="zero">العناصر غير الصالحة: %d</item>
+        <item quantity="one">العناصر غير الصالحة: %d</item>
+        <item quantity="two">العناصر غير الصالحة: %d</item>
+        <item quantity="few">العناصر غير الصالحة: %d</item>
+        <item quantity="many">العناصر غير الصالحة: %d</item>
+        <item quantity="other">العناصر غير الصالحة: %d</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="zero">العناصر غير المتوافقة: %d</item>
+        <item quantity="one">العناصر غير المتوافقة: %d</item>
+        <item quantity="two">العناصر غير المتوافقة: %d</item>
+        <item quantity="few">العناصر غير المتوافقة: %d</item>
+        <item quantity="many">العناصر غير المتوافقة: %d</item>
+        <item quantity="other">العناصر غير المتوافقة: %d</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">راجِع الطريقة المحددة والعناصر التي تتضمن رقمك والاستثناءات المحلية.</string>
+    <string name="blocking_review_more">مراجعة %1$d أخرى</string>
+    <string name="blocking_limit">أدخِل ما يصل إلى %1$d رقم في كل دفعة، بحدّ أقصى ١٠٠٬٠٠٠ حرف.</string>
+    <string name="blocking_block">حظر</string>
+    <plurals name="blocking_apply">
+        <item quantity="zero">حظر الأرقام (%d)</item>
+        <item quantity="one">حظر رقم واحد (%d)</item>
+        <item quantity="two">حظر رقمين (%d)</item>
+        <item quantity="few">حظر %d أرقام</item>
+        <item quantity="many">حظر %d رقمًا</item>
+        <item quantity="other">حظر الأرقام (%d)</item>
+    </plurals>
+    <string name="blocking_edit_title">الحظر أو إلغاؤه</string>
+    <string name="blocking_unblock_local">إلغاء حظر الرسائل</string>
+    <string name="blocking_unblock_system">إزالة من قائمة الحظر في Android</string>
+    <string name="blocking_unblock_both">إلغاء الحظر من القائمتين</string>
+    <string name="blocking_both_status">محظور في القائمتين</string>
+    <string name="blocking_local_status">محظور في Flow Message</string>
+    <string name="blocking_system_status">محظور في Android</string>
+    <string name="blocking_role_unavailable">تعذّر على Android فتح طلب تغيير تطبيق الرسائل النصية التلقائي.</string>
+</resources>

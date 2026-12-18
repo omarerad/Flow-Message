@@ -1,6 +1,7 @@
 package com.flowmessage.ui.screens.home
 
 import com.flowmessage.system.PrivacyController
+import com.flowmessage.util.SearchText
 import com.flowmessage.system.PrivacyState
 
 import android.content.Intent
@@ -24,7 +25,6 @@ import com.flowmessage.data.repository.SmsEvent
 import com.flowmessage.data.repository.SmsEventBus
 import com.flowmessage.data.repository.SmsRepository
 import com.flowmessage.system.SystemNavigator
-import com.flowmessage.util.BlocklistUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -255,25 +255,8 @@ class HomeViewModel @Inject constructor(
     }
 
     private fun inboxConversations(conversations: List<Conversation>, settings: AppSettings): List<Conversation> {
-        val hasBlockRules = settings.blockedEntries.isNotEmpty() || settings.exceptionEntries.isNotEmpty()
         return conversations.filter { conv ->
-            if (conv.isArchived) return@filter false
-            val effectivelyBlocked = if (!hasBlockRules) {
-                conv.isBlocked
-            } else {
-                val senderKey = conv.phoneNumber ?: conv.subtitle ?: conv.title
-                val blockEval = BlocklistUtils.evaluateSmsBlockStatus(
-                    senderOrNumber = senderKey,
-                    blockedEntries = settings.blockedEntries,
-                    exceptionEntries = settings.exceptionEntries
-                )
-                if (blockEval.matchedException != null) {
-                    false
-                } else {
-                    conv.isBlocked || blockEval.isBlocked
-                }
-            }
-            settings.showBlockedSms || !effectivelyBlocked
+            !conv.isArchived && (settings.showBlockedSms || !conv.isBlocked)
         }
 
     }
@@ -299,7 +282,12 @@ class HomeViewModel @Inject constructor(
         val searched = results.forTab(activeTab)
         val adjacentConversations = if (list.settings.swipeBetweenHomeTabs) {
             val index = tabs.indexOf(activeTab)
-            setOfNotNull(tabs.getOrNull(index - 1), tabs.getOrNull(index + 1), inputs.previewFilter)
+            setOfNotNull(
+                tabs.getOrNull(index - 1),
+                tabs.getOrNull(index + 1),
+                inputs.previewFilter,
+                HomeMessageFilter.UNREAD
+            )
                 .filter { it in tabs && it != activeTab && it != HomeMessageFilter.OTP }
                 .associateWith(results::forTab)
         } else {
@@ -567,10 +555,11 @@ class HomeViewModel @Inject constructor(
                     conversations.mapTo(HashSet(), Conversation::id)
                 )
             } else emptyMap()
+            val query = SearchText(request.query)
             val results = conversations.mapNotNull { conversation ->
                 val match = matches[conversation.id]
                 val addressMatch = sequenceOf(conversation.title, conversation.subtitle, conversation.phoneNumber)
-                    .any { it?.contains(request.query, ignoreCase = true) == true }
+                    .filterNotNull().any(query::matches)
                 if (match != null || (!messageScoped && addressMatch)) HomeSearchResult(conversation, match)
                 else null
             }.sortedByDescending { it.message?.timestamp ?: it.conversation.lastMessageTimestamp }

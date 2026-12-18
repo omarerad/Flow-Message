@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Pesan saja</string>
+    <string name="blocking_system_tab">Diblokir Android</string>
+    <string name="blocking_local_title">Blokir pesan saja</string>
+    <string name="blocking_system_title">Blokir panggilan dan pesan</string>
+    <string name="blocking_local_list_desc">Pesan dari pengirim ini diblokir di Flow Message. Panggilan telepon tetap masuk.</string>
+    <string name="blocking_system_list_desc">Android memblokir panggilan dan pesan dari nomor ini.</string>
+    <string name="blocking_local_desc">Blokir pesan dari nomor ini di Flow Message. Panggilan tetap masuk.</string>
+    <string name="blocking_system_desc">Tambahkan nomor ini ke daftar blokir Android. Panggilan dan pesan akan diblokir di perangkat ini.</string>
+    <string name="blocking_system_delivery">Android mungkin membuang pesan yang diblokir sebelum sampai ke Flow Message.</string>
+    <string name="blocking_system_unavailable">Pemblokiran Android tidak tersedia di perangkat ini. Anda tetap bisa memblokir pesan di Flow Message.</string>
+    <string name="blocking_sms_required">Jadikan Flow Message aplikasi SMS bawaan untuk mengelola daftar blokir Android.</string>
+    <string name="blocking_request_role">Jadikan aplikasi SMS bawaan</string>
+    <string name="blocking_empty_local">Belum ada pengirim yang diblokir</string>
+    <string name="blocking_empty_system">Belum ada nomor yang diblokir</string>
+    <string name="blocking_no_matches">Tidak ada hasil yang cocok</string>
+    <string name="blocking_system_count">Nomor yang diblokir (%1$d)</string>
+    <string name="blocking_system_heading">Nomor yang diblokir</string>
+    <string name="blocking_add_short">Tambah</string>
+    <string name="blocking_exceptions_heading">Pengecualian</string>
+    <string name="blocking_allowed_senders">Pengirim yang diizinkan</string>
+    <string name="blocking_allowed_desc">Pengirim ini dikecualikan dari pemblokiran di Flow Message. Android mungkin membuang pesan dari nomor yang diblokir sistem sebelum sampai ke Flow Message.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="other">%d pengecualian</item>
+    </plurals>
+    <string name="blocking_alert_all">Semua notifikasi</string>
+    <string name="blocking_alert_all_desc">Beri notifikasi untuk setiap pesan</string>
+    <string name="blocking_alert_badge">Badge saja</string>
+    <string name="blocking_alert_badge_desc">Tanpa suara atau getaran</string>
+    <string name="blocking_alert_silent">Senyap</string>
+    <string name="blocking_alert_silent_desc">Sembunyikan notifikasi pesan yang diblokir</string>
+    <string name="blocking_contact_pick_error">Nomor kontak tidak bisa dibuka. Masukkan nomornya secara manual.</string>
+    <string name="blocking_exception_invalid">Masukkan nomor atau ID pengirim yang valid</string>
+    <string name="blocking_exception_duplicate">Pengecualian sudah ada</string>
+    <string name="blocking_exception_added">Pengecualian ditambahkan</string>
+    <string name="blocking_exception_removed">Pengecualian dihapus</string>
+    <string name="blocking_search">Cari nama atau nomor</string>
+    <string name="blocking_add">Tambah nomor</string>
+    <string name="blocking_manual">Masukkan nomor secara manual</string>
+    <string name="blocking_contacts">Pilih dari kontak</string>
+    <string name="blocking_conversations">Pilih dari percakapan</string>
+    <string name="blocking_participants">Pilih peserta</string>
+    <string name="blocking_group_hint">Pilih setiap peserta yang ingin diblokir.</string>
+    <string name="blocking_group_local">Blokir pesan di grup ini</string>
+    <string name="blocking_group_local_desc">Filter percakapan grup ini di Flow Message.</string>
+    <string name="blocking_group_unblock">Buka blokir grup ini</string>
+    <string name="blocking_contact_permission">Izinkan akses kontak untuk memilih nomor telepon dari daftar kontak.</string>
+    <string name="blocking_allow_contacts">Izinkan akses kontak</string>
+    <string name="blocking_select_all">Pilih semua yang ditampilkan</string>
+    <string name="blocking_deselect_all">Batalkan semua pilihan</string>
+    <string name="blocking_selected">%1$d dipilih</string>
+    <string name="blocking_conversations_selected">%1$d percakapan dipilih</string>
+    <string name="blocking_already_label">Sudah diblokir</string>
+    <string name="blocking_input_label">Nomor atau ID pengirim</string>
+    <string name="blocking_input_hint">Pisahkan entri dengan baris baru, koma, atau titik koma.</string>
+    <string name="blocking_entry_count">%1$d dimasukkan · %2$d baru · %3$d sudah diblokir</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="other">%d entri duplikat</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="other">%d entri tidak valid</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="other">%d entri tidak didukung</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Periksa metode yang dipilih, entri yang berisi nomor sendiri, dan pengecualian di Flow Message.</string>
+    <string name="blocking_review_more">Tinjau %1$d lainnya</string>
+    <string name="blocking_limit">Masukkan maksimal %1$d nomor sekaligus, dengan batas 100.000 karakter.</string>
+    <string name="blocking_block">Blokir</string>
+    <plurals name="blocking_apply">
+        <item quantity="other">Blokir %d nomor</item>
+    </plurals>
+    <string name="blocking_edit_title">Blokir atau buka blokir</string>
+    <string name="blocking_unblock_local">Buka blokir pesan</string>
+    <string name="blocking_unblock_system">Hapus dari daftar blokir Android</string>
+    <string name="blocking_unblock_both">Buka blokir dari kedua daftar</string>
+    <string name="blocking_unblock">Buka blokir</string>
+    <string name="blocking_unblock_named">Buka blokir %1$s</string>
+    <string name="blocking_unblock_prompt">Hapus %1$d entri yang dipilih dari %2$s?</string>
+    <string name="blocking_both_status">Diblokir di kedua daftar</string>
+    <string name="blocking_local_status">Diblokir di Flow Message</string>
+    <string name="blocking_system_status">Diblokir Android</string>
+    <string name="blocking_result">%1$d diubah · %2$d sudah diterapkan · %3$d gagal</string>
+    <string name="blocking_role_unavailable">Android tidak bisa membuka permintaan aplikasi SMS bawaan.</string>
+    <string name="blocking_busy">Menerapkan perubahan…</string>
+</resources>

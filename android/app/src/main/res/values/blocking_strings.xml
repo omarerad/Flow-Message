@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="blocking_local_tab">Messages only</string>
+    <string name="blocking_system_tab">System blocked</string>
+    <string name="blocking_local_title">Block messages only</string>
+    <string name="blocking_system_title">Block calls and messages</string>
+    <string name="blocking_local_list_desc">Messages from these senders are blocked in Flow Message. Phone calls are unaffected.</string>
+    <string name="blocking_system_list_desc">These numbers are blocked by Android for both calls and messages.</string>
+    <string name="blocking_local_desc">Stop receiving messages from this number in Flow Message. Calls will still come through.</string>
+    <string name="blocking_system_desc">Add this number to Android’s blocked numbers list. Calls and messages will be blocked on this device.</string>
+    <string name="blocking_system_delivery">Android may discard blocked messages before they reach Flow Message.</string>
+    <string name="blocking_system_unavailable">System blocking is unavailable on this device. You can still block messages in Flow Message.</string>
+    <string name="blocking_sms_required">Set Flow Message as your default SMS app to manage Android’s blocked numbers.</string>
+    <string name="blocking_request_role">Set as default SMS app</string>
+    <string name="blocking_empty_local">No blocked senders</string>
+    <string name="blocking_empty_system">No blocked numbers</string>
+    <string name="blocking_no_matches">No matching results</string>
+    <string name="blocking_system_count">Blocked numbers (%1$d)</string>
+    <string name="blocking_system_heading">Blocked numbers</string>
+    <string name="blocking_add_short">Add</string>
+    <string name="blocking_exceptions_heading">Exceptions</string>
+    <string name="blocking_allowed_senders">Allowed senders</string>
+    <string name="blocking_allowed_desc">These senders bypass Flow Message’s local blocking rules. Android may discard messages from system-blocked numbers before they reach Flow Message.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d exception</item>
+        <item quantity="other">%d exceptions</item>
+    </plurals>
+    <string name="blocking_alert_all">All notifications</string>
+    <string name="blocking_alert_all_desc">Notify for every message</string>
+    <string name="blocking_alert_badge">Badge only</string>
+    <string name="blocking_alert_badge_desc">No sound or vibration</string>
+    <string name="blocking_alert_silent">Silent</string>
+    <string name="blocking_alert_silent_desc">Hide blocked message alerts</string>
+    <string name="blocking_contact_pick_error">Couldn’t open a contact number. You can enter it manually.</string>
+    <string name="blocking_exception_invalid">Enter a valid number or sender ID</string>
+    <string name="blocking_exception_duplicate">Exception already exists</string>
+    <string name="blocking_exception_added">Exception added</string>
+    <string name="blocking_exception_removed">Exception removed</string>
+    <string name="blocking_search">Search names or numbers</string>
+    <string name="blocking_add">Add number</string>
+    <string name="blocking_manual">Enter numbers manually</string>
+    <string name="blocking_contacts">Select from contacts</string>
+    <string name="blocking_conversations">Select from conversations</string>
+    <string name="blocking_participants">Select participants</string>
+    <string name="blocking_group_hint">Choose each participant you want to block.</string>
+    <string name="blocking_group_local">Block messages in this group</string>
+    <string name="blocking_group_local_desc">Filter this group conversation in Flow Message.</string>
+    <string name="blocking_group_unblock">Unblock this group</string>
+    <string name="blocking_contact_permission">Allow contact access to select phone numbers from your contacts.</string>
+    <string name="blocking_allow_contacts">Allow contact access</string>
+    <string name="blocking_select_all">Select all shown</string>
+    <string name="blocking_deselect_all">Deselect all</string>
+    <string name="blocking_selected">%1$d selected</string>
+    <string name="blocking_conversations_selected">%1$d conversations selected</string>
+    <string name="blocking_already_label">Already blocked</string>
+    <string name="blocking_input_label">Numbers or sender IDs</string>
+    <string name="blocking_input_hint">Separate entries with a new line, comma, or semicolon.</string>
+    <string name="blocking_entry_count">%1$d entered · %2$d new · %3$d already blocked</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d duplicate entry</item>
+        <item quantity="other">%d duplicate entries</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d invalid entry</item>
+        <item quantity="other">%d invalid entries</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d unsupported entry</item>
+        <item quantity="other">%d unsupported entries</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Check the selected method, entries for your own number, and local exceptions.</string>
+    <string name="blocking_review_more">Review %1$d more</string>
+    <string name="blocking_limit">Enter up to %1$d numbers per batch, using no more than 100,000 characters.</string>
+    <string name="blocking_block">Block</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">Block %d number</item>
+        <item quantity="other">Block %d numbers</item>
+    </plurals>
+    <string name="blocking_edit_title">Block or unblock</string>
+    <string name="blocking_unblock_local">Unblock messages</string>
+    <string name="blocking_unblock_system">Remove from system blocklist</string>
+    <string name="blocking_unblock_both">Unblock from both lists</string>
+    <string name="blocking_unblock">Unblock</string>
+    <string name="blocking_unblock_named">Unblock %1$s</string>
+    <string name="blocking_unblock_prompt">Remove %1$d selected entries from %2$s?</string>
+    <string name="blocking_both_status">Blocked in both lists</string>
+    <string name="blocking_local_status">Blocked in Flow Message</string>
+    <string name="blocking_system_status">Blocked by Android</string>
+    <string name="blocking_result">%1$d changed · %2$d already applied · %3$d failed</string>
+    <string name="blocking_role_unavailable">Android couldn’t open the default SMS request.</string>
+    <string name="blocking_busy">Applying changes…</string>
+</resources>

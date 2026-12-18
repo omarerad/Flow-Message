@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -72,7 +75,7 @@ internal fun SettingsStepSlider(
         ) {
             AppIcon(
                 Icons.Outlined.Remove,
-                contentDescription = "Decrease ${label.lowercase()} by 1$unit",
+                contentDescription = stringResource(R.string.accessibility_decrease_value, label, "1$unit"),
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -124,7 +127,7 @@ internal fun SettingsStepSlider(
         ) {
             AppIcon(
                 Icons.Outlined.Add,
-                contentDescription = "Increase ${label.lowercase()} by 1$unit",
+                contentDescription = stringResource(R.string.accessibility_increase_value, label, "1$unit"),
                 modifier = Modifier.size(18.dp)
             )
         }

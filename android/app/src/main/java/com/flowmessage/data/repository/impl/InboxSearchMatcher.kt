@@ -2,6 +2,7 @@ package com.flowmessage.data.repository.impl
 
 import android.net.Uri
 import com.flowmessage.data.model.InboxMessageSearch
+import com.flowmessage.util.SearchText
 import com.flowmessage.data.model.InboxMessageType
 import com.flowmessage.data.repository.LinkPreviewRepository
 
@@ -9,11 +10,13 @@ internal class InboxSearchMatcher(
     val search: InboxMessageSearch,
     private val links: LinkPreviewRepository
 ) {
+    private val query = SearchText(search.query)
+
     fun acceptsSubscription(subscriptionId: Int?): Boolean =
         search.subscriptionId == null || search.subscriptionId == subscriptionId
 
     fun matches(text: String, mediaType: String? = null): Boolean {
-        if (!text.contains(search.query, ignoreCase = true)) return false
+        if (!query.matches(text)) return false
         return when (search.type) {
             InboxMessageType.IMAGE -> mediaType == "image"
             InboxMessageType.VIDEO -> mediaType == "video"

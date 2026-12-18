@@ -38,6 +38,7 @@
     <string name="incoming_messages_description">收到新訊息時通知</string>
     <string name="notification_default_settings">預設設定</string>
     <string name="notification_silent_messages">已封鎖及靜音的訊息</string>
+    <string name="menu_scheduled">已排程</string>
     <string name="scheduled_messages">排程訊息</string>
     <string name="notifications">通知</string>
     <string name="privacy">隱私權</string>

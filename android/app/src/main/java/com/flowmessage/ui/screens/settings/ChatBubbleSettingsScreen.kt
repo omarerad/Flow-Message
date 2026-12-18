@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
@@ -74,11 +77,11 @@ import com.flowmessage.ui.components.supportsBubbleOpacity
 import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.scaledSp
 
-private enum class BubbleColorField(val label: String, val sent: Boolean, val text: Boolean) {
-    SENT_BACKGROUND("Sent bubble color", true, false),
-    SENT_TEXT("Sent text color", true, true),
-    RECEIVED_BACKGROUND("Received bubble color", false, false),
-    RECEIVED_TEXT("Received text color", false, true);
+private enum class BubbleColorField(val labelRes: Int, val sent: Boolean, val text: Boolean) {
+    SENT_BACKGROUND(R.string.bubble_color_sent_background, true, false),
+    SENT_TEXT(R.string.bubble_color_sent_text, true, true),
+    RECEIVED_BACKGROUND(R.string.bubble_color_received_background, false, false),
+    RECEIVED_TEXT(R.string.bubble_color_received_text, false, true);
 
     fun read(appearance: ChatBubbleAppearance): String? = when (this) {
         SENT_BACKGROUND -> appearance.sentBackground
@@ -119,7 +122,7 @@ internal fun ChatBubbleSettingsScreen(
         viewModel.updateSettings { it.copy(chatBubbleAppearance = transform(it.chatBubbleAppearance)) }
     }
 
-    SettingsPageLayout(title = "Chat bubble style", onBack = onBack) { headerPadding ->
+    SettingsPageLayout(title = stringResource(R.string.appearance_chat_bubble_style), onBack = onBack) { headerPadding ->
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerPadding)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -129,24 +132,24 @@ internal fun ChatBubbleSettingsScreen(
             Column {
                 PreviewSectionHeading(previewExpanded, { previewExpanded = !previewExpanded }) {
                     TextButton(onClick = { confirmReset = true }, enabled = appearance != ChatBubbleAppearance()) {
-                        Text("Reset all")
+                        Text(stringResource(R.string.appearance_reset_all))
                     }
                 }
                 SettingsExpansion(previewExpanded) {
                     BubbleConversationPreview(settings, avatarColor, Modifier.padding(horizontal = SettingsDimensions.ScreenHorizontalPadding))
                 }
             }
-            SettingsSectionCard(title = "Colors", contentPadding = PaddingValues()) {
+            SettingsSectionCard(title = stringResource(R.string.appearance_colors), contentPadding = PaddingValues()) {
                 SettingsRow(
-                    title = "Use contact avatar colors",
-                    subtitle = "Adapt message bubble colors to the contact’s avatar.",
+                    title = stringResource(R.string.appearance_avatar_colors),
+                    subtitle = stringResource(R.string.appearance_avatar_colors_summary),
                     icon = Icons.Outlined.Person, type = SettingsRowType.TOGGLE,
                     isEnabled = appearance.useAvatarColors,
                     onToggle = { enabled -> change { it.copy(useAvatarColors = enabled) } }
                 )
                 if (appearance.useAvatarColors) {
                     Text(
-                        "Manual colors are saved while avatar colors are active.",
+                        stringResource(R.string.bubble_manual_colors_saved),
                         color = theme.textSecondary, fontSize = scaledSp(13f),
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                     )
@@ -154,8 +157,8 @@ internal fun ChatBubbleSettingsScreen(
                 BubbleColorField.entries.forEach { field ->
                     val colors = appearance.bubbleColors(theme, field.sent, avatarColor)
                     ColorSettingRow(
-                        title = field.label,
-                        value = if (appearance.useAvatarColors) "Contact avatar" else field.read(appearance) ?: field.automaticLabel,
+                        title = stringResource(field.labelRes),
+                        value = if (appearance.useAvatarColors) stringResource(R.string.bubble_contact_avatar) else field.read(appearance) ?: stringResource(field.automaticLabelRes),
                         color = if (field.text) colors.text else colors.background,
                         enabled = !appearance.useAvatarColors,
                         showDivider = field != BubbleColorField.entries.last() || theme.supportsBubbleOpacity,
@@ -166,7 +169,7 @@ internal fun ChatBubbleSettingsScreen(
                     )
                     if (field.text && colors.textAdjusted) {
                         Text(
-                            "This text color has low contrast. Using automatic contrast.",
+                            stringResource(R.string.bubble_low_contrast),
                             color = theme.warningColor, fontSize = scaledSp(12f),
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)
                         )
@@ -174,21 +177,21 @@ internal fun ChatBubbleSettingsScreen(
                 }
                 if (theme.supportsBubbleOpacity) {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        SliderHeading("Bubble opacity")
+                        SliderHeading(stringResource(R.string.appearance_bubble_opacity))
                         SettingsStepSlider(
-                            label = "Bubble opacity", value = appearance.opacity.coerceIn(65, 100),
+                            label = stringResource(R.string.appearance_bubble_opacity), value = appearance.opacity.coerceIn(65, 100),
                             range = 65..100, unit = "%", onValueChange = { opacity -> change { it.copy(opacity = opacity) } }
                         )
                         if (appearance.opacity != 100) {
-                            TextButton(onClick = { change { it.copy(opacity = 100) } }) { Text("Reset opacity") }
+                            TextButton(onClick = { change { it.copy(opacity = 100) } }) { Text(stringResource(R.string.appearance_reset_opacity)) }
                         }
                     }
                 }
             }
             Column {
-                SettingsSectionTitle("Bubble shape")
+                SettingsSectionTitle(stringResource(R.string.bubble_shape_title))
                 SettingsBannerCard(
-                    title = appearance.shape.label, subtitle = appearance.shape.description,
+                    title = stringResource(appearance.shape.labelRes), subtitle = stringResource(appearance.shape.descriptionRes),
                     onClick = { showShape = true },
                     modifier = Modifier.padding(horizontal = SettingsDimensions.ScreenHorizontalPadding),
                     trailingIconTint = theme.textSecondary, fadePreview = false
@@ -199,43 +202,43 @@ internal fun ChatBubbleSettingsScreen(
                 ) {
                     val radiusSupported = appearance.shape != ChatBubbleShape.CAPSULE
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        SliderHeading("Corner radius")
+                        SliderHeading(stringResource(R.string.appearance_corner_radius))
                         if (!radiusSupported) {
                             Text(
-                                "Use the preset radius for fully rounded capsule ends.",
+                                stringResource(R.string.bubble_capsule_radius),
                                 color = theme.textSecondary, fontSize = scaledSp(13f)
                             )
                         }
                         SettingsStepSlider(
-                            label = "Corner radius",
+                            label = stringResource(R.string.appearance_corner_radius),
                             value = (appearance.cornerRadius ?: appearance.shape.presetRadius).coerceIn(2, 30),
                             range = 2..30, unit = " dp", enabled = radiusSupported,
                             onValueChange = { radius -> change { it.copy(cornerRadius = radius) } }
                         )
                         if (appearance.cornerRadius != null) {
-                            TextButton(onClick = { change { it.copy(cornerRadius = null) } }) { Text("Use preset radius") }
+                            TextButton(onClick = { change { it.copy(cornerRadius = null) } }) { Text(stringResource(R.string.appearance_preset_radius)) }
                         }
                     }
                     SettingsRow(
-                        title = "Message bubble tails",
-                        subtitle = if (appearance.shape.supportsBubbleTails) "Show speech-bubble tails on supported shapes."
-                            else "${appearance.shape.label} does not support tails.",
+                        title = stringResource(R.string.appearance_bubble_tails),
+                        subtitle = if (appearance.shape.supportsBubbleTails) stringResource(R.string.bubble_show_tails)
+                            else stringResource(R.string.bubble_no_tails, stringResource(appearance.shape.labelRes)),
                         icon = Icons.Outlined.ShortText, type = SettingsRowType.TOGGLE, isEnabled = appearance.tails,
                         enabled = appearance.shape.supportsBubbleTails,
                         onToggle = { tails -> change { it.copy(tails = tails) } }, showDivider = false
                     )
                 }
             }
-            SettingsSectionCard(title = "Layout", contentPadding = PaddingValues()) {
+            SettingsSectionCard(title = stringResource(R.string.layout), contentPadding = PaddingValues()) {
                 SettingsRow(
-                    title = "Group consecutive messages",
-                    subtitle = "Keep messages from the same sender closer together.",
+                    title = stringResource(R.string.appearance_group_messages),
+                    subtitle = stringResource(R.string.appearance_group_messages_summary),
                     icon = Icons.Outlined.ShortText, type = SettingsRowType.TOGGLE, isEnabled = appearance.grouping,
                     onToggle = { grouping -> change { it.copy(grouping = grouping) } }
                 )
                 SettingsRow(
-                    title = "Bubble spacing", subtitle = "Adjust the space between messages.",
-                    icon = Icons.Outlined.FormatLineSpacing, value = appearance.spacing.label,
+                    title = stringResource(R.string.appearance_bubble_spacing), subtitle = stringResource(R.string.appearance_bubble_spacing_summary),
+                    icon = Icons.Outlined.FormatLineSpacing, value = stringResource(appearance.spacing.labelRes),
                     type = SettingsRowType.VALUE,
                     onClick = { showSpacing = true }, showDivider = false
                 )
@@ -253,8 +256,8 @@ internal fun ChatBubbleSettingsScreen(
                 change { field.set(it, value) }
                 pickerVisible = false
             },
-            onDismiss = { pickerVisible = false }, colorTitle = field.label,
-            automaticLabel = field.automaticLabel, isAutomatic = hex == null,
+            onDismiss = { pickerVisible = false }, colorTitle = stringResource(field.labelRes),
+            automaticLabel = stringResource(field.automaticLabelRes), isAutomatic = hex == null,
             onSelectAutomatic = {
                 change { field.set(it, null) }
                 pickerVisible = false
@@ -262,20 +265,20 @@ internal fun ChatBubbleSettingsScreen(
         )
     }
     BubbleOptionsModal(
-        showShape, "Bubble shape", "Choose the appearance of your message bubbles.",
-        ChatBubbleShape.entries, appearance.shape, { it.label }, { it.description },
+        showShape, stringResource(R.string.bubble_shape_title), stringResource(R.string.bubble_shape_summary),
+        ChatBubbleShape.entries, appearance.shape, { stringResource(it.labelRes) }, { stringResource(it.descriptionRes) },
         onDismiss = { showShape = false },
         onSelect = { shape -> change { it.copy(shape = shape, cornerRadius = null) } }
     ) { shape ->
         BubbleOptionPreview(appearance.copy(shape = shape, cornerRadius = null), avatarColor)
     }
     BubbleOptionsModal(
-        showSpacing, "Bubble spacing", "Choose how much space appears between messages.",
-        ChatBubbleSpacing.entries, appearance.spacing, { it.label }, {
+        showSpacing, stringResource(R.string.appearance_bubble_spacing), stringResource(R.string.bubble_spacing_summary),
+        ChatBubbleSpacing.entries, appearance.spacing, { stringResource(it.labelRes) }, {
             when (it) {
-                ChatBubbleSpacing.COMPACT -> "Keep messages closer together."
-                ChatBubbleSpacing.DEFAULT -> "Balanced message spacing."
-                ChatBubbleSpacing.SPACIOUS -> "More room between messages."
+                ChatBubbleSpacing.COMPACT -> stringResource(R.string.bubble_spacing_compact_description)
+                ChatBubbleSpacing.DEFAULT -> stringResource(R.string.bubble_spacing_default_description)
+                ChatBubbleSpacing.SPACIOUS -> stringResource(R.string.bubble_spacing_spacious_description)
             }
         },
         onDismiss = { showSpacing = false },
@@ -285,9 +288,9 @@ internal fun ChatBubbleSettingsScreen(
     }
     ActionConfirmDialog(
         visible = confirmReset,
-        title = "Reset chat bubbles?",
-        description = "Restore the default colors, shape and spacing.",
-        confirmLabel = "Reset",
+        title = stringResource(R.string.appearance_reset_bubbles_prompt),
+        description = stringResource(R.string.appearance_reset_bubbles_summary),
+        confirmLabel = stringResource(R.string.common_reset),
         isDestructive = false,
         onConfirm = {
             change { ChatBubbleAppearance() }
@@ -305,13 +308,17 @@ internal fun BubbleConversationPreview(
     composer: (@Composable () -> Unit)? = null
 ) {
     val theme = LocalFlowTheme.current
-    val messages = remember {
+    val coffee = stringResource(R.string.bubble_preview_coffee)
+    val park = stringResource(R.string.bubble_preview_park)
+    val agree = stringResource(R.string.bubble_preview_agree)
+    val ten = stringResource(R.string.bubble_preview_ten)
+    val messages = remember(coffee, park, agree, ten) {
         val now = System.currentTimeMillis()
         listOf(
-            Message("sample-1", MessageSender.THEM, "Still up for coffee?", "", now - 180_000),
-            Message("sample-2", MessageSender.THEM, "I found a place near the park.", "", now - 120_000),
-            Message("sample-3", MessageSender.ME, "Sounds good!", "", now - 60_000, status = MessageStatus.SENT),
-            Message("sample-4", MessageSender.ME, "See you at ten.", "", now, status = MessageStatus.DELIVERED)
+            Message("sample-1", MessageSender.THEM, coffee, "", now - 180_000),
+            Message("sample-2", MessageSender.THEM, park, "", now - 120_000),
+            Message("sample-3", MessageSender.ME, agree, "", now - 60_000, status = MessageStatus.SENT),
+            Message("sample-4", MessageSender.ME, ten, "", now, status = MessageStatus.DELIVERED)
         )
     }
     val frame = RoundedCornerShape(SettingsDimensions.SectionCardRadius)
@@ -341,15 +348,15 @@ internal fun BubbleConversationPreview(
             )
         }
         Text(
-            "Delivered", color = theme.textMuted, fontSize = scaledSp(11f),
+            stringResource(R.string.chat_message_delivered), color = theme.textMuted, fontSize = scaledSp(11f),
             modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp)
         )
         composer?.invoke()
     }
 }
 
-private val BubbleColorField.automaticLabel: String
-    get() = if (text) "Automatic contrast" else "Theme default"
+private val BubbleColorField.automaticLabelRes: Int
+    get() = if (text) R.string.bubble_automatic_contrast else R.string.bubble_theme_default
 
 @Composable
 internal fun ColorSettingRow(
@@ -381,12 +388,12 @@ internal fun PreviewSectionHeading(
         Modifier.fillMaxWidth().padding(end = SettingsDimensions.ScreenHorizontalPadding),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        SettingsSectionTitle("Live preview", Modifier.weight(1f), includeBottomPadding = false)
+        SettingsSectionTitle(stringResource(R.string.appearance_live_preview), Modifier.weight(1f), includeBottomPadding = false)
         actions()
         IconButton(onClick = onToggle) {
             AppIcon(
                 if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                contentDescription = if (expanded) "Collapse live preview" else "Expand live preview",
+                contentDescription = if (expanded) stringResource(R.string.bubble_collapse_preview) else stringResource(R.string.bubble_expand_preview),
                 tint = LocalFlowTheme.current.textSecondary
             )
         }
@@ -404,15 +411,15 @@ private fun SliderHeading(text: String) {
     Text(text, color = LocalFlowTheme.current.textPrimary, fontSize = scaledSp(15f), fontWeight = FontWeight.SemiBold)
 }
 
-private val ChatBubbleShape.description: String
+private val ChatBubbleShape.descriptionRes: Int
     get() = when (this) {
-        ChatBubbleShape.DEFAULT -> "FlowMessage’s original bubbles."
-        ChatBubbleShape.CLASSIC -> "Traditional messaging bubbles."
-        ChatBubbleShape.ROUNDED -> "Evenly rounded corners."
-        ChatBubbleShape.SOFT -> "Extra-rounded corners."
-        ChatBubbleShape.CAPSULE -> "Fully rounded ends."
-        ChatBubbleShape.MINIMAL -> "Small, understated corners."
-        ChatBubbleShape.ASYMMETRIC -> "One tighter lower corner."
+        ChatBubbleShape.DEFAULT -> R.string.bubble_shape_default_description
+        ChatBubbleShape.CLASSIC -> R.string.bubble_shape_classic_description
+        ChatBubbleShape.ROUNDED -> R.string.bubble_shape_rounded_description
+        ChatBubbleShape.SOFT -> R.string.bubble_shape_soft_description
+        ChatBubbleShape.CAPSULE -> R.string.bubble_shape_capsule_description
+        ChatBubbleShape.MINIMAL -> R.string.bubble_shape_minimal_description
+        ChatBubbleShape.ASYMMETRIC -> R.string.bubble_shape_asymmetric_description
     }
 
 @Composable
@@ -422,8 +429,8 @@ private fun <T> BubbleOptionsModal(
     subtitle: String,
     options: List<T>,
     selected: T,
-    label: (T) -> String,
-    description: (T) -> String,
+    label: @Composable (T) -> String,
+    description: @Composable (T) -> String,
     onDismiss: () -> Unit,
     onSelect: (T) -> Unit,
     preview: @Composable (T) -> Unit

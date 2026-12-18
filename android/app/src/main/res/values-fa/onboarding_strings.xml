@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">تجربه‌ای تازه از پیام‌رسانی.</string>
+    <string name="onboarding_personalization_title">به سلیقهٔ خودتان.</string>
+    <string name="onboarding_personalization_description">ظاهری انتخاب کنید که به سلیقه‌تان بخورد.</string>
+    <string name="onboarding_messaging_title">همهٔ پیام‌هایتان،\nدر یک جا.</string>
+    <string name="onboarding_messaging_description">برای فرستادن و گرفتن پیامک و پیام چندرسانه‌ای، Flow Message را برنامهٔ پیش‌فرض پیامک کنید.</string>
+    <string name="onboarding_messaging_action">تنظیم به‌عنوان برنامهٔ پیش‌فرض پیامک</string>
+    <string name="onboarding_notifications_action">اجازهٔ اعلان‌ها</string>
+    <string name="onboarding_contacts">مخاطبان</string>
+    <string name="onboarding_contacts_description">مخاطبانتان را پیدا کنید و به آن‌ها پیام بدهید</string>
+    <string name="onboarding_background_description">به دریافت به‌موقع پیام‌ها کمک می‌کند</string>
+    <string name="onboarding_background_action">اجازهٔ فعالیت در پس‌زمینه</string>
+    <string name="onboarding_get_started">شروع</string>
+    <string name="onboarding_next">بعدی</string>
+    <string name="onboarding_skip">رد کردن</string>
+    <string name="onboarding_finish">شروع پیام‌رسانی</string>
+    <string name="onboarding_back">بازگشت</string>
+    <string name="onboarding_light_mode">تغییر به حالت روشن</string>
+    <string name="onboarding_dark_mode">تغییر به حالت تیره</string>
+    <string name="onboarding_step">مرحلهٔ %1$d از %2$d</string>
+</resources>

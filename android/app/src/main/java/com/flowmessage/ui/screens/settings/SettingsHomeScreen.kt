@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
@@ -70,6 +71,8 @@ fun SettingsHomeScreen(
     onOpenAdditional: () -> Unit,
     onOpenMms: () -> Unit,
     onOpenBlocklist: () -> Unit,
+    onOpenSpamProtection: () -> Unit,
+    onOpenTranslate: () -> Unit,
     onOpenStorage: () -> Unit,
     onOpenAdvanced: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -231,6 +234,13 @@ fun SettingsHomeScreen(
                             onClick = onOpenMms
                         )
                         SettingsRow(
+                            hugeIcon = R.drawable.hi_language_circle,
+                            title = stringResource(R.string.tr_title),
+                            subtitle = stringResource(R.string.tr_summary),
+                            activeCategory = selectedCategory == Route.SettingsTranslate,
+                            onClick = onOpenTranslate
+                        )
+                        SettingsRow(
                             hugeIcon = R.drawable.hi_layers01,
                             title = stringResource(R.string.additional_settings),
                             subtitle = stringResource(R.string.settings_additional_summary),
@@ -257,13 +267,22 @@ fun SettingsHomeScreen(
                         )
                         SettingsRow(
                             hugeIcon = R.drawable.hi_shield01,
-                            title = stringResource(R.string.blocklist_spam),
+                            title = stringResource(R.string.blocked_numbers),
                             subtitle = stringResource(R.string.block_settings_summary),
                             icon = Icons.Outlined.Shield,
                             iconColor = Color(0xFFF43F5E),
                             type = SettingsRowType.LINK,
                             activeCategory = selectedCategory == Route.SettingsBlocklist,
                             onClick = onOpenBlocklist
+                        )
+                        SettingsRow(
+                            hugeIcon = R.drawable.hi_shield_check,
+                            title = stringResource(R.string.spam_protection_heading),
+                            subtitle = stringResource(R.string.spam_protection_summary),
+                            icon = Icons.Outlined.VerifiedUser,
+                            type = SettingsRowType.LINK,
+                            activeCategory = selectedCategory == Route.SettingsSpamProtection,
+                            onClick = onOpenSpamProtection
                         )
                         SettingsRow(
                             hugeIcon = R.drawable.hi_database_backup,

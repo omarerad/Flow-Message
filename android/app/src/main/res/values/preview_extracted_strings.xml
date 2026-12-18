@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="widget_sample_files">The files are ready.</string>
+    <string name="widget_sample_review">Can you review this?</string>
+    <string name="widget_sample_meeting">Meeting this afternoon.</string>
+    <string name="widget_sample_coffee">Are we still on for coffee?</string>
+    <string name="widget_sample_see_you">See you soon!</string>
+    <string name="widget_sample_on_my_way">On my way.</string>
+    <string name="widget_sample_reminder">Send the presentation before the meeting.</string>
+    <string name="notification_importance_high">High priority</string>
+    <string name="notification_importance_default">Default priority</string>
+    <string name="notification_importance_low">Low priority</string>
+    <string name="notification_importance_min">Minimum priority</string>
+    <string name="notification_importance_none">Off</string>
+    <string name="notification_importance_unknown">Unknown priority</string>
+    <string name="notification_channel_setup">Configure channel sound, vibration, and floating pop-ups.</string>
+    <string name="notes_just_now">Just now</string>
+    <string name="notes_minutes_ago">%1$d min ago</string>
+    <string name="profile_share_basic_description">Share your name, phone number, email, and address.</string>
+    <string name="profile_share_select_description">Choose which personal details you want to share.</string>
+    <string name="wallpaper_use_system_description">Show your device wallpaper in Messaging.</string>
+    <string name="wallpaper_use_custom_description">Choose or reset a picture.</string>
+</resources>

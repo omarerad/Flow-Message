@@ -42,6 +42,8 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -54,6 +56,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -71,8 +74,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -88,11 +92,11 @@ import com.flowmessage.data.repository.impl.BackupStorage
 import com.flowmessage.data.repository.impl.mimeType
 import com.flowmessage.ui.components.SettingsRow
 import com.flowmessage.ui.components.SettingsRowType
-import com.flowmessage.ui.components.ThemedModalOverlay
 import com.flowmessage.ui.components.ToastHost
 import com.flowmessage.ui.components.rememberToastState
 import com.flowmessage.ui.icons.AppIcon
 import com.flowmessage.ui.theme.LocalFlowTheme
+import com.flowmessage.ui.theme.readableAccentText
 import com.flowmessage.ui.theme.scaledSp
 import java.text.DateFormat
 import java.text.NumberFormat
@@ -633,107 +637,18 @@ private fun BackupPreviewModal(
     onDismiss: () -> Unit
 ) {
     val theme = LocalFlowTheme.current
-    ThemedModalOverlay(
+    val horizontalPadding = SettingsDimensions.ModalHorizontalPadding
+    SettingsSelectionModal(
         visible = visible,
-        onDismiss = onDismiss,
-        dismissEnabled = !isImporting,
-        maxWidth = 360.dp
-    ) {
-        Column(modifier = Modifier.padding(24.dp)) {
-            Text(
-                text = "Backup Preview",
-                color = theme.textPrimary,
-                fontSize = scaledSp(19f),
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = data.fileName,
-                color = theme.accent,
-                fontSize = scaledSp(14f),
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
+        title = stringResource(R.string.backup_preview),
+        subtitle = "",
+        onDismiss = { if (!isImporting) onDismiss() },
+        dismissOnHandleDrag = !isImporting,
+        bottomContent = {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                PreviewStatBox(stringResource(R.string.messages), data.totalMessages.toString())
-                PreviewStatBox(stringResource(R.string.conversations), data.conversationCount.toString())
-                PreviewStatBox("Received", data.receivedCount.toString())
-                PreviewStatBox("Sent", data.sentCount.toString())
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = "Timeframe: ${data.dateSpan}",
-                color = theme.textSecondary,
-                fontSize = scaledSp(12f)
-            )
-            Text(
-                text = data.compatibilityStatus,
-                color = theme.textMuted,
-                fontSize = scaledSp(11.5f)
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = stringResource(R.string.backup_import_duplicates),
-                color = theme.textPrimary,
-                fontSize = scaledSp(13f),
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf(
-                    DuplicateHandlingOption.SKIP to stringResource(R.string.backup_skip_duplicates),
-                    DuplicateHandlingOption.OVERWRITE to stringResource(R.string.backup_replace_duplicates),
-                    DuplicateHandlingOption.IMPORT_ALL to stringResource(R.string.backup_import_all)
-                ).forEach { (option, label) ->
-                    val isSelected = duplicateHandling == option
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(36.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(if (isSelected) theme.accent else theme.searchBg)
-                            .clickable { onSelectDuplicateHandling(option) },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = label,
-                            color = if (isSelected) Color.White else theme.textPrimary,
-                            fontSize = scaledSp(12f),
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
-            }
-
-            Text(
-                text = when (duplicateHandling) {
-                    DuplicateHandlingOption.SKIP -> stringResource(R.string.backup_skip_duplicates_description)
-                    DuplicateHandlingOption.OVERWRITE -> stringResource(R.string.backup_replace_duplicates_description)
-                    DuplicateHandlingOption.IMPORT_ALL -> stringResource(R.string.backup_import_all_description)
-                },
-                color = if (duplicateHandling == DuplicateHandlingOption.OVERWRITE) theme.dangerColor else theme.textSecondary,
-                fontSize = scaledSp(12f),
-                modifier = Modifier.padding(top = 10.dp)
-            )
-
-            Spacer(modifier = Modifier.height(22.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding).padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 OutlinedButton(
                     onClick = onDismiss,
@@ -751,7 +666,7 @@ private fun BackupPreviewModal(
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = theme.accent,
-                        contentColor = theme.accentText
+                        contentColor = theme.readableAccentText
                     )
                 ) {
                     Text(
@@ -760,28 +675,110 @@ private fun BackupPreviewModal(
                             duplicateHandling == DuplicateHandlingOption.OVERWRITE -> stringResource(R.string.backup_replace_restore)
                             else -> stringResource(R.string.restore)
                         },
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
                     )
                 }
             }
+        }
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = horizontalPadding),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text(
+                text = data.fileName,
+                color = theme.textPrimary,
+                fontSize = scaledSp(14f),
+                fontWeight = FontWeight.Bold
+            )
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PreviewStatBox(stringResource(R.string.messages), data.totalMessages.toString(), Modifier.weight(1f))
+                    PreviewStatBox(stringResource(R.string.conversations), data.conversationCount.toString(), Modifier.weight(1f))
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PreviewStatBox("Received", data.receivedCount.toString(), Modifier.weight(1f))
+                    PreviewStatBox("Sent", data.sentCount.toString(), Modifier.weight(1f))
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.backup_timeframe, data.dateSpan), color = theme.textSecondary, fontSize = scaledSp(12f))
+                Text(data.compatibilityStatus, color = theme.textSecondary, fontSize = scaledSp(11.5f))
+            }
+
+            Text(
+                text = stringResource(R.string.backup_import_duplicates),
+                color = theme.textPrimary,
+                fontSize = scaledSp(13f),
+                fontWeight = FontWeight.Bold
+            )
+            Column(Modifier.fillMaxWidth().selectableGroup()) {
+                listOf(
+                    DuplicateHandlingOption.SKIP to stringResource(R.string.backup_skip_duplicates),
+                    DuplicateHandlingOption.OVERWRITE to stringResource(R.string.backup_replace_duplicates),
+                    DuplicateHandlingOption.IMPORT_ALL to stringResource(R.string.backup_import_all)
+                ).forEach { (option, label) ->
+                    val isSelected = duplicateHandling == option
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .selectable(
+                                selected = isSelected,
+                                enabled = !isImporting,
+                                role = Role.RadioButton,
+                                onClick = { onSelectDuplicateHandling(option) }
+                            )
+                            .padding(vertical = 12.dp, horizontal = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        RadioButton(selected = isSelected, onClick = null, enabled = !isImporting)
+                        Text(
+                            text = label,
+                            modifier = Modifier.weight(1f),
+                            color = theme.textPrimary,
+                            fontSize = scaledSp(13f),
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+                }
+            }
+
+            Text(
+                text = when (duplicateHandling) {
+                    DuplicateHandlingOption.SKIP -> stringResource(R.string.backup_skip_duplicates_description)
+                    DuplicateHandlingOption.OVERWRITE -> stringResource(R.string.backup_replace_duplicates_description)
+                    DuplicateHandlingOption.IMPORT_ALL -> stringResource(R.string.backup_import_all_description)
+                },
+                color = if (duplicateHandling == DuplicateHandlingOption.OVERWRITE) theme.dangerColor else theme.textSecondary,
+                fontSize = scaledSp(12f)
+            )
         }
     }
 }
 
 @Composable
-private fun PreviewStatBox(label: String, value: String) {
+private fun PreviewStatBox(label: String, value: String, modifier: Modifier) {
     val theme = LocalFlowTheme.current
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = value,
             color = theme.textPrimary,
             fontSize = scaledSp(16f),
-            fontWeight = FontWeight.ExtraBold
+            fontWeight = FontWeight.ExtraBold,
+            textAlign = TextAlign.Center
         )
         Text(
             text = label,
             color = theme.textSecondary,
-            fontSize = scaledSp(11f)
+            fontSize = scaledSp(11f),
+            textAlign = TextAlign.Center
         )
     }
 }

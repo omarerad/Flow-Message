@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">دست‌کم یک گیرنده وارد یا انتخاب کنید.</string>
+    <string name="compose_message_required">ابتدا پیامی بنویسید.</string>
+    <string name="compose_shorten_for_contact">پیش از افزودن این مخاطب، پیش‌نویس را کوتاه کنید.</string>
+    <string name="compose_shorten_for_location">پیش از افزودن موقعیت مکانی، پیش‌نویس را کوتاه کنید.</string>
+    <string name="compose_schedule_sms_only">فقط پیامک‌ها را می‌توان زمان‌بندی کرد.</string>
+    <string name="chat_wait_for_mms">منتظر بمانید تا پیام چندرسانه‌ای فعلی کامل شود.</string>
+    <string name="privacy_lock_chat_failed">این گفتگو قفل نشد.</string>
+    <string name="privacy_chat_lock_removed">قفل گفتگو برداشته شد.</string>
+    <string name="media_saved_to_device">در دستگاه ذخیره شد</string>
+    <string name="media_save_failed">رسانه ذخیره نشد</string>
+    <string name="media_attachment_share_failed">پیوست به اشتراک گذاشته نشد</string>
+    <string name="media_share_failed">رسانه به اشتراک گذاشته نشد</string>
+    <string name="appearance_choose_font_file">فایل قلم TTF یا OTF انتخاب کنید.</string>
+    <string name="appearance_choose_blur">سبک محو یا شیشهٔ مات را انتخاب کنید.</string>
+    <string name="appearance_custom_theme_solid">پوسته‌های سفارشی از سبک یکدست استفاده می‌کنند.</string>
+    <string name="appearance_material_choose_another">برای تغییر سبک سطح، پوستهٔ دیگری انتخاب کنید.</string>
+    <string name="appearance_choose_solid_first">ابتدا سبک یکدست را انتخاب کنید.</string>
+    <string name="profile_details_copied">اطلاعات نمایه کپی شد.</string>
+    <string name="profile_qr_saved">تصویر کد QR ذخیره شد.</string>
+    <string name="profile_image_destination_failed">محل ذخیرهٔ تصویر باز نشد.</string>
+    <string name="profile_field_missing">افزوده نشده</string>
+    <string name="profile_format_summary">روش نمایش اطلاعاتتان در پیام را انتخاب کنید.</string>
+    <string name="profile_save_format_failed">قالب پیام ذخیره نشد.</string>
+    <string name="advanced_sms_active">FlowMessage برنامهٔ پیش‌فرض پیامک شماست.</string>
+    <string name="advanced_sms_set">FlowMessage را برنامهٔ پیش‌فرض پیامک کنید.</string>
+    <string name="advanced_sms_default_badge">پیش‌فرض</string>
+    <string name="advanced_sms_not_default_badge">غیرپیش‌فرض</string>
+    <string name="advanced_sms_active_prompt">FlowMessage برنامهٔ پیش‌فرض پیامک شماست. برای بررسی یا تغییر آن، تنظیمات اندروید باز شود؟</string>
+    <string name="schedule_failed_missed">ناموفق یا ازدست‌رفته</string>
+</resources>

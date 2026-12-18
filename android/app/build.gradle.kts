@@ -58,8 +58,8 @@ android {
         providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters.add(it) }
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.2.1"
+        versionCode = 10
+        versionName = "1.3.0"
         buildConfigField("String", "DISTRIBUTION", "\"$distribution\"")
         buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")
 
@@ -192,6 +192,8 @@ dependencies {
     implementation(libs.saket.swipe)
 
     implementation(libs.jsoup)
+    implementation(libs.mlkit.translate)
+    implementation(libs.mlkit.identify)
     implementation(libs.zxing.core)
     implementation(libs.okhttp)
 

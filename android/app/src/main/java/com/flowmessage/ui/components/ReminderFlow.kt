@@ -25,7 +25,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import android.content.res.Resources
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
 import androidx.compose.ui.unit.dp
 import com.flowmessage.data.local.MessageReminder
 import com.flowmessage.data.local.ReminderSource
@@ -69,6 +73,7 @@ internal fun ReminderFlow(
     }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val resources = LocalResources.current
     val feedback = LocalInteractionFeedback.current
     val settings by manager.appSettings.collectAsState(AppSettings())
     var busy by remember(page) { mutableStateOf(false) }
@@ -91,7 +96,7 @@ internal fun ReminderFlow(
 
     fun openSettings() {
         runCatching { context.startActivity(manager.notificationSettingsIntent()) }
-            .onFailure { onToast("Couldn’t open notification settings.", ToastType.ERROR) }
+            .onFailure { onToast(resources.getString(R.string.reminder_settings_failed), ToastType.ERROR) }
     }
 
     when (page) {
@@ -99,17 +104,20 @@ internal fun ReminderFlow(
             val item = (page as? ReminderPage.Edit)?.item
             val source = item?.source ?: (page as ReminderPage.Add).source
             val back = { onPage(item?.let { ReminderPage.Details(it.id) }) }
-            val state = remember {
+            val title = stringResource(
+                when {
+                    item == null -> R.string.chat_add_reminder
+                    item.active -> R.string.reminder_reschedule
+                    else -> R.string.reminder_create_new
+                }
+            )
+            val state = remember(title) {
                 lateinit var picker: ReminderPickerState
                 picker = ReminderPickerState(
                     source = source,
-                    title = when {
-                        item == null -> "Add Reminder"
-                        item.active -> "Reschedule reminder"
-                        else -> "Create new reminder"
-                    },
+                    title = title,
                     initial = item?.schedule,
-                    format = { reminderDate(it, settings) },
+                    format = { reminderDate(resources, it, settings) },
                     approximate = !manager.canScheduleExactly(),
                     onOpenSettings = ::openSettings,
                     onConfirm = {
@@ -124,7 +132,7 @@ internal fun ReminderFlow(
                                     onPage(null)
                                     val date = picker.format(picker.firstAt)
                                     onToast(
-                                        if (exact) "Reminder set for $date." else "Reminder set for $date. Android may delay it.",
+                                        if (exact) resources.getString(R.string.reminder_set_for, date) else resources.getString(R.string.reminder_set_for_delayed, date),
                                         ToastType.CLOCK
                                     )
                                 } catch (cancelled: CancellationException) {
@@ -133,9 +141,9 @@ internal fun ReminderFlow(
                                     picker.error = failure.message
                                     picker.showSettings = true
                                 } catch (failure: IllegalArgumentException) {
-                                    picker.error = "Choose a future time and valid reminder settings."
+                                    picker.error = resources.getString(R.string.reminder_invalid_settings)
                                 } catch (_: Exception) {
-                                    picker.error = "Couldn’t save the reminder. Check whether it is already active."
+                                    picker.error = resources.getString(R.string.reminder_save_failed)
                                 } finally {
                                     picker.saving = false
                                 }
@@ -162,45 +170,45 @@ internal fun ReminderFlow(
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ReminderModalHeader("Reminder details", dismiss)
+                    ReminderModalHeader(stringResource(R.string.reminder_details), dismiss)
                     item?.let { reminder ->
                         ReminderSourceCard(reminder.source, full = true,
-                            date = reminder.messageTime.takeIf { it > 0 }?.let { reminderDate(it, settings) })
+                            date = reminder.messageTime.takeIf { it > 0 }?.let { reminderDate(resources, it, settings) })
                         ReminderInfoCard {
-                            fun date(at: Long) = reminderDate(at, settings)
-                            ReminderDetailLine("Status · ${reminder.statusLabel()}")
-                            ReminderDetailLine("First reminder · ${date(reminder.firstAt)}")
-                            reminder.nextAt?.let { ReminderDetailLine("Next reminder · ${date(it)}") }
+                            fun date(at: Long) = reminderDate(resources, at, settings)
+                            ReminderDetailLine(stringResource(R.string.reminder_status_line, reminder.statusLabel(resources)))
+                            ReminderDetailLine(stringResource(R.string.reminder_first_line, date(reminder.firstAt)))
+                            reminder.nextAt?.let { ReminderDetailLine(stringResource(R.string.reminder_next_line, date(it))) }
                             if (reminder.count > 1) {
-                                ReminderDetailLine(reminderRepeat(reminder.count, reminder.intervalMinutes))
+                                ReminderDetailLine(reminderRepeat(resources, reminder.count, reminder.intervalMinutes))
                                 ReminderDetailLine("${reminder.delivered} delivered · ${if (reminder.markedDone) 0 else reminder.count - reminder.nextIndex} remaining")
                                 val skipped = reminder.nextIndex - reminder.delivered
                                 if (skipped > 0) ReminderDetailLine("$skipped missed")
                             }
-                            reminder.snoozeAt?.let { ReminderDetailLine("Snoozed until ${date(it)}") }
-                            reminder.completedAt?.let { ReminderDetailLine("Completed · ${date(it)}") }
+                            reminder.snoozeAt?.let { ReminderDetailLine(stringResource(R.string.reminder_snoozed_line, date(it))) }
+                            reminder.completedAt?.let { ReminderDetailLine(stringResource(R.string.reminder_completed_line, date(it))) }
                             reminder.schedulingError?.let { Text(it, color = theme.dangerColor, fontSize = scaledSp(14f)) }
                         }
                         if (reminder.schedulingError == "Notifications are disabled.") {
-                            TextButton(onClick = ::openSettings) { Text("Open notification settings", color = theme.accent) }
+                            TextButton(onClick = ::openSettings) { Text(stringResource(R.string.reminder_open_notification_settings), color = theme.accent) }
                         }
                         if (originalUnavailable) {
-                            Text("The original conversation is unavailable. The saved message is shown above.",
+                            Text(stringResource(R.string.reminder_original_missing),
                                 color = theme.textSecondary, fontSize = scaledSp(14f))
                         }
-                        SchedulePresetRow(Icons.Outlined.Schedule, if (reminder.active) "Reschedule" else "Create new reminder", !busy) {
+                        SchedulePresetRow(Icons.Outlined.Schedule, if (reminder.active) stringResource(R.string.reschedule) else stringResource(R.string.reminder_create_new), !busy) {
                             feedback?.feedback(HapticAction.MODAL_OPEN)
                             onPage(ReminderPage.Edit(reminder))
                         }
                         if (reminder.active) {
-                            SchedulePresetRow(Icons.Outlined.Done, "Mark as done", !busy) {
+                            SchedulePresetRow(Icons.Outlined.Done, stringResource(R.string.notification_reminder_done), !busy) {
                                 feedback?.feedback(HapticAction.BUTTON_TAP)
-                                action("Couldn’t mark the reminder as done.") { manager.markDone(reminder.id) }
+                                action(resources.getString(R.string.reminder_complete_failed)) { manager.markDone(reminder.id) }
                             }
                         }
-                        SchedulePresetRow(Icons.Outlined.ChatBubbleOutline, "View original message", !busy) {
+                        SchedulePresetRow(Icons.Outlined.ChatBubbleOutline, stringResource(R.string.reminder_view_original), !busy) {
                             feedback?.feedback(HapticAction.OPEN_CONVERSATION)
-                            action("Couldn’t open the original conversation.") {
+                            action(resources.getString(R.string.reminder_open_conversation_failed)) {
                                 val route = manager.originalRoute(reminder)
                                 if (route == null) originalUnavailable = true
                                 else {
@@ -209,19 +217,19 @@ internal fun ReminderFlow(
                                 }
                             }
                         }
-                        SchedulePresetRow(Icons.Outlined.DeleteOutline, "Delete reminder", !busy) {
+                        SchedulePresetRow(Icons.Outlined.DeleteOutline, stringResource(R.string.reminders_delete), !busy) {
                             feedback?.feedback(HapticAction.MODAL_OPEN)
                             onPage(ReminderPage.Delete(reminder.id, returnToDetails = true))
                         }
-                    } ?: Text("Reminder unavailable", color = theme.textSecondary, fontSize = scaledSp(14f))
+                    } ?: Text(stringResource(R.string.reminder_unavailable), color = theme.textSecondary, fontSize = scaledSp(14f))
                 }
             }
         }
         is ReminderPage.Delete -> ActionConfirmDialog(
             visible = visible,
-            title = "Delete reminder",
-            description = "Delete this reminder? All remaining reminder notifications will be cancelled. The original message will not be affected.",
-            confirmLabel = "Delete",
+            title = stringResource(R.string.reminders_delete),
+            description = stringResource(R.string.reminder_delete_prompt),
+            confirmLabel = stringResource(R.string.delete),
             confirmColor = if (theme.isMonochrome) null else RetroThemes.ensureReadableText(
                 candidate = theme.dangerColor,
                 background = Color.White,
@@ -233,10 +241,10 @@ internal fun ReminderFlow(
             onHidden = onHidden,
             onConfirm = {
                 feedback?.feedback(HapticAction.BUTTON_TAP)
-                action("Couldn’t delete the reminder.") {
+                action(resources.getString(R.string.reminder_delete_failed)) {
                     manager.delete(page.id)
                     onPage(null)
-                    onToast("Reminder deleted", ToastType.DELETE)
+                    onToast(resources.getString(R.string.reminder_deleted), ToastType.DELETE)
                 }
             },
             onDismiss = { if (!busy) onPage(if (page.returnToDetails) ReminderPage.Details(page.id) else null) }
@@ -249,24 +257,27 @@ private fun ReminderDetailLine(text: String) {
     Text(text, color = LocalFlowTheme.current.textSecondary, fontSize = scaledSp(14f))
 }
 
-internal fun MessageReminder.statusLabel() = when {
-    schedulingError != null -> "Needs attention"
-    markedDone -> "Marked done"
-    !active -> "Completed"
-    nextIndex == 0 -> "Upcoming"
-    else -> "Active"
-}
+internal fun MessageReminder.statusLabel(resources: Resources): String = resources.getString(
+    when {
+        schedulingError != null -> R.string.reminders_attention
+        markedDone -> R.string.reminder_marked_done
+        !active -> R.string.reminders_completed
+        nextIndex == 0 -> R.string.widget_reminder_upcoming
+        else -> R.string.reminders_active
+    }
+)
 
-internal fun reminderDate(at: Long, settings: AppSettings): String {
+internal fun reminderDate(resources: Resources, at: Long, settings: AppSettings): String {
+    val locale = resources.configuration.locales[0]
     val now = Calendar.getInstance()
     val date = Calendar.getInstance().apply { timeInMillis = at }
     fun sameDay() = now.get(Calendar.YEAR) == date.get(Calendar.YEAR) &&
         now.get(Calendar.DAY_OF_YEAR) == date.get(Calendar.DAY_OF_YEAR)
-    val time = DateFormatter.formatTime(at, settings.use24HourTime)
-    if (sameDay()) return "Today, $time"
+    val time = DateFormatter.formatTime(at, settings.use24HourTime, locale)
+    if (sameDay()) return resources.getString(R.string.widget_reminders_today, time)
     now.add(Calendar.DAY_OF_YEAR, 1)
-    if (sameDay()) return "Tomorrow, $time"
+    if (sameDay()) return resources.getString(R.string.widget_reminders_tomorrow, time)
     now.add(Calendar.DAY_OF_YEAR, -2)
-    if (sameDay()) return "Yesterday, $time"
-    return DateFormatter.formatDateTime(at, settings.dateFormat, settings.use24HourTime)
+    if (sameDay()) return resources.getString(R.string.relative_yesterday_time, time)
+    return DateFormatter.formatDateTime(at, settings.dateFormat, settings.use24HourTime, locale)
 }

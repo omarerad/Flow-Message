@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Walang tumugmang mensahe</string>
+    <string name="chat_try_search">Sumubok ng ibang salita sa paghahanap.</string>
+    <string name="chat_start_message">Magpadala ng mensahe para simulan ang pag-uusap na ito.</string>
+    <string name="notes_title">Mga tala</string>
+    <string name="notes_search">Maghanap ng mga tala…</string>
+    <string name="notes_no_matches">Walang tumugmang tala</string>
+    <string name="notes_empty">Wala pang tala</string>
+    <string name="notes_no_matching_query">Walang talang tumugma sa “%1$s”.</string>
+    <string name="notes_empty_description">Itala ang mga naiisip, draft, at paalala na awtomatikong nase-save.</string>
+    <string name="notes_create">Gumawa ng tala</string>
+    <string name="notes_new">Bagong tala</string>
+    <string name="notes_delete">Burahin ang tala</string>
+    <string name="notes_untitled">Talang walang pamagat</string>
+    <string name="notes_no_content">Walang laman</string>
+    <string name="notes_select_item">Pumili ng item</string>
+    <string name="notes_send_as_message">Ipadala bilang mensahe</string>
+    <string name="reminders_empty_description">Magtakda ng paalala mula sa anumang mensahe para maalertuhan sa tamang oras.</string>
+    <string name="reminders_delete">Burahin ang paalala</string>
+    <string name="reminders_active">Aktibo</string>
+    <string name="reminders_attention">Kailangang asikasuhin</string>
+    <string name="reminders_completed">Tapos na</string>
+</resources>

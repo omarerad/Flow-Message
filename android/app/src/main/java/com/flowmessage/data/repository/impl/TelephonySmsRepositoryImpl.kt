@@ -57,6 +57,7 @@ import com.flowmessage.data.model.TrashedItem
 import com.flowmessage.data.repository.SmsEvent
 import com.flowmessage.data.repository.SmsEventBus
 import com.flowmessage.data.repository.SmsRepository
+import com.flowmessage.system.BlockAddress
 import com.flowmessage.system.BlocklistEvaluator
 import com.flowmessage.system.MmsCapabilities
 import com.flowmessage.system.MmsCapabilityChecker
@@ -956,6 +957,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                 val latestMessageDates = if (settings.hasHomeDateTabs() && threads.isNotEmpty()) {
                     loadLatestMessageDates(threads.keys, deletedMessageIds)
                 } else emptyMap()
+                val blockRegion = BlockAddress.region(context)
                 val result = ArrayList<Conversation>(threads.size)
                 for ((threadId, acc) in threads) {
                     if (acc.snippet.isBlank()) continue
@@ -963,10 +965,10 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                     val blockEval = BlocklistEvaluator.evaluateSmsBlockStatus(
                         senderOrNumber = acc.address,
                         blockedEntries = blockSettings.blockedEntries,
-                        exceptionEntries = blockSettings.exceptionEntries
+                        exceptionEntries = blockSettings.exceptionEntries,
+                        region = blockRegion
                     )
-                    val isBlocked = blockEval.matchedException == null &&
-                        (meta?.isBlocked == true || blockEval.isBlocked)
+                    val isBlocked = meta?.isBlocked == true || blockEval.isBlocked
                     val isMuted = (meta?.isMuted == true) ||
                         mutedSet.contains(threadId) ||
                         mutedSet.contains(acc.address)
@@ -1159,6 +1161,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                     val date = if (dateIdx >= 0) c.getLong(dateIdx) else 0L
                     val read = if (readIdx >= 0) c.getInt(readIdx) == 1 else true
                     val type = if (typeIdx >= 0) c.getInt(typeIdx) else 1
+                    if (type == Telephony.Sms.MESSAGE_TYPE_DRAFT) continue
                     val statusVal = if (statusIdx >= 0) c.getInt(statusIdx) else -1
                     val subId = if (subIdx >= 0) c.getInt(subIdx) else -1
 
@@ -1174,7 +1177,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                         else -> MessageStatus.DELIVERED
                     }
 
-                    val otp = OtpExtractor.detectOtp(body, settings.smartMessaging)
+                    val otp = OtpExtractor.detectOtp(body, !isMe && settings.smartMessaging)
                     val timeStr = formatTimeOnly(date, settings.use24HourTime)
                     val dateLabel = formatDateLabel(date, timeStr, settings)
 
@@ -1630,6 +1633,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
 
     private fun notifyMessagesMovedToTrash(threadId: String, messageIds: Set<String>) {
         invalidateThreadMessages(threadId)
+        com.flowmessage.system.OtpNotification.invalidate(context, threadId, messageIds)
         smsEventBus.tryEmit(SmsEvent.MessagesMovedToTrash(threadId, messageIds))
     }
 
@@ -1791,19 +1795,20 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             // Clear an old thread flag before removing its rule so an interrupted unblock cannot migrate it back.
             if (!blocked) threadMetadataDao.clearBlocked(listOf(conversation.id))
             val updated = settingsDataStore.updateSettings { current ->
+                val blockRegion = BlockAddress.region(context)
                 val status = BlocklistEvaluator.evaluateSmsBlockStatus(
-                    address, current.blockedEntries, current.exceptionEntries
+                    address, current.blockedEntries, current.exceptionEntries, blockRegion
                 )
                 when {
-                    blocked && status.matchedException != null -> current
+                    blocked && status.isBlocked -> current
                     blocked -> current.withBlockedNumbers(listOf(number))
                     else -> current.copy(blockedEntries = current.blockedEntries.filterNot { entry ->
-                        BlocklistEvaluator.evaluateSmsBlockStatus(address, listOf(entry), emptyList()).isBlocked
+                        BlocklistEvaluator.evaluateSmsBlockStatus(address, listOf(entry), emptyList(), blockRegion).isBlocked
                     })
                 }
             }
             if (blocked && !BlocklistEvaluator.evaluateSmsBlockStatus(
-                    address, updated.blockedEntries, updated.exceptionEntries
+                    address, updated.blockedEntries, updated.exceptionEntries, BlockAddress.region(context)
                 ).isBlocked
             ) {
                 return@withLock false
@@ -1814,7 +1819,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (failure: Exception) {
-        Log.w(TAG, "Could not update sender block status", failure)
+        Log.w(TAG, "Could not update sender block status")
         false
     }
 
@@ -1880,7 +1885,11 @@ class TelephonySmsRepositoryImpl @Inject constructor(
     }
 
     override suspend fun setSimSlot(threadId: String, simSlot: Int) {
-        updateMetadata(threadId) { it.copy(simSlot = if (simSlot > 1) 2 else 1) }
+        val slot = simSlot.coerceIn(1, 2)
+        updateMetadata(threadId) { it.copy(simSlot = slot) }
+        updateCachedConversations { conversations ->
+            conversations.map { if (it.id == threadId) it.copy(simSlot = slot) else it }
+        }
     }
 
     override suspend fun toggleFavoriteMessage(threadId: String, messageId: String) {
@@ -1988,7 +1997,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                     val name = if (nameIdx >= 0) cursor.getString(nameIdx) ?: "Unknown" else "Unknown"
                     val number = if (numberIdx >= 0) cursor.getString(numberIdx) ?: "" else ""
                     val photoUri = if (photoIdx >= 0) cursor.getString(photoIdx) else null
-                    val cleanNum = number.replace(Regex("[^0-9+]"), "")
+                    val cleanNum = BlockAddress.asciiDigits(number).filter { it in '0'..'9' || it == '+' }
 
                     val key = if (includeAllNumbers) "$id:$cleanNum" else cleanNum
                     if (cleanNum.isNotEmpty() && seen.add(key)) {
@@ -2003,8 +2012,8 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                     }
                 }
             }
-        } catch (e: Exception) {
-            Log.w(TAG, "getDeviceContacts failed: ${e.message}")
+        } catch (_: Exception) {
+            Log.w(TAG, "Could not read device contacts")
         }
         result
     }
@@ -2386,6 +2395,10 @@ class TelephonySmsRepositoryImpl @Inject constructor(
     }
 
     private fun formatDateByOption(millis: Long, option: DateFormatOption): String {
+        val locale = Locale.getDefault()
+        if (locale.language == "fa" || locale.language == "ar") {
+            return com.flowmessage.util.DateFormatter.formatDate(millis, option, locale)
+        }
         val pattern = when (option) {
             DateFormatOption.DD_DOT_MM_DOT_YYYY -> "dd.MM.yyyy"
             DateFormatOption.DD_SLASH_MM_SLASH_YYYY -> "dd/MM/yyyy"

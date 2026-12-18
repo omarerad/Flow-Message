@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">أدخِل مستلِمًا واحدًا على الأقل أو اختَره.</string>
+    <string name="compose_message_required">اكتب رسالة أولًا.</string>
+    <string name="compose_shorten_for_contact">اختصر المسودة قبل إضافة جهة الاتصال هذه.</string>
+    <string name="compose_shorten_for_location">اختصر المسودة قبل إضافة موقعك الجغرافي.</string>
+    <string name="compose_schedule_sms_only">الجدولة متاحة للرسائل النصية فقط.</string>
+    <string name="chat_wait_for_mms">انتظر حتى تكتمل معالجة رسالة الوسائط الحالية.</string>
+    <string name="privacy_lock_chat_failed">تعذّر قفل هذه المحادثة.</string>
+    <string name="privacy_chat_lock_removed">تمت إزالة قفل المحادثة.</string>
+    <string name="media_saved_to_device">تم الحفظ على الجهاز</string>
+    <string name="media_save_failed">تعذّر حفظ الوسائط</string>
+    <string name="media_attachment_share_failed">تعذّرت مشاركة المرفق</string>
+    <string name="media_share_failed">تعذّرت مشاركة الوسائط</string>
+    <string name="appearance_choose_font_file">اختَر ملف خط بتنسيق TTF أو OTF.</string>
+    <string name="appearance_choose_blur">اختَر نمط التمويه أو الزجاج المصنفر.</string>
+    <string name="appearance_custom_theme_solid">تستخدم المظاهر المخصّصة النمط المصمت.</string>
+    <string name="appearance_material_choose_another">اختَر مظهرًا آخر لتغيير نمط الأسطح.</string>
+    <string name="appearance_choose_solid_first">اختَر النمط المصمت أولًا.</string>
+    <string name="profile_details_copied">تم نسخ تفاصيل الملف الشخصي.</string>
+    <string name="profile_qr_saved">تم حفظ صورة رمز QR.</string>
+    <string name="profile_image_destination_failed">تعذّر فتح موقع لحفظ الصورة.</string>
+    <string name="profile_field_missing">لم يُضَف</string>
+    <string name="profile_format_summary">اختَر طريقة ظهور معلوماتك في الرسالة.</string>
+    <string name="profile_save_format_failed">تعذّر حفظ تنسيق الرسالة.</string>
+    <string name="advanced_sms_active">FlowMessage هو تطبيق الرسائل النصية التلقائي.</string>
+    <string name="advanced_sms_set">اضبط FlowMessage كتطبيق الرسائل النصية التلقائي.</string>
+    <string name="advanced_sms_default_badge">تلقائي</string>
+    <string name="advanced_sms_not_default_badge">غير تلقائي</string>
+    <string name="advanced_sms_active_prompt">FlowMessage هو تطبيق الرسائل النصية التلقائي. هل تريد فتح إعدادات Android لمراجعة هذا الاختيار أو تغييره؟</string>
+    <string name="schedule_failed_missed">المتعذّرة أو الفائتة</string>
+</resources>

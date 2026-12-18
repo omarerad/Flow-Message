@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">نام یا شمارهٔ تلفن را بنویسید</string>
+    <string name="recipient_add_more">افزودن افراد دیگر…</string>
+    <string name="compose_sms_hint">پیام متنی (SMS)</string>
+    <string name="compose_mms_hint">پیام چندرسانه‌ای (MMS)</string>
+    <string name="chat_reading_message">در حال خواندن پیام با صدا…</string>
+    <string name="chat_stop_reading">توقف خواندن</string>
+    <string name="chat_read_aloud_stop">توقف</string>
+    <string name="chat_results_count">نتایج: %1$d</string>
+    <string name="schedule_empty_description">پیامی در گفتگو بنویسید و برای زمان‌بندی، دکمهٔ ارسال را لمس کنید و نگه دارید.</string>
+    <string name="schedule_delete_multiple_title">پیام‌های زمان‌بندی‌شده حذف شوند؟</string>
+    <string name="schedule_delete_multiple_description">پیام‌های انتخاب‌شده (%1$d) حذف شوند؟ ارسال در انتظار آن‌ها لغو می‌شود.</string>
+    <string name="schedule_send_now_title">پیام همین حالا ارسال شود؟</string>
+    <string name="schedule_send_now_description">این پیام زمان‌بندی‌شده همین حالا به %1$s ارسال شود؟</string>
+    <string name="schedule_cancel_title">ارسال زمان‌بندی‌شده لغو شود؟</string>
+    <string name="schedule_cancel_description">ارسال زمان‌بندی‌شده به %1$s لغو شود؟ پیام به‌صورت خودکار ارسال نخواهد شد.</string>
+    <string name="schedule_delete_title">پیام زمان‌بندی‌شده حذف شود؟</string>
+    <string name="schedule_delete_description">رکورد این پیام زمان‌بندی‌شده برای همیشه حذف می‌شود.</string>
+    <string name="schedule_scheduled_at">زمان ارسال: %1$s</string>
+    <string name="schedule_edit_message">ویرایش پیام</string>
+</resources>

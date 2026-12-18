@@ -88,6 +88,7 @@ fun NoteEditorScreen(
 
     var showDeleteModal by remember { mutableStateOf(false) }
     var savingDraft by remember { mutableStateOf(false) }
+    val emptyNote = stringResource(R.string.notes_empty_send)
     val saveFailed = stringResource(R.string.guide_note_save_failed)
 
     LaunchedEffect(noteId) {
@@ -191,8 +192,8 @@ fun NoteEditorScreen(
                     Text(
                         text = when {
                             manualDraft != null -> stringResource(R.string.guide_note_draft)
-                            editorState.isSaving -> "Saving..."
-                            else -> "Saved"
+                            editorState.isSaving -> stringResource(R.string.notes_saving)
+                            else -> stringResource(R.string.notes_saved)
                         },
                         color = pillContentColor,
                         fontSize = scaledSp(12f),
@@ -225,7 +226,7 @@ fun NoteEditorScreen(
                         IconButton(onClick = { showDeleteModal = true }) {
                             Icon(
                                 imageVector = Icons.Outlined.DeleteOutline,
-                                contentDescription = "Delete note",
+                                contentDescription = stringResource(R.string.notes_delete),
                                 tint = theme.dangerColor
                             )
                         }
@@ -251,7 +252,7 @@ fun NoteEditorScreen(
                 Box(modifier = Modifier.fillMaxWidth()) {
                     if (editorState.title.isEmpty()) {
                         Text(
-                            text = "Title",
+                            text = stringResource(R.string.notes_editor_title),
                             color = theme.textMuted,
                             fontSize = scaledSp(24f),
                             fontWeight = FontWeight.Bold
@@ -283,7 +284,7 @@ fun NoteEditorScreen(
                 ) {
                     if (editorState.content.isEmpty()) {
                         Text(
-                            text = "Start typing your note...",
+                            text = stringResource(R.string.notes_editor_placeholder),
                             color = theme.textMuted,
                             fontSize = scaledSp(16.5f),
                             lineHeight = scaledSp(25f)
@@ -314,7 +315,7 @@ fun NoteEditorScreen(
                     viewModel.flushEditorSave()
                     val textToSend = viewModel.editorState.value.content.trim()
                     if (textToSend.isEmpty()) {
-                        viewModel.showToast("Note has no text to send")
+                        viewModel.showToast(emptyNote)
                     } else {
                         onSendAsMessage(textToSend)
                     }
@@ -336,7 +337,7 @@ fun NoteEditorScreen(
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Send as message",
+                text = stringResource(R.string.notes_send_as_message),
                 fontSize = scaledSp(14.5f),
                 fontWeight = FontWeight.SemiBold
             )
@@ -348,9 +349,9 @@ fun NoteEditorScreen(
 
         ActionConfirmDialog(
             visible = showDeleteModal,
-            title = "Delete note",
-            description = "Delete \"${editorState.title.trim().ifEmpty { "Untitled note" }}\"? This note will be permanently removed.",
-            confirmLabel = "Delete note",
+            title = stringResource(R.string.notes_delete),
+            description = stringResource(R.string.notes_delete_named_prompt, editorState.title.trim().ifEmpty { stringResource(R.string.notes_untitled) }),
+            confirmLabel = stringResource(R.string.notes_delete),
             isDestructive = true,
             icon = ConfirmIconType.TRASH,
             onConfirm = {

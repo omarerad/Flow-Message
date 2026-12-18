@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="advanced_system_runtime">System and runtime</string>
+    <string name="advanced_restart">Restart app</string>
+    <string name="advanced_restart_summary">Safely restart the application and reload native services.</string>
+    <string name="advanced_clear_temporary">Clear temporary data</string>
+    <string name="advanced_clear_temporary_summary">Remove temporary cached files (%1$s) without deleting messages or settings.</string>
+    <string name="advanced_reset_settings">Reset app settings</string>
+    <string name="advanced_reset_settings_summary">Restore all preferences to default values without deleting data.</string>
+    <string name="advanced_restart_title">Restart FlowMessage?</string>
+    <string name="advanced_restart_prompt">Restart the app? Your messages, notes, and scheduled items will be kept.</string>
+    <string name="advanced_reset_title">Reset all settings?</string>
+    <string name="advanced_reset_prompt">Restore messaging, appearance, and sound preferences to their defaults? Conversations, notes, and scheduled messages will be kept.</string>
+    <string name="advanced_reset_defaults">Reset to defaults</string>
+    <string name="advanced_clear_prompt">Remove %1$s of temporary avatar, link preview, and wallpaper files? Messages, attachments, settings, backups, and blocked numbers will be kept.</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_reset">Reset</string>
+</resources>

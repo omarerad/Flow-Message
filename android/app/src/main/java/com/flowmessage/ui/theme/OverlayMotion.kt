@@ -51,12 +51,23 @@ internal fun Transition<Boolean>.OverlayMenu(
             },
             label = "Menu opacity"
         ) { if (it == EnterExitState.Visible) 1f else 0f }
-        CompositionLocalProvider(LocalMenuOpacity provides opacity, content = content)
+        val panelOpacity = transition.animateFloat(
+            transitionSpec = {
+                ModalMotion.opacity(motion, opening = targetState == EnterExitState.Visible, menu = true)
+            },
+            label = "Opaque menu panel opacity"
+        ) { if (it == EnterExitState.PostExit) 0f else 1f }
+        CompositionLocalProvider(
+            LocalMenuOpacity provides opacity,
+            LocalMenuPanelOpacity provides panelOpacity,
+            content = content
+        )
     }
     if (!interactive) MenuTouchArea({})
 }
 
 internal val LocalMenuOpacity = compositionLocalOf<State<Float>?> { null }
+internal val LocalMenuPanelOpacity = compositionLocalOf<State<Float>?> { null }
 
 @Composable
 private fun MenuTouchArea(onClick: () -> Unit) {

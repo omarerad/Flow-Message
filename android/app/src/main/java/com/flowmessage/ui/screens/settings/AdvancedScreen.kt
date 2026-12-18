@@ -132,7 +132,7 @@ fun AdvancedScreen(
             .fillMaxSize()
             .background(containerBg)
     ) {
-        SettingsPageLayout(title = "Advanced", onBack = onBack) { headerPadding ->
+        SettingsPageLayout(title = stringResource(R.string.advanced_options), onBack = onBack) { headerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -143,20 +143,20 @@ fun AdvancedScreen(
                 verticalArrangement = Arrangement.spacedBy(SettingsDimensions.BetweenSectionsSpacing)
             ) {
                 SettingsSectionCard(
-                    title = "System & Runtime",
+                    title = stringResource(R.string.advanced_system_runtime),
                     contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
                 ) {
                     SettingsRow(
                         hugeIcon = R.drawable.hi_message01,
-                        title = "Default SMS Application",
+                        title = stringResource(R.string.default_sms_app),
                         subtitle = if (isDefaultSms) {
-                            "FlowMessage is active as default SMS app"
+                            stringResource(R.string.advanced_sms_active)
                         } else {
-                            "Set FlowMessage as system default SMS app"
+                            stringResource(R.string.advanced_sms_set)
                         },
                         icon = Icons.Outlined.ChatBubbleOutline,
                         iconColor = if (isDefaultSms) Color(0xFF10B981) else Color(0xFFF59E0B),
-                        badge = if (isDefaultSms) "Default" else "Not default",
+                        badge = if (isDefaultSms) stringResource(R.string.advanced_sms_default_badge) else stringResource(R.string.advanced_sms_not_default_badge),
                         badgeColor = if (isDefaultSms) Color(0xFF10B981) else Color(0xFFF59E0B),
                         type = SettingsRowType.LINK,
                         onClick = {
@@ -175,8 +175,8 @@ fun AdvancedScreen(
 
                     SettingsRow(
                         hugeIcon = R.drawable.hi_refresh,
-                        title = "Restart App",
-                        subtitle = "Safely restart the application and reload native services",
+                        title = stringResource(R.string.advanced_restart),
+                        subtitle = stringResource(R.string.advanced_restart_summary),
                         icon = Icons.Outlined.Refresh,
                         iconColor = Color(0xFF3B82F6),
                         type = SettingsRowType.LINK,
@@ -185,8 +185,8 @@ fun AdvancedScreen(
 
                     SettingsRow(
                         hugeIcon = R.drawable.hi_cleaning_bucket,
-                        title = "Clear Temporary Data",
-                        subtitle = "Remove temporary cached files ($cacheSizeText) without deleting messages or settings",
+                        title = stringResource(R.string.advanced_clear_temporary),
+                        subtitle = stringResource(R.string.advanced_clear_temporary_summary, cacheSizeText),
                         icon = Icons.Outlined.CleaningServices,
                         iconColor = Color(0xFF64748B),
                         type = SettingsRowType.LINK,
@@ -207,13 +207,13 @@ fun AdvancedScreen(
                 }
 
                 SettingsSectionCard(
-                    title = "Reset",
+                    title = stringResource(R.string.common_reset),
                     contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
                 ) {
                     SettingsRow(
                         hugeIcon = R.drawable.hi_rotate_ccw,
-                        title = "Reset App Settings",
-                        subtitle = "Restore all preferences to default values without deleting data",
+                        title = stringResource(R.string.advanced_reset_settings),
+                        subtitle = stringResource(R.string.advanced_reset_settings_summary),
                         icon = Icons.Outlined.RestartAlt,
                         iconColor = theme.dangerColor,
                         type = SettingsRowType.LINK,
@@ -227,15 +227,15 @@ fun AdvancedScreen(
 
         ActionConfirmDialog(
             visible = showDefaultAppsDialog,
-            title = "Default SMS Application",
+            title = stringResource(R.string.default_sms_app),
             description = if (isDefaultSms) {
-                "FlowMessage is currently active as your default SMS handler. Open Android Default Apps settings to inspect or change it?"
+                stringResource(R.string.advanced_sms_active_prompt)
             } else {
                 lastRoleResult?.reason
-                    ?: "Please select FlowMessage in Android Default Apps Settings to enable full SMS & notification features."
+                    ?: stringResource(R.string.default_sms_banner)
             },
-            confirmLabel = "Open Settings",
-            cancelLabel = if (isDefaultSms) "OK" else "Cancel",
+            confirmLabel = stringResource(R.string.common_open_settings),
+            cancelLabel = if (isDefaultSms) stringResource(R.string.done) else stringResource(R.string.cancel),
             isDestructive = false,
             icon = ConfirmIconType.ALERT,
             onConfirm = {
@@ -251,9 +251,9 @@ fun AdvancedScreen(
 
         ActionConfirmDialog(
             visible = showRestartConfirm,
-            title = "Restart FlowMessage",
-            description = "Are you sure you want to restart the application? All messages, notes, and scheduled items will remain safely stored.",
-            confirmLabel = "Restart App",
+            title = stringResource(R.string.advanced_restart_title),
+            description = stringResource(R.string.advanced_restart_prompt),
+            confirmLabel = stringResource(R.string.advanced_restart),
             isDestructive = false,
             icon = ConfirmIconType.ALERT,
             onConfirm = {
@@ -265,9 +265,9 @@ fun AdvancedScreen(
 
         ActionConfirmDialog(
             visible = showResetConfirm,
-            title = "Reset all settings",
-            description = "Restore all messaging, appearance, and audio preferences to original defaults? Your SMS conversations, notes, and scheduled messages will be preserved.",
-            confirmLabel = "Reset to Defaults",
+            title = stringResource(R.string.advanced_reset_title),
+            description = stringResource(R.string.advanced_reset_prompt),
+            confirmLabel = stringResource(R.string.advanced_reset_defaults),
             isDestructive = true,
             icon = ConfirmIconType.CLEAR,
             onConfirm = {
@@ -279,9 +279,9 @@ fun AdvancedScreen(
 
         ActionConfirmDialog(
             visible = showClearCacheConfirm,
-            title = "Clear Temporary Data",
-            description = "Safely remove $cacheSizeText of disposable cache files (temporary avatar thumbnails, link preview caches, and blurred wallpaper caches). All SMS/MMS messages, attachments, settings, backups, and blocklist data will remain intact.",
-            confirmLabel = "Clear",
+            title = stringResource(R.string.advanced_clear_temporary),
+            description = stringResource(R.string.advanced_clear_prompt, cacheSizeText),
+            confirmLabel = stringResource(R.string.common_clear),
             isDestructive = false,
             icon = ConfirmIconType.CLEAR,
             onConfirm = {

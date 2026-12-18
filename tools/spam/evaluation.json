@@ -1,0 +1,69 @@
+{
+  "source": "UCI SMS Spam Collection, DOI 10.24432/C5CC84, CC BY 4.0",
+  "source_sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+  "normalized_distinct_records": 5083,
+  "template_groups": 5026,
+  "splits": {
+    "train": 3306,
+    "calibration": 860,
+    "test": 917
+  },
+  "seed": 417,
+  "model_version": "uci-fsp1",
+  "selected": "multinomial_nb",
+  "artifact_bytes": 32784,
+  "candidates": {
+    "logistic": {
+      "threshold": 0.579079270362854,
+      "calibration": {
+        "tp": 57,
+        "fp": 1,
+        "fn": 31,
+        "tn": 771,
+        "precision": 0.9827586206896551,
+        "recall": 0.6477272727272727,
+        "f1": 0.7808219178082192,
+        "false_positive_rate": 0.0012953367875647669,
+        "false_negative_rate": 0.3522727272727273
+      },
+      "test": {
+        "tp": 78,
+        "fp": 0,
+        "fn": 34,
+        "tn": 805,
+        "precision": 1.0,
+        "recall": 0.6964285714285714,
+        "f1": 0.8210526315789474,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.30357142857142855
+      },
+      "host_score_us": 25.274263904034896
+    },
+    "multinomial_nb": {
+      "threshold": 0.37391629815101624,
+      "calibration": {
+        "tp": 58,
+        "fp": 1,
+        "fn": 30,
+        "tn": 771,
+        "precision": 0.9830508474576272,
+        "recall": 0.6590909090909091,
+        "f1": 0.7891156462585034,
+        "false_positive_rate": 0.0012953367875647669,
+        "false_negative_rate": 0.3409090909090909
+      },
+      "test": {
+        "tp": 78,
+        "fp": 1,
+        "fn": 34,
+        "tn": 804,
+        "precision": 0.9873417721518988,
+        "recall": 0.6964285714285714,
+        "f1": 0.8167539267015707,
+        "false_positive_rate": 0.0012422360248447205,
+        "false_negative_rate": 0.30357142857142855
+      },
+      "host_score_us": 23.25441657579062
+    }
+  }
+}

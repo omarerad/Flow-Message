@@ -87,7 +87,9 @@ internal class AppShortcutManager @Inject constructor(
             val protection = privacy.state.first { it.ready }
             val prefs = settings.getSettings()
             val conversation = sms.loadConversations().firstOrNull { it.id == threadId } ?: return@withContext false
-            isLauncherShortcutEligible(conversation, protection, prefs.blockedEntries, prefs.exceptionEntries) &&
+            isLauncherShortcutEligible(
+                conversation, protection, prefs.blockedEntries, prefs.exceptionEntries, BlockAddress.region(context)
+            ) &&
                 threadId in sms.getShortcutMessageActivity(setOf(threadId), recentSince = null)
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -106,7 +108,8 @@ internal class AppShortcutManager @Inject constructor(
         val existing = ShortcutManagerCompat.getShortcuts(context, flags)
             .filter { threadFromShortcutId(it.id) != null }.associateBy { it.id }
         val eligible = if (sms.isDefaultSmsAppSync()) {
-            conversations.filter { isLauncherShortcutEligible(it, protection, prefs.blocked, prefs.exceptions) }
+            val region = BlockAddress.region(context)
+            conversations.filter { isLauncherShortcutEligible(it, protection, prefs.blocked, prefs.exceptions, region) }
                 .associateBy { it.id }
         } else emptyMap()
         disableInaccessible(existing.values.filter { threadFromShortcutId(it.id) !in eligible })
@@ -268,12 +271,13 @@ internal fun isLauncherShortcutEligible(
     conversation: Conversation,
     privacy: PrivacyState,
     blocked: List<BlockedEntry>,
-    exceptions: List<ExceptionEntry>
+    exceptions: List<ExceptionEntry>,
+    region: String? = null
 ): Boolean =
     privacy.ready && !privacy.unavailable && conversation.id.toLongOrNull()?.let { it > 0 } == true &&
         !conversation.isArchived && !conversation.isBlocked &&
         !privacy.notificationTargetsLockedChat(conversation.id, conversation.phoneNumber) &&
         conversation.launcherLabel().isNotBlank() &&
         (conversation.participantAddresses + listOfNotNull(conversation.phoneNumber)).none { address ->
-            BlocklistEvaluator.evaluateSmsBlockStatus(address, blocked, exceptions).isBlocked
+            BlocklistEvaluator.evaluateSmsBlockStatus(address, blocked, exceptions, region).isBlocked
         }

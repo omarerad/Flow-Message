@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.CheckBox
+import androidx.compose.material.icons.outlined.CheckBoxOutlineBlank
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material3.ButtonDefaults
@@ -108,7 +110,13 @@ internal fun ItemSelectionHeader(
     onClear: () -> Unit,
     onSelectAll: () -> Unit,
     modifier: Modifier = Modifier,
-    verticalPadding: Dp = 10.dp
+    verticalPadding: Dp = 10.dp,
+    countLabel: String = "$count selected",
+    clearLabel: String = "Clear selection",
+    selectAllLabel: String = "All",
+    deselectAllLabel: String = "None",
+    compactSelectAll: Boolean = false,
+    trailingContent: @Composable RowScope.() -> Unit = {}
 ) {
     val theme = LocalFlowTheme.current
     Row(
@@ -116,27 +124,36 @@ internal fun ItemSelectionHeader(
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = onClear) {
-            AppIcon(Icons.Outlined.Close, "Clear selection", tint = theme.textPrimary)
+            AppIcon(Icons.Outlined.Close, clearLabel, tint = theme.textPrimary)
         }
         Text(
-            "$count selected",
+            countLabel,
             color = theme.textPrimary,
             fontSize = scaledSp(19f),
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f)
         )
-        TextButton(
+        if (compactSelectAll) {
+            IconButton(onClick = if (allSelected) onClear else onSelectAll) {
+                AppIcon(
+                    if (allSelected) Icons.Outlined.CheckBox else Icons.Outlined.CheckBoxOutlineBlank,
+                    if (allSelected) deselectAllLabel else selectAllLabel,
+                    tint = theme.accent
+                )
+            }
+        } else TextButton(
             onClick = if (allSelected) onClear else onSelectAll,
             modifier = Modifier.semantics {
-                contentDescription = if (allSelected) "Clear all selections" else "Select all items"
+                contentDescription = if (allSelected) deselectAllLabel else selectAllLabel
             }
         ) {
             Text(
-                if (allSelected) "None" else "All",
+                if (allSelected) deselectAllLabel else selectAllLabel,
                 color = if (theme.isMonochrome) theme.textPrimary else theme.accent,
                 fontWeight = FontWeight.SemiBold
             )
         }
+        trailingContent()
     }
 }
 

@@ -17,6 +17,7 @@ import com.flowmessage.system.AppShortcutManager
 import com.flowmessage.system.NotificationHelper
 import com.flowmessage.system.OtpCleanupWorker
 import com.flowmessage.system.SmsForegroundState
+import com.flowmessage.system.SystemBlocklist
 import com.flowmessage.ui.screens.settings.DeviceContactProfileStore
 import com.flowmessage.util.StartupProfiler
 import com.flowmessage.widget.ReminderWidgets
@@ -48,6 +49,7 @@ class FlowMessageApp : Application(), Configuration.Provider {
     internal val catalogWidgets: WidgetUpdates get() = catalogWidgetsProvider.get()
     @Inject internal lateinit var appShortcutsProvider: Lazy<AppShortcutManager>
     internal val appShortcuts: AppShortcutManager get() = appShortcutsProvider.get()
+    @Inject internal lateinit var systemBlocklistProvider: Lazy<SystemBlocklist>
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     internal val deviceContactProfile by lazy { DeviceContactProfileStore(this, applicationScope) }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">میانبرهای برنامه</string>
+    <string name="recent_conversation_shortcuts">میانبرهای گفتگوهای اخیر</string>
+    <string name="recent_conversation_shortcuts_summary">وقتی نماد FlowMessage را لمس می‌کنید و نگه می‌دارید، حداکثر سه گفتگو نمایش داده شود.</string>
+    <string name="shortcut_conversation_selection">انتخاب گفتگوها</string>
+    <string name="shortcut_conversation_selection_summary">انتخاب کنید کدام گفتگوها در میانبرهای برنامه نمایش داده شوند.</string>
+    <string name="shortcut_recently_messaged">آخرین گفتگوها</string>
+    <string name="shortcut_recently_messaged_summary">گفتگوهایی را نشان دهید که پیام‌های تازه‌تری دارند.</string>
+    <string name="shortcut_frequently_messaged">پرتکرارترین گفتگوها</string>
+    <string name="shortcut_frequently_messaged_summary">گفتگوهایی را نشان دهید که در ۳۰ روز گذشته بیشتر استفاده شده‌اند.</string>
+    <string name="shortcut_contact_photos">عکس مخاطبان</string>
+    <string name="shortcut_contact_photos_summary">برای میانبر گفتگوها از عکس استفاده شود.</string>
+    <string name="shortcut_conversation_unavailable">گفتگو در دسترس نیست</string>
+</resources>

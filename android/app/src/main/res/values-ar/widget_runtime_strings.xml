@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">تمييز كمقروءة</string>
+    <string name="widget_unread_at_position">رسالة غير مقروءة رقم %1$d</string>
+    <string name="widget_unread_next">الرسالة غير المقروءة التالية</string>
+    <string name="widget_open_from_sender">فتح رسالة من %1$s</string>
+    <string name="widget_open_named_conversation">فتح المحادثة مع %1$s</string>
+    <string name="widget_preview_online">متصل</string>
+    <string name="widget_call">اتصال</string>
+    <string name="widget_reply_to">الردّ على %1$s</string>
+    <string name="widget_reminder_heading">تذكير</string>
+    <string name="widget_reminder_upcoming">قادم</string>
+    <string name="widget_reminder_pending">قيد الانتظار</string>
+    <string name="widget_reminder_open">فتح التذكير</string>
+    <string name="widget_mark_done_short">تمييز كمكتمل</string>
+    <string name="widget_open">فتح</string>
+    <string name="widget_unlock_counter">افتح التطبيق للعرض</string>
+    <string name="widget_open_inbox">فتح البريد الوارد</string>
+    <string name="widget_compose">كتابة</string>
+    <string name="widget_search">بحث</string>
+    <string name="widget_profile">الملف الشخصي</string>
+    <string name="widget_nothing_to_show">لا شيء لعرضه بعد</string>
+    <string name="widget_now">الآن</string>
+    <string name="widget_relative_minutes">%1$d د</string>
+    <string name="widget_relative_hours">%1$d س</string>
+    <string name="widget_relative_days">%1$d ي</string>
+    <string name="widget_profile_picture">صورة الملف الشخصي</string>
+    <string name="widget_open_protected">افتح FlowMessage لعرض المعلومات المحمية.</string>
+    <string name="widget_choose_shortcuts">اختيار الاختصارات</string>
+    <string name="widget_no_unread_conversations">لا توجد محادثات غير مقروءة</string>
+    <string name="widget_add_favorites">إضافة مفضّلات</string>
+    <string name="widget_choose_contact">اختيار جهة اتصال</string>
+    <string name="widget_no_messages_yet">لا توجد رسائل بعد</string>
+    <string name="widget_choose_message">اختيار رسالة</string>
+    <string name="widget_message_unavailable">هذه الرسالة غير متاحة</string>
+    <string name="widget_no_saved_messages">لا توجد رسائل محفوظة</string>
+    <string name="widget_no_recent_attachments">لا توجد مرفقات حديثة</string>
+    <string name="widget_no_drafts">لا توجد مسودات</string>
+    <string name="widget_no_scheduled_messages">لا توجد رسائل مجدولة</string>
+    <string name="widget_counter_label">الرسائل غير المقروءة</string>
+</resources>

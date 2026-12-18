@@ -32,30 +32,33 @@ internal object AppLocales {
             AppCompatDelegate.getApplicationLocales()
         }
 
-    fun localizedContext(context: Context): Context {
+    fun localizedContext(context: Context, additionalSystemLanguages: Set<String> = emptySet()): Context {
         val requested = if (Build.VERSION.SDK_INT >= 33 || context !is Activity) {
             LocaleManagerCompat.getApplicationLocales(context)
         } else {
             requestedLocales(context)
         }
-        val explicit = languageFor(requested[0])
+        val requestedLocale = requested[0]
+        val explicit = languageFor(requestedLocale)
         val system = LocaleManagerCompat.getSystemLocales(context)[0] ?: Locale.US
+        val systemLanguage = languageFor(system)
         val locale = when {
+            explicit == AppLanguageOption.ARABIC && requestedLocale != null -> requestedLocale
             explicit != AppLanguageOption.SYSTEM -> Locale.forLanguageTag(explicit.tag)
-            else -> when (languageFor(system)) {
+            system.language in additionalSystemLanguages -> system
+            else -> when (systemLanguage) {
                 AppLanguageOption.SYSTEM, AppLanguageOption.ENGLISH_US -> Locale.US
                 AppLanguageOption.ENGLISH_UK -> Locale.UK
+                AppLanguageOption.MALAY, AppLanguageOption.INDONESIAN, AppLanguageOption.FILIPINO ->
+                    Locale.forLanguageTag(systemLanguage.tag)
                 else -> system
             }
         }
         val current = context.resources.configuration
         if (current.locales.size() == 1 && current.locales[0] == locale) return context
 
-        // Keep the window's layout direction, even when its device language falls back to English.
-        val override = Configuration().apply {
-            setLocale(locale)
-            setLayoutDirection(current.locales[0] ?: system)
-        }
+        // setLocale sets both the resource locale and the corresponding layout direction.
+        val override = Configuration().apply { setLocale(locale) }
         return context.createConfigurationContext(override)
     }
 
@@ -65,6 +68,10 @@ internal object AppLocales {
             "en" -> if (locale.country == "GB") "en-GB" else "en-US"
             "pt" -> if (locale.country == "BR") "pt-BR" else return AppLanguageOption.SYSTEM
             "zh" -> "zh-" + ULocale.addLikelySubtags(ULocale.forLocale(locale)).script
+            "ms" -> AppLanguageOption.MALAY.tag
+            "id", "in" -> AppLanguageOption.INDONESIAN.tag
+            "fil", "tl" -> AppLanguageOption.FILIPINO.tag
+            "fa" -> AppLanguageOption.PERSIAN.tag
             else -> locale.language
         }
         return AppLanguageOption.entries.firstOrNull { it.tag == tag } ?: AppLanguageOption.SYSTEM
@@ -92,10 +99,13 @@ internal object AppLocales {
             val legacy = languageFor(Locale.forLanguageTag(legacyTag()))
             if (legacy != AppLanguageOption.SYSTEM) applyLocales(context, legacy)
         } else {
-            val language = languageFor(requested[0])
+            val locale = requested[0]
+            val language = languageFor(locale)
             // An update can leave a previously supported locale in the saved override.
             if (language == AppLanguageOption.SYSTEM) {
                 applyLocales(context, AppLanguageOption.SYSTEM)
+            } else if (locale?.language == "tl") {
+                applyLocales(context, language)
             }
         }
         prefs.edit().putBoolean(LEGACY_MIGRATED, true).apply()

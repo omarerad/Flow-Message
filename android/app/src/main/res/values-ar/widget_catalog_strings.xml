@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">بطاقة الملف الشخصي</string>
+    <string name="catalog_widget_sliding">تصفّح الرسائل غير المقروءة بالتمرير</string>
+    <string name="catalog_widget_favorites">جهات الاتصال المفضّلة</string>
+    <string name="catalog_widget_conversation">محادثة</string>
+    <string name="catalog_widget_inbox">الرسائل الواردة</string>
+    <string name="catalog_widget_actions">إجراءات سريعة</string>
+    <string name="catalog_widget_counter">عدّاد الرسائل غير المقروءة</string>
+    <string name="catalog_widget_pinned">رسالة مثبّتة</string>
+    <string name="catalog_widget_contact">اختصار جهة اتصال</string>
+    <string name="catalog_widget_saved">الرسائل المحفوظة</string>
+    <string name="catalog_widget_media">الوسائط الحديثة</string>
+    <string name="catalog_widget_drafts">المسودات</string>
+    <string name="catalog_widget_scheduled">الرسائل المجدولة</string>
+</resources>

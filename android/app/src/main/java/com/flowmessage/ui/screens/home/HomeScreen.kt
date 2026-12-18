@@ -10,7 +10,9 @@ import com.flowmessage.ui.guide.copyForCoach
 import androidx.compose.ui.zIndex
 
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalResources
 import com.flowmessage.R
+import com.flowmessage.ui.screens.settings.BlockingSheet
 import com.flowmessage.system.PrivacyCredential
 import com.flowmessage.ui.components.LocalPrivacyController
 import com.flowmessage.ui.components.LocalPrivacyState
@@ -110,6 +112,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -177,6 +180,7 @@ import com.flowmessage.ui.components.ToastType
 import com.flowmessage.ui.components.rememberHomeHeaderCollapseProgress
 import com.flowmessage.ui.components.softTopClipFade
 import com.flowmessage.ui.theme.LocalMotionConfig
+import com.flowmessage.ui.theme.MaxListItemExitDurationMillis
 import com.flowmessage.ui.theme.contentEnter
 import com.flowmessage.ui.theme.contentExit
 import com.flowmessage.ui.theme.expandEnter
@@ -195,6 +199,7 @@ import com.flowmessage.ui.theme.scaledSp
 import com.flowmessage.util.RecipientUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -232,6 +237,7 @@ fun HomeScreen(
     guideActive: Boolean = false,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
+    val resources = LocalResources.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val guide = LocalFeatureGuide.current
     val guideStep = guide?.step?.takeIf { guideActive }
@@ -395,6 +401,18 @@ fun HomeScreen(
         }
     }
     val settledTab = pagerState?.let { tabs.getOrNull(it.settledPage) }
+    var pendingTapFilter by remember { mutableStateOf<HomeMessageFilter?>(null) }
+    LaunchedEffect(pendingTapFilter, uiState.activeFilter, tabs, pagerState, motion.allowsMovement) {
+        val target = pendingTapFilter ?: return@LaunchedEffect
+        if (pagerState == null && motion.allowsMovement && target in tabs) {
+            if (uiState.activeFilter != target) return@LaunchedEffect
+            // LazyColumn keeps removed rows visible until their staggered exits finish.
+            withFrameNanos { }
+            delay(MaxListItemExitDurationMillis.toLong())
+            withFrameNanos { }
+        }
+        pendingTapFilter = null
+    }
     val listStates = remember { mutableMapOf<HomeMessageFilter?, LazyListState>() }
     fun stateFor(tab: HomeMessageFilter?): LazyListState = listStates.getOrPut(tab) {
         val (index, offset) = viewModel.savedScrollPosition(tab)
@@ -477,8 +495,11 @@ fun HomeScreen(
 
     var overflowAnchor by remember { mutableStateOf<Rect?>(null) }
     var showOverflowMenu by remember { mutableStateOf(false) }
+    var infoContact by remember { mutableStateOf<Conversation?>(null) }
     var contextConv by remember { mutableStateOf<Conversation?>(null) }
     var contextAnchor by remember { mutableStateOf<Rect?>(null) }
+    var showBlockingSelection by remember { mutableStateOf(false) }
+    var blockingSelection by remember { mutableStateOf<List<Conversation>>(emptyList()) }
     var confirmState by remember { mutableStateOf<HomeConfirmDialogState?>(null) }
 
     val roleLauncher = rememberLauncherForActivityResult(
@@ -491,9 +512,9 @@ fun HomeScreen(
 
     val showDefaultSmsFallbackDialog: () -> Unit = {
         confirmState = HomeConfirmDialogState(
-            title = "Default SMS Application",
-            description = "To send and receive SMS messages, please set FlowMessage as your default SMS app in Android Settings.",
-            confirmLabel = "Open Settings",
+            title = resources.getString(R.string.default_sms_app),
+            description = resources.getString(R.string.default_sms_banner),
+            confirmLabel = resources.getString(R.string.common_open_settings),
             icon = ConfirmIconType.ALERT,
             isDestructive = false,
             onConfirm = {
@@ -587,9 +608,9 @@ fun HomeScreen(
                 if (!conv.isBlocked && uiState.settings.confirmBeforeBlocking) {
                     val numberLabel = conv.phoneNumber?.takeIf { it.isNotBlank() } ?: conv.title
                     confirmState = HomeConfirmDialogState(
-                        title = "Block number",
-                        description = "Block $numberLabel? Messages from this number will be quarantined.",
-                        confirmLabel = "Block",
+                        title = resources.getString(R.string.blocking_add),
+                        description = resources.getString(R.string.home_block_number_prompt, numberLabel),
+                        confirmLabel = resources.getString(R.string.blocking_block),
                         icon = ConfirmIconType.ALERT,
                         isDestructive = true,
                         onConfirm = {
@@ -615,9 +636,9 @@ fun HomeScreen(
             SwipeAction.DELETE -> {
                 if (uiState.settings.confirmBeforeDeleting) {
                     confirmState = HomeConfirmDialogState(
-                        title = "Delete conversation",
-                        description = "Delete conversation with ${conv.title}? The conversation and its messages will move to Trash.",
-                        confirmLabel = "Delete conversation",
+                        title = resources.getString(R.string.chat_delete_conversation),
+                        description = resources.getString(R.string.home_delete_named_thread, conv.title),
+                        confirmLabel = resources.getString(R.string.chat_delete_conversation),
                         icon = ConfirmIconType.TRASH,
                         isDestructive = true,
                         onConfirm = {
@@ -698,6 +719,11 @@ fun HomeScreen(
                 val pageConversations = if (activePage) uiState.conversations else uiState.adjacentConversations[tab]
                 val pageReady = pageConversations != null
                 val otpReady = activePage && uiState.otpReady
+                val showEmptyState = uiState.isReady && if (otpTab) {
+                    otpReady && otpItems.isEmpty()
+                } else {
+                    pageConversations?.isEmpty() == true
+                }
                 val showActiveDateFilter = !uiState.isSelectionMode && !dateEditor.visible
                 val firstConversationIndex = if (showActiveDateFilter && uiState.dateFilter != null) 6 else 5
                 val conversations = pageConversations.orEmpty()
@@ -839,9 +865,9 @@ fun HomeScreen(
                                     },
                                     onHide = {
                                         confirmState = HomeConfirmDialogState(
-                                            title = "Hide from OTP?",
-                                            description = "You can still find this message in the original conversation.",
-                                            confirmLabel = "Hide",
+                                            title = resources.getString(R.string.home_hide_otp_prompt),
+                                            description = resources.getString(R.string.home_hide_otp_hint),
+                                            confirmLabel = resources.getString(R.string.common_hide),
                                             icon = ConfirmIconType.HIDE,
                                             isDestructive = false,
                                             onConfirm = {
@@ -850,7 +876,7 @@ fun HomeScreen(
                                             }
                                         )
                                     },
-                                    onCopied = { onShowToast("Code copied", ToastType.COPY) }
+                                    onCopied = { onShowToast(resources.getString(R.string.notification_copied), ToastType.COPY) }
                                 )
                             }
                         }
@@ -900,6 +926,7 @@ fun HomeScreen(
                                     isSelectionMode = uiState.isSelectionMode,
                                     isContextMenuOpen = contextConv?.id == conv.id,
                                     onClick = onRowClick,
+                                    onAvatarClick = { infoContact = conv },
                                     onLongPress = { anchor ->
                                         if (uiState.isSelectionMode) {
                                             viewModel.toggleSelect(conv.id)
@@ -915,13 +942,8 @@ fun HomeScreen(
                         }
                     }
 
-                    item(key = "empty_state") {
-                        AnimatedVisibility(
-                            visible = uiState.isReady &&
-                                if (otpTab) otpReady && otpItems.isEmpty() else pageReady && conversations.isEmpty(),
-                            enter = motion.contentEnter(scale = 0.98f),
-                            exit = motion.contentExit(scale = 0.98f)
-                        ) {
+                    if (showEmptyState && (pagerState != null || pendingTapFilter == null)) {
+                        item(key = "empty_state_${tab.id}") {
                             HomeEmptyState(
                                 hasDateFilter = uiState.dateFilter != null,
                                 activeTab = tab,
@@ -949,6 +971,35 @@ fun HomeScreen(
             }
         }
 
+        infoContact?.let { contact ->
+            if (!privacy.isChatLocked(contact.id, contact.phoneNumber)) {
+                com.flowmessage.ui.components.ContactInfoSheet(
+                    contact, onShowToast, onHidden = { infoContact = null },
+                    onMessage = {
+                        if (activeThreadId != contact.id) {
+                            viewModel.openConversation(contact.id)
+                            onOpenChat(contact.id)
+                        }
+                    }
+                )
+            } else LaunchedEffect(contact.id) { infoContact = null }
+        }
+
+        if (blockingSelection.isNotEmpty()) {
+            BlockingSheet(
+                visible = showBlockingSelection,
+                conversations = blockingSelection,
+                onDismiss = { showBlockingSelection = false },
+                onMessage = { message, success -> onShowToast(message, if (success) ToastType.INFO else ToastType.ERROR) }
+            )
+            LaunchedEffect(showBlockingSelection) {
+                if (!showBlockingSelection) {
+                    kotlinx.coroutines.delay(400)
+                    blockingSelection = emptyList()
+                }
+            }
+        }
+
         CollapsibleHomeHeader(
             headerLayout = headerLayout,
             collapseProgress = collapseProgress,
@@ -970,6 +1021,7 @@ fun HomeScreen(
             tabs = tabs,
             onSelectFilter = { filter ->
                 if (pagerState == null) {
+                    if (motion.allowsMovement) pendingTapFilter = filter
                     viewModel.setFilter(filter)
                     coroutineScope.launch { listState.scrollToItem(0) }
                 } else {
@@ -1002,9 +1054,9 @@ fun HomeScreen(
                 if (uiState.settings.confirmBeforeDeleting) {
                     val count = uiState.selectedIds.size
                     confirmState = HomeConfirmDialogState(
-                        title = "Delete conversations",
-                        description = "Delete $count selected conversation${if (count > 1) "s" else ""}? These conversations and their messages will move to Trash.",
-                        confirmLabel = "Delete",
+                        title = resources.getString(R.string.home_delete_selected_title),
+                        description = resources.getString(R.string.home_delete_selected_threads, count),
+                        confirmLabel = resources.getString(R.string.delete),
                         icon = ConfirmIconType.TRASH,
                         isDestructive = true,
                         onConfirm = {
@@ -1018,8 +1070,12 @@ fun HomeScreen(
             },
             onMarkReadSelected = viewModel::markSelectedAsRead,
             onArchiveSelected = viewModel::archiveSelected,
+            onBlockSelected = {
+                blockingSelection = uiState.conversations.filter { it.id in uiState.selectedIds }
+                if (blockingSelection.isNotEmpty()) showBlockingSelection = true
+            },
             onMarkAllAsRead = viewModel::markAllAsRead,
-            onMarkAllAsReadLongPress = { onShowToast("Mark all as read", ToastType.INFO) },
+            onMarkAllAsReadLongPress = { onShowToast(resources.getString(R.string.read_all), ToastType.INFO) },
             onOpenOverflow = { rect ->
                 overflowAnchor = rect
                 showOverflowMenu = true
@@ -1198,8 +1254,8 @@ fun HomeScreen(
                         privacy.isChatLocked(conversation.id, conversation.phoneNumber) -> confirmRemoveLock = conversation
                         !privacy.chatEnabled -> onOpenPrivacy(conversation.id)
                         else -> coroutineScope.launch {
-                            if (controller.lockChat(conversation)) onShowToast("Conversation locked", ToastType.SUCCESS)
-                            else onShowToast("Could not lock this conversation", ToastType.ERROR)
+                            if (controller.lockChat(conversation)) onShowToast(resources.getString(R.string.privacy_conversation_locked), ToastType.SUCCESS)
+                            else onShowToast(resources.getString(R.string.privacy_lock_chat_failed), ToastType.ERROR)
                         }.let { Unit }
                     }
                 }
@@ -1221,9 +1277,9 @@ fun HomeScreen(
                     val target = uiState.conversations.firstOrNull { it.id == id }
                     val name = target?.title ?: "this contact"
                     confirmState = HomeConfirmDialogState(
-                        title = "Delete conversation",
-                        description = "Delete conversation with $name? The conversation and its messages will move to Trash.",
-                        confirmLabel = "Delete conversation",
+                        title = resources.getString(R.string.chat_delete_conversation),
+                        description = resources.getString(R.string.home_delete_named_thread, name),
+                        confirmLabel = resources.getString(R.string.chat_delete_conversation),
                         icon = ConfirmIconType.TRASH,
                         isDestructive = true,
                         onConfirm = {
@@ -1242,7 +1298,7 @@ fun HomeScreen(
             visible = confirmRemoveLock != null,
             title = stringResource(R.string.privacy_remove_chat_lock_prompt),
             description = stringResource(R.string.privacy_remove_chat_lock_summary),
-            confirmLabel = "Continue",
+            confirmLabel = resources.getString(R.string.continue_action),
             icon = ConfirmIconType.ALERT,
             isDestructive = false,
             onConfirm = { authenticateRemoveLock = confirmRemoveLock; confirmRemoveLock = null },
@@ -1257,9 +1313,9 @@ fun HomeScreen(
                 authenticateRemoveLock = null
                 coroutineScope.launch {
                     if (privacyController.unlockChatPermanently(lockedConversation.id)) {
-                        onShowToast("Chat lock removed", ToastType.SUCCESS)
+                        onShowToast(resources.getString(R.string.privacy_chat_lock_removed), ToastType.SUCCESS)
                     } else {
-                        onShowToast("Could not remove the chat lock", ToastType.ERROR)
+                        onShowToast(resources.getString(R.string.privacy_remove_chat_failed), ToastType.ERROR)
                     }
                 }
             }
@@ -1607,7 +1663,7 @@ private fun NotificationEnableBanner(
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Close,
-                    contentDescription = "Dismiss notification banner",
+                    contentDescription = stringResource(R.string.dismiss_banner),
                     tint = theme.textMuted,
                     modifier = Modifier.size(16.dp)
                 )

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">الرسائل فقط</string>
+    <string name="blocking_system_tab">محظورة في النظام</string>
+    <string name="blocking_local_list_desc">يحظر Flow Message رسائل هؤلاء المرسلين. لا تتأثر المكالمات.</string>
+    <string name="blocking_system_list_desc">يحظر Android المكالمات والرسائل من هذه الأرقام.</string>
+    <string name="blocking_empty_local">لا يوجد مرسلون محظورون</string>
+    <string name="blocking_empty_system">لا توجد أرقام محظورة</string>
+    <string name="blocking_no_matches">لا توجد نتائج مطابقة</string>
+    <string name="blocking_system_count">الأرقام المحظورة (%1$d)</string>
+    <string name="blocking_system_heading">الأرقام المحظورة</string>
+    <string name="blocking_add_short">إضافة</string>
+    <string name="blocking_exceptions_heading">الاستثناءات</string>
+    <string name="blocking_allowed_senders">المرسلون المسموح لهم</string>
+    <string name="blocking_allowed_desc">لا تنطبق قواعد الحظر المحلية في Flow Message على هؤلاء المرسلين. قد يتخلص Android من رسائل الأرقام المحظورة في النظام قبل وصولها إلى Flow Message.</string>
+    <string name="blocking_alert_all">جميع الإشعارات</string>
+    <string name="blocking_alert_all_desc">إشعار لكل رسالة</string>
+    <string name="blocking_alert_badge">الشارة فقط</string>
+    <string name="blocking_alert_badge_desc">بدون صوت أو اهتزاز</string>
+    <string name="blocking_alert_silent">صامت</string>
+    <string name="blocking_alert_silent_desc">إخفاء تنبيهات الرسائل المحظورة</string>
+    <string name="blocking_contact_pick_error">تعذّر فتح رقم جهة الاتصال. يمكنك إدخاله يدويًا.</string>
+    <string name="blocking_exception_invalid">أدخل رقمًا أو معرّف مرسل صالحًا</string>
+    <string name="blocking_exception_duplicate">الاستثناء موجود بالفعل</string>
+    <string name="blocking_exception_added">تمت إضافة الاستثناء</string>
+    <string name="blocking_exception_removed">تمت إزالة الاستثناء</string>
+    <string name="blocking_search">ابحث عن أسماء أو أرقام</string>
+    <string name="blocking_contacts">اختيار من جهات الاتصال</string>
+    <string name="blocking_select_all">تحديد كل العناصر المعروضة</string>
+    <string name="blocking_deselect_all">إلغاء تحديد الكل</string>
+    <string name="blocking_selected">تم تحديد %1$d</string>
+    <string name="blocking_unblock">إلغاء الحظر</string>
+    <string name="blocking_unblock_named">إلغاء حظر %1$s</string>
+    <string name="blocking_unblock_prompt">هل تريد إزالة %1$d من العناصر المحددة من «%2$s»؟</string>
+    <string name="blocking_system_unavailable">الحظر على مستوى النظام غير متاح على هذا الجهاز. يمكنك حظر الرسائل في Flow Message.</string>
+    <string name="blocking_sms_required">عيّن Flow Message تطبيق الرسائل القصيرة الافتراضي لإدارة الأرقام المحظورة في Android.</string>
+    <string name="blocking_request_role">التعيين كتطبيق الرسائل القصيرة الافتراضي</string>
+    <string name="blocking_result">تم تغيير %1$d · مطبّق مسبقًا %2$d · تعذّر %3$d</string>
+    <string name="blocking_busy">جارٍ تطبيق التغييرات…</string>
+    <string name="blocked_numbers">الأرقام المحظورة</string>
+    <string name="block_senders_count">المرسلون المحظورون (%1$d)</string>
+    <string name="block_notification_policy">تنبيهات الرسائل المحظورة</string>
+    <string name="block_add_exception">إضافة استثناء</string>
+    <string name="block_empty_exceptions">لا توجد استثناءات</string>
+    <string name="block_sender">رقم أو معرّف المرسل</string>
+    <string name="block_number_hint">رقم الهاتف أو رمز قصير</string>
+    <string name="block_sender_label">الاسم أو التسمية (اختياري)</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="zero">%d استثناء</item>
+        <item quantity="one">%d استثناء</item>
+        <item quantity="two">%d استثناءان</item>
+        <item quantity="few">%d استثناءات</item>
+        <item quantity="many">%d استثناءً</item>
+        <item quantity="other">%d استثناء</item>
+    </plurals>
+</resources>

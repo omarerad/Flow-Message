@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="theme_exported">Exported %1$s.</string>
+    <string name="theme_export_failed">Could not export the theme.</string>
+    <string name="theme_draft_imported">Theme imported as a draft. Save it to My Themes.</string>
+    <string name="theme_file_unsupported">This file is not a supported theme.</string>
+    <string name="theme_file_read_failed">Could not read the theme file.</string>
+    <string name="theme_applied_name">Applied %1$s.</string>
+    <string name="theme_saved_name">Saved %1$s.</string>
+    <string name="theme_save_failed">Could not save the theme. Try again.</string>
+    <string name="theme_draft_duplicated">Theme duplicated as a draft.</string>
+    <string name="theme_colors_interface">Interface colors</string>
+    <string name="theme_colors_typography">Typography colors</string>
+    <string name="theme_colors_conversation">Conversation colors</string>
+    <string name="theme_colors_expand">Expand advanced colors</string>
+    <string name="theme_colors_collapse">Collapse advanced colors</string>
+    <string name="theme_contrast_warning">Low contrast for %1$s.</string>
+    <string name="theme_choose_color">Choose a color for this theme draft.</string>
+    <string name="theme_use_automatic_color">Use automatic color</string>
+    <string name="theme_apply_prompt">Apply this theme?</string>
+    <string name="theme_apply_summary">FlowMessage uses Solid while this theme is active and keeps your previous material settings.</string>
+    <string name="theme_delete_prompt">Delete this theme?</string>
+    <string name="theme_delete_summary">If this theme is active, FlowMessage will restore your previous appearance.</string>
+    <string name="theme_palette_reset_prompt">Reset the palette?</string>
+    <string name="theme_palette_reset_summary">Restore the colors present when the editor opened.</string>
+    <string name="theme_import_prompt">Open a theme file?</string>
+    <string name="theme_import_summary">The file will replace this draft and open as a new theme.</string>
+    <string name="theme_replace_prompt">Replace draft colors?</string>
+    <string name="theme_replace_summary">The starting palette will replace the colors in this draft.</string>
+    <string name="theme_replace">Replace</string>
+    <string name="theme_discard_prompt">Discard unsaved changes?</string>
+    <string name="theme_discard_summary">Changes to this draft will be lost.</string>
+    <string name="theme_discard">Discard</string>
+    <string name="theme_preview_controls">Controls</string>
+    <string name="theme_preview_send">Send</string>
+    <string name="theme_preview_display_name">Display name</string>
+</resources>

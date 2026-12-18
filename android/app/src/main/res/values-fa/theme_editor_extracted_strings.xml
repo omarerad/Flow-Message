@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">%1$s صادر شد.</string>
+    <string name="theme_export_failed">از پوسته خروجی گرفته نشد.</string>
+    <string name="theme_draft_imported">پوسته به‌صورت پیش‌نویس وارد شد. آن را در «پوسته‌های من» ذخیره کنید.</string>
+    <string name="theme_file_unsupported">قالب پوستهٔ این فایل پشتیبانی نمی‌شود.</string>
+    <string name="theme_file_read_failed">فایل پوسته خوانده نشد.</string>
+    <string name="theme_applied_name">%1$s اعمال شد.</string>
+    <string name="theme_saved_name">%1$s ذخیره شد.</string>
+    <string name="theme_save_failed">پوسته ذخیره نشد. دوباره تلاش کنید.</string>
+    <string name="theme_draft_duplicated">نسخهٔ مشابه پوسته به‌صورت پیش‌نویس ساخته شد.</string>
+    <string name="theme_colors_interface">رنگ‌های رابط</string>
+    <string name="theme_colors_typography">رنگ‌های متن</string>
+    <string name="theme_colors_conversation">رنگ‌های گفتگو</string>
+    <string name="theme_colors_expand">نمایش رنگ‌های پیشرفته</string>
+    <string name="theme_colors_collapse">پنهان کردن رنگ‌های پیشرفته</string>
+    <string name="theme_contrast_warning">تضاد رنگ برای «%1$s» کم است.</string>
+    <string name="theme_choose_color">رنگی برای این پیش‌نویس پوسته انتخاب کنید.</string>
+    <string name="theme_use_automatic_color">استفاده از رنگ خودکار</string>
+    <string name="theme_apply_prompt">این پوسته اعمال شود؟</string>
+    <string name="theme_apply_summary">تا زمانی که این پوسته فعال است، FlowMessage از سبک یکدست استفاده می‌کند و تنظیمات قبلی جلوه‌ها را نگه می‌دارد.</string>
+    <string name="theme_delete_prompt">این پوسته حذف شود؟</string>
+    <string name="theme_delete_summary">اگر این پوسته فعال باشد، FlowMessage ظاهر قبلی را برمی‌گرداند.</string>
+    <string name="theme_palette_reset_prompt">ترکیب رنگ بازنشانی شود؟</string>
+    <string name="theme_palette_reset_summary">رنگ‌ها به حالت زمان باز کردن ویرایشگر برگردند.</string>
+    <string name="theme_import_prompt">فایل پوسته باز شود؟</string>
+    <string name="theme_import_summary">فایل جایگزین این پیش‌نویس می‌شود و به‌عنوان پوسته‌ای تازه باز خواهد شد.</string>
+    <string name="theme_replace_prompt">رنگ‌های پیش‌نویس جایگزین شوند؟</string>
+    <string name="theme_replace_summary">ترکیب رنگ اولیه جایگزین رنگ‌های این پیش‌نویس می‌شود.</string>
+    <string name="theme_replace">جایگزینی</string>
+    <string name="theme_discard_prompt">تغییرات ذخیره‌نشده کنار گذاشته شوند؟</string>
+    <string name="theme_discard_summary">تغییرات این پیش‌نویس از بین می‌روند.</string>
+    <string name="theme_discard">کنار گذاشتن</string>
+    <string name="theme_preview_controls">کنترل‌ها</string>
+    <string name="theme_preview_send">ارسال</string>
+    <string name="theme_preview_display_name">نام نمایشی</string>
+</resources>

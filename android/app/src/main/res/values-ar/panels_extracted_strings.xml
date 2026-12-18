@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">جارٍ الحفظ…</string>
+    <string name="notes_saved">تم الحفظ</string>
+    <string name="notes_editor_title">العنوان</string>
+    <string name="notes_editor_placeholder">ابدأ كتابة ملاحظتك…</string>
+    <string name="media_close_viewer">إغلاق العارض</string>
+    <string name="media_share">مشاركة الوسائط</string>
+    <string name="media_group_mms">رسالة وسائط جماعية · المستلِمون: %1$d</string>
+    <string name="media_retry_download">إعادة محاولة التنزيل</string>
+    <string name="media_download_mms">تنزيل رسالة الوسائط المتعددة</string>
+    <string name="media_play_video">تشغيل الفيديو</string>
+    <string name="wallpaper_reset">إعادة ضبط الصورة</string>
+    <string name="wallpaper_use_system">استخدام خلفية الجهاز</string>
+    <string name="wallpaper_use_custom">استخدام صورة مخصّصة</string>
+    <string name="profile_message_format">تنسيق الرسالة</string>
+    <string name="profile_message_format_value">تنسيق الرسالة · %1$s</string>
+    <string name="profile_share_basic">مشاركة المعلومات الأساسية</string>
+    <string name="profile_share_selectable">اختيار المعلومات المراد مشاركتها</string>
+    <string name="profile_share_selected">مشاركة المعلومات المحددة</string>
+    <string name="gesture_swipe_actions">إجراءات التمرير</string>
+    <string name="gesture_swipe_right">التمرير يمينًا (إجراء اليسار)</string>
+    <string name="gesture_swipe_left">التمرير يسارًا (إجراء اليمين)</string>
+    <string name="gesture_choose_swipe">اختَر الإجراء الذي يتم عند تمرير المحادثة.</string>
+    <string name="haptic_choose_style">اختَر نمط الاهتزاز الذي تفضّله.</string>
+    <string name="haptic_save_preferences">حفظ التفضيلات</string>
+    <string name="haptic_test_vibration">اختبار الاهتزاز</string>
+    <string name="haptic_pulse_pattern">نمط النبض</string>
+    <string name="display_active_date_format">تنسيق التاريخ الحالي</string>
+    <string name="display_avatar_existing">الأنماط الحالية</string>
+    <string name="display_avatar_additional">أنماط رسومية إضافية</string>
+    <string name="home_tabs_choose">اختَر علامات التبويب الاختيارية التي تظهر على الشاشة الرئيسية.</string>
+    <string name="home_tabs_save_failed">تعذّر حفظ علامات التبويب. حاوِل مجددًا.</string>
+    <string name="date_filter_start_only">تاريخ البدء فقط</string>
+    <string name="date_filter_clear">محو فلتر التاريخ</string>
+</resources>

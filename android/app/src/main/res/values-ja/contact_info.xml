@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">メッセージ</string>
+    <string name="info_add">連絡先を追加</string>
+    <string name="info_total">合計</string>
+    <string name="info_received">受信</string>
+    <string name="info_first">最初のメッセージ</string>
+    <string name="info_last">最新のメッセージ</string>
+    <string name="info_activity">会話の履歴</string>
+    <string name="info_call">電話</string>
+    <string name="info_edit">編集</string>
+    <string name="info_sent">送信</string>
+</resources>

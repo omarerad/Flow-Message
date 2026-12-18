@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="recipient_input_hint">Type name or phone number</string>
+    <string name="recipient_add_more">Add more…</string>
+    <string name="compose_sms_hint">Text message (SMS)</string>
+    <string name="compose_mms_hint">Text message (MMS)</string>
+    <string name="chat_reading_message">Reading message aloud…</string>
+    <string name="chat_stop_reading">Stop reading</string>
+    <string name="chat_read_aloud_stop">Stop</string>
+    <string name="chat_results_count">Results: %1$d</string>
+    <string name="schedule_empty_description">Type a message in a conversation, then touch and hold Send to schedule it.</string>
+    <string name="schedule_delete_multiple_title">Delete scheduled messages?</string>
+    <string name="schedule_delete_multiple_description">Delete the selected messages (%1$d)? Their pending delivery will be cancelled.</string>
+    <string name="schedule_send_now_title">Send message now?</string>
+    <string name="schedule_send_now_description">Send this scheduled message to %1$s immediately?</string>
+    <string name="schedule_cancel_title">Cancel scheduled message?</string>
+    <string name="schedule_cancel_description">Cancel the scheduled delivery to %1$s? The message will not be sent automatically.</string>
+    <string name="schedule_delete_title">Delete scheduled message?</string>
+    <string name="schedule_delete_description">This scheduled message record will be permanently deleted.</string>
+    <string name="schedule_scheduled_at">Scheduled: %1$s</string>
+    <string name="schedule_edit_message">Edit message</string>
+</resources>

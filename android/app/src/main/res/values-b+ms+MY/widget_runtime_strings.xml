@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Tanda dibaca</string>
+    <string name="widget_unread_at_position">Mesej belum dibaca %1$d</string>
+    <string name="widget_unread_next">Mesej belum dibaca seterusnya</string>
+    <string name="widget_open_from_sender">Buka mesej daripada %1$s</string>
+    <string name="widget_open_named_conversation">Buka perbualan dengan %1$s</string>
+    <string name="widget_preview_online">Dalam talian</string>
+    <string name="widget_call">Telefon</string>
+    <string name="widget_reply_to">Balas kepada %1$s</string>
+    <string name="widget_reminder_heading">Peringatan</string>
+    <string name="widget_reminder_upcoming">Akan datang</string>
+    <string name="widget_reminder_pending">Menunggu</string>
+    <string name="widget_reminder_open">Buka peringatan</string>
+    <string name="widget_mark_done_short">Tanda selesai</string>
+    <string name="widget_open">Buka</string>
+    <string name="widget_unlock_counter">Buka aplikasi untuk lihat</string>
+    <string name="widget_open_inbox">Buka peti masuk</string>
+    <string name="widget_compose">Karang</string>
+    <string name="widget_search">Cari</string>
+    <string name="widget_profile">Profil</string>
+    <string name="widget_nothing_to_show">Belum ada apa-apa</string>
+    <string name="widget_now">Sekarang</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d jam</string>
+    <string name="widget_relative_days">%1$d hari</string>
+    <string name="widget_profile_picture">Foto profil</string>
+    <string name="widget_open_protected">Buka FlowMessage untuk melihat maklumat yang dilindungi.</string>
+    <string name="widget_choose_shortcuts">Pilih pintasan</string>
+    <string name="widget_no_unread_conversations">Tiada perbualan belum dibaca</string>
+    <string name="widget_add_favorites">Tambah kegemaran</string>
+    <string name="widget_choose_contact">Pilih kenalan</string>
+    <string name="widget_no_messages_yet">Belum ada mesej</string>
+    <string name="widget_choose_message">Pilih mesej</string>
+    <string name="widget_message_unavailable">Mesej ini tidak tersedia</string>
+    <string name="widget_no_saved_messages">Tiada mesej disimpan</string>
+    <string name="widget_no_recent_attachments">Tiada lampiran terkini</string>
+    <string name="widget_no_drafts">Tiada draf</string>
+    <string name="widget_no_scheduled_messages">Tiada mesej berjadual</string>
+    <string name="widget_counter_label">Mesej belum dibaca</string>
+</resources>

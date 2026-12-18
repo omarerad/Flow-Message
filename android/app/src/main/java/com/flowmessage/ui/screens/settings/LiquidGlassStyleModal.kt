@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,8 +44,8 @@ internal fun LiquidGlassStyleModal(
 ) {
     SettingsSelectionModal(
         visible = visible,
-        title = "Liquid Glass Style",
-        subtitle = "Choose how translucent glass surfaces appear throughout the app.",
+        title = stringResource(R.string.appearance_glass_style),
+        subtitle = stringResource(R.string.appearance_glass_style_summary),
         onDismiss = onDismiss
     ) {
         val previewSettings = remember(settings.style) {

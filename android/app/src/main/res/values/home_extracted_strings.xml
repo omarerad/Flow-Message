@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="common_open_settings">Open settings</string>
+    <string name="home_block_number_prompt">Block %1$s? Messages from this number will be quarantined.</string>
+    <string name="home_delete_named_thread">Delete the conversation with %1$s? It and its messages will move to Trash.</string>
+    <string name="home_delete_selected_title">Delete conversations</string>
+    <string name="home_delete_selected_threads">Move the selected conversations (%1$d) and their messages to Trash?</string>
+    <string name="home_hide_otp">Hide from verification codes</string>
+    <string name="home_hide_otp_prompt">Hide from verification codes?</string>
+    <string name="home_hide_otp_hint">You can still find this message in the original conversation.</string>
+    <string name="common_hide">Hide</string>
+    <string name="archive_unarchive_selected">Unarchive selected</string>
+    <string name="archive_search">Search archived conversations</string>
+</resources>

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.3.0
+
+### New features
+
+- Translate messages and drafts directly in Flow Message with Google Translate.
+- A new spam detection algorithm identifies suspected spam.
+- The redesigned blocking system lets you import blocked numbers from the Android system block list.
+
+### Fixes and improvements
+
+- Refined layouts, spacing, and visual details throughout the app for a more consistent experience.
+
 ## 1.2.1
 
 - Loads the profile contact in the background so it stays ready while navigating Settings.

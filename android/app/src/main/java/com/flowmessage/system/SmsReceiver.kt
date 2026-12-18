@@ -68,7 +68,8 @@ class SmsReceiver : BroadcastReceiver() {
             body: String,
             msgId: String,
             silent: Boolean = false,
-            lockScreenPublic: Boolean = true
+            lockScreenPublic: Boolean = true,
+            allowCode: Boolean = false
         ) {
             SmsReceiver().showNotification(
                 context = context,
@@ -79,7 +80,8 @@ class SmsReceiver : BroadcastReceiver() {
                 msgId = msgId,
                 timestamp = System.currentTimeMillis(),
                 silent = silent,
-                lockScreenPublic = lockScreenPublic
+                lockScreenPublic = lockScreenPublic,
+                allowCode = allowCode
             )
         }
     }
@@ -187,7 +189,8 @@ class SmsReceiver : BroadcastReceiver() {
         val blockEval = BlocklistEvaluator.evaluateSmsBlockStatus(
             senderOrNumber = originatingAddress,
             blockedEntries = settings.blockedEntries,
-            exceptionEntries = settings.exceptionEntries
+            exceptionEntries = settings.exceptionEntries,
+            region = BlockAddress.region(context)
         )
         val simSlot = resolveSimSlot(context, subId)
         val eventBus = entryPoint.smsEventBus()
@@ -195,8 +198,12 @@ class SmsReceiver : BroadcastReceiver() {
         val formattedTime = SimpleDateFormat(timeFmt, Locale.getDefault()).format(Date(timestamp))
         val eventMsgId = if (insertedMsgId.isNotEmpty()) "msg_$insertedMsgId" else "msg_$timestamp"
 
-        val isBlocked = blockEval.matchedException == null &&
-            (blockEval.isBlocked || threadMeta?.isBlocked == true)
+        val isBlocked = blockEval.isBlocked || threadMeta?.isBlocked == true
+        entryPoint.spamProtection().inspect(
+            eventMsgId, timestamp, threadId, originatingAddress, body, settings,
+            isBlocked, blockEval.matchedException != null
+        )
+        val detection = OtpExtractor.detectOtp(body)
         val isMuted = threadMeta?.isMuted == true ||
             NotificationActionReceiver.isContactMuted(context, originatingAddress, threadId)
         val viewing = SmsForegroundState.isAppInForeground &&
@@ -211,7 +218,9 @@ class SmsReceiver : BroadcastReceiver() {
                     showNotification(context, threadId, contactName, originatingAddress, body,
                         insertedMsgId, timestamp,
                         isBlocked && settings.blocklistNotifications == BlocklistNotificationOption.BLOCKED_ONLY,
-                        settings.lockScreenNotifications, subId)
+                        settings.lockScreenNotifications, subId, detection,
+                        detection.otpCode != null &&
+                            !isBlocked && !entryPoint.spamProtection().warns(eventMsgId, timestamp))
                 }
             }.onFailure { Log.w(TAG, "SMS post failed: ${it.javaClass.simpleName}") }
             Log.i(TAG, "SMS notification stage elapsedMs=${SystemClock.elapsedRealtime() - persisted}")
@@ -248,7 +257,7 @@ class SmsReceiver : BroadcastReceiver() {
                 ReadOutLoudOption.HEADPHONES -> ttsController.isHeadphonesConnected()
                 ReadOutLoudOption.OFF -> false
             }
-            if (shouldSpeak) {
+            if (shouldSpeak && !detection.isOtp) {
                 receiverScope.launch(Dispatchers.Main) {
                     runCatching {
                         ttsController.speak(
@@ -271,7 +280,9 @@ class SmsReceiver : BroadcastReceiver() {
         timestamp: Long,
         silent: Boolean,
         lockScreenPublic: Boolean,
-        subId: Int = -1
+        subId: Int = -1,
+        detection: OtpDetectionResult = OtpExtractor.detectOtp(body),
+        allowCode: Boolean = false
     ) {
         val buildStart = SystemClock.elapsedRealtime()
         val notificationManager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -284,6 +295,8 @@ class SmsReceiver : BroadcastReceiver() {
             NotificationHelper.postProtectedConversationNotification(context, threadId, channelId, lockScreenPublic)
             return
         }
+        val isOtp = detection.isOtp
+        val preview = if (isOtp) context.notificationResources().getString(R.string.home_otp_verification) else body
         val allowActions = protection.allowNotificationAction(threadId, address)
         val convoTag = "conversation_$threadId"
         val convoNotifId = NotificationHelper.BASE_NOTIFICATION_ID + (abs(threadId.hashCode()) % 10000)
@@ -305,7 +318,7 @@ class SmsReceiver : BroadcastReceiver() {
 
         val messages = threadMessageHistory.getOrPut(threadId) { Collections.synchronizedList(mutableListOf()) }
         val history = synchronized(messages) {
-            messages.add(timestamp to body)
+            messages.add(timestamp to preview)
             messages.sortBy { it.first }
             while (messages.size > 7) messages.removeAt(0)
             messages.toList()
@@ -353,20 +366,25 @@ class SmsReceiver : BroadcastReceiver() {
         )
 
         // Action 2: Smart Copy (OTP / Link / Phone / Text)
-        val (copyTarget, copyValue) = OtpExtractor.extractCopyableEntity(body)
-        val isOtp = copyTarget == OtpExtractor.CopyTarget.CODE
+        val (copyTarget, copyValue) = if (isOtp) OtpExtractor.CopyTarget.CODE to ""
+            else OtpExtractor.extractCopyableEntity(body, detection)
         val copyActionLabel = when (copyTarget) {
-            OtpExtractor.CopyTarget.CODE -> resources.getString(R.string.notification_copy_code, copyValue)
+            OtpExtractor.CopyTarget.CODE -> resources.getString(R.string.chat_copy_code)
             OtpExtractor.CopyTarget.NUMBER -> resources.getString(R.string.notification_copy_number)
             OtpExtractor.CopyTarget.LINK -> resources.getString(R.string.notification_copy_link)
             OtpExtractor.CopyTarget.TEXT -> resources.getString(R.string.notification_copy_text)
         }
         val copyIntent = Intent(context, NotificationActionReceiver::class.java).apply {
-            data = Uri.parse("flowmessage://action/$threadId")
-            action = NotificationActionReceiver.ACTION_COPY
+            data = Uri.parse(if (isOtp) "flowmessage://otp/$threadId/$msgId/$timestamp" else "flowmessage://action/$threadId")
+            action = if (isOtp) OtpNotification.ACTION else NotificationActionReceiver.ACTION_COPY
             putExtra(NotificationActionReceiver.EXTRA_THREAD_ID, threadId)
-            if (allowActions) putExtra(NotificationActionReceiver.EXTRA_COPY_TEXT, copyValue)
-            putExtra(NotificationActionReceiver.EXTRA_COPY_LABEL, copyActionLabel)
+            if (isOtp) {
+                putExtra(NotificationActionReceiver.EXTRA_MSG_ID, msgId)
+                putExtra(OtpNotification.TIME, timestamp)
+            } else if (allowActions) {
+                putExtra(NotificationActionReceiver.EXTRA_COPY_TEXT, copyValue)
+                putExtra(NotificationActionReceiver.EXTRA_COPY_LABEL, copyActionLabel)
+            }
             putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_ID, convoNotifId)
             putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_TAG, convoTag)
         }
@@ -374,7 +392,7 @@ class SmsReceiver : BroadcastReceiver() {
             context,
             convoNotifId * 31 + 2,
             copyIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_IMMUTABLE or if (isOtp) PendingIntent.FLAG_ONE_SHOT else PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         // Action 3: Delete
@@ -418,7 +436,11 @@ class SmsReceiver : BroadcastReceiver() {
             .setSmallIcon(R.drawable.ic_notification)
             .setColor(0xFF10B981.toInt())
             .setContentTitle(contactName)
-            .setContentText(body)
+            .setContentText(preview)
+            .setAllowSystemGeneratedContextualActions(!isOtp)
+            .addExtras(android.os.Bundle().apply {
+                if (isOtp) putString(OtpNotification.MESSAGE, msgId)
+            })
             .setStyle(messagingStyle)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setPriority(if (silent) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_HIGH)
@@ -458,7 +480,10 @@ class SmsReceiver : BroadcastReceiver() {
         }
 
         if (allowActions && isOtp) {
-            notificationBuilder.addAction(0, copyActionLabel, copyPendingIntent)
+            if (allowCode) notificationBuilder.addAction(
+                NotificationCompat.Action.Builder(0, copyActionLabel, copyPendingIntent)
+                    .setAuthenticationRequired(true).build()
+            )
             notificationBuilder.addAction(0, resources.getString(R.string.mark_as_read), markReadPendingIntent)
             notificationBuilder.addAction(0, resources.getString(R.string.notification_mute), mutePendingIntent)
             notificationBuilder.addAction(0, resources.getString(R.string.delete), deletePendingIntent)

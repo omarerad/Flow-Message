@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_title">مسدود کردن فقط پیام‌ها</string>
+    <string name="blocking_system_title">مسدود کردن تماس‌ها و پیام‌ها</string>
+    <string name="blocking_local_desc">پیام‌های این شماره در Flow Message مسدود می‌شوند. تماس‌ها همچنان برقرار می‌شوند.</string>
+    <string name="blocking_system_desc">این شماره را به فهرست مسدودهای اندروید اضافه کنید. تماس‌ها و پیام‌های آن در این دستگاه مسدود خواهند شد.</string>
+    <string name="blocking_system_delivery">اندروید ممکن است پیام‌های مسدود را پیش از رسیدن به Flow Message کنار بگذارد.</string>
+    <string name="blocking_add">افزودن شماره</string>
+    <string name="blocking_manual">وارد کردن دستی شماره‌ها</string>
+    <string name="blocking_conversations">انتخاب از گفتگوها</string>
+    <string name="blocking_participants">انتخاب شرکت‌کنندگان</string>
+    <string name="blocking_group_hint">افرادی را که می‌خواهید مسدود کنید انتخاب کنید.</string>
+    <string name="blocking_group_local">مسدود کردن پیام‌های این گروه</string>
+    <string name="blocking_group_local_desc">این گفتگوی گروهی را در Flow Message فیلتر کنید.</string>
+    <string name="blocking_group_unblock">رفع مسدودی این گروه</string>
+    <string name="blocking_contact_permission">برای انتخاب شمارهٔ تلفن از مخاطبان، اجازهٔ دسترسی به مخاطبان را بدهید.</string>
+    <string name="blocking_allow_contacts">اجازهٔ دسترسی به مخاطبان</string>
+    <string name="blocking_conversations_selected">%1$d گفتگو انتخاب شد</string>
+    <string name="blocking_already_label">از قبل مسدود شده</string>
+    <string name="blocking_input_label">شماره‌ها یا شناسه‌های فرستنده</string>
+    <string name="blocking_input_hint">موارد را با خط جدید، ویرگول یا نقطه‌ویرگول جدا کنید.</string>
+    <string name="blocking_entry_count">%1$d واردشده · %2$d تازه · %3$d از قبل مسدودشده</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">موارد تکراری: %d</item>
+        <item quantity="other">موارد تکراری: %d</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">موارد نامعتبر: %d</item>
+        <item quantity="other">موارد نامعتبر: %d</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">موارد پشتیبانی‌نشده: %d</item>
+        <item quantity="other">موارد پشتیبانی‌نشده: %d</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">روش انتخاب‌شده، وجود شمارهٔ خودتان در فهرست و استثناهای محلی را بررسی کنید.</string>
+    <string name="blocking_review_more">بررسی %1$d مورد دیگر</string>
+    <string name="blocking_limit">هر بار حداکثر %1$d شماره وارد کنید. مجموع ورودی بیشتر از ۱۰۰٬۰۰۰ نویسه نباشد.</string>
+    <string name="blocking_block">مسدود کردن</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">مسدود کردن %d شماره</item>
+        <item quantity="other">مسدود کردن %d شماره</item>
+    </plurals>
+    <string name="blocking_edit_title">مسدود کردن یا رفع مسدودی</string>
+    <string name="blocking_unblock_local">رفع مسدودی پیام‌ها</string>
+    <string name="blocking_unblock_system">برداشتن از فهرست مسدودهای اندروید</string>
+    <string name="blocking_unblock_both">رفع مسدودی در هر دو فهرست</string>
+    <string name="blocking_both_status">در هر دو فهرست مسدود است</string>
+    <string name="blocking_local_status">در Flow Message مسدود است</string>
+    <string name="blocking_system_status">در اندروید مسدود است</string>
+    <string name="blocking_role_unavailable">اندروید نتوانست درخواست تغییر برنامهٔ پیش‌فرض پیامک را باز کند.</string>
+</resources>

@@ -100,10 +100,11 @@ class MmsReceiver : BroadcastReceiver() {
         runCatching {
             val policy = BlocklistEvaluator.evaluateSmsBlockStatus(
                 senderOrNumber = senderAddress, blockedEntries = settings.blockedEntries,
-                exceptionEntries = settings.exceptionEntries
+                exceptionEntries = settings.exceptionEntries,
+                region = BlockAddress.region(context)
             )
             val meta = threadMetadataDao.getByThreadId(inserted.threadId)
-            val blocked = policy.matchedException == null && (policy.isBlocked || meta?.isBlocked == true)
+            val blocked = policy.isBlocked || meta?.isBlocked == true
             val viewing = SmsForegroundState.isAppInForeground &&
                 SmsForegroundState.activeConversationId in listOf(inserted.threadId, senderAddress)
             if (!viewing && meta?.isMuted != true &&

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">نمط</string>
+    <string name="onboarding_themes_short">مظهر</string>
+    <string name="onboarding_theme_preview">معاينة المظهر %1$d من %2$d</string>
+    <string name="onboarding_plan_title">خطّط مسبقًا.</string>
+    <string name="onboarding_plan_description">دوّن الملاحظات واضبط التذكيرات وجدول الرسائل لوقت لاحق.</string>
+    <string name="onboarding_note">ملاحظة</string>
+    <string name="onboarding_note_title">خطط عطلة نهاية الأسبوع</string>
+    <string name="onboarding_note_body">اشترِ حبوب قهوة في طريقك.</string>
+    <string name="onboarding_reminder">تذكير برسالة</string>
+    <string name="onboarding_reminder_body">هل يمكنك إحضار المفتاح الاحتياطي؟</string>
+    <string name="onboarding_reminder_time">غدًا، ٩:٠٠ صباحًا</string>
+    <string name="onboarding_schedules_status">رسالة مجدولة</string>
+    <string name="onboarding_schedules_body">عيد ميلاد سعيد! أتمنّى لك يومًا جميلًا.</string>
+    <string name="onboarding_schedules_time">غدًا، ٨:٣٠ صباحًا</string>
+    <string name="onboarding_privacy_title">حافظ على خصوصيتك.</string>
+    <string name="onboarding_privacy_description">أقفِل التطبيق أو محادثات محددة وتحكّم في ما يظهر في الإشعارات.</string>
+    <string name="onboarding_privacy_notifications">محتوى الإشعارات</string>
+    <string name="onboarding_widgets_title">أكثر من مجرد تطبيق.</string>
+    <string name="onboarding_widgets_description">محادثاتك المفضّلة على الشاشة الرئيسية مباشرةً.</string>
+    <string name="onboarding_connected_title">ابقَ على تواصل.</string>
+    <string name="onboarding_connected_description">فعّل بعض الأذونات لتجربة مراسلة أسلس.</string>
+    <string name="onboarding_read_sms">قراءة الرسائل النصية</string>
+    <string name="onboarding_read_sms_description">عرض الرسائل الحالية في صندوق الوارد</string>
+    <string name="home_allow_sms_access">السماح بالوصول إلى الرسائل النصية</string>
+    <string name="home_finish_permission_setup">إكمال إعداد الأذونات</string>
+    <string name="home_allow_contacts">السماح بالوصول إلى جهات الاتصال</string>
+    <string name="home_allow_sim_access">السماح بالوصول إلى شريحة SIM</string>
+    <string name="home_xiaomi_permission_title">تنبيهات شاشة القفل والنوافذ المنبثقة في HyperOS</string>
+    <string name="home_xiaomi_permission_action">فتح أذونات HyperOS</string>
+    <string name="onboarding_ready_title">أصبح كل شيء جاهزًا.</string>
+    <string name="onboarding_ready_description">ابدأ المحادثة.</string>
+</resources>

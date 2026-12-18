@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">پیش‌نویس محافظت‌شده</string>
+    <string name="privacy_protected_scheduled">پیام‌های زمان‌بندی‌شدهٔ محافظت‌شده</string>
+    <string name="privacy_protected_archive">بایگانی محافظت‌شده</string>
+    <string name="privacy_protected_trash">سطل زبالهٔ محافظت‌شده</string>
+    <string name="privacy_protected_note">یادداشت محافظت‌شده</string>
+    <string name="privacy_protected_storage">پشتیبان‌گیری و فضای ذخیره‌سازی محافظت‌شده</string>
+    <string name="conversation_pinned">سنجاق‌شده</string>
+    <string name="conversation_muted">بی‌صدا</string>
+    <string name="schedule_navigate_to_year">رفتن به سال %1$s</string>
+    <string name="appearance_use_material_you">استفاده از طراحی Material You</string>
+    <string name="appearance_accent_color">رنگ تأکیدی</string>
+    <string name="appearance_accent_summary">رنگ دکمه‌ها، موارد برجسته و نشان‌ها را تغییر دهید.</string>
+    <string name="quick_message_settings">تنظیمات پیام‌های سریع</string>
+    <string name="appearance_glass_style">سبک شیشهٔ مایع</string>
+    <string name="appearance_glass_style_summary">ظاهر سطوح شیشه‌ای نیمه‌شفاف برنامه را انتخاب کنید.</string>
+    <string name="accessibility_decrease_value">کاهش %1$s به‌اندازهٔ %2$s</string>
+    <string name="accessibility_increase_value">افزایش %1$s به‌اندازهٔ %2$s</string>
+    <string name="sound_app_notifications">اعلان‌های برنامه</string>
+    <string name="sound_app_info_battery">اطلاعات برنامه و باتری</string>
+    <string name="backup_preview">پیش‌نمایش نسخهٔ پشتیبان</string>
+    <string name="backup_timeframe">بازهٔ زمانی: %1$s</string>
+</resources>

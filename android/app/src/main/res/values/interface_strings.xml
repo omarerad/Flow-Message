@@ -39,7 +39,7 @@
     <string name="additional_settings">Additional settings</string>
     <string name="settings_additional_summary">Lock screen, delivery reports, and smart messaging</string>
     <string name="settings_privacy_summary">App Lock, Chat Lock, and message privacy</string>
-    <string name="blocklist_spam">Blocked numbers &amp; spam</string>
+    <string name="blocked_numbers">Blocked numbers</string>
     <string name="settings_storage_summary">Export or restore messages and set up auto backup</string>
     <string name="advanced_options">Advanced options</string>
     <string name="settings_advanced_summary">Default SMS app, storage cleanup, restart, and reset</string>
@@ -376,7 +376,7 @@
     <string name="backup_record_auto">Automatic</string>
     <string name="backup_record_manual">Manual</string>
     <string name="backup_schedule_pending">Waiting to schedule automatic backup.</string>
-    <string name="mms_service">Multimedia Messaging Service (MMS)</string>
+    <string name="mms_service" translatable="false">MMS</string>
     <string name="mms_download_section">Downloads</string>
     <string name="mms_download_auto">Auto-download MMS</string>
     <string name="mms_download_auto_desc">Download incoming multimedia messages automatically.</string>

@@ -84,6 +84,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -91,6 +92,7 @@ import com.flowmessage.data.model.HapticAction
 import com.flowmessage.ui.components.LocalInteractionFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -135,6 +137,7 @@ fun ComposeScreen(
     val mmsUnavailable = stringResource(R.string.mms_unavailable)
     val composeTitle = stringResource(R.string.new_conversation)
     val context = LocalContext.current
+    val resources = LocalResources.current
     LaunchedEffect(forwardedDraft) {
         forwardedDraft?.let {
             viewModel.onInputTextChange(it)
@@ -182,7 +185,7 @@ fun ComposeScreen(
             cameraLauncher.launch(uri)
         }.onFailure {
             pendingCameraUri = null
-            onShowToast("Unable to launch camera", ToastType.ERROR)
+            onShowToast(resources.getString(R.string.chat_camera_launch_failed), ToastType.ERROR)
         }
     }
     val mediaLauncher = rememberLauncherForActivityResult(
@@ -379,7 +382,7 @@ fun ComposeScreen(
                     ) {
                         if (uiState.recipientInput.isEmpty()) {
                             Text(
-                                text = if (uiState.recipients.isEmpty()) "Type name or phone number" else "Add more...",
+                                text = stringResource(if (uiState.recipients.isEmpty()) R.string.recipient_input_hint else R.string.recipient_add_more),
                                 color = placeholderColor,
                                 fontSize = scaledSp(13.5f),
                                 fontWeight = FontWeight.Medium,
@@ -392,6 +395,7 @@ fun ComposeScreen(
                             onValueChange = viewModel::onRecipientTextChange,
                             singleLine = true,
                             textStyle = TextStyle(
+                                textDirection = TextDirection.ContentOrLtr,
                                 color = textColor,
                                 fontSize = scaledSp(13.5f),
                                 fontWeight = FontWeight.SemiBold
@@ -519,9 +523,13 @@ fun ComposeScreen(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = if (uiState.recipients.isNotEmpty()) {
-                            "Selected ${uiState.recipients.size} recipient${if (uiState.recipients.size > 1) "s" else ""}. Message will be sent via SIM ${uiState.activeSim}."
+                            stringResource(
+                                R.string.composer_recipient_count_and_sim,
+                                uiState.recipients.size,
+                                uiState.activeSim
+                            )
                         } else {
-                            "Type your recipient and message below. It will send via SIM ${uiState.activeSim}."
+                            stringResource(R.string.composer_recipient_prompt_and_sim, uiState.activeSim)
                         },
                         color = theme.textSecondary,
                         fontSize = scaledSp(13f),
@@ -621,7 +629,7 @@ fun ComposeScreen(
                     val inputStyle = TextStyle(color = textColor, fontSize = scaledSp(15f))
                     if (uiState.inputText.isEmpty()) {
                         Text(
-                            text = if (uiState.isMmsMode) "Text message (MMS)" else "Text message (SMS)",
+                            text = stringResource(if (uiState.isMmsMode) R.string.compose_mms_hint else R.string.compose_sms_hint),
                             color = placeholderColor,
                             style = inputStyle
                         )
@@ -631,7 +639,7 @@ fun ComposeScreen(
                         onValueChange = { next ->
                             if (next.length <= 1000) viewModel.onInputTextChange(next)
                         },
-                        textStyle = inputStyle,
+                        textStyle = inputStyle.copy(textDirection = TextDirection.Content),
                         cursorBrush = SolidColor(theme.accent),
                         maxLines = 5,
                         modifier = Modifier.fillMaxWidth()
@@ -672,16 +680,16 @@ fun ComposeScreen(
                                     if (enabled) {
                                         viewModel.sendMessages()
                                     } else if (uiState.totalRecipientsCount == 0) {
-                                        onShowToast("Please enter or select at least one recipient", ToastType.INFO)
+                                        onShowToast(resources.getString(R.string.compose_recipient_required), ToastType.INFO)
                                     } else if (uiState.inputText.isBlank()) {
-                                        onShowToast("Please enter a message to send", ToastType.INFO)
+                                        onShowToast(resources.getString(R.string.compose_message_required), ToastType.INFO)
                                     }
                                 },
                                 onLongClick = {
                                     if (uiState.totalRecipientsCount == 0) {
-                                        onShowToast("Please enter or select at least one recipient first", ToastType.INFO)
+                                        onShowToast(resources.getString(R.string.compose_recipient_required), ToastType.INFO)
                                     } else if (uiState.inputText.isBlank()) {
-                                        onShowToast("Please enter a message text first", ToastType.INFO)
+                                        onShowToast(resources.getString(R.string.compose_message_required), ToastType.INFO)
                                     } else {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                         focusManager.clearFocus()
@@ -712,7 +720,7 @@ fun ComposeScreen(
             canAttachVCard = uiState.mmsCapabilities.isSupported,
             onDismiss = { showAttachmentPicker = false },
             onCamera = {
-                openMmsPicker("Unable to launch camera") {
+                openMmsPicker(resources.getString(R.string.chat_camera_launch_failed)) {
                     interactionFeedback?.feedback(HapticAction.OPEN_CAMERA)
                     openCamera()
                 }
@@ -751,7 +759,7 @@ fun ComposeScreen(
                     viewModel.addContactVCard(contact)
                 } else {
                     viewModel.appendSharedText(contact.asText()).also { success ->
-                        if (!success) onShowToast("Shorten the draft before adding this contact", ToastType.INFO)
+                        if (!success) onShowToast(resources.getString(R.string.compose_shorten_for_contact), ToastType.INFO)
                     }
                 }
                 if (added) {
@@ -764,17 +772,17 @@ fun ComposeScreen(
                     showAttachmentPicker = false
                     interactionFeedback?.feedback(HapticAction.SHARE_LOCATION)
                 } else {
-                    onShowToast("Shorten the draft before adding your location", ToastType.INFO)
+                    onShowToast(resources.getString(R.string.compose_shorten_for_location), ToastType.INFO)
                 }
             },
             onSchedule = {
                 when {
                     uiState.totalRecipientsCount == 0 ->
-                        onShowToast("Please enter or select at least one recipient first", ToastType.INFO)
+                        onShowToast(resources.getString(R.string.compose_recipient_required), ToastType.INFO)
                     uiState.isMmsMode ->
-                        onShowToast("Scheduling is only supported for SMS messages", ToastType.INFO)
+                        onShowToast(resources.getString(R.string.compose_schedule_sms_only), ToastType.INFO)
                     uiState.inputText.isBlank() ->
-                        onShowToast("Please enter a message text first", ToastType.INFO)
+                        onShowToast(resources.getString(R.string.compose_message_required), ToastType.INFO)
                     else -> {
                         showAttachmentPicker = false
                         showScheduleSheet = true
@@ -788,11 +796,8 @@ fun ComposeScreen(
         visible = showSimDialog,
         activeSim = uiState.activeSim,
         simCards = uiState.simCards,
-        onSelectSim = { slot, _ ->
-            viewModel.selectSim(slot)
-        },
-        onDismiss = { showSimDialog = false },
-        rememberLabel = "Use for this message"
+        onSelectSim = viewModel::selectSim,
+        onDismiss = { showSimDialog = false }
     )
 
     ScheduleSheet(

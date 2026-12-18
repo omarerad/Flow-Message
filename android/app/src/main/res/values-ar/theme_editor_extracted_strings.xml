@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">تم تصدير %1$s.</string>
+    <string name="theme_export_failed">تعذّر تصدير المظهر.</string>
+    <string name="theme_draft_imported">تم استيراد المظهر كمسودة. احفظه في «مظاهري».</string>
+    <string name="theme_file_unsupported">هذا الملف ليس بتنسيق مظهر مدعوم.</string>
+    <string name="theme_file_read_failed">تعذّرت قراءة ملف المظهر.</string>
+    <string name="theme_applied_name">تم تطبيق %1$s.</string>
+    <string name="theme_saved_name">تم حفظ %1$s.</string>
+    <string name="theme_save_failed">تعذّر حفظ المظهر. حاوِل مجددًا.</string>
+    <string name="theme_draft_duplicated">تم إنشاء نسخة من المظهر كمسودة.</string>
+    <string name="theme_colors_interface">ألوان الواجهة</string>
+    <string name="theme_colors_typography">ألوان النصوص</string>
+    <string name="theme_colors_conversation">ألوان المحادثة</string>
+    <string name="theme_colors_expand">توسيع الألوان المتقدّمة</string>
+    <string name="theme_colors_collapse">طيّ الألوان المتقدّمة</string>
+    <string name="theme_contrast_warning">تباين منخفض في «%1$s».</string>
+    <string name="theme_choose_color">اختَر لونًا لمسودة المظهر هذه.</string>
+    <string name="theme_use_automatic_color">استخدام اللون التلقائي</string>
+    <string name="theme_apply_prompt">هل تريد تطبيق هذا المظهر؟</string>
+    <string name="theme_apply_summary">يستخدم FlowMessage النمط المصمت أثناء تفعيل هذا المظهر ويحتفظ بإعدادات الأسطح السابقة.</string>
+    <string name="theme_delete_prompt">هل تريد حذف هذا المظهر؟</string>
+    <string name="theme_delete_summary">إذا كان المظهر مفعّلًا، سيستعيد FlowMessage مظهرك السابق.</string>
+    <string name="theme_palette_reset_prompt">هل تريد إعادة ضبط لوحة الألوان؟</string>
+    <string name="theme_palette_reset_summary">استعِد الألوان التي كانت موجودة عند فتح المحرّر.</string>
+    <string name="theme_import_prompt">هل تريد فتح ملف مظهر؟</string>
+    <string name="theme_import_summary">سيحلّ الملف محلّ هذه المسودة ويُفتح كمظهر جديد.</string>
+    <string name="theme_replace_prompt">هل تريد استبدال ألوان المسودة؟</string>
+    <string name="theme_replace_summary">ستحلّ لوحة الألوان الأساسية محلّ ألوان هذه المسودة.</string>
+    <string name="theme_replace">استبدال</string>
+    <string name="theme_discard_prompt">هل تريد تجاهل التغييرات غير المحفوظة؟</string>
+    <string name="theme_discard_summary">ستفقد التغييرات التي أجريتها على هذه المسودة.</string>
+    <string name="theme_discard">تجاهل</string>
+    <string name="theme_preview_controls">عناصر التحكّم</string>
+    <string name="theme_preview_send">إرسال</string>
+    <string name="theme_preview_display_name">اسم العرض</string>
+</resources>

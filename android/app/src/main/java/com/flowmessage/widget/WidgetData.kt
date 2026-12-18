@@ -56,7 +56,8 @@ internal data class WidgetContent(
     val detail: String? = null,
     val shareText: String = "",
     val settings: AppSettings = AppSettings(),
-    val profileAvatar: Bitmap? = null
+    val profileAvatar: Bitmap? = null,
+    val accessRequired: Boolean = false
 )
 
 @Singleton
@@ -87,6 +88,8 @@ internal class WidgetData @Inject constructor(
 
     suspend fun snapshots(requests: List<Pair<WidgetKind, WidgetConfig>>): List<WidgetContent> {
         val prefs = settings.getSettings()
+        val resources = AppLocales.localizedContext(context).resources
+        val attachment = resources.getString(R.string.widget_reminders_attachment)
         val state = privacy.state.first { it.ready }
         val canRead = hasMessages()
         val open = if (requests.any { it.first !in setOf(WidgetKind.PROFILE, WidgetKind.ACTIONS) } &&
@@ -106,20 +109,20 @@ internal class WidgetData @Inject constructor(
             val cutoff = System.currentTimeMillis() - TimeUnit.HOURS.toMillis(config.hours.coerceIn(1, 720).toLong())
             val unavailable = when {
                 kind == WidgetKind.ACTIONS -> null
-                state.appEnabled || state.unavailable -> "Open FlowMessage to view protected information."
-                kind != WidgetKind.PROFILE && !canRead -> "Open FlowMessage to allow message access."
+                state.appEnabled || state.unavailable -> resources.getString(R.string.widget_open_protected)
+                kind != WidgetKind.PROFILE && !canRead -> resources.getString(R.string.widget_reminders_unavailable)
                 else -> null
             }
-            if (unavailable != null) return@map WidgetContent(empty = unavailable, settings = prefs)
+            if (unavailable != null) return@map WidgetContent(empty = unavailable, settings = prefs, accessRequired = true)
             when (kind) {
                 WidgetKind.PROFILE -> profile(config, prefs)
                 WidgetKind.ACTIONS -> WidgetContent(rows = config.shortcuts.mapNotNull { shortcut ->
                     WidgetShortcut.entries.firstOrNull { it.name == shortcut }?.let {
                         WidgetEntry(it.name, it.label, icon = it.icon, route = it.route)
                     }
-                }, empty = "Choose shortcuts", settings = prefs)
+                }, empty = resources.getString(R.string.widget_choose_shortcuts), settings = prefs)
                 WidgetKind.COUNTER -> WidgetContent(total = unread.sumOf { it.unreadCount }, threads = unread.size,
-                    empty = "All caught up", settings = prefs)
+                    empty = resources.getString(R.string.widget_reminders_caught_up), settings = prefs)
                 WidgetKind.SLIDING -> {
                     val rows = mutableListOf<WidgetEntry>()
                     for (conversation in unread.sortedByDescending { it.lastMessageTimestamp }) {
@@ -128,48 +131,48 @@ internal class WidgetData @Inject constructor(
                             config.descending && rows.size >= limit && conversation.lastMessageTimestamp < oldest) break
                         val eligible = messages(conversation).filter { it.unread && it.dateTimestamp >= cutoff }
                         val candidates = if (config.descending) eligible.takeLast(limit) else eligible.take(limit)
-                        rows += candidates.map { conversation.entry(it) }
+                        rows += candidates.map { conversation.entry(attachment, it) }
                         rows.sortWith(if (config.descending) compareByDescending { it.at } else compareBy { it.at })
                         if (rows.size > limit) rows.subList(limit, rows.size).clear()
                     }
-                    WidgetContent(rows, empty = "All caught up", detail = "No unread messages", settings = prefs)
+                    WidgetContent(rows, empty = resources.getString(R.string.widget_reminders_caught_up), detail = resources.getString(R.string.home_empty_unread), settings = prefs)
                 }
                 WidgetKind.INBOX -> WidgetContent(
                     rows = unread.sortedByDescending { it.lastMessageTimestamp }.let { if (config.descending) it else it.asReversed() }
                         .take(limit).map { conversation ->
                             val latest = messages(conversation).lastOrNull { it.unread }
-                            conversation.entry(latest).copy(count = conversation.unreadCount)
+                            conversation.entry(attachment, latest).copy(count = conversation.unreadCount)
                         },
-                    total = unread.sumOf { it.unreadCount }, empty = "No unread conversations", settings = prefs
+                    total = unread.sumOf { it.unreadCount }, empty = resources.getString(R.string.widget_no_unread_conversations), settings = prefs
                 )
                 WidgetKind.FAVORITES -> WidgetContent(
-                    rows = (if (config.ids.isEmpty()) open.filter { it.isFavorite } else selected).take(limit).map { it.entry() },
-                    empty = "Add favorites", settings = prefs
+                    rows = (if (config.ids.isEmpty()) open.filter { it.isFavorite } else selected).take(limit).map { it.entry(attachment) },
+                    empty = resources.getString(R.string.widget_add_favorites), settings = prefs
                 )
-                WidgetKind.CONTACT -> WidgetContent(rows = selected.take(1).map { it.entry() },
-                    empty = "Choose a contact", settings = prefs)
+                WidgetKind.CONTACT -> WidgetContent(rows = selected.take(1).map { it.entry(attachment) },
+                    empty = resources.getString(R.string.widget_choose_contact), settings = prefs)
                 WidgetKind.CONVERSATION -> {
                     val conversation = selected.firstOrNull()
                     val rows = if (conversation == null) emptyList() else messages(conversation).takeLast(limit)
-                        .let { if (config.descending) it.asReversed() else it }.map { conversation.entry(it) }
+                        .let { if (config.descending) it.asReversed() else it }.map { conversation.entry(attachment, it) }
                     WidgetContent(rows, heading = conversation?.title,
-                        empty = if (conversation == null) "Choose a conversation" else "No messages yet", settings = prefs)
+                        empty = if (conversation == null) resources.getString(R.string.adaptive_select_conversation) else resources.getString(R.string.widget_no_messages_yet), settings = prefs)
                 }
                 WidgetKind.PINNED -> {
                     val conversation = selected.firstOrNull()
                     val message = conversation?.let { messages(it).firstOrNull { item ->
                         item.id == config.messageId && item.dateTimestamp == config.messageTime
                     } }
-                    WidgetContent(rows = if (conversation != null && message != null) listOf(conversation.entry(message)) else emptyList(),
-                        empty = if (config.messageId.isBlank()) "Choose a message" else "This message is unavailable", settings = prefs)
+                    WidgetContent(rows = if (conversation != null && message != null) listOf(conversation.entry(attachment, message)) else emptyList(),
+                        empty = if (config.messageId.isBlank()) resources.getString(R.string.widget_choose_message) else resources.getString(R.string.widget_message_unavailable), settings = prefs)
                 }
                 WidgetKind.SAVED -> {
                     val rows = source.filter { it.id in bookmarks }.flatMap { conversation ->
                         val favorites = sms.getFavoriteMessageIds(conversation.id)
                         if (favorites.isEmpty()) emptyList() else messages(conversation).filter { it.id in favorites }.takeLast(limit)
-                            .map { conversation.entry(it) }
+                            .map { conversation.entry(attachment, it) }
                     }.sortedByDescending { it.at }.take(limit)
-                    WidgetContent(rows, empty = "No saved messages", settings = prefs)
+                    WidgetContent(rows, empty = resources.getString(R.string.widget_no_saved_messages), settings = prefs)
                 }
                 WidgetKind.MEDIA -> {
                     val rows = source.sortedByDescending { it.lastMessageTimestamp }.take(60).flatMap { conversation ->
@@ -182,7 +185,7 @@ internal class WidgetData @Inject constructor(
                                         else -> true
                                     }
                                 }.map { part ->
-                                    conversation.entry(msg).copy(
+                                    conversation.entry(attachment, msg).copy(
                                         key = "${msg.id}/${part.id}",
                                         body = part.fileName ?: part.mimeType.substringBefore('/').replaceFirstChar(Char::uppercase),
                                         media = part.uri.orEmpty().takeIf { part.mimeType.startsWith("image/") }.orEmpty()
@@ -190,9 +193,9 @@ internal class WidgetData @Inject constructor(
                                 }
                             }.take(limit)
                     }.sortedByDescending { it.at }.take(limit)
-                    WidgetContent(rows, empty = "No recent attachments", settings = prefs)
+                    WidgetContent(rows, empty = resources.getString(R.string.widget_no_recent_attachments), settings = prefs)
                 }
-                WidgetKind.DRAFTS -> WidgetContent(loadDrafts(open, limit), empty = "No drafts", settings = prefs)
+                WidgetKind.DRAFTS -> WidgetContent(loadDrafts(open, limit), empty = resources.getString(R.string.widget_no_drafts), settings = prefs)
                 WidgetKind.SCHEDULED -> WidgetContent(
                     scheduled.observeScheduledMessages().first().filter { item ->
                         item.status in setOf(ScheduledMessageStatus.SCHEDULED, ScheduledMessageStatus.FAILED, ScheduledMessageStatus.MISSED) &&
@@ -204,9 +207,9 @@ internal class WidgetData @Inject constructor(
                             item.messageBody, item.scheduledTime, item.recipientAddress, conversation?.photoUri.orEmpty(),
                             route = "scheduled")
                     },
-                    empty = "No scheduled messages", settings = prefs
+                    empty = resources.getString(R.string.widget_no_scheduled_messages), settings = prefs
                 )
-                WidgetKind.REMINDERS -> WidgetContent(empty = "No reminders", detail = "You’re all caught up.", settings = prefs)
+                WidgetKind.REMINDERS -> WidgetContent(empty = resources.getString(R.string.widget_reminders_empty), detail = resources.getString(R.string.widget_reminders_caught_up), settings = prefs)
             }
         }
         return output
@@ -263,10 +266,10 @@ internal class WidgetData @Inject constructor(
 
 private val Message.unread get() = sender == MessageSender.THEM && status == MessageStatus.DELIVERED
 
-private fun Conversation.entry(message: Message? = null): WidgetEntry = WidgetEntry(
+private fun Conversation.entry(attachment: String, message: Message? = null): WidgetEntry = WidgetEntry(
     key = message?.id ?: id,
     title = title,
-    body = message?.let { it.text.ifBlank { it.subject ?: if (it.isMms) "Attachment" else "" } }.orEmpty(),
+    body = message?.takeUnless { it.isOtp || com.flowmessage.system.OtpExtractor.detectOtp(it.text).isOtp }?.let { it.text.ifBlank { it.subject ?: if (it.isMms) attachment else "" } }.orEmpty(),
     at = message?.dateTimestamp ?: 0,
     address = message?.senderAddress ?: phoneNumber.orEmpty(),
     photo = photoUri.orEmpty(),

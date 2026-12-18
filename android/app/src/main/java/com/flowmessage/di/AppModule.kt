@@ -120,6 +120,22 @@ object AppModule {
         }
     }
 
+    internal val MIGRATION_6_7 = object : Migration(6, 7) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("""
+                CREATE TABLE IF NOT EXISTS spam_metadata (
+                    messageId TEXT NOT NULL, messageTime INTEGER NOT NULL, threadId TEXT NOT NULL,
+                    senderKey TEXT NOT NULL, category TEXT NOT NULL, risk TEXT NOT NULL,
+                    indicators TEXT NOT NULL, ruleVersion INTEGER NOT NULL, modelVersion TEXT,
+                    assessedAt INTEGER NOT NULL, warning INTEGER NOT NULL, feedback INTEGER NOT NULL,
+                    PRIMARY KEY(messageId, messageTime)
+                )
+            """.trimIndent())
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_spam_metadata_threadId ON spam_metadata (threadId)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_spam_metadata_senderKey_feedback_messageTime ON spam_metadata (senderKey, feedback, messageTime)")
+        }
+    }
+
     @Provides
     @Singleton
     fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase =
@@ -128,7 +144,7 @@ object AppModule {
             AppDatabase::class.java,
             "flow_message.db"
         )
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
             .build()
 
     @Provides
@@ -151,6 +167,9 @@ object AppModule {
 
     @Provides
     fun provideSmsReplyEvidenceDao(db: AppDatabase): SmsReplyEvidenceDao = db.smsReplyEvidenceDao()
+
+    @Provides
+    fun provideSpamMetadataDao(db: AppDatabase): com.flowmessage.data.local.SpamMetadataDao = db.spamMetadataDao()
 
     @Provides
     @Singleton

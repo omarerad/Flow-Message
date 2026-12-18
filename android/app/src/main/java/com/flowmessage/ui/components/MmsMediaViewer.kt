@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,6 +71,8 @@ fun MmsMediaViewer(
     if (attachments.isEmpty()) return
 
     val context = LocalContext.current
+    val resources = LocalResources.current
+    val shareMediaLabel = stringResource(R.string.media_share)
     val scope = rememberCoroutineScope()
     val startIndex = initialIndex.coerceIn(0, attachments.lastIndex)
     val pagerState = rememberPagerState(initialPage = startIndex, pageCount = { attachments.size })
@@ -158,7 +161,7 @@ fun MmsMediaViewer(
                 IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
-                        contentDescription = "Close viewer",
+                        contentDescription = stringResource(R.string.media_close_viewer),
                         tint = Color.White
                     )
                 }
@@ -185,9 +188,9 @@ fun MmsMediaViewer(
                         scope.launch {
                             val saved = saveAttachmentToMediaStore(context, currentAttachment)
                             if (saved) {
-                                onShowToast("Saved to device", ToastType.SUCCESS)
+                                onShowToast(resources.getString(R.string.media_saved_to_device), ToastType.SUCCESS)
                             } else {
-                                onShowToast("Could not save media", ToastType.ERROR)
+                                onShowToast(resources.getString(R.string.media_save_failed), ToastType.ERROR)
                             }
                         }
                     },
@@ -207,7 +210,7 @@ fun MmsMediaViewer(
                     onClick = {
                         val shareUri = resolveShareableUri(context, currentAttachment.uri)
                         if (shareUri == null) {
-                            onShowToast("Cannot share attachment", ToastType.ERROR)
+                            onShowToast(resources.getString(R.string.media_attachment_share_failed), ToastType.ERROR)
                         } else {
                             val intent = Intent(Intent.ACTION_SEND).apply {
                                 type = currentAttachment.mimeType
@@ -216,12 +219,12 @@ fun MmsMediaViewer(
                             }
                             runCatching {
                                 context.startActivity(
-                                    Intent.createChooser(intent, "Share media").apply {
+                                    Intent.createChooser(intent, shareMediaLabel).apply {
                                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                     }
                                 )
                             }.onFailure {
-                                onShowToast("Unable to share media", ToastType.ERROR)
+                                onShowToast(resources.getString(R.string.media_share_failed), ToastType.ERROR)
                             }
                         }
                     },
@@ -231,7 +234,7 @@ fun MmsMediaViewer(
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Share,
-                        contentDescription = "Share media",
+                        contentDescription = stringResource(R.string.media_share),
                         tint = Color.White
                     )
                 }

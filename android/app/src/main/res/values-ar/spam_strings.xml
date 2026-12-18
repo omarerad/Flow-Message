@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">الحماية من الرسائل المزعجة</string>
+    <string name="spam_protection_switch">الحماية التلقائية من الرسائل المزعجة</string>
+    <string name="spam_protection_description">حلّل الرسائل الواردة دون اتصال واعرض التحذيرات في المحادثات.</string>
+    <string name="spam_sensitivity">حساسية الكشف</string>
+    <string name="spam_conservative">متحفظة</string>
+    <string name="spam_balanced">متوازنة</string>
+    <string name="spam_aggressive">مرتفعة</string>
+    <string name="spam_conservative_description">اعرض تحذيراً عند اجتماع عدة علامات واضحة على الاحتيال.</string>
+    <string name="spam_balanced_description">اعرض تحذيراً أيضاً بشأن بعض الروابط والطلبات المشبوهة.</string>
+    <string name="spam_aggressive_description">اعرض تحذيرات لأنماط أكثر. قد تظهر تحذيرات لرسائل سليمة.</string>
+    <string name="spam_folder">بلاغات الرسائل المزعجة</string>
+    <string name="spam_folder_empty">لا توجد رسائل مصنّفة كمزعجة.</string>
+    <string name="spam_warning">قد تكون هذه الرسالة مزعجة.</string>
+    <string name="spam_warning_link">تحتوي هذه الرسالة على رابط قد يكون مشبوهاً.</string>
+    <string name="spam_report">الإبلاغ كرسالة مزعجة</string>
+    <string name="spam_not_spam">ليست مزعجة</string>
+    <string name="spam_update_failed">تعذّر تحديث البلاغ.</string>
+    <string name="spam_unknown_sender">مرسل غير معروف</string>
+    <string name="spam_allowed_explanation">لا تظهر تحذيرات تلقائية للمرسلين المسموح لهم. يظل الحظر اليدوي سارياً.</string>
+    <string name="spam_always_allow">السماح دائماً للمرسل</string>
+    <string name="spam_protection_summary">اكتشاف وتحذيرات دون اتصال</string>
+</resources>

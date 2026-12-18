@@ -3,7 +3,7 @@
     <string name="about_title">アプリ情報</string>
     <string name="about_summary">バージョン、アップデート、プロジェクト情報</string>
     <string name="about_tagline">メッセージの新しいかたち。</string>
-    <string name="about_version">バージョン %1$s（%2$d）</string>
+    <string name="about_version">バージョン %1$s</string>
     <string name="about_copy_diagnostics">診断情報をコピー</string>
     <string name="about_diagnostics_copied">診断情報をコピーしました</string>
     <string name="about_application">アプリ</string>

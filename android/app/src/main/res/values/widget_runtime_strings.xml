@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="widget_mark_read_short">Mark read</string>
+    <string name="widget_unread_at_position">Unread message %1$d</string>
+    <string name="widget_unread_next">Next unread message</string>
+    <string name="widget_open_from_sender">Open message from %1$s</string>
+    <string name="widget_open_named_conversation">Open conversation with %1$s</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Call</string>
+    <string name="widget_reply_to">Reply to %1$s</string>
+    <string name="widget_reminder_heading">Reminder</string>
+    <string name="widget_reminder_upcoming">Upcoming</string>
+    <string name="widget_reminder_pending">Pending</string>
+    <string name="widget_reminder_open">Open reminder</string>
+    <string name="widget_mark_done_short">Mark done</string>
+    <string name="widget_open">Open</string>
+    <string name="widget_unlock_counter">Open app to view</string>
+    <string name="widget_open_inbox">Open inbox</string>
+    <string name="widget_compose">Compose</string>
+    <string name="widget_search">Search</string>
+    <string name="widget_profile">Profile</string>
+    <string name="widget_nothing_to_show">Nothing to show yet</string>
+    <string name="widget_now">Now</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d hr</string>
+    <string name="widget_relative_days">%1$d d</string>
+    <string name="widget_profile_picture">Profile picture</string>
+    <string name="widget_open_protected">Open FlowMessage to view protected information.</string>
+    <string name="widget_choose_shortcuts">Choose shortcuts</string>
+    <string name="widget_no_unread_conversations">No unread conversations</string>
+    <string name="widget_add_favorites">Add favorites</string>
+    <string name="widget_choose_contact">Choose a contact</string>
+    <string name="widget_no_messages_yet">No messages yet</string>
+    <string name="widget_choose_message">Choose a message</string>
+    <string name="widget_message_unavailable">This message is unavailable</string>
+    <string name="widget_no_saved_messages">No saved messages</string>
+    <string name="widget_no_recent_attachments">No recent attachments</string>
+    <string name="widget_no_drafts">No drafts</string>
+    <string name="widget_no_scheduled_messages">No scheduled messages</string>
+    <string name="widget_counter_label">Unread messages</string>
+</resources>

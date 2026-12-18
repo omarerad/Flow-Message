@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Profile card</string>
+    <string name="catalog_widget_sliding">Mag-swipe para makita ang mga mensaheng hindi pa nababasa</string>
+    <string name="catalog_widget_favorites">Mga paboritong contact</string>
+    <string name="catalog_widget_conversation">Pag-uusap</string>
+    <string name="catalog_widget_inbox">Inbox</string>
+    <string name="catalog_widget_actions">Mga mabilisang pagkilos</string>
+    <string name="catalog_widget_counter">Bilang ng hindi pa nababasang mensahe</string>
+    <string name="catalog_widget_pinned">Naka-pin na mensahe</string>
+    <string name="catalog_widget_contact">Shortcut sa contact</string>
+    <string name="catalog_widget_saved">Mga naka-save na mensahe</string>
+    <string name="catalog_widget_media">Kamakailang media</string>
+    <string name="catalog_widget_drafts">Mga draft</string>
+    <string name="catalog_widget_scheduled">Mga nakaiskedyul na mensahe</string>
+</resources>

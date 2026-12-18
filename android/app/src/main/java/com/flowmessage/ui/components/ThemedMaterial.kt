@@ -71,10 +71,10 @@ internal fun AnchoredMenuSurface(
 ) {
     val theme = LocalFlowTheme.current
     val opacity = LocalMenuOpacity.current
-    val panel = if (opacity == null) modifier else modifier.graphicsLayer { alpha = opacity.value }
+    val fade = if (opacity == null) Modifier else Modifier.graphicsLayer { alpha = opacity.value }
     if (LocalGlassTier.current != GlassTier.OFF && theme.collectionColors == null && theme.style != SurfaceStyle.RETRO) {
         ThemedMaterial(
-            modifier = panel.clip(shape),
+            modifier = modifier.then(fade).clip(shape),
             variant = MaterialVariant.MODAL,
             shape = shape,
             glassSheet = true,
@@ -84,7 +84,7 @@ internal fun AnchoredMenuSurface(
         return
     }
     Box(
-        modifier = panel.anchoredMenuBlur(shape),
+        modifier = modifier.anchoredMenuBlur(shape, fade),
         content = content
     )
 }

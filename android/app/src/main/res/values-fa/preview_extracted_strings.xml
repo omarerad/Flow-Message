@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">فایل‌ها آماده‌اند.</string>
+    <string name="widget_sample_review">می‌توانی این را بررسی کنی؟</string>
+    <string name="widget_sample_meeting">جلسه بعدازظهر است.</string>
+    <string name="widget_sample_coffee">قرار قهوه هنوز برقرار است؟</string>
+    <string name="widget_sample_see_you">به‌زودی می‌بینمت!</string>
+    <string name="widget_sample_on_my_way">در راهم.</string>
+    <string name="widget_sample_reminder">ارائه را قبل از جلسه بفرست.</string>
+    <string name="notification_importance_high">اولویت بالا</string>
+    <string name="notification_importance_default">اولویت پیش‌فرض</string>
+    <string name="notification_importance_low">اولویت پایین</string>
+    <string name="notification_importance_min">کمترین اولویت</string>
+    <string name="notification_importance_none">خاموش</string>
+    <string name="notification_importance_unknown">اولویت نامشخص</string>
+    <string name="notification_channel_setup">صدا، لرزش و اعلان‌های شناور این کانال را تنظیم کنید.</string>
+    <string name="notes_just_now">همین حالا</string>
+    <string name="notes_minutes_ago">%1$d دقیقه پیش</string>
+    <string name="profile_share_basic_description">نام، شمارهٔ تلفن، ایمیل و نشانی‌تان را به اشتراک بگذارید.</string>
+    <string name="profile_share_select_description">اطلاعات شخصی موردنظر برای اشتراک‌گذاری را انتخاب کنید.</string>
+    <string name="wallpaper_use_system_description">تصویر زمینهٔ دستگاه را در پیام‌رسان نمایش دهید.</string>
+    <string name="wallpaper_use_custom_description">تصویری انتخاب کنید یا تصویر را بازنشانی کنید.</string>
+</resources>

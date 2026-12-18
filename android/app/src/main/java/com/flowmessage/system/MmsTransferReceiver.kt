@@ -206,30 +206,41 @@ class MmsTransferReceiver : BroadcastReceiver() {
         }
 
         val senderAddress = parsed.from.orEmpty().ifBlank { "Unknown" }
-        eventBus.tryEmit(
-            SmsEvent.IncomingMms(
-                threadId = threadId,
-                mmsId = mmsId,
-                from = senderAddress,
-                retrievalStatus = MmsRetrievalStatus.SUCCESS
-            )
-        )
-
         val blockEval = BlocklistEvaluator.evaluateSmsBlockStatus(
             senderOrNumber = senderAddress,
             blockedEntries = settings.blockedEntries,
-            exceptionEntries = settings.exceptionEntries
+            exceptionEntries = settings.exceptionEntries,
+            region = BlockAddress.region(context)
         )
         val threadMeta = runCatching { threadMetadataDao.getByThreadId(threadId) }.getOrNull()
-        val isBlocked = blockEval.matchedException == null &&
-            (blockEval.isBlocked || threadMeta?.isBlocked == true)
+        val isBlocked = blockEval.isBlocked || threadMeta?.isBlocked == true
+        val simSlot = resolveSimSlot(context, subId)
+        val assessedMessage = if (settings.spamProtection && !isBlocked) {
+            try {
+                providerRepo.getMmsMessageById(mmsId, settings, mapOf(subId to simSlot))
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                Log.w(TAG, "MMS text unavailable for local assessment")
+                null
+            }
+        } else null
+        if (assessedMessage != null) {
+            entryPoint.spamProtection().inspect(
+                assessedMessage.id, assessedMessage.dateTimestamp, threadId, senderAddress,
+                listOfNotNull(assessedMessage.subject, assessedMessage.text).joinToString("\n"),
+                settings, isBlocked, blockEval.matchedException != null
+            )
+        }
+        eventBus.tryEmit(
+            SmsEvent.IncomingMms(threadId, mmsId, senderAddress, retrievalStatus = MmsRetrievalStatus.SUCCESS)
+        )
         val isMuted = (threadMeta?.isMuted == true) ||
             NotificationActionReceiver.isContactMuted(context, senderAddress, threadId)
 
         if (isMuted) return
         if (isBlocked && settings.blocklistNotifications == BlocklistNotificationOption.NONE) return
 
-        val simSlot = resolveSimSlot(context, subId)
         val isViewingThread = SmsForegroundState.isAppInForeground &&
             SmsForegroundState.activeConversationId != null &&
             (SmsForegroundState.activeConversationId == threadId ||
@@ -238,7 +249,7 @@ class MmsTransferReceiver : BroadcastReceiver() {
         if (isViewingThread) return
 
         val silent = isBlocked && settings.blocklistNotifications == BlocklistNotificationOption.BLOCKED_ONLY
-        val message = providerRepo.getMmsMessageById(mmsId, settings, mapOf(subId to simSlot))
+        val message = assessedMessage ?: providerRepo.getMmsMessageById(mmsId, settings, mapOf(subId to simSlot))
         NotificationHelper.showIncomingMmsNotification(
             context = context,
             threadId = threadId,

@@ -63,7 +63,7 @@ internal class CatalogWidgetViews(
         colorIcon(R.id.catalog_arrow)
         setContentDescription(R.id.catalog_arrow, context.getString(R.string.widget_open_named, context.getString(kind.titleRes)))
         val title = when (kind) {
-            WidgetKind.SLIDING -> "Messages"
+            WidgetKind.SLIDING -> context.getString(R.string.messages)
             WidgetKind.CONVERSATION -> content.heading?.takeIf { config.showName } ?: context.getString(kind.titleRes)
             else -> content.heading ?: context.getString(kind.titleRes)
         }
@@ -192,10 +192,10 @@ internal class CatalogWidgetViews(
                     if (row.outgoing) android.view.Gravity.END else android.view.Gravity.START)
             }
             val actions = if (!config.showActions) emptyList() else when (kind) {
-                WidgetKind.PROFILE -> if (content.shareText.isBlank()) emptyList() else listOf("copy" to "Copy", "share" to "Share")
-                WidgetKind.SLIDING -> listOf("read" to "Mark read", "reply" to "Reply")
-                WidgetKind.PINNED -> listOfNotNull(("copy" to "Copy").takeIf { config.showPreview }, "open" to "Open")
-                WidgetKind.CONVERSATION -> listOf("reply" to "Reply")
+                WidgetKind.PROFILE -> if (content.shareText.isBlank()) emptyList() else listOf("copy" to context.getString(R.string.copy), "share" to context.getString(R.string.share))
+                WidgetKind.SLIDING -> listOf("read" to context.getString(R.string.widget_mark_read_short), "reply" to context.getString(R.string.reply))
+                WidgetKind.PINNED -> listOfNotNull(("copy" to context.getString(R.string.copy)).takeIf { config.showPreview }, "open" to context.getString(R.string.widget_open))
+                WidgetKind.CONVERSATION -> listOf("reply" to context.getString(R.string.reply))
                 else -> emptyList()
             }
             shown(R.id.catalog_actions, actions.isNotEmpty() || previous != null || next != null)
@@ -244,7 +244,7 @@ internal class CatalogWidgetViews(
                 label(R.id.catalog_tile_title, item.title, palette.primary, 11f)
                 shown(R.id.catalog_tile_badge, icon == null && config.showCount && item.count > 0)
                 label(R.id.catalog_tile_badge, "${item.count} unread", palette.accent, 10f)
-                setContentDescription(R.id.catalog_tile, if (config.showName || icon != null) item.title else "Open conversation")
+                setContentDescription(R.id.catalog_tile, if (config.showName || icon != null) item.title else context.getString(R.string.widget_reminders_contact))
                 click(R.id.catalog_tile, "open", item)
             }
             addView(R.id.catalog_grid, tile)
@@ -253,7 +253,7 @@ internal class CatalogWidgetViews(
 
     private fun counter(): RemoteViews = view(R.layout.widget_catalog_counter).apply {
         label(R.id.catalog_counter_number, content.total.toString(), palette.accent, if (extent.height < 100) 24f else 35f)
-        label(R.id.catalog_counter_label, "Unread messages", palette.primary, 12f)
+        label(R.id.catalog_counter_label, context.getString(R.string.widget_counter_label), palette.primary, 12f)
         label(R.id.catalog_counter_threads, "${content.threads} conversations", palette.secondary, 11f)
         shown(R.id.catalog_counter_label, config.showLabels)
         shown(R.id.catalog_counter_threads, config.showCount)

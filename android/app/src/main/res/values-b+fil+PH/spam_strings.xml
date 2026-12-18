@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Proteksyon laban sa spam</string>
+    <string name="spam_protection_switch">Awtomatikong proteksyon laban sa spam</string>
+    <string name="spam_protection_description">Suriin ang mga papasok na mensahe offline at magpakita ng babala sa mga pag-uusap.</string>
+    <string name="spam_sensitivity">Antas ng pag-detect</string>
+    <string name="spam_conservative">Mababa</string>
+    <string name="spam_balanced">Katamtaman</string>
+    <string name="spam_aggressive">Mataas</string>
+    <string name="spam_conservative_description">Magbabala kapag may ilang malinaw na senyales ng panloloko na magkakasamang lumabas.</string>
+    <string name="spam_balanced_description">Magbabala rin tungkol sa ilang kahina-hinalang link at kahilingan.</string>
+    <string name="spam_aggressive_description">Magbabala para sa mas maraming kahina-hinalang pattern. Posibleng may babala rin sa ilang lehitimong mensahe.</string>
+    <string name="spam_folder">Mga ulat ng spam</string>
+    <string name="spam_folder_empty">Walang mensaheng namarkahan bilang spam.</string>
+    <string name="spam_warning">Maaaring spam ang mensaheng ito.</string>
+    <string name="spam_warning_link">May link sa mensaheng ito na posibleng kahina-hinala.</string>
+    <string name="spam_report">Markahan bilang spam</string>
+    <string name="spam_not_spam">Hindi spam</string>
+    <string name="spam_update_failed">Hindi na-update ang ulat ng spam.</string>
+    <string name="spam_unknown_sender">Hindi kilalang nagpadala</string>
+    <string name="spam_allowed_explanation">Walang awtomatikong babala sa spam para sa mga pinapayagang nagpadala. Mananatiling naka-block ang mga manu-manong na-block.</string>
+    <string name="spam_always_allow">Palaging payagan ang nagpadala</string>
+    <string name="spam_protection_summary">Pag-detect at mga babala offline</string>
+</resources>

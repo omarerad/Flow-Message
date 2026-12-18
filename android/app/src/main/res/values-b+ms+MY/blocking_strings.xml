@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Mesej sahaja</string>
+    <string name="blocking_system_tab">Disekat oleh Android</string>
+    <string name="blocking_local_title">Sekat mesej sahaja</string>
+    <string name="blocking_system_title">Sekat panggilan dan mesej</string>
+    <string name="blocking_local_list_desc">Mesej daripada pengirim ini disekat dalam Flow Message. Panggilan telefon tidak terjejas.</string>
+    <string name="blocking_system_list_desc">Android menyekat panggilan dan mesej daripada nombor ini.</string>
+    <string name="blocking_local_desc">Sekat mesej daripada nombor ini dalam Flow Message. Panggilan masih boleh diterima.</string>
+    <string name="blocking_system_desc">Tambah nombor ini pada senarai sekatan Android. Panggilan dan mesej akan disekat pada peranti ini.</string>
+    <string name="blocking_system_delivery">Android mungkin membuang mesej yang disekat sebelum sampai ke Flow Message.</string>
+    <string name="blocking_system_unavailable">Sekatan Android tidak tersedia pada peranti ini. Anda masih boleh menyekat mesej dalam Flow Message.</string>
+    <string name="blocking_sms_required">Jadikan Flow Message aplikasi SMS lalai untuk mengurus senarai sekatan Android.</string>
+    <string name="blocking_request_role">Jadikan aplikasi SMS lalai</string>
+    <string name="blocking_empty_local">Tiada pengirim disekat</string>
+    <string name="blocking_empty_system">Tiada nombor disekat</string>
+    <string name="blocking_no_matches">Tiada hasil sepadan</string>
+    <string name="blocking_system_count">Nombor disekat (%1$d)</string>
+    <string name="blocking_system_heading">Nombor disekat</string>
+    <string name="blocking_add_short">Tambah</string>
+    <string name="blocking_exceptions_heading">Pengecualian</string>
+    <string name="blocking_allowed_senders">Pengirim dibenarkan</string>
+    <string name="blocking_allowed_desc">Pengirim ini dikecualikan daripada sekatan Flow Message. Android mungkin membuang mesej daripada nombor yang disekatnya sebelum sampai ke Flow Message.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="other">%d pengecualian</item>
+    </plurals>
+    <string name="blocking_alert_all">Semua pemberitahuan</string>
+    <string name="blocking_alert_all_desc">Maklumkan setiap mesej</string>
+    <string name="blocking_alert_badge">Lencana sahaja</string>
+    <string name="blocking_alert_badge_desc">Tanpa bunyi atau getaran</string>
+    <string name="blocking_alert_silent">Senyap</string>
+    <string name="blocking_alert_silent_desc">Sembunyikan pemberitahuan mesej disekat</string>
+    <string name="blocking_contact_pick_error">Nombor kenalan tidak dapat dibuka. Masukkan nombor secara manual.</string>
+    <string name="blocking_exception_invalid">Masukkan nombor atau ID pengirim yang sah</string>
+    <string name="blocking_exception_duplicate">Pengecualian sudah ada</string>
+    <string name="blocking_exception_added">Pengecualian ditambah</string>
+    <string name="blocking_exception_removed">Pengecualian dialih keluar</string>
+    <string name="blocking_search">Cari nama atau nombor</string>
+    <string name="blocking_add">Tambah nombor</string>
+    <string name="blocking_manual">Masukkan nombor secara manual</string>
+    <string name="blocking_contacts">Pilih daripada kenalan</string>
+    <string name="blocking_conversations">Pilih daripada perbualan</string>
+    <string name="blocking_participants">Pilih peserta</string>
+    <string name="blocking_group_hint">Pilih setiap peserta yang ingin disekat.</string>
+    <string name="blocking_group_local">Sekat mesej dalam kumpulan ini</string>
+    <string name="blocking_group_local_desc">Tapis perbualan kumpulan ini dalam Flow Message.</string>
+    <string name="blocking_group_unblock">Nyahsekat kumpulan ini</string>
+    <string name="blocking_contact_permission">Benarkan akses kepada kenalan untuk memilih nombor telefon daripada senarai kenalan.</string>
+    <string name="blocking_allow_contacts">Benarkan akses kepada kenalan</string>
+    <string name="blocking_select_all">Pilih semua yang dipaparkan</string>
+    <string name="blocking_deselect_all">Nyahpilih semua</string>
+    <string name="blocking_selected">%1$d dipilih</string>
+    <string name="blocking_conversations_selected">%1$d perbualan dipilih</string>
+    <string name="blocking_already_label">Sudah disekat</string>
+    <string name="blocking_input_label">Nombor atau ID pengirim</string>
+    <string name="blocking_input_hint">Pisahkan entri dengan baris baharu, koma atau koma bernoktah.</string>
+    <string name="blocking_entry_count">%1$d dimasukkan · %2$d baharu · %3$d sudah disekat</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="other">%d entri berulang</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="other">%d entri tidak sah</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="other">%d entri tidak disokong</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Semak kaedah yang dipilih, entri yang mengandungi nombor sendiri dan pengecualian Flow Message.</string>
+    <string name="blocking_review_more">Semak %1$d lagi</string>
+    <string name="blocking_limit">Masukkan sehingga %1$d nombor pada satu masa, dengan maksimum 100,000 aksara.</string>
+    <string name="blocking_block">Sekat</string>
+    <plurals name="blocking_apply">
+        <item quantity="other">Sekat %d nombor</item>
+    </plurals>
+    <string name="blocking_edit_title">Sekat atau nyahsekat</string>
+    <string name="blocking_unblock_local">Nyahsekat mesej</string>
+    <string name="blocking_unblock_system">Alih keluar daripada senarai sekatan Android</string>
+    <string name="blocking_unblock_both">Nyahsekat daripada kedua-dua senarai</string>
+    <string name="blocking_unblock">Nyahsekat</string>
+    <string name="blocking_unblock_named">Nyahsekat %1$s</string>
+    <string name="blocking_unblock_prompt">Alih keluar %1$d entri yang dipilih daripada %2$s?</string>
+    <string name="blocking_both_status">Disekat dalam kedua-dua senarai</string>
+    <string name="blocking_local_status">Disekat dalam Flow Message</string>
+    <string name="blocking_system_status">Disekat oleh Android</string>
+    <string name="blocking_result">%1$d diubah · %2$d sudah dilaksanakan · %3$d gagal</string>
+    <string name="blocking_role_unavailable">Android tidak dapat membuka permintaan aplikasi SMS lalai.</string>
+    <string name="blocking_busy">Sedang melaksanakan perubahan…</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Protección contra spam</string>
+    <string name="spam_protection_switch">Protección automática contra spam</string>
+    <string name="spam_protection_description">Analiza mensajes entrantes sin conexión y muestra avisos en las conversaciones.</string>
+    <string name="spam_sensitivity">Sensibilidad de detección</string>
+    <string name="spam_conservative">Conservadora</string>
+    <string name="spam_balanced">Equilibrada</string>
+    <string name="spam_aggressive">Alta</string>
+    <string name="spam_conservative_description">Avisa cuando coinciden varias señales claras de estafa.</string>
+    <string name="spam_balanced_description">Avisa también sobre algunos enlaces y solicitudes sospechosos.</string>
+    <string name="spam_aggressive_description">Detecta más patrones sospechosos. Algunos mensajes legítimos pueden mostrar un aviso.</string>
+    <string name="spam_folder">Informes de spam</string>
+    <string name="spam_folder_empty">No hay mensajes marcados como spam.</string>
+    <string name="spam_warning">Este mensaje podría ser spam.</string>
+    <string name="spam_warning_link">Este mensaje contiene un enlace potencialmente sospechoso.</string>
+    <string name="spam_report">Marcar como spam</string>
+    <string name="spam_not_spam">No es spam</string>
+    <string name="spam_update_failed">No se pudo actualizar el informe.</string>
+    <string name="spam_unknown_sender">Remitente desconocido</string>
+    <string name="spam_allowed_explanation">Los remitentes permitidos están exentos de avisos automáticos. Los bloqueos manuales siguen activos.</string>
+    <string name="spam_always_allow">Permitir siempre al remitente</string>
+    <string name="spam_protection_summary">Detección y avisos sin conexión</string>
+</resources>

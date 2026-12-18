@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Tidak ada pesan yang cocok</string>
+    <string name="chat_try_search">Coba kata pencarian lain.</string>
+    <string name="chat_start_message">Kirim pesan untuk memulai percakapan ini.</string>
+    <string name="notes_title">Catatan</string>
+    <string name="notes_search">Cari catatan…</string>
+    <string name="notes_no_matches">Tidak ada catatan yang cocok</string>
+    <string name="notes_empty">Belum ada catatan</string>
+    <string name="notes_no_matching_query">Tidak ada catatan yang cocok dengan “%1$s”.</string>
+    <string name="notes_empty_description">Simpan ide, draf, dan pengingat secara otomatis.</string>
+    <string name="notes_create">Buat catatan</string>
+    <string name="notes_new">Catatan baru</string>
+    <string name="notes_delete">Hapus catatan</string>
+    <string name="notes_untitled">Catatan tanpa judul</string>
+    <string name="notes_no_content">Tidak ada isi</string>
+    <string name="notes_select_item">Pilih item</string>
+    <string name="notes_send_as_message">Kirim sebagai pesan</string>
+    <string name="reminders_empty_description">Atur pengingat dari pesan mana pun agar mendapat notifikasi tepat waktu.</string>
+    <string name="reminders_delete">Hapus pengingat</string>
+    <string name="reminders_active">Aktif</string>
+    <string name="reminders_attention">Perlu perhatian</string>
+    <string name="reminders_completed">Selesai</string>
+</resources>

@@ -55,7 +55,7 @@ class WidgetDesignRenderingTest {
                     val host = FrameLayout(context)
                     val widget = DesignedWidgetViews(
                         context, WidgetKind.PROFILE, WidgetConfig(design = WidgetDesign.SOLID),
-                        widgetExample(WidgetKind.PROFILE).copy(profileAvatar = avatar), WidgetExtent(320, 200)
+                        widgetExample(WidgetKind.PROFILE, context.resources).copy(profileAvatar = avatar), WidgetExtent(320, 200)
                     ).render().apply(context, host)
                     val profileImages = ArrayList<View>()
                     widget.findViewsWithText(profileImages, "Profile picture", View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION)
@@ -103,7 +103,7 @@ class WidgetDesignRenderingTest {
                 instrumentation.runOnMainSync {
                     val host = FrameLayout(context)
                     val view = DesignedWidgetViews(
-                        context, kind, WidgetConfig(design = design, dark = dark), widgetExample(kind),
+                        context, kind, WidgetConfig(design = design, dark = dark), widgetExample(kind, context.resources),
                         WidgetExtent(width, height)
                     ).render().apply(context, host)
                     host.addView(view, FrameLayout.LayoutParams(-1, -1))

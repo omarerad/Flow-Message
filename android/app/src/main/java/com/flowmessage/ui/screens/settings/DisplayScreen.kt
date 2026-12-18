@@ -186,7 +186,7 @@ fun DisplayScreen(
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = settings.contactAvatarStyle.label,
+                                text = stringResource(settings.contactAvatarStyle.labelRes),
                                 color = theme.textSecondary,
                                 fontSize = 13.sp
                             )
@@ -268,7 +268,7 @@ fun DisplayScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Active date format",
+                                text = stringResource(R.string.display_active_date_format),
                                 color = theme.textSecondary,
                                 fontSize = 12.sp
                             )
@@ -404,14 +404,14 @@ private fun ContactAvatarStyleModal(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = selectedStyle.label,
+                            text = stringResource(selectedStyle.labelRes),
                             color = theme.textPrimary,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = selectedStyle.description,
+                            text = stringResource(selectedStyle.descriptionRes),
                             color = theme.textSecondary,
                             fontSize = 12.sp,
                             maxLines = 1
@@ -434,7 +434,7 @@ private fun ContactAvatarStyleModal(
         ) {
             item(key = "header_existing") {
                 Text(
-                    text = "EXISTING STYLES",
+                    text = stringResource(R.string.display_avatar_existing),
                     color = theme.textSecondary,
                     fontSize = scaledSp(11f),
                     fontWeight = FontWeight.Bold,
@@ -448,7 +448,7 @@ private fun ContactAvatarStyleModal(
             item(key = "header_additional") {
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "ADDITIONAL ILLUSTRATION STYLES",
+                    text = stringResource(R.string.display_avatar_additional),
                     color = theme.textSecondary,
                     fontSize = scaledSp(11f),
                     fontWeight = FontWeight.Bold,
@@ -471,8 +471,8 @@ private fun AvatarStyleOption(
 ) {
     val theme = LocalFlowTheme.current
     SettingsSelectionCard(
-        title = style.label,
-        description = style.description,
+        title = stringResource(style.labelRes),
+        description = stringResource(style.descriptionRes),
         isSelected = style == selectedStyle,
         onClick = { onSelect(style) },
         bannerColor = theme.surfaceSolid,

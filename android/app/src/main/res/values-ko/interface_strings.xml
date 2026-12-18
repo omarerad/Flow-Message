@@ -39,7 +39,7 @@
     <string name="additional_settings">추가 설정</string>
     <string name="settings_additional_summary">잠금 화면, 전송 확인, 스마트 메시지</string>
     <string name="settings_privacy_summary">앱 잠금, 대화 잠금, 메시지 개인정보 보호</string>
-    <string name="blocklist_spam">차단 번호 및 스팸</string>
+    <string name="blocked_numbers">차단 번호</string>
     <string name="settings_storage_summary">메시지 내보내기, 복원, 자동 백업</string>
     <string name="advanced_options">고급 옵션</string>
     <string name="settings_advanced_summary">기본 문자 앱, 저장공간 정리, 다시 시작, 초기화</string>
@@ -366,7 +366,6 @@
     <string name="backup_record_auto">자동 백업</string>
     <string name="backup_record_manual">수동 백업</string>
     <string name="backup_schedule_pending">자동 백업 예약을 기다리고 있어요.</string>
-    <string name="mms_service">멀티미디어 메시지 서비스(MMS)</string>
     <string name="mms_download_section">다운로드</string>
     <string name="mms_download_auto">MMS 자동 다운로드</string>
     <string name="mms_download_auto_desc">받은 멀티미디어 메시지를 자동으로 다운로드해요.</string>

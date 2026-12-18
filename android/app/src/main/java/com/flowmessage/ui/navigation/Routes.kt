@@ -99,6 +99,18 @@ sealed interface Route {
     data object SettingsBlocklist : Route
 
     @Serializable
+    data object SettingsSpamProtection : Route
+
+    @Serializable
+    data object Spam : Route
+
+    @Serializable
+    data object SettingsAllowedSenders : Route
+
+    @Serializable
+    data object SettingsTranslate : Route
+
+    @Serializable
     data object SettingsStorage : Route
 
     @Serializable

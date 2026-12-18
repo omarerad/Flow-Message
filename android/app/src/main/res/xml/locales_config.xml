@@ -9,4 +9,9 @@
     <locale android:name="zh-Hant" />
     <locale android:name="ja" />
     <locale android:name="ko" />
+    <locale android:name="ms-MY" />
+    <locale android:name="id-ID" />
+    <locale android:name="fil-PH" />
+    <locale android:name="fa-IR" />
+    <locale android:name="ar" />
 </locale-config>

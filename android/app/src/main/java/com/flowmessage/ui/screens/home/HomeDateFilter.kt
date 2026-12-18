@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.home
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
@@ -211,11 +214,11 @@ internal fun HomeDateFilterCard(
                             enabled = !wheelsMoving,
                             onClick = { editor.end = null; editor.editingEnd = false }
                         ) {
-                            Text("Start only", color = theme.textSecondary, fontSize = scaledSp(12f))
+                            Text(stringResource(R.string.date_filter_start_only), color = theme.textSecondary, fontSize = scaledSp(12f))
                         }
                     }
                     TextButton(onClick = onReset) {
-                        Text("Reset", color = theme.textSecondary, fontSize = scaledSp(13f))
+                        Text(stringResource(R.string.common_reset), color = theme.textSecondary, fontSize = scaledSp(13f))
                     }
                     TextButton(
                         enabled = !invalidRange && !wheelsMoving,
@@ -275,7 +278,7 @@ internal fun ActiveHomeDateFilter(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Close,
-                contentDescription = "Clear date filter",
+                contentDescription = stringResource(R.string.date_filter_clear),
                 tint = theme.accent,
                 modifier = Modifier.size(15.dp)
             )

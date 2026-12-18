@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">垃圾信息防护</string>
+    <string name="spam_protection_switch">自动垃圾信息防护</string>
+    <string name="spam_protection_description">离线分析收到的短信，并在对话中显示警告。</string>
+    <string name="spam_sensitivity">检测灵敏度</string>
+    <string name="spam_conservative">保守</string>
+    <string name="spam_balanced">均衡</string>
+    <string name="spam_aggressive">高</string>
+    <string name="spam_conservative_description">同时出现多个明显诈骗迹象时发出警告。</string>
+    <string name="spam_balanced_description">也会对部分可疑链接和请求发出警告。</string>
+    <string name="spam_aggressive_description">对更多可疑模式发出警告。部分正常消息也可能出现警告。</string>
+    <string name="spam_folder">垃圾信息举报</string>
+    <string name="spam_folder_empty">没有标记为垃圾信息的消息。</string>
+    <string name="spam_warning">这条消息可能是垃圾信息。</string>
+    <string name="spam_warning_link">这条消息包含可能可疑的链接。</string>
+    <string name="spam_report">标记为垃圾信息</string>
+    <string name="spam_not_spam">不是垃圾信息</string>
+    <string name="spam_update_failed">无法更新举报。</string>
+    <string name="spam_unknown_sender">未知发件人</string>
+    <string name="spam_allowed_explanation">允许的发件人免于自动警告。手动屏蔽仍然生效。</string>
+    <string name="spam_always_allow">始终允许此发件人</string>
+    <string name="spam_protection_summary">离线检测与警告</string>
+</resources>

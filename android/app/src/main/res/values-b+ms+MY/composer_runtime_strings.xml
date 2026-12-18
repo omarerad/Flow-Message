@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Taip nama atau nombor telefon</string>
+    <string name="recipient_add_more">Tambah lagi…</string>
+    <string name="compose_sms_hint">Mesej teks (SMS)</string>
+    <string name="compose_mms_hint">Mesej multimedia (MMS)</string>
+    <string name="chat_reading_message">Sedang membaca mesej dengan kuat…</string>
+    <string name="chat_stop_reading">Berhenti membaca</string>
+    <string name="chat_read_aloud_stop">Henti</string>
+    <string name="chat_results_count">Hasil: %1$d</string>
+    <string name="schedule_empty_description">Taip mesej dalam perbualan, kemudian sentuh dan tahan Hantar untuk menjadualkannya.</string>
+    <string name="schedule_delete_multiple_title">Padam mesej berjadual?</string>
+    <string name="schedule_delete_multiple_description">Padam mesej yang dipilih (%1$d)? Penghantaran yang belum dibuat akan dibatalkan.</string>
+    <string name="schedule_send_now_title">Hantar mesej sekarang?</string>
+    <string name="schedule_send_now_description">Hantar mesej berjadual ini kepada %1$s sekarang?</string>
+    <string name="schedule_cancel_title">Batalkan mesej berjadual?</string>
+    <string name="schedule_cancel_description">Batalkan penghantaran berjadual kepada %1$s? Mesej ini tidak akan dihantar secara automatik.</string>
+    <string name="schedule_delete_title">Padam mesej berjadual?</string>
+    <string name="schedule_delete_description">Rekod mesej berjadual ini akan dipadam secara kekal.</string>
+    <string name="schedule_scheduled_at">Dijadualkan: %1$s</string>
+    <string name="schedule_edit_message">Edit mesej</string>
+</resources>

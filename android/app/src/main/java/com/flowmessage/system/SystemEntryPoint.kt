@@ -18,6 +18,7 @@ import dagger.hilt.components.SingletonComponent
 @EntryPoint
 @InstallIn(SingletonComponent::class)
 interface SystemEntryPoint {
+    fun spamProtection(): SpamProtection
     fun privacyController(): PrivacyController
     fun settingsDataStore(): SettingsDataStore
     fun smsEventBus(): SmsEventBus

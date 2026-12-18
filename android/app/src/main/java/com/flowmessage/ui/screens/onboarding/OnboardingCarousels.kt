@@ -1,5 +1,7 @@
 package com.flowmessage.ui.screens.onboarding
 
+import androidx.compose.ui.platform.LocalResources
+
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -141,7 +143,8 @@ internal fun OnboardingWidgetCarousel(state: PagerState, dark: Boolean, active: 
         val (kind, style) = widgetSamples[page % widgetSamples.size]
         val height = width * (kind.designHeight.toFloat() / kind.designWidth)
         val name = stringResource(kind.titleRes)
-        val content = remember(kind) { widgetExample(kind) }
+        val resources = LocalResources.current
+        val content = remember(kind, resources.configuration.locales) { widgetExample(kind, resources) }
         val config = remember(kind, style, dark) {
             WidgetConfig(design = style, dark = dark, max = if (kind == WidgetKind.INBOX) 3 else 2)
         }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">پیام منطبقی پیدا نشد</string>
+    <string name="chat_try_search">عبارت دیگری جستجو کنید.</string>
+    <string name="chat_start_message">برای شروع این گفتگو، پیامی بفرستید.</string>
+    <string name="notes_title">یادداشت‌ها</string>
+    <string name="notes_search">جستجوی یادداشت‌ها…</string>
+    <string name="notes_no_matches">یادداشت منطبقی پیدا نشد</string>
+    <string name="notes_empty">هنوز یادداشتی وجود ندارد</string>
+    <string name="notes_no_matching_query">یادداشتی مطابق «%1$s» پیدا نشد.</string>
+    <string name="notes_empty_description">ایده‌ها، پیش‌نویس‌ها و یادآورهایتان را بنویسید تا خودکار ذخیره شوند.</string>
+    <string name="notes_create">ساخت یادداشت</string>
+    <string name="notes_new">یادداشت تازه</string>
+    <string name="notes_delete">حذف یادداشت</string>
+    <string name="notes_untitled">یادداشت بدون عنوان</string>
+    <string name="notes_no_content">بدون محتوا</string>
+    <string name="notes_select_item">انتخاب مورد</string>
+    <string name="notes_send_as_message">ارسال به‌صورت پیام</string>
+    <string name="reminders_empty_description">از هر پیامی می‌توانید یادآور بسازید تا در زمان مناسب باخبر شوید.</string>
+    <string name="reminders_delete">حذف یادآور</string>
+    <string name="reminders_active">فعال</string>
+    <string name="reminders_attention">نیازمند بررسی</string>
+    <string name="reminders_completed">انجام‌شده</string>
+</resources>

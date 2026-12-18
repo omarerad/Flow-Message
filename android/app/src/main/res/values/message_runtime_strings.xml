@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="chat_no_matches">No matching messages</string>
+    <string name="chat_try_search">Try another search phrase.</string>
+    <string name="chat_start_message">Send a message to start this conversation.</string>
+    <string name="notes_title">Notes</string>
+    <string name="notes_search">Search notes…</string>
+    <string name="notes_no_matches">No matching notes</string>
+    <string name="notes_empty">No notes yet</string>
+    <string name="notes_no_matching_query">No notes found matching “%1$s”.</string>
+    <string name="notes_empty_description">Capture thoughts, drafts, and reminders that save automatically.</string>
+    <string name="notes_create">Create note</string>
+    <string name="notes_new">New note</string>
+    <string name="notes_delete">Delete note</string>
+    <string name="notes_untitled">Untitled note</string>
+    <string name="notes_no_content">No content</string>
+    <string name="notes_select_item">Select item</string>
+    <string name="notes_send_as_message">Send as message</string>
+    <string name="reminders_empty_description">Set a reminder from any message to be notified at the right time.</string>
+    <string name="reminders_delete">Delete reminder</string>
+    <string name="reminders_active">Active</string>
+    <string name="reminders_attention">Needs attention</string>
+    <string name="reminders_completed">Completed</string>
+</resources>

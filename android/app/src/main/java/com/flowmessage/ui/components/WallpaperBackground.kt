@@ -81,14 +81,15 @@ fun WallpaperBackground(
         modifier.fillMaxSize()
     }
 
-    if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO) {
+    val isMonochrome = theme.isMonochrome
+    val isPureBlackMonochrome = isMonochrome && theme.mode == ThemeMode.PITCH_BLACK
+    if (theme.style == SurfaceStyle.SOLID || theme.style == SurfaceStyle.RETRO || isPureBlackMonochrome) {
         Box(modifier = sourceModifier.background(theme.bg))
         if (onReady != null) SideEffect(onReady)
         return
     }
 
     val isFrosted = theme.style == SurfaceStyle.FROSTED_BLUR
-    val isMonochrome = theme.isMonochrome
     val wallpaperBlur = WallpaperBlur.forStyle(theme.style)
 
     val renderMode = theme.wallpaperRenderMode
@@ -237,29 +238,17 @@ fun WallpaperBackground(
         } else if (renderAmbientBackdrop) {
             // A soft gradient also covers the screen when wallpaper pixels cannot be blurred.
             val ambientStop0 = if (isMonochrome) {
-                when {
-                    !theme.isDark -> Color(0xFFF6F6F6)
-                    theme.mode == ThemeMode.PITCH_BLACK -> Color.Black
-                    else -> Color(0xFF0B0B0C)
-                }
+                if (theme.isDark) Color(0xFF0B0B0C) else Color(0xFFF6F6F6)
             } else {
                 theme.surfaceSolid
             }
             val ambientStop50 = if (isMonochrome) {
-                when {
-                    !theme.isDark -> Color(0xFFECECEE)
-                    theme.mode == ThemeMode.PITCH_BLACK -> Color(0xFF0A0A0C)
-                    else -> Color(0xFF141418)
-                }
+                if (theme.isDark) Color(0xFF141418) else Color(0xFFECECEE)
             } else {
                 theme.surfaceSolid
             }
             val ambientStop100 = if (isMonochrome) {
-                when {
-                    !theme.isDark -> Color(0xFFE4E4E7)
-                    theme.mode == ThemeMode.PITCH_BLACK -> Color.Black
-                    else -> Color(0xFF08080A)
-                }
+                if (theme.isDark) Color(0xFF08080A) else Color(0xFFE4E4E7)
             } else {
                 theme.hoverBg
             }

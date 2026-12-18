@@ -6,31 +6,31 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-enum class ThemeColor(val label: String, val basic: Boolean = false) {
-    BACKGROUND("Main background", true),
-    CARD("Card surface", true),
-    ACCENT("Accent color", true),
-    TEXT("Primary text", true),
-    SECONDARY_TEXT("Secondary text", true),
-    ON_ACCENT("Text on accent", true),
-    SENT_BUBBLE("Sent message bubble", true),
-    RECEIVED_BUBBLE("Received message bubble", true),
-    DIVIDER("Divider color", true),
-    ELEVATED("Elevated surface"),
-    MODAL("Modal surface"),
-    HEADER("Header surface"),
-    SELECTED("Selected item surface"),
-    SELECTED_BORDER("Message highlight outline"),
-    INPUT("Input field background"),
-    INPUT_TEXT("Input field text"),
-    PLACEHOLDER("Placeholder text"),
-    MUTED_TEXT("Muted and disabled text"),
-    UNREAD("Unread indicator"),
-    SENT_TEXT("Sent bubble text"),
-    RECEIVED_TEXT("Received bubble text"),
-    ERROR("Error color"),
-    SUCCESS("Success color"),
-    WARNING("Warning color")
+enum class ThemeColor(@StringRes val labelRes: Int, val basic: Boolean = false) {
+    BACKGROUND(R.string.theme_color_background, true),
+    CARD(R.string.theme_color_card, true),
+    ACCENT(R.string.theme_color_accent, true),
+    TEXT(R.string.theme_color_text, true),
+    SECONDARY_TEXT(R.string.theme_color_secondary_text, true),
+    ON_ACCENT(R.string.theme_color_on_accent, true),
+    SENT_BUBBLE(R.string.theme_color_sent_bubble, true),
+    RECEIVED_BUBBLE(R.string.theme_color_received_bubble, true),
+    DIVIDER(R.string.theme_color_divider, true),
+    ELEVATED(R.string.theme_color_elevated),
+    MODAL(R.string.theme_color_modal),
+    HEADER(R.string.theme_color_header),
+    SELECTED(R.string.theme_color_selected),
+    SELECTED_BORDER(R.string.theme_color_selected_border),
+    INPUT(R.string.theme_color_input),
+    INPUT_TEXT(R.string.theme_color_input_text),
+    PLACEHOLDER(R.string.theme_color_placeholder),
+    MUTED_TEXT(R.string.theme_color_muted_text),
+    UNREAD(R.string.theme_color_unread),
+    SENT_TEXT(R.string.theme_color_sent_text),
+    RECEIVED_TEXT(R.string.theme_color_received_text),
+    ERROR(R.string.theme_color_error),
+    SUCCESS(R.string.theme_color_success),
+    WARNING(R.string.theme_color_warning)
 }
 
 @Serializable

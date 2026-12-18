@@ -38,6 +38,9 @@ class SmsRoleReceiver : BroadcastReceiver() {
         if (intent.action != Telephony.Sms.Intents.ACTION_DEFAULT_SMS_PACKAGE_CHANGED &&
             intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val app = context.applicationContext as FlowMessageApp
+        if (intent.action == Telephony.Sms.Intents.ACTION_DEFAULT_SMS_PACKAGE_CHANGED) {
+            app.systemBlocklistProvider.get().invalidateAccess()
+        }
         receiveAsync {
             if (app.smsRepository.refreshDefaultSmsStatus()) {
                 NotificationHelper.createNotificationChannels(app)

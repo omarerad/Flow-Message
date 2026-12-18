@@ -1,5 +1,8 @@
 package com.flowmessage.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import android.text.format.DateFormat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -115,6 +118,7 @@ internal fun ScheduleCalendar(
                 items(lastYear - firstMonth.year + 1) { index ->
                     val year = firstMonth.year + index
                     val label = numbers.format(year)
+                    val yearAction = stringResource(R.string.schedule_navigate_to_year, label)
                     val selected = year == visibleMonth.year
                     Box(Modifier.height(46.dp), contentAlignment = Alignment.Center) {
                         Box(
@@ -123,7 +127,7 @@ internal fun ScheduleCalendar(
                                 .selectable(selected, role = Role.Button, onClick = {
                                     pager.requestScrollToPage(index * 12 + visibleMonth.monthValue - 1)
                                     onToggleYear()
-                                }).semantics { contentDescription = "Navigate to year $label" },
+                                }).semantics { contentDescription = yearAction },
                             contentAlignment = Alignment.Center
                         ) {
                             Text(label, color = if (selected) Color.White else theme.textPrimary)

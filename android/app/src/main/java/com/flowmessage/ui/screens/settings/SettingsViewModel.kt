@@ -16,11 +16,9 @@ import androidx.lifecycle.viewModelScope
 import com.flowmessage.data.local.ProfilePhotos
 import com.flowmessage.data.model.AppLanguageOption
 import com.flowmessage.data.model.AppSettings
-import com.flowmessage.data.model.BlockedEntry
 import com.flowmessage.data.model.BlocklistNotificationOption
 import com.flowmessage.data.model.ContactAvatarStyle
 import com.flowmessage.data.model.DateFormatOption
-import com.flowmessage.data.model.ExceptionEntry
 import com.flowmessage.data.model.FontSizeOption
 import com.flowmessage.data.model.HomeHeaderLayout
 import com.flowmessage.data.model.HomeMessageFilter
@@ -37,7 +35,8 @@ import com.flowmessage.data.repository.SettingsRepository
 import com.flowmessage.data.repository.WallpaperRepository
 import com.flowmessage.system.AppLocales
 import com.flowmessage.system.SystemNavigator
-import com.flowmessage.util.BlocklistUtils
+import com.flowmessage.system.BlockAddress
+import com.flowmessage.system.withAllowedSenders
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -50,9 +49,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
@@ -430,65 +426,37 @@ class SettingsViewModel @Inject constructor(
         updateSettings { it.copy(showBlockedSms = enabled) }
     }
 
-    fun addBlockedEntry(rawNumber: String, name: String?): Boolean {
-        val normalized = BlocklistUtils.normalizePhoneNumber(rawNumber)
-        if (normalized.isEmpty()) {
-            _toastMessage.value = "Please enter a valid phone number or shortcode"
-            return false
-        }
-        val current = settings.value.blockedEntries
-        if (BlocklistUtils.isNumberDuplicate(normalized, current.map { it.number })) {
-            _toastMessage.value = "Number is already blocked"
-            return false
-        }
-        hapticController.click()
-        val entry = BlockedEntry(
-            id = "blk-${System.currentTimeMillis()}",
-            number = normalized,
-            name = name?.trim()?.takeIf { it.isNotEmpty() },
-            addedAt = currentShortDate()
-        )
-        updateSettings { it.copy(blockedEntries = it.blockedEntries + entry) }
-        hapticController.success()
-        _toastMessage.value = "Number blocked"
-        return true
-    }
-
-    fun removeBlockedEntry(id: String) {
-        hapticController.heavyClick()
-        updateSettings { it.copy(blockedEntries = it.blockedEntries.filterNot { e -> e.id == id }) }
-        _toastMessage.value = "Number unblocked"
-    }
-
     fun addExceptionEntry(rawNumber: String, name: String?): Boolean {
-        val normalized = BlocklistUtils.normalizePhoneNumber(rawNumber)
-        if (normalized.isEmpty()) {
-            _toastMessage.value = "Please enter a valid phone number or shortcode"
+        val addresses = BlockAddress.split(rawNumber)
+        if (addresses.isEmpty() || addresses.any { BlockAddress.number(it) == null && !BlockAddress.isSender(it) }) {
+            _toastMessage.value = exceptionMessage(R.string.blocking_exception_invalid)
             return false
         }
-        val current = settings.value.exceptionEntries
-        if (BlocklistUtils.isNumberDuplicate(normalized, current.map { it.number })) {
-            _toastMessage.value = "Exception already exists"
+        val region = BlockAddress.region(context)
+        val current = settings.value
+        if (current.withAllowedSenders(addresses, name, region) == current) {
+            _toastMessage.value = exceptionMessage(R.string.blocking_exception_duplicate)
             return false
         }
         hapticController.click()
-        val entry = ExceptionEntry(
-            id = "exc-${System.currentTimeMillis()}",
-            number = normalized,
-            name = name?.trim()?.takeIf { it.isNotEmpty() },
-            addedAt = currentShortDate()
-        )
-        updateSettings { it.copy(exceptionEntries = it.exceptionEntries + entry) }
+        updateSettings { it.withAllowedSenders(addresses, name, region) }
         hapticController.success()
-        _toastMessage.value = "Exception added"
+        _toastMessage.value = exceptionMessage(R.string.blocking_exception_added)
         return true
     }
 
     fun removeExceptionEntry(id: String) {
-        hapticController.heavyClick()
-        updateSettings { it.copy(exceptionEntries = it.exceptionEntries.filterNot { e -> e.id == id }) }
-        _toastMessage.value = "Exception removed"
+        removeExceptionEntries(setOf(id))
     }
+
+    fun removeExceptionEntries(ids: Set<String>) {
+        hapticController.heavyClick()
+        updateSettings { it.copy(exceptionEntries = it.exceptionEntries.filterNot { e -> e.id in ids }) }
+        _toastMessage.value = exceptionMessage(R.string.blocking_exception_removed)
+    }
+
+    private fun exceptionMessage(resource: Int): String =
+        AppLocales.localizedContext(context, SenderPageSystemLanguages).getString(resource)
 
     fun setBlocklistNotificationPolicy(policy: BlocklistNotificationOption) {
         hapticController.tick()
@@ -636,6 +604,4 @@ class SettingsViewModel @Inject constructor(
         _toastMessage.value = null
     }
 
-    private fun currentShortDate(): String =
-        SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date())
 }

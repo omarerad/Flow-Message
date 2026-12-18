@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">الملفات جاهزة.</string>
+    <string name="widget_sample_review">هل يمكنك مراجعة هذا؟</string>
+    <string name="widget_sample_meeting">الاجتماع بعد الظهر.</string>
+    <string name="widget_sample_coffee">هل لا يزال موعد القهوة قائمًا؟</string>
+    <string name="widget_sample_see_you">أراك قريبًا!</string>
+    <string name="widget_sample_on_my_way">أنا في الطريق.</string>
+    <string name="widget_sample_reminder">أرسِل العرض قبل الاجتماع.</string>
+    <string name="notification_importance_high">أولوية عالية</string>
+    <string name="notification_importance_default">أولوية تلقائية</string>
+    <string name="notification_importance_low">أولوية منخفضة</string>
+    <string name="notification_importance_min">أدنى أولوية</string>
+    <string name="notification_importance_none">متوقفة</string>
+    <string name="notification_importance_unknown">أولوية غير معروفة</string>
+    <string name="notification_channel_setup">اضبط صوت القناة والاهتزاز والإشعارات العائمة.</string>
+    <string name="notes_just_now">الآن</string>
+    <string name="notes_minutes_ago">قبل %1$d د</string>
+    <string name="profile_share_basic_description">شارك اسمك ورقم هاتفك وبريدك الإلكتروني وعنوانك.</string>
+    <string name="profile_share_select_description">اختَر المعلومات الشخصية التي تريد مشاركتها.</string>
+    <string name="wallpaper_use_system_description">اعرض خلفية جهازك داخل تطبيق المراسلة.</string>
+    <string name="wallpaper_use_custom_description">اختَر صورة أو أعِد ضبطها.</string>
+</resources>

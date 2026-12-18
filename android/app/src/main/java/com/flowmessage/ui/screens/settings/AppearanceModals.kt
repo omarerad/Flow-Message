@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import com.flowmessage.ui.theme.scaledSp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -652,7 +653,7 @@ fun DisplayFontSizeModal(
     SettingsSelectionModal(
         visible = visible,
         title = stringResource(R.string.display_font_size),
-        subtitle = "Choose a preset or adjust in 1% steps",
+        subtitle = stringResource(R.string.appearance_text_size_steps),
         icon = Icons.Outlined.FormatSize,
         onDismiss = onDismiss
     ) {
@@ -711,7 +712,7 @@ fun DisplayFontSizeModal(
                 }
 
                 SettingsStepSlider(
-                    label = "Text size",
+                    label = stringResource(R.string.display_font_size),
                     value = percent,
                     range = minPercent..maxPercent,
                     unit = "%",
@@ -731,7 +732,7 @@ fun DisplayFontSizeModal(
             ) {
                 Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Reset to Default (100%)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.appearance_reset_text_size), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -759,14 +760,14 @@ private fun FontSizePreview(percent: Int, modifier: Modifier = Modifier) {
         Box(Modifier.matchParentSize().background(settingsBannerFade(theme.surfaceSolid)))
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(
-                text = "Live preview",
+                text = stringResource(R.string.appearance_live_preview),
                 color = theme.textSecondary,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = "The quick brown fox jumps over the lazy dog.",
+                text = stringResource(R.string.typography_sample),
                 color = theme.textPrimary,
                 fontSize = (15f * scale).sp,
                 lineHeight = (21f * scale).sp,
@@ -787,8 +788,8 @@ fun HomeLayoutSelectionModal(
     val unselectedBackground = androidx.compose.ui.graphics.lerp(theme.surfaceSolid, theme.textPrimary, 0.055f)
     SettingsSelectionModal(
         visible = visible,
-        title = "Home Screen Layout",
-        subtitle = "Customize the arrangement of your conversation list",
+        title = stringResource(R.string.appearance_home_layout),
+        subtitle = stringResource(R.string.appearance_home_layout_summary),
         icon = Icons.Outlined.Dashboard,
         onDismiss = onDismiss
     ) {
@@ -799,8 +800,8 @@ fun HomeLayoutSelectionModal(
             verticalArrangement = Arrangement.spacedBy(SettingsDimensions.ModalListItemSpacing)
         ) {
             SettingsSelectionCard(
-                title = "Regular",
-                description = "Standard compact header position",
+                title = stringResource(R.string.appearance_layout_regular),
+                description = stringResource(R.string.appearance_layout_regular_summary),
                 isSelected = currentLayout == HomeHeaderLayout.REGULAR,
                 hasPreview = true,
                 unselectedBackground = unselectedBackground,
@@ -817,8 +818,8 @@ fun HomeLayoutSelectionModal(
             }
 
             SettingsSelectionCard(
-                title = "Expanded",
-                description = "Lower, spacious one-handed header",
+                title = stringResource(R.string.appearance_layout_expanded),
+                description = stringResource(R.string.appearance_layout_expanded_summary),
                 isSelected = currentLayout == HomeHeaderLayout.EXPANDED,
                 hasPreview = true,
                 unselectedBackground = unselectedBackground,
@@ -858,21 +859,31 @@ internal fun SegmentedTabPill(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    animateSelection: Boolean = false,
+    selectedTextColor: Color = Color.White
 ) {
     val theme = LocalFlowTheme.current
+    val targetBackground = if (selected) theme.accent else Color.Transparent
+    val targetText = if (selected) selectedTextColor else theme.textSecondary
+    val background = if (animateSelection) androidx.compose.animation.animateColorAsState(
+        targetBackground, com.flowmessage.ui.theme.LocalMotionConfig.current.fastEffects(), label = "segmentedTabBackground"
+    ).value else targetBackground
+    val textColor = if (animateSelection) androidx.compose.animation.animateColorAsState(
+        targetText, com.flowmessage.ui.theme.LocalMotionConfig.current.fastEffects(), label = "segmentedTabText"
+    ).value else targetText
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(999.dp))
-            .background(if (selected) theme.accent else Color.Transparent)
+            .background(background)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
-            color = if (selected) Color.White else theme.textSecondary,
-            fontSize = 13.5.sp,
+            color = textColor,
+            fontSize = if (animateSelection) scaledSp(13.5f) else 13.5.sp,
             fontWeight = FontWeight.Bold
         )
     }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Ketik nama atau nomor telepon</string>
+    <string name="recipient_add_more">Tambahkan lainnya…</string>
+    <string name="compose_sms_hint">Pesan teks (SMS)</string>
+    <string name="compose_mms_hint">Pesan multimedia (MMS)</string>
+    <string name="chat_reading_message">Membacakan pesan…</string>
+    <string name="chat_stop_reading">Berhenti membaca</string>
+    <string name="chat_read_aloud_stop">Berhenti</string>
+    <string name="chat_results_count">Hasil: %1$d</string>
+    <string name="schedule_empty_description">Ketik pesan dalam percakapan, lalu sentuh dan tahan Kirim untuk menjadwalkannya.</string>
+    <string name="schedule_delete_multiple_title">Hapus pesan terjadwal?</string>
+    <string name="schedule_delete_multiple_description">Hapus pesan yang dipilih (%1$d)? Pengiriman yang masih tertunda akan dibatalkan.</string>
+    <string name="schedule_send_now_title">Kirim pesan sekarang?</string>
+    <string name="schedule_send_now_description">Kirim pesan terjadwal ini ke %1$s sekarang?</string>
+    <string name="schedule_cancel_title">Batalkan pesan terjadwal?</string>
+    <string name="schedule_cancel_description">Batalkan pengiriman terjadwal ke %1$s? Pesan ini tidak akan dikirim secara otomatis.</string>
+    <string name="schedule_delete_title">Hapus pesan terjadwal?</string>
+    <string name="schedule_delete_description">Catatan pesan terjadwal ini akan dihapus permanen.</string>
+    <string name="schedule_scheduled_at">Dijadwalkan: %1$s</string>
+    <string name="schedule_edit_message">Edit pesan</string>
+</resources>

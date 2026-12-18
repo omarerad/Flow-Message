@@ -76,6 +76,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -135,6 +136,7 @@ private fun AppearanceScreenContent(
 ) {
     val theme = LocalFlowTheme.current
     val context = LocalContext.current
+    val resources = LocalResources.current
     val settings by viewModel.settings.collectAsState()
     val toastMessage by viewModel.toastMessage.collectAsState()
     val toastState = rememberToastState()
@@ -179,7 +181,7 @@ private fun AppearanceScreenContent(
                 viewModel.importCustomFont(uri, fileName.substringBeforeLast('.'))
                 showTypographyModal = false
             } else {
-                viewModel.showToast("Please select a .ttf or .otf font file")
+                viewModel.showToast(resources.getString(R.string.appearance_choose_font_file))
             }
         }
     }
@@ -294,17 +296,17 @@ private fun AppearanceScreenContent(
                         title = stringResource(R.string.appearance_wallpaper_background),
                         subtitle = when {
                             !isWallpaperSupported -> "Available with Blur or Frosted Blur."
-                            !settings.wallpaperBackground -> "Show a wallpaper behind the app."
+                            !settings.wallpaperBackground -> stringResource(R.string.appearance_wallpaper_background_description)
                             settings.activeCustomWallpaperUri != null -> "Using a custom picture."
                             theme.wallpaperRenderMode == WallpaperRenderMode.FROSTED_TINT_FALLBACK ->
                                 stringResource(R.string.appearance_wallpaper_color_fallback)
-                            else -> "Using your system wallpaper."
+                            else -> stringResource(R.string.appearance_wallpaper_system_active)
                         },
                         icon = Icons.Outlined.Wallpaper,
                         enabled = isWallpaperSupported && settings.wallpaperBackground,
                         onToggle = { enabled ->
                             if (!isWallpaperSupported) {
-                                viewModel.showToast("Select Blur or Frosted Blur")
+                                viewModel.showToast(resources.getString(R.string.appearance_choose_blur))
                             } else if (activity != null) {
                                 viewModel.setWallpaperBackground(enabled, activity::restartForWallpaperToggle)
                             }
@@ -314,7 +316,7 @@ private fun AppearanceScreenContent(
                                 viewModel.triggerClickHaptic()
                                 showCustomWallpaper = false
                                 showWallpaperModal = true
-                            } else viewModel.showToast("Select Blur or Frosted Blur")
+                            } else viewModel.showToast(resources.getString(R.string.appearance_choose_blur))
                         }
                     )
 
@@ -326,7 +328,7 @@ private fun AppearanceScreenContent(
                     AppearanceEffectRow(
                         title = stringResource(R.string.appearance_glass_effect),
                         subtitle = if (selectedCustomTheme != null) "Available when another theme is active."
-                            else "Apply translucent glass effects to supported interface elements.",
+                            else stringResource(R.string.appearance_glass_description),
                         icon = Icons.Outlined.AutoAwesome,
                         hugeIcon = R.drawable.hi_stars,
                         enabled = selectedCustomTheme == null && settings.liquidGlassEnabled,
@@ -334,7 +336,7 @@ private fun AppearanceScreenContent(
                             if (selectedCustomTheme == null) {
                                 viewModel.updateSettings { it.copy(liquidGlassEnabled = enabled) }
                             } else {
-                                viewModel.showToast("Custom themes use Solid material.")
+                                viewModel.showToast(resources.getString(R.string.appearance_custom_theme_solid))
                             }
                         },
                         onChoose = {
@@ -342,7 +344,7 @@ private fun AppearanceScreenContent(
                                 viewModel.triggerClickHaptic()
                                 showLiquidGlassStyleModal = true
                             } else {
-                                viewModel.showToast("Custom themes use Solid material.")
+                                viewModel.showToast(resources.getString(R.string.appearance_custom_theme_solid))
                             }
                         }
                     )
@@ -424,14 +426,14 @@ private fun AppearanceScreenContent(
                                 .padding(end = 12.dp)
                         ) {
                             Text(
-                                text = "Use Material You Design",
+                                text = stringResource(R.string.appearance_use_material_you),
                                 color = if (canUseMaterialYou) theme.textPrimary else theme.textSecondary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
                                 text = if (usesPalette) "This theme provides its own colors."
-                                    else "Adapt your app colors to your device wallpaper.",
+                                    else stringResource(R.string.appearance_material_colors_description),
                                 color = theme.textSecondary,
                                 fontSize = 12.sp
                             )
@@ -470,13 +472,13 @@ private fun AppearanceScreenContent(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Accent Color",
+                                text = stringResource(R.string.appearance_accent_color),
                                 color = theme.textPrimary,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "Customize buttons, highlights, and badges.",
+                                text = stringResource(R.string.appearance_accent_summary),
                                 color = theme.textSecondary,
                                 fontSize = 12.sp
                             )
@@ -671,7 +673,7 @@ private fun AppearanceScreenContent(
             currentStyle = effectiveStyle,
             settings = settings,
             onSelectStyle = {
-                if (selectedCustomTheme != null) viewModel.showToast("Choose another theme to change the material.")
+                if (selectedCustomTheme != null) viewModel.showToast(resources.getString(R.string.appearance_material_choose_another))
                 else viewModel.setStyle(it)
             },
             onDismiss = { showStyleModal = false }
@@ -721,7 +723,7 @@ private fun AppearanceScreenContent(
                 if (isSolid) {
                     viewModel.setMaterialYouEnabled(enabled)
                 } else {
-                    viewModel.showToast("Select Solid style first.")
+                    viewModel.showToast(resources.getString(R.string.appearance_choose_solid_first))
                 }
             },
             onSelectAccent = { name, hex -> viewModel.setAccentColor(name, hex) },

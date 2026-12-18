@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">메시지</string>
+    <string name="info_add">연락처 추가</string>
+    <string name="info_total">전체</string>
+    <string name="info_received">수신</string>
+    <string name="info_first">첫 메시지</string>
+    <string name="info_last">마지막 메시지</string>
+    <string name="info_activity">대화 활동</string>
+    <string name="info_call">전화</string>
+    <string name="info_edit">편집</string>
+    <string name="info_sent">보냄</string>
+</resources>

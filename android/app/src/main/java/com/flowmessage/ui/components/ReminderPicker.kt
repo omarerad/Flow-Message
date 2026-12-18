@@ -1,5 +1,10 @@
 package com.flowmessage.ui.components
 
+import android.content.res.Resources
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -95,41 +100,42 @@ internal fun ReminderInfoCard(content: @Composable () -> Unit) {
 internal fun ReminderPickerOptions(state: ReminderPickerState, open: (ScheduleStep) -> Unit) {
     val theme = LocalFlowTheme.current
     val feedback = LocalInteractionFeedback.current
-    SchedulePresetRow(Icons.Outlined.Notifications, "Reminder count · ${countLabel(state.count)}") {
+    val resources = LocalResources.current
+    SchedulePresetRow(Icons.Outlined.Notifications, stringResource(R.string.reminder_times, state.count)) {
         feedback?.feedback(HapticAction.OPEN_SUBMENU)
         open(ScheduleStep.COUNT)
     }
     val repeated = state.count > 1
-    val intervalLabel = if (repeated) "Repeat interval · ${reminderInterval(state.interval)}" else "Repeat interval"
+    val intervalLabel = if (repeated) "${stringResource(R.string.reminder_repeat_interval)} · ${reminderInterval(resources, state.interval)}" else stringResource(R.string.reminder_repeat_interval)
     SchedulePresetRow(Icons.Outlined.Schedule, intervalLabel, enabled = repeated) {
         feedback?.feedback(HapticAction.OPEN_SUBMENU)
         open(ScheduleStep.INTERVAL)
     }
     Spacer(Modifier.height(10.dp))
     ReminderInfoCard {
-        Text("Reminder summary", color = theme.textPrimary, fontSize = scaledSp(15f), fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.reminder_summary), color = theme.textPrimary, fontSize = scaledSp(15f), fontWeight = FontWeight.SemiBold)
         Text(
-            if (state.firstAt > 0) state.format(state.firstAt) else "Choose a date and time",
+            if (state.firstAt > 0) state.format(state.firstAt) else stringResource(R.string.schedule_pick_datetime),
             color = theme.textSecondary, fontSize = scaledSp(14f)
         )
-        Text(reminderRepeat(state.count, state.interval), color = theme.textSecondary, fontSize = scaledSp(14f))
+        Text(reminderRepeat(resources, state.count, state.interval), color = theme.textSecondary, fontSize = scaledSp(14f))
         if (repeated && state.firstAt > 0) {
-            Text("Final reminder: ${state.format(state.schedule.timeOf(state.count - 1))}",
+            Text(stringResource(R.string.reminder_final_at, state.format(state.schedule.timeOf(state.count - 1))),
                 color = theme.textSecondary, fontSize = scaledSp(14f))
         }
     }
     if (state.approximate) {
-        Text("Android may delay reminders when exact alarm access is unavailable.",
+        Text(stringResource(R.string.reminder_alarm_delay),
             color = theme.textSecondary, fontSize = scaledSp(13f), modifier = Modifier.padding(top = 8.dp))
     }
     state.error?.let {
         Text(it, color = theme.dangerColor, fontSize = scaledSp(13f), modifier = Modifier.padding(top = 8.dp))
     }
     if (state.showSettings) {
-        TextButton(onClick = state.onOpenSettings) { Text("Open notification settings", color = theme.accent) }
+        TextButton(onClick = state.onOpenSettings) { Text(stringResource(R.string.reminder_open_notification_settings), color = theme.accent) }
     }
     Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
-        ReminderPrimaryButton("Set reminder", enabled = state.firstAt > 0 && !state.saving, onClick = state.onConfirm)
+        ReminderPrimaryButton(stringResource(R.string.reminder_set), enabled = state.firstAt > 0 && !state.saving, onClick = state.onConfirm)
     }
 }
 
@@ -137,9 +143,10 @@ internal fun ReminderPickerOptions(state: ReminderPickerState, open: (ScheduleSt
 internal fun ReminderPickerPage(state: ReminderPickerState, step: ScheduleStep, open: (ScheduleStep) -> Unit) {
     val theme = LocalFlowTheme.current
     val feedback = LocalInteractionFeedback.current
+    val resources = LocalResources.current
     val count = step == ScheduleStep.COUNT || step == ScheduleStep.CUSTOM_COUNT
     val custom = step == ScheduleStep.CUSTOM_COUNT || step == ScheduleStep.CUSTOM_INTERVAL
-    val title = if (count) "Reminder count" else "Repeat interval"
+    val title = if (count) stringResource(R.string.reminder_count_label) else stringResource(R.string.reminder_repeat_interval)
     val options = if (count) listOf(1, 2, 3, 4, 5, 10) else listOf(5, 10, 15, 30, 60, 120, 360, 720, 1440)
     val icon = if (count) Icons.Outlined.Notifications else Icons.Outlined.Schedule
 
@@ -151,11 +158,11 @@ internal fun ReminderPickerPage(state: ReminderPickerState, step: ScheduleStep, 
 
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp)) {
         val parent = if (!custom) ScheduleStep.PRESETS else if (count) ScheduleStep.COUNT else ScheduleStep.INTERVAL
-        ReminderModalHeader(if (custom) "Custom ${title.lowercase()}" else title) { open(parent) }
-        Text(if (count) "Choose how many times you want to be reminded." else "Choose the time between each reminder.",
+        ReminderModalHeader(if (custom) stringResource(if (count) R.string.reminder_custom_count else R.string.reminder_custom_interval) else title) { open(parent) }
+        Text(if (count) stringResource(R.string.reminder_pick_count) else stringResource(R.string.reminder_pick_interval),
             color = theme.textSecondary, fontSize = scaledSp(14f))
         if (custom) {
-            val units = listOf("Minutes" to 1, "Hours" to 60, "Days" to 1440)
+            val units = listOf(stringResource(R.string.time_minutes) to 1, stringResource(R.string.time_hours) to 60, stringResource(R.string.time_days) to 1440)
             var unit by remember {
                 mutableIntStateOf(if (count) 0 else units.indexOfLast { state.interval % it.second == 0 })
             }
@@ -165,8 +172,8 @@ internal fun ReminderPickerPage(state: ReminderPickerState, step: ScheduleStep, 
             OutlinedTextField(
                 value = number,
                 onValueChange = { number = it },
-                label = { Text(if (count) "Occurrences" else "Duration") },
-                supportingText = { Text("Enter a whole number from 1 to $max") },
+                label = { Text(if (count) stringResource(R.string.reminder_occurrences) else stringResource(R.string.reminder_duration)) },
+                supportingText = { Text(stringResource(R.string.reminder_enter_range, max)) },
                 isError = number.isNotEmpty() && value == null,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -187,15 +194,15 @@ internal fun ReminderPickerPage(state: ReminderPickerState, step: ScheduleStep, 
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.End) {
-                ReminderPrimaryButton("Apply", enabled = value != null) {
+                ReminderPrimaryButton(stringResource(R.string.appearance_apply), enabled = value != null) {
                     value?.let { select(if (count) it else it * units[unit].second) }
                 }
             }
         } else {
             options.forEach { value ->
-                SchedulePresetRow(icon, if (count) countLabel(value) else reminderInterval(value)) { select(value) }
+                SchedulePresetRow(icon, if (count) countLabel(resources, value) else reminderInterval(resources, value)) { select(value) }
             }
-            SchedulePresetRow(icon, "Custom") {
+            SchedulePresetRow(icon, stringResource(R.string.reminder_custom)) {
                 feedback?.feedback(HapticAction.OPEN_SUBMENU)
                 open(if (count) ScheduleStep.CUSTOM_COUNT else ScheduleStep.CUSTOM_INTERVAL)
             }
@@ -207,12 +214,13 @@ internal fun ReminderPickerPage(state: ReminderPickerState, step: ScheduleStep, 
 internal fun ReminderModalHeader(title: String, onBack: () -> Unit) {
     val theme = LocalFlowTheme.current
     val feedback = LocalInteractionFeedback.current
+    val resources = LocalResources.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = {
             feedback?.feedback(HapticAction.BACK_NAVIGATION)
             onBack()
         }) {
-            AppIcon(Icons.AutoMirrored.Outlined.NavigateBefore, "Back", tint = theme.textSecondary)
+            AppIcon(Icons.AutoMirrored.Outlined.NavigateBefore, stringResource(R.string.back), tint = theme.textSecondary)
         }
         Text(title, color = theme.textPrimary, fontSize = scaledSp(20f), fontWeight = FontWeight.Bold)
     }
@@ -233,16 +241,15 @@ internal fun ReminderPrimaryButton(label: String, enabled: Boolean = true, onCli
     ) { Text(label, fontWeight = FontWeight.Bold) }
 }
 
-private fun countLabel(count: Int) = if (count == 1) "Once" else "$count times"
+private fun countLabel(resources: Resources, count: Int): String =
+    if (count == 1) resources.getString(R.string.reminder_once) else resources.getString(R.string.reminder_times, count)
 
-internal fun reminderRepeat(count: Int, interval: Int) =
-    if (count == 1) "One-time reminder" else "$count reminders · Every ${reminderInterval(interval)}"
+internal fun reminderRepeat(resources: Resources, count: Int, interval: Int): String =
+    if (count == 1) resources.getString(R.string.reminder_one_time)
+    else resources.getString(R.string.reminder_repeated_summary, count, reminderInterval(resources, interval))
 
-internal fun reminderInterval(minutes: Int): String {
-    val (value, unit) = when {
-        minutes % 1440 == 0 -> minutes / 1440 to "day"
-        minutes % 60 == 0 -> minutes / 60 to "hour"
-        else -> minutes to "minute"
-    }
-    return "$value $unit" + if (value == 1) "" else "s"
+internal fun reminderInterval(resources: Resources, minutes: Int): String = when {
+    minutes % 1440 == 0 -> resources.getString(R.string.widget_relative_days, minutes / 1440)
+    minutes % 60 == 0 -> resources.getString(R.string.widget_relative_hours, minutes / 60)
+    else -> resources.getString(R.string.widget_relative_minutes, minutes)
 }

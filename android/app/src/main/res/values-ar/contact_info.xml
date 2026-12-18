@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">رسالة</string>
+    <string name="info_add">إضافة جهة اتصال</string>
+    <string name="info_total">الإجمالي</string>
+    <string name="info_received">الواردة</string>
+    <string name="info_first">أول رسالة</string>
+    <string name="info_last">آخر رسالة</string>
+    <string name="info_activity">نشاط المحادثة</string>
+    <string name="info_call">اتصال</string>
+    <string name="info_edit">تعديل</string>
+    <string name="info_sent">المرسلة</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">فتح الإعدادات</string>
+    <string name="home_block_number_prompt">هل تريد حظر %1$s؟ ستُنقل رسائل هذا الرقم إلى العزل.</string>
+    <string name="home_delete_named_thread">هل تريد حذف المحادثة مع %1$s؟ ستُنقل المحادثة ورسائلها إلى المهملات.</string>
+    <string name="home_delete_selected_title">حذف المحادثات</string>
+    <string name="home_delete_selected_threads">هل تريد نقل المحادثات المحددة (%1$d) ورسائلها إلى المهملات؟</string>
+    <string name="home_hide_otp">إخفاء من رموز التحقّق</string>
+    <string name="home_hide_otp_prompt">هل تريد الإخفاء من رموز التحقّق؟</string>
+    <string name="home_hide_otp_hint">ستظل هذه الرسالة موجودة في محادثتها الأصلية.</string>
+    <string name="common_hide">إخفاء</string>
+    <string name="archive_unarchive_selected">إلغاء أرشفة المحدد</string>
+    <string name="archive_search">البحث في المحادثات المؤرشفة</string>
+</resources>

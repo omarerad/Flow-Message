@@ -198,11 +198,11 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                         val stream = context.contentResolver.openOutputStream(uri, "wt") ?: error("File unavailable.")
                         stream.bufferedWriter(Charsets.UTF_8).use { it.write(ThemeFiles.encode(file)) }
                     }
-                    "Exported ${file.name}."
+                    resources.getString(R.string.theme_exported, file.name)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    "Could not export the theme."
+                    resources.getString(R.string.theme_export_failed)
                 } finally {
                     busy = false
                 }
@@ -223,15 +223,15 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                 sourcePalette = imported.palette
                 sourceName = imported.name
                 clearHistory()
-                status = "Theme imported as a draft. Save it to My Themes."
+                status = resources.getString(R.string.theme_draft_imported)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (_: SerializationException) {
-                status = "This file is not a supported theme."
+                status = resources.getString(R.string.theme_file_unsupported)
             } catch (invalid: IllegalArgumentException) {
-                status = invalid.message ?: "This file is not a supported theme."
+                status = invalid.message ?: resources.getString(R.string.theme_file_unsupported)
             } catch (_: Exception) {
-                status = "Could not read the theme file."
+                status = resources.getString(R.string.theme_file_read_failed)
             } finally {
                 busy = false
             }
@@ -245,9 +245,9 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                 onSuccess = { savedName ->
                     committed = snapshot.copy(name = savedName)
                     name = savedName
-                    if (apply) "Applied $savedName." else "Saved $savedName."
+                    if (apply) resources.getString(R.string.theme_applied_name, savedName) else resources.getString(R.string.theme_saved_name, savedName)
                 },
-                onFailure = { "Could not save the theme. Try again." }
+                onFailure = { resources.getString(R.string.theme_save_failed) }
             )
             busy = false
         }
@@ -255,7 +255,7 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
 
     val scroll = rememberScrollState()
     if (previewFullscreen) {
-        SettingsPageLayout(title = "Live preview", onBack = ::requestBack) { headerPadding ->
+        SettingsPageLayout(title = stringResource(R.string.appearance_live_preview), onBack = ::requestBack) { headerPadding ->
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = headerPadding)
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -265,7 +265,7 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
             }
         }
     } else {
-        SettingsPageLayout(title = "Theme Editor", onBack = ::requestBack) { headerPadding ->
+        SettingsPageLayout(title = stringResource(R.string.theme_editor_title), onBack = ::requestBack) { headerPadding ->
             Column(
                 Modifier.fillMaxSize()
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
@@ -275,18 +275,18 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                         .padding(bottom = SettingsDimensions.BetweenSectionsSpacing),
                     verticalArrangement = Arrangement.spacedBy(SettingsDimensions.BetweenSectionsSpacing)
                 ) {
-                    SettingsSectionCard(title = "Theme") {
+                    SettingsSectionCard(title = stringResource(R.string.theme)) {
                         SettingsTextField(
                             value = name,
                             onValueChange = { if (!busy && it.length <= ThemeFiles.MAX_NAME_LENGTH) name = it },
-                            label = "Theme name",
+                            label = stringResource(R.string.theme_editor_name),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             isError = name.isNotBlank() && !validName,
                         )
                         val sourceColors = remember(sourcePalette) { CollectionColors(sourcePalette) }
                         SettingsBannerCard(
-                            title = sourceName, subtitle = "Starting palette",
+                            title = sourceName, subtitle = stringResource(R.string.theme_starting_palette),
                             onClick = { if (!busy) showPresets = true },
                             modifier = Modifier.padding(top = SettingsDimensions.BetweenCardsSpacing),
                             bannerColor = sourceColors.background, bannerTextColor = sourceColors.text,
@@ -303,14 +303,14 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                                 }
                             ) {
                                 AppIcon(Icons.Outlined.Download, null, Modifier.size(16.dp))
-                                Text("Import", Modifier.padding(start = 6.dp))
+                                Text(stringResource(R.string.theme_editor_import), Modifier.padding(start = 6.dp))
                             }
                             OutlinedButton(
                                 enabled = validName && !busy, modifier = Modifier.weight(1f),
                                 onClick = { exportLauncher.launch(name.trim() + ".json") }
                             ) {
                                 AppIcon(Icons.Outlined.Upload, null, Modifier.size(16.dp))
-                                Text("Export", Modifier.padding(start = 6.dp))
+                                Text(stringResource(R.string.theme_editor_export), Modifier.padding(start = 6.dp))
                             }
                         }
                         if (savedDraft != null) {
@@ -318,38 +318,38 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                                 TextButton(enabled = !busy, onClick = {
                                     id = UUID.randomUUID().toString()
                                     name = name.trim().take(ThemeFiles.MAX_NAME_LENGTH - 5).trimEnd() + " copy"
-                                    status = "Theme duplicated as a draft."
-                                }) { Text("Duplicate") }
+                                    status = resources.getString(R.string.theme_draft_duplicated)
+                                }) { Text(stringResource(R.string.theme_editor_duplicate)) }
                                 TextButton(enabled = !busy, onClick = { confirmation = ThemeEditorAction.DELETE }) {
-                                    Text("Delete theme", color = colors.dangerColor)
+                                    Text(stringResource(R.string.theme_editor_delete), color = colors.dangerColor)
                                 }
                             }
                         }
                     }
                     Column {
                         PreviewSectionHeading(previewVisible, { previewVisible = !previewVisible }) {
-                            if (previewVisible) TextButton(onClick = { previewFullscreen = true }) { Text("Full screen") }
+                            if (previewVisible) TextButton(onClick = { previewFullscreen = true }) { Text(stringResource(R.string.theme_editor_fullscreen)) }
                         }
                         SettingsExpansion(previewVisible) {
                             CustomThemePreview(settings, palette, previewTab, { previewTab = it })
                         }
                     }
-                    ThemeColorSection("Interface colors", interfaceColors, palette, resolved) {
+                    ThemeColorSection(stringResource(R.string.theme_colors_interface), interfaceColors, palette, resolved) {
                         selectedColor = it
                         pickerVisible = true
                     }
-                    ThemeColorSection("Typography colors", typographyColors, palette, resolved) {
+                    ThemeColorSection(stringResource(R.string.theme_colors_typography), typographyColors, palette, resolved) {
                         selectedColor = it
                         pickerVisible = true
                     }
-                    ThemeColorSection("Conversation colors", conversationColors, palette, resolved) {
+                    ThemeColorSection(stringResource(R.string.theme_colors_conversation), conversationColors, palette, resolved) {
                         selectedColor = it
                         pickerVisible = true
                     }
-                    SettingsSectionCard(title = "Advanced colors", contentPadding = PaddingValues()) {
+                    SettingsSectionCard(title = stringResource(R.string.theme_editor_advanced), contentPadding = PaddingValues()) {
                         SettingsRow(
-                            title = "Advanced color overrides",
-                            subtitle = "Fine-tune additional interface colors.",
+                            title = stringResource(R.string.theme_editor_overrides),
+                            subtitle = stringResource(R.string.theme_editor_overrides_summary),
                             icon = Icons.Outlined.Palette,
                             type = SettingsRowType.VALUE,
                             showDivider = false,
@@ -357,7 +357,7 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                             trailingContent = {
                                 AppIcon(
                                     if (advanced) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                                    if (advanced) "Collapse advanced colors" else "Expand advanced colors",
+                                    if (advanced) stringResource(R.string.theme_colors_collapse) else stringResource(R.string.theme_colors_expand),
                                     tint = colors.textSecondary
                                 )
                             }
@@ -377,23 +377,23 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                                 future = future + palette
                                 palette = past.last()
                                 past = past.dropLast(1)
-                            }) { Text("Undo color change") }
+                            }) { Text(stringResource(R.string.theme_editor_undo)) }
                             TextButton(enabled = future.isNotEmpty() && !busy, onClick = {
                                 past = past + palette
                                 palette = future.last()
                                 future = future.dropLast(1)
-                            }) { Text("Redo") }
+                            }) { Text(stringResource(R.string.theme_editor_redo)) }
                         }
                     }
                     if (issues.isNotEmpty()) {
-                        SettingsSectionCard(title = "Color contrast") {
+                        SettingsSectionCard(title = stringResource(R.string.theme_editor_contrast)) {
                             issues.distinctBy { it.token }.forEach { issue ->
                                 Text(
-                                    "${issue.token.label} may be hard to read on ${issue.surface}.",
+                                    stringResource(R.string.theme_contrast_warning, stringResource(issue.token.labelRes)),
                                     color = colors.warningColor, fontSize = scaledSp(13f)
                                 )
                                 TextButton(enabled = !busy, onClick = { setColor(issue.token, themeHex(issue.suggestedColor)) }) {
-                                    Text("Use suggested ${issue.token.label.lowercase()}")
+                                    Text(stringResource(R.string.theme_editor_use_suggested, stringResource(issue.token.labelRes)))
                                 }
                             }
                         }
@@ -409,13 +409,13 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                         ) {
                             TextButton(enabled = !busy, onClick = { confirmation = ThemeEditorAction.RESET }) {
                                 AppIcon(Icons.Outlined.Refresh, null, Modifier.size(16.dp))
-                                Text("Reset palette", Modifier.padding(start = 4.dp))
+                                Text(stringResource(R.string.theme_editor_reset_palette), Modifier.padding(start = 4.dp))
                             }
-                            OutlinedButton(onClick = { save(false) }, enabled = canSave) { Text("Save theme") }
+                            OutlinedButton(onClick = { save(false) }, enabled = canSave) { Text(stringResource(R.string.theme_editor_save)) }
                             Button(
                                 onClick = { confirmation = ThemeEditorAction.APPLY }, enabled = canSave,
                                 colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.accentText)
-                            ) { Text("Apply theme") }
+                            ) { Text(stringResource(R.string.theme_editor_apply)) }
                         }
                     }
                 }
@@ -433,9 +433,9 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
                 pickerVisible = false
             },
             onDismiss = { pickerVisible = false },
-            colorTitle = token.label,
-            colorDescription = "Choose a color for this theme draft.",
-            automaticLabel = "Use automatic color",
+            colorTitle = stringResource(token.labelRes),
+            colorDescription = stringResource(R.string.theme_choose_color),
+            automaticLabel = stringResource(R.string.theme_use_automatic_color),
             isAutomatic = hex == null,
             onSelectAutomatic = {
                 setColor(token, null)
@@ -462,7 +462,7 @@ internal fun CustomThemeScreen(themeId: String?, onBack: () -> Unit, viewModel: 
     )
     confirmation?.let { action ->
         ActionConfirmDialog(
-            visible = true, title = action.title, description = action.description, confirmLabel = action.label,
+            visible = true, title = stringResource(action.title), description = stringResource(action.description), confirmLabel = stringResource(action.label),
             isDestructive = action == ThemeEditorAction.DELETE || action == ThemeEditorAction.DISCARD,
             icon = if (action == ThemeEditorAction.DELETE) ConfirmIconType.TRASH else ConfirmIconType.ALERT,
             onConfirm = {
@@ -517,13 +517,13 @@ private val typographyColors = listOf(ThemeColor.TEXT, ThemeColor.SECONDARY_TEXT
 private val conversationColors = listOf(ThemeColor.SENT_BUBBLE, ThemeColor.RECEIVED_BUBBLE, ThemeColor.SENT_TEXT, ThemeColor.RECEIVED_TEXT)
 private val advancedColors = ThemeColor.entries - (interfaceColors + typographyColors + conversationColors).toSet()
 
-private enum class ThemeEditorAction(val title: String, val description: String, val label: String) {
-    APPLY("Apply this theme?", "FlowMessage will use Solid while this theme is active. Your previous material settings are saved.", "Apply"),
-    DELETE("Delete this theme?", "If it is active, FlowMessage will restore your previous appearance.", "Delete"),
-    RESET("Reset the palette?", "Restore the colors this editor opened with.", "Reset"),
-    IMPORT("Open a theme file?", "The file will replace this draft and open as a new theme.", "Import"),
-    REPLACE("Replace draft colors?", "The starting palette will replace the colors in this draft.", "Replace"),
-    DISCARD("Discard unsaved changes?", "Changes to this draft will be lost.", "Discard")
+private enum class ThemeEditorAction(val title: Int, val description: Int, val label: Int) {
+    APPLY(R.string.theme_apply_prompt, R.string.theme_apply_summary, R.string.appearance_apply),
+    DELETE(R.string.theme_delete_prompt, R.string.theme_delete_summary, R.string.delete),
+    RESET(R.string.theme_palette_reset_prompt, R.string.theme_palette_reset_summary, R.string.common_reset),
+    IMPORT(R.string.theme_import_prompt, R.string.theme_import_summary, R.string.theme_editor_import),
+    REPLACE(R.string.theme_replace_prompt, R.string.theme_replace_summary, R.string.theme_replace),
+    DISCARD(R.string.theme_discard_prompt, R.string.theme_discard_summary, R.string.theme_discard)
 }
 
 @Composable
@@ -548,7 +548,7 @@ private fun ThemeColorRows(
 ) {
     tokens.forEachIndexed { index, token ->
         ColorSettingRow(
-            title = token.label, value = palette.colors[token] ?: "Automatic", color = resolved.get(token),
+            title = stringResource(token.labelRes), value = palette.colors[token] ?: stringResource(R.string.backup_record_auto), color = resolved.get(token),
             showDivider = index < tokens.lastIndex, onClick = { onEdit(token) }
         )
     }
@@ -563,7 +563,7 @@ private fun CustomThemePreview(settings: AppSettings, palette: ThemePalette, tab
     }
     Column(Modifier.padding(horizontal = SettingsDimensions.ScreenHorizontalPadding)) {
         SegmentedTabRow(Modifier.fillMaxWidth().height(44.dp)) {
-            listOf("Home", "Chat", "Controls").forEachIndexed { index, title ->
+            listOf(stringResource(R.string.home), stringResource(R.string.chat), stringResource(R.string.theme_preview_controls)).forEachIndexed { index, title ->
                 SegmentedTabPill(title, tab == index, { onTab(index) }, Modifier.weight(1f))
             }
         }
@@ -587,12 +587,12 @@ private fun CustomThemePreview(settings: AppSettings, palette: ThemePalette, tab
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                PreviewField("Message", Modifier.weight(1f))
+                                PreviewField(stringResource(R.string.quick_message_body), Modifier.weight(1f))
                                 Box(
                                     Modifier.size(36.dp).background(theme.accent, RoundedCornerShape(18.dp)),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    AppIcon(Icons.AutoMirrored.Outlined.Send, "Send", Modifier.size(17.dp), tint = theme.accentText)
+                                    AppIcon(Icons.AutoMirrored.Outlined.Send, stringResource(R.string.theme_preview_send), Modifier.size(17.dp), tint = theme.accentText)
                                 }
                             }
                         }
@@ -610,12 +610,14 @@ private fun HomeThemePreview(settings: AppSettings) {
     Column(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().background(theme.headerBg).padding(horizontal = 12.dp, vertical = 8.dp)) {
             Text(stringResource(R.string.app_name), color = theme.textPrimary, fontWeight = FontWeight.Bold, fontSize = scaledSp(20f))
-            PreviewField("Search conversations", Modifier.fillMaxWidth().padding(top = 6.dp))
+            PreviewField(stringResource(R.string.search_messages), Modifier.fillMaxWidth().padding(top = 6.dp))
         }
-        val conversations = remember {
+        val coffee = stringResource(R.string.theme_editor_sample_coffee)
+        val update = stringResource(R.string.theme_editor_sample_update)
+        val conversations = remember(coffee, update) {
             listOf(
-                Conversation("theme-preview-amira", title = "Amira Brooks", lastMessage = "Coffee at ten?", unreadCount = 2),
-                Conversation("theme-preview-jordan", title = "Jordan Lee", lastMessage = "Thanks for the update.")
+                Conversation("theme-preview-amira", title = "Amira Brooks", lastMessage = coffee, unreadCount = 2),
+                Conversation("theme-preview-jordan", title = "Jordan Lee", lastMessage = update)
             )
         }
         conversations.forEachIndexed { index, conversation ->
@@ -638,23 +640,23 @@ private fun ControlsThemePreview() {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(stringResource(R.string.notifications), color = theme.textPrimary, fontWeight = FontWeight.SemiBold)
-        Text("Choose how messages alert you.", color = theme.textSecondary, fontSize = scaledSp(13f))
-        PreviewField("Display name", Modifier.fillMaxWidth())
+        Text(stringResource(R.string.theme_editor_alerts_summary), color = theme.textSecondary, fontSize = scaledSp(13f))
+        PreviewField(stringResource(R.string.theme_preview_display_name), Modifier.fillMaxWidth())
         HorizontalDivider(color = theme.border)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Message alerts", Modifier.weight(1f), color = theme.textPrimary)
+            Text(stringResource(R.string.theme_editor_message_alerts), Modifier.weight(1f), color = theme.textPrimary)
             StyledSwitch(checked = true, onCheckedChange = {})
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             RadioDotIndicator(selected = true)
-            Text("Default sound", color = theme.textPrimary)
+            Text(stringResource(R.string.theme_editor_default_sound), color = theme.textPrimary)
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {},
                 colors = ButtonDefaults.buttonColors(containerColor = theme.accent, contentColor = theme.accentText)
-            ) { Text("Primary") }
-            OutlinedButton(onClick = {}) { Text("Secondary") }
+            ) { Text(stringResource(R.string.theme_editor_primary)) }
+            OutlinedButton(onClick = {}) { Text(stringResource(R.string.theme_editor_secondary)) }
         }
     }
 }

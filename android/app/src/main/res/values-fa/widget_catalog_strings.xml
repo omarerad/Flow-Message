@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">کارت نمایه</string>
+    <string name="catalog_widget_sliding">مرور پیام‌های خوانده‌نشده با کشیدن</string>
+    <string name="catalog_widget_favorites">مخاطبان برگزیده</string>
+    <string name="catalog_widget_conversation">گفتگو</string>
+    <string name="catalog_widget_inbox">صندوق ورودی</string>
+    <string name="catalog_widget_actions">کارهای سریع</string>
+    <string name="catalog_widget_counter">شمارندهٔ خوانده‌نشده‌ها</string>
+    <string name="catalog_widget_pinned">پیام سنجاق‌شده</string>
+    <string name="catalog_widget_contact">میانبر مخاطب</string>
+    <string name="catalog_widget_saved">پیام‌های ذخیره‌شده</string>
+    <string name="catalog_widget_media">رسانه‌های اخیر</string>
+    <string name="catalog_widget_drafts">پیش‌نویس‌ها</string>
+    <string name="catalog_widget_scheduled">پیام‌های زمان‌بندی‌شده</string>
+</resources>

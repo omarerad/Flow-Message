@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Perlindungan spam</string>
+    <string name="spam_protection_switch">Perlindungan spam otomatis</string>
+    <string name="spam_protection_description">Periksa pesan masuk secara offline dan tampilkan peringatan dalam percakapan.</string>
+    <string name="spam_sensitivity">Sensitivitas deteksi</string>
+    <string name="spam_conservative">Rendah</string>
+    <string name="spam_balanced">Seimbang</string>
+    <string name="spam_aggressive">Tinggi</string>
+    <string name="spam_conservative_description">Beri peringatan saat beberapa tanda penipuan yang jelas muncul bersamaan.</string>
+    <string name="spam_balanced_description">Beri juga peringatan untuk beberapa tautan dan permintaan yang mencurigakan.</string>
+    <string name="spam_aggressive_description">Beri peringatan untuk lebih banyak pola mencurigakan. Beberapa pesan yang sah mungkin juga diberi peringatan.</string>
+    <string name="spam_folder">Laporan spam</string>
+    <string name="spam_folder_empty">Belum ada pesan yang ditandai sebagai spam.</string>
+    <string name="spam_warning">Pesan ini mungkin spam.</string>
+    <string name="spam_warning_link">Pesan ini berisi tautan yang mungkin mencurigakan.</string>
+    <string name="spam_report">Tandai sebagai spam</string>
+    <string name="spam_not_spam">Bukan spam</string>
+    <string name="spam_update_failed">Laporan spam tidak bisa diperbarui.</string>
+    <string name="spam_unknown_sender">Pengirim tidak dikenal</string>
+    <string name="spam_allowed_explanation">Peringatan spam otomatis tidak berlaku bagi pengirim yang diizinkan. Pemblokiran manual tetap berlaku.</string>
+    <string name="spam_always_allow">Selalu izinkan pengirim</string>
+    <string name="spam_protection_summary">Deteksi dan peringatan offline</string>
+</resources>

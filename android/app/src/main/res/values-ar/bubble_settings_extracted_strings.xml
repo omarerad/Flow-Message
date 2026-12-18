@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">لون فقاعة الرسالة المرسلة</string>
+    <string name="bubble_color_sent_text">لون نص الرسالة المرسلة</string>
+    <string name="bubble_color_received_background">لون فقاعة الرسالة الواردة</string>
+    <string name="bubble_color_received_text">لون نص الرسالة الواردة</string>
+    <string name="bubble_manual_colors_saved">تظل الألوان المخصصة محفوظة عند استخدام ألوان صورة جهة الاتصال.</string>
+    <string name="bubble_contact_avatar">صورة جهة الاتصال</string>
+    <string name="bubble_low_contrast">تباين لون النص منخفض. يُستخدم التباين التلقائي.</string>
+    <string name="bubble_shape_title">شكل فقاعة الرسالة</string>
+    <string name="bubble_capsule_radius">استخدم نصف القطر المحدد مسبقًا للحصول على أطراف كبسولة مستديرة تمامًا.</string>
+    <string name="bubble_show_tails">اعرض ذيول فقاعات الرسائل في الأشكال التي تدعمها.</string>
+    <string name="bubble_no_tails">لا يدعم شكل «%1$s» ذيول الفقاعات.</string>
+    <string name="bubble_shape_summary">اختر مظهر فقاعات الرسائل.</string>
+    <string name="bubble_spacing_summary">اختر المسافة بين الرسائل.</string>
+    <string name="bubble_spacing_compact">متقارب</string>
+    <string name="bubble_spacing_spacious">متباعد</string>
+    <string name="bubble_spacing_compact_description">تبقى الرسائل أقرب إلى بعضها.</string>
+    <string name="bubble_spacing_default_description">مسافة متوازنة بين الرسائل.</string>
+    <string name="bubble_spacing_spacious_description">مساحة أكبر بين الرسائل.</string>
+    <string name="bubble_preview_coffee">هل ما زلت ترغب في شرب القهوة؟</string>
+    <string name="bubble_preview_park">وجدت مكانًا قرب الحديقة.</string>
+    <string name="bubble_preview_agree">فكرة رائعة!</string>
+    <string name="bubble_preview_ten">أراك الساعة العاشرة.</string>
+    <string name="bubble_automatic_contrast">تباين تلقائي</string>
+    <string name="bubble_theme_default">الإعداد الافتراضي للمظهر</string>
+    <string name="bubble_collapse_preview">طي المعاينة المباشرة</string>
+    <string name="bubble_expand_preview">توسيع المعاينة المباشرة</string>
+    <string name="bubble_shape_default_description">فقاعات FlowMessage الأصلية.</string>
+    <string name="bubble_shape_classic_description">فقاعات المراسلة التقليدية.</string>
+    <string name="bubble_shape_rounded_description">زوايا مستديرة بالتساوي.</string>
+    <string name="bubble_shape_soft_description">زوايا أكثر استدارة.</string>
+    <string name="bubble_shape_capsule_description">أطراف مستديرة تمامًا.</string>
+    <string name="bubble_shape_minimal_description">زوايا باستدارة خفيفة.</string>
+    <string name="bubble_shape_asymmetric_description">إحدى الزاويتين السفليتين أقل استدارة.</string>
+    <string name="bubble_shape_classic">كلاسيكي</string>
+    <string name="bubble_shape_rounded">مستدير</string>
+    <string name="bubble_shape_soft">ناعم</string>
+    <string name="bubble_shape_capsule">كبسولة</string>
+    <string name="bubble_shape_minimal">بسيط</string>
+    <string name="bubble_shape_asymmetric">غير متماثل</string>
+    <string name="widget_mark_read_failed">تعذر وضع علامة مقروءة على الرسالة</string>
+    <string name="widget_share_profile_title">مشاركة الملف الشخصي</string>
+    <string name="bubble_default_option">افتراضي</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="info_message">Pesan</string>
+    <string name="info_add">Tambah kontak</string>
+    <string name="info_total">Total</string>
+    <string name="info_received">Diterima</string>
+    <string name="info_first">Pesan pertama</string>
+    <string name="info_last">Pesan terakhir</string>
+    <string name="info_activity">Aktivitas percakapan</string>
+    <string name="info_call">Telepon</string>
+    <string name="info_edit">Edit</string>
+    <string name="info_sent">Terkirim</string>
+</resources>

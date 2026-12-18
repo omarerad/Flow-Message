@@ -1,5 +1,8 @@
 package com.flowmessage.ui.screens.settings
 
+import androidx.compose.ui.res.stringResource
+import com.flowmessage.R
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,8 +41,8 @@ internal fun LauncherIconModal(
 
     SettingsSelectionModal(
         visible = visible,
-        title = "App Icon",
-        subtitle = "Choose an icon for your home screen.",
+        title = stringResource(R.string.appearance_launcher_icon),
+        subtitle = stringResource(R.string.appearance_launcher_icon_description),
         onDismiss = onDismiss
     ) {
         LazyColumn(

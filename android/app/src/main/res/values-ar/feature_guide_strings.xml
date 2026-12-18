@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">رتّب صندوق الوارد على طريقتك.</string>
+    <string name="guide_tabs_description">المس شريط علامات التبويب مطولًا لإضافة علامات تبويب مخصّصة وإدارتها.</string>
+    <string name="guide_chat_title">اكتشف المزيد داخل المحادثة.</string>
+    <string name="guide_chat_description">افتح أي محادثة لاستكشاف طرق أخرى لإدارة رسائلك.</string>
+    <string name="guide_chat_waiting">افتح محادثة عند توفرها. سيُستأنف الدليل من هناك.</string>
+    <string name="guide_quick_messages_title">أبقِ الردود جاهزة.</string>
+    <string name="guide_quick_messages_description">انقر على رد محفوظ في شريط الرسائل السريعة لإدراجه في المسودة.</string>
+    <string name="guide_quick_messages_options">انقر على النقاط الثلاث لإضافة الردود أو تعديلها أو اختيار ما يظهر منها في الشريط.</string>
+    <string name="guide_quick_messages_unavailable">افتح محادثة يمكنك الإرسال فيها لتجربة الشريط، أو تابِع إلى الخطوة التالية.</string>
+    <string name="guide_quick_messages_example">رائع!</string>
+    <string name="guide_schedule_title">أرسِل لاحقًا.</string>
+    <string name="guide_schedule_description">المس زر الإرسال مطولًا لجدولة الرسالة.</string>
+    <string name="guide_schedule_type">اكتب مسودة قصيرة أولًا. يمكنك إغلاق نافذة الجدولة من دون الإرسال.</string>
+    <string name="guide_schedule_unavailable">جرِّب في محادثة تتيح إرسال رسائل نصية أو تابِع إلى الخطوة التالية.</string>
+    <string name="guide_reminder_title">تذكّر ما يهمّك.</string>
+    <string name="guide_reminder_description">اضبط تذكيرًا بما تريد الرجوع إليه لاحقًا.</string>
+    <string name="guide_reminder_hold">المس الرسالة مطولًا، ثم اختَر «إضافة تذكير».</string>
+    <string name="guide_reminder_choose">اختَر «إضافة تذكير» لفتح أداة ضبط التذكير.</string>
+    <string name="guide_reminder_manage">اختَر «إدارة التذكير» لعرض الخيارات.</string>
+    <string name="guide_reminder_unavailable">جرِّب في محادثة فيها رسالة مرسَلة أو مستلَمة، أو تابِع إلى الخطوة التالية.</string>
+    <string name="guide_note_title">احتفظ بأفكارك المهمة.</string>
+    <string name="guide_note_description">أضِف ملاحظة بسرعة من دون مغادرة المحادثة.</string>
+    <string name="guide_note_hold">المس الرسالة مطولًا، ثم اختَر «إضافة إلى ملاحظة».</string>
+    <string name="guide_note_choose">اختَر «إضافة إلى ملاحظة» لفتح مسودة. يمكنك إغلاقها بدون حفظ.</string>
+    <string name="guide_note_unavailable">جرِّب في محادثة فيها رسالة نصية، أو تابِع إلى الخطوة التالية.</string>
+    <string name="guide_note_draft">مسودة</string>
+    <string name="guide_note_save_failed">تعذّر حفظ الملاحظة. حاوِل مجددًا.</string>
+    <string name="guide_complete_title">أصبح كل شيء جاهزًا.</string>
+    <string name="guide_complete_description">استكشف تجربة المراسلة على طريقتك.</string>
+    <string name="guide_next">التالي</string>
+    <string name="guide_skip">تخطّي الدليل</string>
+    <string name="guide_step_indicator">%1$d من %2$d</string>
+    <string name="guide_replay">إعادة عرض دليل الميزات</string>
+</resources>
