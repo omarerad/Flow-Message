@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="info_whatsapp" translatable="false">Whats&#8203;App</string>
     <string name="info_message">Message</string>
     <string name="info_add">Add contact</string>

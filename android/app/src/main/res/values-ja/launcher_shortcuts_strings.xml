@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_shortcuts">アプリのショートカット</string>
+    <string name="recent_conversation_shortcuts">最近の会話のショートカット</string>
+    <string name="recent_conversation_shortcuts_summary">FlowMessage のアイコンを長押しすると、最大 3 件の会話が表示されます。</string>
+    <string name="shortcut_conversation_selection">会話の選択</string>
+    <string name="shortcut_conversation_selection_summary">アプリのショートカットに表示する会話を選択します。</string>
+    <string name="shortcut_recently_messaged">最近の会話</string>
+    <string name="shortcut_recently_messaged_summary">最新のメッセージがある会話を表示します。</string>
+    <string name="shortcut_frequently_messaged">よく使う会話</string>
+    <string name="shortcut_frequently_messaged_summary">過去 30 日間で最も頻繁にやり取りした会話を表示します。</string>
+    <string name="shortcut_contact_photos">連絡先の写真</string>
+    <string name="shortcut_contact_photos_summary">会話のショートカットに写真を使用します。</string>
+    <string name="shortcut_conversation_unavailable">会話を利用できません</string>
+</resources>

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="tr_title">Translate</string>
     <string name="tr_summary">Translate messages on your device</string>
     <string name="tr_master">Message translation</string>

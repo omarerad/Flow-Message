@@ -150,7 +150,8 @@ internal fun ContactInfoSheet(
     }
     LaunchedEffect(id) { feedback?.feedback(HapticAction.MODAL_OPEN) }
     BackHandler(visible, dismiss)
-    fun unavailable() = onShowToast(context.getString(R.string.about_link_unavailable), ToastType.ERROR)
+    val resources = LocalResources.current
+    fun unavailable() = onShowToast(resources.getString(R.string.about_link_unavailable), ToastType.ERROR)
     fun launch(intent: Intent): Boolean = try {
         context.startActivity(intent)
         true
@@ -215,7 +216,7 @@ internal fun ContactInfoSheet(
                         context.getSystemService(android.content.ClipboardManager::class.java)!!
                             .setPrimaryClip(ClipData.newPlainText(null, number))
                         feedback?.feedback(HapticAction.MESSAGE_COPIED)
-                        onShowToast(context.getString(R.string.notification_copied), ToastType.COPY)
+                        onShowToast(resources.getString(R.string.notification_copied), ToastType.COPY)
                     }
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .padding(horizontal = 8.dp),

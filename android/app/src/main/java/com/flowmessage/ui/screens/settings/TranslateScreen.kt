@@ -13,7 +13,7 @@ import com.flowmessage.ui.theme.scaledSp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource as str
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -130,10 +130,10 @@ internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), onBack: ()
     val installed by Packs.installed.collectAsStateWithLifecycle()
     val busy by Packs.busy.collectAsStateWithLifecycle()
     val toast = rememberToastState()
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     LifecycleResumeEffect(Unit) {
-        val job = scope.launch { runCatching { Packs.refresh() }.onFailure { toast.show(context.getString(R.string.tr_error)) } }
+        val job = scope.launch { runCatching { Packs.refresh() }.onFailure { toast.show(resources.getString(R.string.tr_error)) } }
         onPauseOrDispose { job.cancel() }
     }
     var page by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }
@@ -240,7 +240,7 @@ internal fun TranslateScreen(vm: SettingsViewModel = hiltViewModel(), onBack: ()
     request?.let { req ->
         PackConfirmation(req, p.wifi, { request = null }) {
             request = null
-            toast.show(context.getString(if (it) R.string.tr_done else R.string.tr_error))
+            toast.show(resources.getString(if (it) R.string.tr_done else R.string.tr_error))
         }
     }
 }

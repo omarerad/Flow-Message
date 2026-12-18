@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_shortcuts">Accesos directos</string>
+    <string name="recent_conversation_shortcuts">Accesos directos a conversaciones recientes</string>
+    <string name="recent_conversation_shortcuts_summary">Mantén pulsado el icono de FlowMessage para ver hasta tres conversaciones.</string>
+    <string name="shortcut_conversation_selection">Selección de conversaciones</string>
+    <string name="shortcut_conversation_selection_summary">Elige qué conversaciones aparecen en los accesos directos.</string>
+    <string name="shortcut_recently_messaged">Más recientes</string>
+    <string name="shortcut_recently_messaged_summary">Muestra las conversaciones con los mensajes más recientes.</string>
+    <string name="shortcut_frequently_messaged">Más frecuentes</string>
+    <string name="shortcut_frequently_messaged_summary">Muestra las conversaciones con más actividad en los últimos 30 días.</string>
+    <string name="shortcut_contact_photos">Fotos de contactos</string>
+    <string name="shortcut_contact_photos_summary">Usa fotos en los accesos directos a conversaciones.</string>
+    <string name="shortcut_conversation_unavailable">Conversación no disponible</string>
+</resources>

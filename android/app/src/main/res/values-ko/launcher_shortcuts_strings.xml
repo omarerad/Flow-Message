@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_shortcuts">앱 바로가기</string>
+    <string name="recent_conversation_shortcuts">최근 대화 바로가기</string>
+    <string name="recent_conversation_shortcuts_summary">FlowMessage 앱 아이콘을 길게 누르면 대화가 최대 3개까지 표시됩니다.</string>
+    <string name="shortcut_conversation_selection">대화 선택</string>
+    <string name="shortcut_conversation_selection_summary">앱 바로가기에 표시할 대화를 선택하세요.</string>
+    <string name="shortcut_recently_messaged">최근 대화</string>
+    <string name="shortcut_recently_messaged_summary">최근에 메시지를 주고받은 대화를 표시합니다.</string>
+    <string name="shortcut_frequently_messaged">자주 사용한 대화</string>
+    <string name="shortcut_frequently_messaged_summary">지난 30일 동안 가장 자주 메시지를 주고받은 대화를 표시합니다.</string>
+    <string name="shortcut_contact_photos">연락처 사진</string>
+    <string name="shortcut_contact_photos_summary">대화 바로가기에 사진을 사용합니다.</string>
+    <string name="shortcut_conversation_unavailable">대화를 사용할 수 없습니다</string>
+</resources>

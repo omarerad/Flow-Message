@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
     <string name="app_shortcuts">App shortcuts</string>
     <string name="recent_conversation_shortcuts">Recent conversation shortcuts</string>
     <string name="recent_conversation_shortcuts_summary">Show up to three conversations when you long-press the FlowMessage app icon.</string>

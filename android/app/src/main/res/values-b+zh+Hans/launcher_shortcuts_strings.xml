@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_shortcuts">应用快捷方式</string>
+    <string name="recent_conversation_shortcuts">最近对话快捷方式</string>
+    <string name="recent_conversation_shortcuts_summary">长按 FlowMessage 应用图标时，最多显示三个对话。</string>
+    <string name="shortcut_conversation_selection">选择对话</string>
+    <string name="shortcut_conversation_selection_summary">选择要在应用快捷方式中显示的对话。</string>
+    <string name="shortcut_recently_messaged">最近联系</string>
+    <string name="shortcut_recently_messaged_summary">显示最近有消息往来的对话。</string>
+    <string name="shortcut_frequently_messaged">最常联系</string>
+    <string name="shortcut_frequently_messaged_summary">显示过去 30 天内互动最频繁的对话。</string>
+    <string name="shortcut_contact_photos">联系人照片</string>
+    <string name="shortcut_contact_photos_summary">在对话快捷方式中使用照片。</string>
+    <string name="shortcut_conversation_unavailable">对话不可用</string>
+</resources>
