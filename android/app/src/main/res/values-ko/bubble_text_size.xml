@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">말풍선 글자 크기</string>
+    <string name="bubble_text_size_summary">보낸 메시지 및 받은 메시지</string>
+</resources>

@@ -145,7 +145,8 @@ internal class UpdateApk @Inject constructor(private val network: GitHubUpdates)
 
         @Suppress("DEPRECATION")
         private fun signingFlags(): Int = if (Build.VERSION.SDK_INT >= 28) {
-            PackageManager.GET_SIGNING_CERTIFICATES
+            // Some Android 10 builds only populate archive signingInfo with both flags.
+            PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
         } else PackageManager.GET_SIGNATURES
 
         @Suppress("DEPRECATION")

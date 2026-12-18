@@ -682,6 +682,11 @@ data class UserProfile(
 @Serializable
 enum class ShortcutSelection { RECENT, FREQUENT }
 
+internal object BubbleTextSize {
+    const val DEFAULT = 15
+    val range = 10..25
+}
+
 @Serializable
 data class AppSettings(
     val chatBubbleAppearance: ChatBubbleAppearance = ChatBubbleAppearance(),
@@ -700,6 +705,7 @@ data class AppSettings(
     val customFontName: String? = null,
     val customFontUri: String? = null,
     val customFontScale: Float? = null,
+    val bubbleTextSizeSp: Int = BubbleTextSize.DEFAULT,
     val importedFonts: List<ImportedFont> = emptyList(),
     val showProfilePhotos: Boolean = true,
     val assignContactPhotos: Boolean = true,

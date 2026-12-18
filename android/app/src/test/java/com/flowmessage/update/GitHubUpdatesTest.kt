@@ -45,6 +45,40 @@ class GitHubUpdatesTest {
         )
     )
 
+    private val universal = metadata.copy(apkName = "Flow-Message-v1.0.10-universal.apk")
+    private fun variant(abi: String, size: Long, hash: String): GitHubAsset {
+        val name = "Flow-Message-v1.0.10-$abi.apk"
+        return GitHubAsset(name, size, "$download/$name", "sha256:$hash")
+    }
+    private val arm64 = variant("arm64-v8a", 2100, "a".repeat(64))
+    private val arm32 = variant("armeabi-v7a", 1900, "b".repeat(64))
+    private val fallback = variant("universal", universal.apkSize, sha)
+
+    @Test fun selectsByDeviceOrderAndUsesTheSelectedAssetsIntegrityData() {
+        val builds = release.copy(assets = listOf(fallback, arm32, arm64))
+        val selected = requireNotNull(builds.resolveUpdate(universal, appId, listOf("arm64-v8a", "armeabi-v7a")))
+        assertEquals(arm64.url, selected.downloadUrl)
+        assertEquals(arm64.name, selected.metadata.apkName)
+        assertEquals(arm64.size, selected.metadata.apkSize)
+        assertEquals("a".repeat(64), selected.metadata.sha256)
+        assertEquals(arm32.url, builds.resolveUpdate(universal, appId, listOf("armeabi-v7a"))?.downloadUrl)
+        assertEquals(fallback.url, builds.resolveUpdate(universal, appId, listOf("x86_64", "x86"))?.downloadUrl)
+        assertEquals(arm32.url, builds.copy(assets = listOf(arm32, fallback))
+            .resolveUpdate(universal, appId, listOf("arm64-v8a", "armeabi-v7a"))?.downloadUrl)
+    }
+
+    @Test fun skipsUnverifiableVariantsAndRequiresAVerifiedFallback() {
+        val abis = listOf("arm64-v8a")
+        for (bad in listOf(arm64.copy(digest = null), arm64.copy(digest = "sha256:bad"),
+            arm64.copy(size = 0), arm64.copy(url = "https://example.com/${arm64.name}"))) {
+            assertEquals(fallback.url, release.copy(assets = listOf(bad, fallback))
+                .resolveUpdate(universal, appId, abis)?.downloadUrl)
+            assertEquals(null, release.copy(assets = listOf(bad)).resolveUpdate(universal, appId, abis))
+        }
+        assertEquals(null, release.copy(assets = listOf(arm64, arm64, fallback.copy(size = 1)))
+            .resolveUpdate(universal, appId, abis))
+    }
+
     @Test fun usesNamedAssetAndNumericVersion() = runBlocking {
         val checked = mockRelease(release).latest(appId, null, null)
         val found = requireNotNull(checked.release)

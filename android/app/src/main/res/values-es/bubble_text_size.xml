@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">Tamaño del texto de las burbujas</string>
+    <string name="bubble_text_size_summary">Mensajes enviados y recibidos</string>
+</resources>

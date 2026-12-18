@@ -106,14 +106,34 @@ internal enum class UpdateResult {
     NoRelease, InvalidMetadata, Incompatible, NotConfigured
 }
 
-internal fun GitHubRelease.resolveUpdate(metadata: UpdateMetadata, appId: String): UpdateRelease? {
+internal fun GitHubRelease.resolveUpdate(
+    metadata: UpdateMetadata,
+    appId: String,
+    supportedAbis: List<String> = emptyList()
+): UpdateRelease? {
     if (draft || prerelease || tag.isBlank() || tag.length > 120 ||
         tag.split('/').any { it == "." || it == ".." || it.isBlank() } ||
         !metadata.validFor(appId)) return null
+    // Older clients use the universal entry in update.json. GitHub supplies a
+    // separate size and SHA-256 for each ABI asset in this same release.
+    val prefix = metadata.apkName.removeSuffix("-universal.apk")
+    if (prefix != metadata.apkName) {
+        for (abi in supportedAbis) {
+            val name = "$prefix-$abi.apk"
+            val asset = assets.singleOrNull { it.name == name } ?: continue
+            val digest = asset.digest?.takeIf { it.startsWith("sha256:") } ?: continue
+            val variant = metadata.copy(apkName = name, apkSize = asset.size, sha256 = digest.removePrefix("sha256:"))
+            if (variant.validFor(appId) && assetUrl(asset) != null) return resolvedRelease(variant, asset)
+        }
+    }
     val apk = assets.singleOrNull { it.name == metadata.apkName } ?: return null
-    val url = assetUrl(apk) ?: return null
     if (apk.size != metadata.apkSize ||
         (apk.digest != null && !apk.digest.equals("sha256:${metadata.sha256}", ignoreCase = true))) return null
+    return resolvedRelease(metadata, apk)
+}
+
+private fun GitHubRelease.resolvedRelease(metadata: UpdateMetadata, apk: GitHubAsset): UpdateRelease? {
+    val url = assetUrl(apk) ?: return null
     val result = UpdateRelease(
         title = name?.take(120)?.ifBlank { tag } ?: tag,
         tag = tag,

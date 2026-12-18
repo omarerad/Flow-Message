@@ -10,6 +10,7 @@ import com.flowmessage.data.model.activeThemePalette
 import com.flowmessage.data.model.effectiveSurfaceStyle
 
 import com.flowmessage.R
+import com.flowmessage.data.model.BubbleTextSize
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -161,6 +162,7 @@ private fun AppearanceScreenContent(
     var showColorModal by remember { mutableStateOf(false) }
     var showTypographyModal by remember { mutableStateOf(false) }
     var showFontSizeModal by remember { mutableStateOf(false) }
+    var showBubbleTextSize by rememberSaveable { mutableStateOf(false) }
     var showLayoutModal by remember { mutableStateOf(false) }
 
     val wallpaperPickerLauncher = rememberLauncherForActivityResult(
@@ -569,6 +571,19 @@ private fun AppearanceScreenContent(
                             showFontSizeModal = true
                         }
                     )
+                    HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
+                    AppearanceActionRow(
+                        hugeIcon = R.drawable.hi_message01,
+                        title = stringResource(R.string.bubble_text_size),
+                        subtitle = stringResource(R.string.bubble_text_size_summary),
+                        icon = Icons.Outlined.ChatBubbleOutline,
+                        value = "${settings.bubbleTextSizeSp.coerceIn(BubbleTextSize.range)} sp",
+                        valueColor = accentColor,
+                        onClick = {
+                            viewModel.triggerClickHaptic()
+                            showBubbleTextSize = true
+                        }
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(SettingsDimensions.BetweenSectionsSpacing))
@@ -744,6 +759,16 @@ private fun AppearanceScreenContent(
             initialScale = settings.customFontScale ?: settings.fontSize.scale,
             onConfirm = { option, scale -> viewModel.setFontSize(option, scale) },
             onDismiss = { showFontSizeModal = false }
+        )
+
+        BubbleTextSizeModal(
+            visible = showBubbleTextSize,
+            settings = settings,
+            onConfirm = { size ->
+                viewModel.triggerClickHaptic()
+                viewModel.updateSettings { it.copy(bubbleTextSizeSp = size) }
+            },
+            onDismiss = { showBubbleTextSize = false }
         )
 
         HomeLayoutSelectionModal(

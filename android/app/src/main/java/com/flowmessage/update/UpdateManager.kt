@@ -86,6 +86,12 @@ class UpdateManager @Inject internal constructor(
         initialization = scope.launch {
             val (snapshot, needsCleanup) = withContext(Dispatchers.IO) {
                 val version = installed.code
+                // A pre-selection cache or a restored backup may target a different ABI.
+                val abiOrder = Build.SUPPORTED_ABIS.joinToString(",")
+                if (preferences.getString("abi_order", null) != abiOrder) {
+                    preferences.edit().putString("abi_order", abiOrder)
+                        .remove("release").remove("etag").remove("partial_key").remove("last_attempt").apply()
+                }
                 val previous = preferences.getLong("installed_code", 0)
                 val upgraded = previous in 1L until version
                 if (previous != version) {

@@ -468,6 +468,7 @@ private fun UpdateDetailsModal(
                 listOf(stringResource(R.string.about_update_stable), size).joinToString(" · "),
                 color = theme.textSecondary
             )
+            Text(release.metadata.apkName, color = theme.textSecondary)
             MarkdownContent(release.notes)
         }
     }

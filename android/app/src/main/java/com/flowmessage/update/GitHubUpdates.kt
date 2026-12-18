@@ -1,5 +1,6 @@
 package com.flowmessage.update
 
+import android.os.Build
 import java.io.IOException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
@@ -83,7 +84,8 @@ internal class GitHubUpdates @Inject constructor(network: OkHttpClient) {
             if (contents.toByteArray().size.toLong() != asset.size) throw InvalidRelease()
             releaseJson.decodeFromString<UpdateMetadata>(contents)
         }
-        return release.resolveUpdate(metadata, appId)?.let { ReleaseCheck(UpdateResult.Available, it, etag) }
+        return release.resolveUpdate(metadata, appId, Build.SUPPORTED_ABIS.orEmpty().toList())
+            ?.let { ReleaseCheck(UpdateResult.Available, it, etag) }
             ?: ReleaseCheck(UpdateResult.InvalidMetadata)
     }
 

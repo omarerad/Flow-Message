@@ -344,6 +344,7 @@ internal fun BubbleConversationPreview(
                 isSameSenderAsPrev = messages.getOrNull(index - 1)?.sender == message.sender,
                 hasFollowingMessageFromSameSender = messages.getOrNull(index + 1)?.sender == message.sender,
                 appearance = settings.chatBubbleAppearance, avatarColor = avatarColor, interactive = false,
+                bubbleTextSizeSp = settings.bubbleTextSizeSp,
                 compactPreview = true
             )
         }

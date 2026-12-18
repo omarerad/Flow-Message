@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 1.3.1
+
+### New features
+
+- Adjust the text size in sent and received message bubbles under Settings → Appearance → Typography. Preview sizes from 10 to 25 sp or reset to the default of 15 sp.
+- Translate incoming messages and outgoing drafts within Flow Message using Google's on-device translation technology.
+- A new spam detection algorithm flags potentially unwanted messages.
+- The redesigned blocking system supports importing blocked numbers directly from Android’s system block list.
+
+### Fixes and improvements
+
+- Refined layouts, spacing, and typography for greater visual consistency throughout the app.
+- Reduced update download sizes by selecting the APK that matches the device’s processor. The universal APK remains available as a fallback.
+- Fixed an issue that prevented some Android 10 devices from verifying valid updates.
+- The update screen now displays the selected APK filename and download size before you confirm.
+
 ## 1.3.0
 
 ### New features

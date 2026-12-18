@@ -887,10 +887,12 @@ fun ChatScreen(
                             isSelected = isHighlighted,
                             isBatchSelected = isSelected,
                             isFavorite = msg.id in uiState.favoriteMessageIds,
+                            hasPreviousMessage = index < visibleMessages.lastIndex && !warn,
                             isSameSenderAsPrev = isSameSenderAsPrev,
                             hasFollowingMessageFromSameSender = index > 0 &&
                                 visibleMessages[index - 1].sender == msg.sender,
                             appearance = bubbleAppearance,
+                            bubbleTextSizeSp = uiState.settings.bubbleTextSizeSp,
                             coachTarget = if (guideMessageActions && when (guideStep) {
                                 GuideStep.REMINDER -> msg.supportsChatReminder()
                                 GuideStep.NOTE -> msg.text.isNotBlank()

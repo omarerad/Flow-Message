@@ -1,5 +1,6 @@
 package com.flowmessage.ui.components
 
+import com.flowmessage.data.model.BubbleTextSize
 import com.flowmessage.data.model.ChatBubbleAppearance
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -135,6 +136,7 @@ internal fun MessageBubble(
     isSelected: Boolean = false,
     isBatchSelected: Boolean = false,
     isFavorite: Boolean = false,
+    hasPreviousMessage: Boolean = false,
     isSameSenderAsPrev: Boolean = false,
     emailLinksEnabled: Boolean = true,
     linkPreview: LinkPreviewData? = null,
@@ -149,6 +151,7 @@ internal fun MessageBubble(
     modifier: Modifier = Modifier,
     onOpenReminder: (() -> Unit)? = null,
     appearance: ChatBubbleAppearance = ChatBubbleAppearance(),
+    bubbleTextSizeSp: Int,
     avatarColor: Color? = null,
     hasFollowingMessageFromSameSender: Boolean = false,
     interactive: Boolean = true,
@@ -220,7 +223,12 @@ internal fun MessageBubble(
 
     val grouped = appearance.grouping && isSameSenderAsPrev
     val spacing = appearance.spacing.bubbleSpacingOffset
-    val topMargin = ((if (grouped) 3 else 8) + spacing).dp
+    // The preceding bubble contributes 4 dp and the SIM badge is inset about 1 dp.
+    val topMargin = (spacing + when {
+        compactPreview && grouped -> 3
+        compactPreview || !hasPreviousMessage -> 8
+        else -> 20
+    }).dp
     val sendMetadata = if (sendFlight == null) Modifier else Modifier.graphicsLayer {
         alpha = sendFlight.metadataAlpha.value
     }
@@ -238,7 +246,7 @@ internal fun MessageBubble(
                 .fillMaxWidth()
                 .then(sendMetadata)
                 .padding(horizontal = 4.dp)
-                .padding(bottom = 5.dp),
+                .padding(bottom = 8.dp),
             horizontalArrangement = if (isMe) Arrangement.End else Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -598,6 +606,14 @@ internal fun MessageBubble(
                         }
 
                         val translated = translation?.session?.get(message.original())
+                        val bodySize = bubbleTextSizeSp.coerceIn(BubbleTextSize.range).toFloat()
+                        val messageStyle = LocalTextStyle.current.copy(
+                            textDirection = TextDirection.Content,
+                            fontSize = scaledSp(bodySize),
+                            fontWeight = FontWeight.Medium,
+                            lineHeight = scaledSp(bodySize * 1.4f),
+                            letterSpacing = 0.1.sp
+                        )
                         val originalBody: @Composable () -> Unit = {
                             if (sharedLocation != null) {
                                 val color = colors.text.takeIf { isMe || colors.isCustomized } ?: theme.textPrimary
@@ -622,12 +638,8 @@ internal fun MessageBubble(
                                 ) {
                                     Text(
                                         text = messageText,
-                                        style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+                                        style = messageStyle,
                                         color = colors.text,
-                                        fontSize = scaledSp(14f),
-                                        fontWeight = FontWeight.Medium,
-                                        lineHeight = scaledSp(21f),
-                                        letterSpacing = 0.1.sp,
                                         modifier = Modifier.weight(1f, fill = false)
                                             .then(if (canMorph) Modifier.onGloballyPositioned {
                                                 sendFlight?.destination?.textCoordinates = it
@@ -670,18 +682,15 @@ internal fun MessageBubble(
                             AnimatedContent(targetState = translated, transitionSpec = { motion.contentSwap() },
                                 label = "translation") { result ->
                                 if (result == null) originalBody() else Column {
-                                    val style = LocalTextStyle.current.copy(textDirection = TextDirection.Content,
-                                        fontSize = scaledSp(14f), fontWeight = FontWeight.Medium,
-                                        lineHeight = scaledSp(21f), letterSpacing = 0.1.sp)
                                     if (result.original || translation.prefs.both)
-                                        Text(messageText, style = style, color = colors.text)
+                                        Text(messageText, style = messageStyle, color = colors.text)
                                     if (translation.prefs.both)
                                         androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 8.dp),
                                             color = colors.text.copy(alpha = 0.18f), thickness = 0.5.dp)
                                     if (!result.original || translation.prefs.both) {
                                         Text(remember(result.text, emailLinksEnabled, context, emailUnavailable) {
                                             annotatedBody(result.text)
-                                        }, style = style, color = colors.text)
+                                        }, style = messageStyle, color = colors.text)
                                         Spacer(Modifier.height(12.dp))
                                         TranslationBadge(
                                             modifier = Modifier.widthIn(max = 132.dp),

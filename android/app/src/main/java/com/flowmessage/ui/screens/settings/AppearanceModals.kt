@@ -74,6 +74,9 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -87,6 +90,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.flowmessage.ui.components.verticalFadingEdges
 import com.flowmessage.data.model.AppSettings
+import com.flowmessage.data.model.BubbleTextSize
+import com.flowmessage.data.model.Message
+import com.flowmessage.data.model.MessageSender
+import com.flowmessage.ui.components.MessageBubble
 import com.flowmessage.data.model.DesignPresets
 import com.flowmessage.data.model.FontSizeOption
 import com.flowmessage.data.model.HomeHeaderLayout
@@ -621,6 +628,81 @@ fun TypographyFontModal(
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold
             )
+        }
+    }
+}
+
+@Composable
+internal fun BubbleTextSizeModal(
+    visible: Boolean,
+    settings: AppSettings,
+    onConfirm: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val theme = LocalFlowTheme.current
+    val label = stringResource(R.string.bubble_text_size)
+    var size by remember(visible) { mutableIntStateOf(settings.bubbleTextSizeSp.coerceIn(BubbleTextSize.range)) }
+    SettingsSelectionModal(
+        visible = visible,
+        title = label,
+        subtitle = stringResource(R.string.bubble_text_size_summary),
+        icon = Icons.Outlined.FormatSize,
+        onDismiss = onDismiss,
+        bottomContent = {
+            Column(Modifier.fillMaxWidth().padding(horizontal = SettingsDimensions.ModalHorizontalPadding)) {
+                SettingsStepSlider(
+                    label = label,
+                    value = size,
+                    range = BubbleTextSize.range,
+                    unit = " sp",
+                    onValueChange = { size = it },
+                    onValueChangeFinished = { onConfirm(size) },
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+                OutlinedButton(
+                    onClick = {
+                        size = BubbleTextSize.DEFAULT
+                        onConfirm(size)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = CircleShape,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, theme.border),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.textPrimary)
+                ) {
+                    Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.appearance_reset_text_size) + " · ${BubbleTextSize.DEFAULT} sp")
+                }
+            }
+        }
+    ) {
+        // Appearance locks its controls to 100%. Restore chat scaling only inside the preview.
+        val scale = settings.customFontScale ?: settings.fontSize.scale
+        val density = Density(LocalDensity.current.density, LocalConfiguration.current.fontScale * scale)
+        val incoming = stringResource(R.string.bubble_preview_coffee)
+        val outgoing = stringResource(R.string.bubble_preview_ten)
+        val samples = remember(incoming, outgoing) {
+            listOf(
+                Message("preview-in", MessageSender.THEM, incoming, ""),
+                Message("preview-out", MessageSender.ME, outgoing, "")
+            )
+        }
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = SettingsDimensions.ModalHorizontalPadding)
+                .clip(RoundedCornerShape(SettingsDimensions.SectionCardRadius)).background(theme.bg)
+                .verticalScroll(rememberScrollState()).heightIn(min = 160.dp).padding(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        ) {
+            CompositionLocalProvider(LocalDensity provides density) {
+                samples.forEach { message ->
+                    MessageBubble(
+                        message = message, dateFormat = settings.dateFormat, use24HourTime = settings.use24HourTime,
+                        smartMessaging = false, showLinkPreviews = false, deliveryReportsEnabled = false,
+                        appearance = settings.chatBubbleAppearance, bubbleTextSizeSp = size,
+                        interactive = false, compactPreview = true
+                    )
+                }
+            }
         }
     }
 }
