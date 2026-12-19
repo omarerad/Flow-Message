@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Deschide setările</string>
+    <string name="home_block_number_prompt">Blochezi %1$s? Mesajele de la acest număr vor fi puse în carantină.</string>
+    <string name="home_delete_named_thread">Ștergi conversația cu %1$s? Aceasta va fi mutată în coșul de gunoi împreună cu mesajele.</string>
+    <string name="home_delete_selected_title">Șterge conversațiile</string>
+    <string name="home_delete_selected_threads">Muți conversațiile selectate (%1$d) și mesajele acestora în coșul de gunoi?</string>
+    <string name="home_hide_otp">Ascunde din codurile de verificare</string>
+    <string name="home_hide_otp_prompt">Ascunzi din codurile de verificare?</string>
+    <string name="home_hide_otp_hint">Vei găsi în continuare mesajul în conversația inițială.</string>
+    <string name="common_hide">Ascunde</string>
+    <string name="archive_unarchive_selected">Dezarhivează selecția</string>
+    <string name="archive_search">Caută în conversațiile arhivate</string>
+</resources>

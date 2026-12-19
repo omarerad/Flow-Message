@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Apri impostazioni</string>
+    <string name="home_block_number_prompt">Bloccare %1$s? I messaggi da questo numero verranno messi in quarantena.</string>
+    <string name="home_delete_named_thread">Eliminare la conversazione con %1$s? Verrà spostata nel cestino insieme ai messaggi.</string>
+    <string name="home_delete_selected_title">Elimina conversazioni</string>
+    <string name="home_delete_selected_threads">Spostare le conversazioni selezionate (%1$d) e i relativi messaggi nel cestino?</string>
+    <string name="home_hide_otp">Nascondi dai codici di verifica</string>
+    <string name="home_hide_otp_prompt">Nascondere dai codici di verifica?</string>
+    <string name="home_hide_otp_hint">Puoi sempre trovare il messaggio nella conversazione originale.</string>
+    <string name="common_hide">Nascondi</string>
+    <string name="archive_unarchive_selected">Rimuovi selezione dall’archivio</string>
+    <string name="archive_search">Cerca nelle conversazioni archiviate</string>
+</resources>

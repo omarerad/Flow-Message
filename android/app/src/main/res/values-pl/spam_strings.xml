@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Ochrona przed spamem</string>
+    <string name="spam_protection_switch">Automatyczna ochrona przed spamem</string>
+    <string name="spam_protection_description">Sprawdzaj wiadomości przychodzące offline i wyświetlaj ostrzeżenia w rozmowach.</string>
+    <string name="spam_sensitivity">Czułość wykrywania</string>
+    <string name="spam_conservative">Niska</string>
+    <string name="spam_balanced">Zrównoważona</string>
+    <string name="spam_aggressive">Wysoka</string>
+    <string name="spam_conservative_description">Ostrzegaj, gdy wystąpi kilka wyraźnych oznak oszustwa.</string>
+    <string name="spam_balanced_description">Ostrzegaj też o niektórych podejrzanych linkach i prośbach.</string>
+    <string name="spam_aggressive_description">Wykrywaj więcej podejrzanych zachowań. Ostrzeżenia mogą się pojawić także przy zwykłych wiadomościach.</string>
+    <string name="spam_folder">Zgłoszenia spamu</string>
+    <string name="spam_folder_empty">Brak wiadomości oznaczonych jako spam.</string>
+    <string name="spam_warning">Ta wiadomość może być spamem.</string>
+    <string name="spam_warning_link">Ta wiadomość zawiera potencjalnie podejrzany link.</string>
+    <string name="spam_report">Oznacz jako spam</string>
+    <string name="spam_not_spam">To nie spam</string>
+    <string name="spam_update_failed">Nie udało się zaktualizować zgłoszenia spamu.</string>
+    <string name="spam_unknown_sender">Nieznany nadawca</string>
+    <string name="spam_allowed_explanation">Przy dozwolonych nadawcach nie pojawiają się automatyczne ostrzeżenia o spamie. Ręczne blokady nadal obowiązują.</string>
+    <string name="spam_always_allow">Zawsze zezwalaj temu nadawcy</string>
+    <string name="spam_protection_summary">Wykrywanie offline i ostrzeżenia</string>
+</resources>

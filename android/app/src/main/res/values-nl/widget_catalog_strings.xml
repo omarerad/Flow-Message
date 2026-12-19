@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Profielkaart</string>
+    <string name="catalog_widget_sliding">Swipe door ongelezen berichten</string>
+    <string name="catalog_widget_favorites">Favoriete contacten</string>
+    <string name="catalog_widget_conversation">Gesprek</string>
+    <string name="catalog_widget_inbox">Postvak IN</string>
+    <string name="catalog_widget_actions">Snelle acties</string>
+    <string name="catalog_widget_counter">Teller voor ongelezen berichten</string>
+    <string name="catalog_widget_pinned">Vastgezet bericht</string>
+    <string name="catalog_widget_contact">Snelkoppeling naar contact</string>
+    <string name="catalog_widget_saved">Opgeslagen berichten</string>
+    <string name="catalog_widget_media">Recente media</string>
+    <string name="catalog_widget_drafts">Concepten</string>
+    <string name="catalog_widget_scheduled">Geplande berichten</string>
+</resources>

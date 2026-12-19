@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">stil</string>
+    <string name="onboarding_themes_short">tema</string>
+    <string name="onboarding_theme_preview">Tema önizlemesi %1$d/%2$d</string>
+    <string name="onboarding_plan_title">Önceden planlayın.</string>
+    <string name="onboarding_plan_description">Not alın, hatırlatıcı ekleyin ve mesajlarınızı daha sonra gönderilecek şekilde planlayın.</string>
+    <string name="onboarding_note">Not</string>
+    <string name="onboarding_note_title">Hafta sonu planları</string>
+    <string name="onboarding_note_body">Yolda kahve çekirdeği al.</string>
+    <string name="onboarding_reminder">Mesaj hatırlatıcısı</string>
+    <string name="onboarding_reminder_body">Yedek anahtarı getirebilir misin?</string>
+    <string name="onboarding_reminder_time">Yarın 09:00</string>
+    <string name="onboarding_schedules_status">Planlanmış mesaj</string>
+    <string name="onboarding_schedules_body">İyi ki doğdun! Umarım harika bir gün geçirirsin.</string>
+    <string name="onboarding_schedules_time">Yarın 08:30</string>
+    <string name="onboarding_privacy_title">Gizliliğinizi koruyun.</string>
+    <string name="onboarding_privacy_description">Uygulamayı veya tek tek sohbetleri kilitleyin, bildirimlerde nelerin görüneceğini seçin.</string>
+    <string name="onboarding_privacy_notifications">Bildirim içeriği</string>
+    <string name="onboarding_widgets_title">Uygulamanın ötesinde.</string>
+    <string name="onboarding_widgets_description">Favori sohbetleriniz doğrudan ana ekranınızda.</string>
+    <string name="onboarding_connected_title">İletişimde kalın.</string>
+    <string name="onboarding_connected_description">Daha rahat mesajlaşmak için birkaç izin verin.</string>
+    <string name="onboarding_read_sms">SMS’leri oku</string>
+    <string name="onboarding_read_sms_description">Mevcut mesajları gelen kutunuzda gösterir</string>
+    <string name="home_allow_sms_access">SMS erişimine izin ver</string>
+    <string name="home_finish_permission_setup">İzin ayarlarını tamamlayın</string>
+    <string name="home_allow_contacts">Kişilere erişime izin ver</string>
+    <string name="home_allow_sim_access">SIM erişimine izin ver</string>
+    <string name="home_xiaomi_permission_title">HyperOS kilit ekranı ve açılır bildirimler</string>
+    <string name="home_xiaomi_permission_action">HyperOS izinlerini aç</string>
+    <string name="onboarding_ready_title">Her şey hazır.</string>
+    <string name="onboarding_ready_description">Sohbetleriniz akıp gitsin.</string>
+</resources>

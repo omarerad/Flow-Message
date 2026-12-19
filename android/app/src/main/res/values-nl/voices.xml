@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Stempakketten</string>
+    <string name="voice_manage">Stempakketten beheren</string>
+    <string name="voice_description">Download en beheer offline stemmen.</string>
+    <string name="voice_source">Bron van de stem</string>
+    <string name="voice_system">Android-systeemstem</string>
+    <string name="voice_offline">Gedownloade offline stem</string>
+    <string name="voice_search">Taal of model zoeken</string>
+    <string name="voice_available">Beschikbare stemmen</string>
+    <string name="voice_installed">Gedownload</string>
+    <string name="voice_downloading">Bezig met downloaden</string>
+    <string name="voice_queued">In wachtrij</string>
+    <string name="voice_waiting">Wachten op een netwerk zonder datalimiet</string>
+    <string name="voice_wifi">Alleen netwerken zonder datalimiet gebruiken</string>
+    <string name="voice_pause">Pauzeren</string>
+    <string name="voice_paused">Gepauzeerd</string>
+    <string name="voice_resume">Hervatten</string>
+    <string name="voice_cancel">Annuleren</string>
+    <string name="voice_retry">Opnieuw proberen</string>
+    <string name="voice_download">Downloaden</string>
+    <string name="voice_verifying">Bezig met controleren</string>
+    <string name="voice_extracting">Bezig met uitpakken</string>
+    <string name="voice_installing">Stem wordt getest</string>
+    <string name="voice_download_failed">Download onderbroken. Controleer je internetverbinding en probeer het opnieuw.</string>
+    <string name="voice_invalid">Kan de stem niet verifiëren. Download het pakket opnieuw.</string>
+    <string name="voice_storage">Onvoldoende ruimte om deze stem te installeren.</string>
+    <string name="voice_device">Dit apparaat ondersteunt deze stem niet.</string>
+    <string name="voice_missing">Stem niet beschikbaar. De Android-systeemstem is geselecteerd.</string>
+    <string name="voice_removed">Stem verwijderd. De Android-systeemstem is nu geselecteerd.</string>
+    <string name="voice_failed">Kan deze stem niet afspelen.</string>
+    <string name="voice_language">Deze stem ondersteunt de taal van het bericht niet.</string>
+    <string name="voice_delete">Stem verwijderen</string>
+    <string name="voice_confirm">%1$s verwijderen? Gedeelde bestanden blijven bewaard tot je de laatste stem verwijdert. Als je de actieve stem verwijdert, wordt de Android-systeemstem hersteld.</string>
+    <string name="voice_info">Stemgegevens</string>
+    <string name="voice_more">Meer opties</string>
+    <string name="voice_restore">Stemmen herstellen</string>
+    <string name="voice_updates">Controleren op updates</string>
+    <string name="voice_latest">Nieuwste versie in deze app</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Gedeeld model</string>
+    <string name="voice_preview">Stem beluisteren</string>
+    <string name="voice_stop">Voorbeeld stoppen</string>
+    <string name="voice_preparing_preview">Deze stem wordt voor het eerst voorbereid. Dat kan een paar seconden duren.</string>
+</resources>

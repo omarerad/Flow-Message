@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Promemoria messaggio</string>
+    <string name="widget_reminders_description">Visualizza e gestisci i promemoria dei messaggi.</string>
+    <string name="widget_reminders_empty">Nessun promemoria</string>
+    <string name="widget_reminders_caught_up">Tutto fatto.</string>
+    <string name="widget_reminders_manage">Gestisci promemoria</string>
+    <string name="widget_reminders_contact">Apri conversazione</string>
+    <string name="widget_reminders_next">Prossimo promemoria</string>
+    <string name="widget_reminders_view">Visualizza messaggio</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Rinvia</string>
+    <string name="widget_reminders_due">Promemoria in scadenza</string>
+    <string name="widget_reminders_overdue">Scaduto</string>
+    <string name="widget_reminders_today">Oggi, %1$s</string>
+    <string name="widget_reminders_tomorrow">Domani, %1$s</string>
+    <string name="widget_reminders_protected">Apri Flow Message per vedere i promemoria</string>
+    <string name="widget_reminders_unavailable">Apri Flow Message per consentire l’accesso ai messaggi</string>
+    <string name="widget_reminders_attachment">Allegato</string>
+</resources>

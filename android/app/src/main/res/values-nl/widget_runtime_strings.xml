@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Als gelezen</string>
+    <string name="widget_unread_at_position">Ongelezen bericht %1$d</string>
+    <string name="widget_unread_next">Volgend ongelezen bericht</string>
+    <string name="widget_open_from_sender">Bericht van %1$s openen</string>
+    <string name="widget_open_named_conversation">Gesprek met %1$s openen</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Bellen</string>
+    <string name="widget_reply_to">%1$s beantwoorden</string>
+    <string name="widget_reminder_heading">Herinnering</string>
+    <string name="widget_reminder_upcoming">Binnenkort</string>
+    <string name="widget_reminder_pending">In behandeling</string>
+    <string name="widget_reminder_open">Herinnering openen</string>
+    <string name="widget_mark_done_short">Afgerond</string>
+    <string name="widget_open">Openen</string>
+    <string name="widget_unlock_counter">Open de app om te bekijken</string>
+    <string name="widget_open_inbox">Postvak IN openen</string>
+    <string name="widget_compose">Opstellen</string>
+    <string name="widget_search">Zoeken</string>
+    <string name="widget_profile">Profiel</string>
+    <string name="widget_nothing_to_show">Nog niets om te tonen</string>
+    <string name="widget_now">Nu</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d u</string>
+    <string name="widget_relative_days">%1$d d</string>
+    <string name="widget_profile_picture">Profielfoto</string>
+    <string name="widget_open_protected">Open Flow Message om beveiligde informatie te bekijken.</string>
+    <string name="widget_choose_shortcuts">Snelkoppelingen kiezen</string>
+    <string name="widget_no_unread_conversations">Geen ongelezen gesprekken</string>
+    <string name="widget_add_favorites">Favorieten toevoegen</string>
+    <string name="widget_choose_contact">Contact kiezen</string>
+    <string name="widget_no_messages_yet">Nog geen berichten</string>
+    <string name="widget_choose_message">Bericht kiezen</string>
+    <string name="widget_message_unavailable">Dit bericht is niet beschikbaar</string>
+    <string name="widget_no_saved_messages">Geen opgeslagen berichten</string>
+    <string name="widget_no_recent_attachments">Geen recente bijlagen</string>
+    <string name="widget_no_drafts">Geen concepten</string>
+    <string name="widget_no_scheduled_messages">Geen geplande berichten</string>
+    <string name="widget_counter_label">Ongelezen berichten</string>
+</resources>

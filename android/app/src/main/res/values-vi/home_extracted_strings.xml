@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Mở cài đặt</string>
+    <string name="home_block_number_prompt">Chặn %1$s? Tin nhắn từ số này sẽ được chuyển vào khu vực cách ly.</string>
+    <string name="home_delete_named_thread">Xóa cuộc trò chuyện với %1$s? Cuộc trò chuyện và tin nhắn trong đó sẽ chuyển vào thùng rác.</string>
+    <string name="home_delete_selected_title">Xóa cuộc trò chuyện</string>
+    <string name="home_delete_selected_threads">Chuyển %1$d cuộc trò chuyện đã chọn và các tin nhắn trong đó vào thùng rác?</string>
+    <string name="home_hide_otp">Ẩn khỏi mục mã xác minh</string>
+    <string name="home_hide_otp_prompt">Ẩn khỏi mục mã xác minh?</string>
+    <string name="home_hide_otp_hint">Bạn vẫn có thể tìm thấy tin nhắn này trong cuộc trò chuyện gốc.</string>
+    <string name="common_hide">Ẩn</string>
+    <string name="archive_unarchive_selected">Bỏ lưu trữ mục đã chọn</string>
+    <string name="archive_search">Tìm trong cuộc trò chuyện đã lưu trữ</string>
+</resources>

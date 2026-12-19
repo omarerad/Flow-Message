@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Nachricht senden</string>
+    <string name="info_add">Kontakt hinzufügen</string>
+    <string name="info_total">Insgesamt</string>
+    <string name="info_received">Empfangen</string>
+    <string name="info_first">Erste Nachricht</string>
+    <string name="info_last">Letzte Nachricht</string>
+    <string name="info_activity">Aktivität der Unterhaltung</string>
+    <string name="info_call">Anrufen</string>
+    <string name="info_edit">Bearbeiten</string>
+    <string name="info_sent">Gesendet</string>
+</resources>

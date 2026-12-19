@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Esportazione completata: %1$s.</string>
+    <string name="theme_export_failed">Impossibile esportare il tema.</string>
+    <string name="theme_draft_imported">Tema importato come bozza. Salvalo in I miei temi.</string>
+    <string name="theme_file_unsupported">Il file non contiene un tema supportato.</string>
+    <string name="theme_file_read_failed">Impossibile leggere il file del tema.</string>
+    <string name="theme_applied_name">Tema applicato: %1$s.</string>
+    <string name="theme_saved_name">Tema salvato: %1$s.</string>
+    <string name="theme_save_failed">Impossibile salvare il tema. Riprova.</string>
+    <string name="theme_draft_duplicated">Tema duplicato come bozza.</string>
+    <string name="theme_colors_interface">Colori dell’interfaccia</string>
+    <string name="theme_colors_typography">Colori del testo</string>
+    <string name="theme_colors_conversation">Colori della conversazione</string>
+    <string name="theme_colors_expand">Mostra colori avanzati</string>
+    <string name="theme_colors_collapse">Nascondi colori avanzati</string>
+    <string name="theme_contrast_warning">Contrasto basso per %1$s.</string>
+    <string name="theme_choose_color">Scegli un colore per questa bozza di tema.</string>
+    <string name="theme_use_automatic_color">Usa colore automatico</string>
+    <string name="theme_apply_prompt">Applicare questo tema?</string>
+    <string name="theme_apply_summary">Con questo tema Flow Message usa lo stile a tinta unita e conserva le impostazioni precedenti del materiale.</string>
+    <string name="theme_delete_prompt">Eliminare questo tema?</string>
+    <string name="theme_delete_summary">Se questo tema è attivo, Flow Message ripristinerà l’aspetto precedente.</string>
+    <string name="theme_palette_reset_prompt">Reimpostare la tavolozza?</string>
+    <string name="theme_palette_reset_summary">Ripristina i colori presenti all’apertura dell’editor.</string>
+    <string name="theme_import_prompt">Aprire un file di tema?</string>
+    <string name="theme_import_summary">Il file sostituirà questa bozza e si aprirà come nuovo tema.</string>
+    <string name="theme_replace_prompt">Sostituire i colori della bozza?</string>
+    <string name="theme_replace_summary">La tavolozza iniziale sostituirà i colori di questa bozza.</string>
+    <string name="theme_replace">Sostituisci</string>
+    <string name="theme_discard_prompt">Eliminare le modifiche non salvate?</string>
+    <string name="theme_discard_summary">Le modifiche a questa bozza andranno perse.</string>
+    <string name="theme_discard">Scarta</string>
+    <string name="theme_preview_controls">Controlli</string>
+    <string name="theme_preview_send">Invia</string>
+    <string name="theme_preview_display_name">Nome visualizzato</string>
+</resources>

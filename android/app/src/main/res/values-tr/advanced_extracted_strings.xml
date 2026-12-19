@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Sistem ve çalışma ortamı</string>
+    <string name="advanced_restart">Uygulamayı yeniden başlat</string>
+    <string name="advanced_restart_summary">Uygulamayı güvenle yeniden başlatın ve yerel hizmetleri yeniden yükleyin.</string>
+    <string name="advanced_clear_temporary">Geçici verileri temizle</string>
+    <string name="advanced_clear_temporary_summary">Mesajları ve ayarları silmeden geçici önbellek dosyalarını (%1$s) kaldırın.</string>
+    <string name="advanced_reset_settings">Uygulama ayarlarını sıfırla</string>
+    <string name="advanced_reset_settings_summary">Verileri silmeden tüm ayarları varsayılan değerlerine döndürün.</string>
+    <string name="advanced_restart_title">Flow Message yeniden başlatılsın mı?</string>
+    <string name="advanced_restart_prompt">Uygulama yeniden başlatılsın mı? Mesajlarınız, notlarınız ve planlanmış öğeleriniz korunur.</string>
+    <string name="advanced_reset_title">Tüm ayarlar sıfırlansın mı?</string>
+    <string name="advanced_reset_prompt">Mesajlaşma, görünüm ve ses ayarları varsayılan değerlerine döndürülsün mü? Sohbetler, notlar ve planlanmış mesajlar korunur.</string>
+    <string name="advanced_reset_defaults">Varsayılanlara dön</string>
+    <string name="advanced_clear_prompt">Profil resimleri, bağlantı önizlemeleri ve duvar kâğıtları için oluşturulan %1$s geçici dosya silinsin mi? Mesajlar, ekler, ayarlar, yedekler ve engellenen numaralar korunur.</string>
+    <string name="common_clear">Temizle</string>
+    <string name="common_reset">Sıfırla</string>
+</resources>

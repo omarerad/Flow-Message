@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Nhắn tin theo cách mới.</string>
+    <string name="onboarding_personalization_title">Tùy chỉnh theo ý bạn.</string>
+    <string name="onboarding_personalization_description">Chọn giao diện bạn thích.</string>
+    <string name="onboarding_messaging_title">Mọi tin nhắn\nở cùng một nơi.</string>
+    <string name="onboarding_messaging_description">Đặt Flow Message làm ứng dụng SMS mặc định để gửi và nhận SMS và MMS.</string>
+    <string name="onboarding_messaging_action">Đặt làm ứng dụng SMS mặc định</string>
+    <string name="onboarding_notifications_action">Cho phép thông báo</string>
+    <string name="onboarding_contacts">Danh bạ</string>
+    <string name="onboarding_contacts_description">Tìm và nhắn tin cho người trong danh bạ</string>
+    <string name="onboarding_background_description">Giúp nhận tin nhắn ổn định hơn</string>
+    <string name="onboarding_background_action">Cho phép hoạt động trong nền</string>
+    <string name="onboarding_get_started">Bắt đầu</string>
+    <string name="onboarding_next">Tiếp theo</string>
+    <string name="onboarding_skip">Bỏ qua</string>
+    <string name="onboarding_finish">Bắt đầu nhắn tin</string>
+    <string name="onboarding_back">Quay lại</string>
+    <string name="onboarding_light_mode">Chuyển sang chế độ sáng</string>
+    <string name="onboarding_dark_mode">Chuyển sang chế độ tối</string>
+    <string name="onboarding_step">Bước %1$d/%2$d</string>
+</resources>

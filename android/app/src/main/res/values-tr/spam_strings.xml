@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Spam koruması</string>
+    <string name="spam_protection_switch">Otomatik spam koruması</string>
+    <string name="spam_protection_description">Gelen mesajları çevrimdışı incele ve sohbetlerde uyarı göster.</string>
+    <string name="spam_sensitivity">Algılama hassasiyeti</string>
+    <string name="spam_conservative">Düşük</string>
+    <string name="spam_balanced">Dengeli</string>
+    <string name="spam_aggressive">Yüksek</string>
+    <string name="spam_conservative_description">Birden fazla belirgin dolandırıcılık işareti bir aradaysa uyar.</string>
+    <string name="spam_balanced_description">Bazı şüpheli bağlantı ve istekler için de uyar.</string>
+    <string name="spam_aggressive_description">Daha fazla şüpheli durumda uyar. Bazı normal mesajlarda da uyarı görünebilir.</string>
+    <string name="spam_folder">Spam bildirimleri</string>
+    <string name="spam_folder_empty">Spam olarak işaretlenmiş mesaj yok.</string>
+    <string name="spam_warning">Bu mesaj spam olabilir.</string>
+    <string name="spam_warning_link">Bu mesajda şüpheli bir bağlantı olabilir.</string>
+    <string name="spam_report">Spam olarak işaretle</string>
+    <string name="spam_not_spam">Spam değil</string>
+    <string name="spam_update_failed">Spam bildirimi güncellenemedi.</string>
+    <string name="spam_unknown_sender">Bilinmeyen gönderen</string>
+    <string name="spam_allowed_explanation">İzin verilen gönderenler için otomatik spam uyarıları gösterilmez. Elle uygulanan engeller geçerliliğini korur.</string>
+    <string name="spam_always_allow">Gönderene her zaman izin ver</string>
+    <string name="spam_protection_summary">Çevrimdışı algılama ve uyarılar</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Mesaj gönder</string>
+    <string name="info_add">Kişi ekle</string>
+    <string name="info_total">Toplam</string>
+    <string name="info_received">Alınan</string>
+    <string name="info_first">İlk mesaj</string>
+    <string name="info_last">Son mesaj</string>
+    <string name="info_activity">Sohbet etkinliği</string>
+    <string name="info_call">Ara</string>
+    <string name="info_edit">Düzenle</string>
+    <string name="info_sent">Gönderilen</string>
+</resources>

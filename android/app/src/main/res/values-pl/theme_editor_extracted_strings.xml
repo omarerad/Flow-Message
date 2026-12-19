@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Wyeksportowano: %1$s.</string>
+    <string name="theme_export_failed">Nie udało się wyeksportować motywu.</string>
+    <string name="theme_draft_imported">Zaimportowano motyw jako wersję roboczą. Zapisz go w sekcji „Moje motywy”.</string>
+    <string name="theme_file_unsupported">Ten plik nie zawiera obsługiwanego motywu.</string>
+    <string name="theme_file_read_failed">Nie udało się odczytać pliku motywu.</string>
+    <string name="theme_applied_name">Zastosowano: %1$s.</string>
+    <string name="theme_saved_name">Zapisano: %1$s.</string>
+    <string name="theme_save_failed">Nie udało się zapisać motywu. Spróbuj ponownie.</string>
+    <string name="theme_draft_duplicated">Utworzono kopię motywu jako wersję roboczą.</string>
+    <string name="theme_colors_interface">Kolory interfejsu</string>
+    <string name="theme_colors_typography">Kolory tekstu</string>
+    <string name="theme_colors_conversation">Kolory rozmowy</string>
+    <string name="theme_colors_expand">Pokaż dodatkowe kolory</string>
+    <string name="theme_colors_collapse">Ukryj dodatkowe kolory</string>
+    <string name="theme_contrast_warning">Niski kontrast: %1$s.</string>
+    <string name="theme_choose_color">Wybierz kolor dla tej wersji roboczej motywu.</string>
+    <string name="theme_use_automatic_color">Dobierz kolor automatycznie</string>
+    <string name="theme_apply_prompt">Zastosować ten motyw?</string>
+    <string name="theme_apply_summary">Gdy ten motyw jest aktywny, Flow Message używa jednolitego koloru i zachowuje poprzednie ustawienia materiału.</string>
+    <string name="theme_delete_prompt">Usunąć ten motyw?</string>
+    <string name="theme_delete_summary">Jeśli ten motyw jest aktywny, Flow Message przywróci poprzedni wygląd.</string>
+    <string name="theme_palette_reset_prompt">Zresetować paletę?</string>
+    <string name="theme_palette_reset_summary">Przywróć kolory z chwili otwarcia edytora.</string>
+    <string name="theme_import_prompt">Otworzyć plik motywu?</string>
+    <string name="theme_import_summary">Plik zastąpi tę wersję roboczą i otworzy się jako nowy motyw.</string>
+    <string name="theme_replace_prompt">Zastąpić kolory wersji roboczej?</string>
+    <string name="theme_replace_summary">Paleta początkowa zastąpi kolory tej wersji roboczej.</string>
+    <string name="theme_replace">Zastąp</string>
+    <string name="theme_discard_prompt">Odrzucić niezapisane zmiany?</string>
+    <string name="theme_discard_summary">Zmiany w tej wersji roboczej zostaną utracone.</string>
+    <string name="theme_discard">Odrzuć</string>
+    <string name="theme_preview_controls">Elementy sterujące</string>
+    <string name="theme_preview_send">Wyślij</string>
+    <string name="theme_preview_display_name">Nazwa wyświetlana</string>
+</resources>

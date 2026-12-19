@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Oznacz jako przeczytane</string>
+    <string name="widget_unread_at_position">Nieprzeczytana wiadomość %1$d</string>
+    <string name="widget_unread_next">Następna nieprzeczytana wiadomość</string>
+    <string name="widget_open_from_sender">Otwórz wiadomość od: %1$s</string>
+    <string name="widget_open_named_conversation">Otwórz rozmowę z: %1$s</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Zadzwoń</string>
+    <string name="widget_reply_to">Odpowiedz: %1$s</string>
+    <string name="widget_reminder_heading">Przypomnienie</string>
+    <string name="widget_reminder_upcoming">Nadchodzące</string>
+    <string name="widget_reminder_pending">Oczekuje</string>
+    <string name="widget_reminder_open">Otwórz przypomnienie</string>
+    <string name="widget_mark_done_short">Gotowe</string>
+    <string name="widget_open">Otwórz</string>
+    <string name="widget_unlock_counter">Otwórz aplikację, aby zobaczyć liczbę</string>
+    <string name="widget_open_inbox">Otwórz odebrane</string>
+    <string name="widget_compose">Napisz</string>
+    <string name="widget_search">Szukaj</string>
+    <string name="widget_profile">Profil</string>
+    <string name="widget_nothing_to_show">Nie ma jeszcze nic do wyświetlenia</string>
+    <string name="widget_now">Teraz</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d godz.</string>
+    <string name="widget_relative_days">%1$d dn.</string>
+    <string name="widget_profile_picture">Zdjęcie profilowe</string>
+    <string name="widget_open_protected">Otwórz Flow Message, aby zobaczyć chronione informacje.</string>
+    <string name="widget_choose_shortcuts">Wybierz skróty</string>
+    <string name="widget_no_unread_conversations">Brak nieprzeczytanych rozmów</string>
+    <string name="widget_add_favorites">Dodaj ulubione</string>
+    <string name="widget_choose_contact">Wybierz kontakt</string>
+    <string name="widget_no_messages_yet">Nie ma jeszcze wiadomości</string>
+    <string name="widget_choose_message">Wybierz wiadomość</string>
+    <string name="widget_message_unavailable">Ta wiadomość jest niedostępna</string>
+    <string name="widget_no_saved_messages">Brak zapisanych wiadomości</string>
+    <string name="widget_no_recent_attachments">Brak ostatnich załączników</string>
+    <string name="widget_no_drafts">Brak wersji roboczych</string>
+    <string name="widget_no_scheduled_messages">Brak zaplanowanych wiadomości</string>
+    <string name="widget_counter_label">Nieprzeczytane wiadomości</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">สีกรอบข้อความที่ส่ง</string>
+    <string name="bubble_color_sent_text">สีตัวอักษรข้อความที่ส่ง</string>
+    <string name="bubble_color_received_background">สีกรอบข้อความที่ได้รับ</string>
+    <string name="bubble_color_received_text">สีตัวอักษรข้อความที่ได้รับ</string>
+    <string name="bubble_manual_colors_saved">สีที่เลือกเองจะยังบันทึกไว้ขณะใช้สีจากรูปโปรไฟล์</string>
+    <string name="bubble_contact_avatar">รูปโปรไฟล์ผู้ติดต่อ</string>
+    <string name="bubble_low_contrast">สีข้อความตัดกับพื้นหลังน้อยเกินไป ระบบจะปรับความเปรียบต่างอัตโนมัติ</string>
+    <string name="bubble_shape_title">รูปทรงกรอบข้อความ</string>
+    <string name="bubble_capsule_radius">ใช้รัศมีที่ตั้งไว้เพื่อให้ปลายแคปซูลโค้งมนทั้งสองด้าน</string>
+    <string name="bubble_show_tails">แสดงหางกรอบข้อความสำหรับรูปทรงที่รองรับ</string>
+    <string name="bubble_no_tails">%1$s ไม่รองรับหางกรอบข้อความ</string>
+    <string name="bubble_shape_summary">เลือกรูปแบบกรอบข้อความ</string>
+    <string name="bubble_spacing_summary">เลือกระยะห่างระหว่างข้อความ</string>
+    <string name="bubble_spacing_compact">กระชับ</string>
+    <string name="bubble_spacing_spacious">กว้าง</string>
+    <string name="bubble_spacing_compact_description">แสดงข้อความชิดกันมากขึ้น</string>
+    <string name="bubble_spacing_default_description">ระยะห่างระหว่างข้อความพอดี</string>
+    <string name="bubble_spacing_spacious_description">เพิ่มระยะห่างระหว่างข้อความ</string>
+    <string name="bubble_preview_coffee">ยังไปดื่มกาแฟกันอยู่ไหม</string>
+    <string name="bubble_preview_park">เจอร้านใกล้สวนสาธารณะแล้ว</string>
+    <string name="bubble_preview_agree">น่าสนใจนะ</string>
+    <string name="bubble_preview_ten">เจอกันสิบโมงนะ</string>
+    <string name="bubble_automatic_contrast">ความเปรียบต่างอัตโนมัติ</string>
+    <string name="bubble_theme_default">ค่าเริ่มต้นของธีม</string>
+    <string name="bubble_collapse_preview">ย่อตัวอย่างแบบเรียลไทม์</string>
+    <string name="bubble_expand_preview">ขยายตัวอย่างแบบเรียลไทม์</string>
+    <string name="bubble_shape_default_description">กรอบข้อความดั้งเดิมของ Flow Message</string>
+    <string name="bubble_shape_classic_description">กรอบข้อความแบบดั้งเดิม</string>
+    <string name="bubble_shape_rounded_description">มุมโค้งมนเท่ากัน</string>
+    <string name="bubble_shape_soft_description">มุมโค้งมนเป็นพิเศษ</string>
+    <string name="bubble_shape_capsule_description">ปลายโค้งมนทั้งสองด้าน</string>
+    <string name="bubble_shape_minimal_description">มุมโค้งเล็กน้อย</string>
+    <string name="bubble_shape_asymmetric_description">มุมล่างด้านหนึ่งโค้งน้อยกว่า</string>
+    <string name="bubble_shape_classic">คลาสสิก</string>
+    <string name="bubble_shape_rounded">โค้งมน</string>
+    <string name="bubble_shape_soft">นุ่มนวล</string>
+    <string name="bubble_shape_capsule">แคปซูล</string>
+    <string name="bubble_shape_minimal">เรียบง่าย</string>
+    <string name="bubble_shape_asymmetric">ไม่สมมาตร</string>
+    <string name="widget_mark_read_failed">ทำเครื่องหมายข้อความว่าอ่านแล้วไม่ได้</string>
+    <string name="widget_share_profile_title">แชร์โปรไฟล์</string>
+    <string name="bubble_default_option">ค่าเริ่มต้น</string>
+</resources>

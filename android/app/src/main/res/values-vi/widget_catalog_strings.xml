@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Thẻ hồ sơ</string>
+    <string name="catalog_widget_sliding">Vuốt để xem tin nhắn chưa đọc</string>
+    <string name="catalog_widget_favorites">Liên hệ yêu thích</string>
+    <string name="catalog_widget_conversation">Cuộc trò chuyện</string>
+    <string name="catalog_widget_inbox">Hộp thư đến</string>
+    <string name="catalog_widget_actions">Thao tác nhanh</string>
+    <string name="catalog_widget_counter">Bộ đếm tin nhắn chưa đọc</string>
+    <string name="catalog_widget_pinned">Tin nhắn đã ghim</string>
+    <string name="catalog_widget_contact">Lối tắt liên hệ</string>
+    <string name="catalog_widget_saved">Tin nhắn đã lưu</string>
+    <string name="catalog_widget_media">Nội dung nghe nhìn gần đây</string>
+    <string name="catalog_widget_drafts">Bản nháp</string>
+    <string name="catalog_widget_scheduled">Tin nhắn đã lên lịch</string>
+</resources>

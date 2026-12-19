@@ -623,4 +623,6 @@
     <string name="search_filter_links">링크</string>
     <string name="search_remove_filter">필터 삭제</string>
     <string name="search_failed">메시지를 검색할 수 없습니다.</string>
+    <string name="group_messages_by_date">날짜별로 메시지 묶기</string>
+    <string name="group_messages_by_date_summary">날짜로 메시지를 구분하고 각 메시지에는 시간만 표시합니다.</string>
 </resources>

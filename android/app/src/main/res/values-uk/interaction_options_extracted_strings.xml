@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gesture_call">Зателефонувати контакту</string>
+    <string name="gesture_open_chat">SMS (відкрити чат)</string>
+    <string name="gesture_block_sms">Блокувати SMS</string>
+    <string name="gesture_favorite">Додати до обраного</string>
+    <string name="gesture_contact">Відкрити картку контакту</string>
+    <string name="gesture_pin">Закріпити вгорі</string>
+    <string name="gesture_mute">Вимкнути сповіщення</string>
+    <string name="gesture_none">Без дії</string>
+    <string name="haptic_custom_title">Власний вібровідгук</string>
+    <string name="haptic_intensity">Інтенсивність</string>
+    <string name="haptic_duration">Тривалість</string>
+    <string name="haptic_hide_pattern">Приховати ритм вібрації</string>
+    <string name="haptic_advanced_pattern">Розширене налаштування вібрації</string>
+    <string name="haptic_single_pulse">Один імпульс</string>
+    <string name="haptic_double_pulse">Два імпульси</string>
+    <string name="haptic_multiple_pulses">Кілька імпульсів</string>
+    <string name="haptic_action_default">Типово для цієї дії</string>
+    <string name="haptic_pulse_delay">Пауза між імпульсами</string>
+</resources>

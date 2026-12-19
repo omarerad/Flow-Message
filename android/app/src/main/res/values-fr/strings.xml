@@ -134,4 +134,5 @@
     <string name="adaptive_select_note">Sélectionnez une note</string>
     <string name="adaptive_select_reminder">Sélectionnez un rappel</string>
     <string name="adaptive_select_scheduled">Sélectionnez un message programmé à modifier</string>
+    <string name="incoming_speech">Nouveau message de %1$s. %2$s</string>
 </resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Голосовые пакеты</string>
+    <string name="voice_manage">Управление голосовыми пакетами</string>
+    <string name="voice_description">Скачивайте офлайн-голоса и управляйте ими.</string>
+    <string name="voice_source">Источник голоса</string>
+    <string name="voice_system">Системный голос Android</string>
+    <string name="voice_offline">Скачанный офлайн-голос</string>
+    <string name="voice_search">Поиск по языку или модели</string>
+    <string name="voice_available">Доступные голоса</string>
+    <string name="voice_installed">Загруженные</string>
+    <string name="voice_downloading">Загрузка</string>
+    <string name="voice_queued">В очереди</string>
+    <string name="voice_waiting">Ожидание сети без лимита трафика</string>
+    <string name="voice_wifi">Использовать только сети без лимита трафика</string>
+    <string name="voice_pause">Приостановить</string>
+    <string name="voice_paused">Приостановлено</string>
+    <string name="voice_resume">Возобновить</string>
+    <string name="voice_cancel">Отмена</string>
+    <string name="voice_retry">Повторить</string>
+    <string name="voice_download">Скачать</string>
+    <string name="voice_verifying">Проверка</string>
+    <string name="voice_extracting">Распаковка</string>
+    <string name="voice_installing">Проверка голоса</string>
+    <string name="voice_download_failed">Загрузка прервана. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="voice_invalid">Голос не прошёл проверку. Скачайте пакет ещё раз.</string>
+    <string name="voice_storage">Недостаточно места для установки голоса.</string>
+    <string name="voice_device">Этот голос не работает на вашем устройстве.</string>
+    <string name="voice_missing">Голос недоступен. Выбран системный голос Android.</string>
+    <string name="voice_removed">Голос удалён. Выбран системный голос Android.</string>
+    <string name="voice_failed">Не удалось воспроизвести голос.</string>
+    <string name="voice_language">Голос не поддерживает язык сообщения.</string>
+    <string name="voice_delete">Удалить голос</string>
+    <string name="voice_confirm">Удалить голос «%1$s»? Общие файлы останутся до удаления последнего голоса. Если удалить активный голос, будет выбран системный голос Android.</string>
+    <string name="voice_info">Сведения о голосе</string>
+    <string name="voice_more">Другие параметры</string>
+    <string name="voice_restore">Восстановить голоса</string>
+    <string name="voice_updates">Проверить обновления</string>
+    <string name="voice_latest">Последняя версия в приложении</string>
+    <string name="voice_ok">ОК</string>
+    <string name="voice_shared">Общая модель</string>
+    <string name="voice_preview">Прослушать голос</string>
+    <string name="voice_stop">Остановить прослушивание</string>
+    <string name="voice_preparing_preview">Готовим голос к первому использованию. Это может занять несколько секунд.</string>
+</resources>

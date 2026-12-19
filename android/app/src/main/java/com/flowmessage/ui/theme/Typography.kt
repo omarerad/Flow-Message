@@ -25,6 +25,7 @@ import com.flowmessage.ui.navigation.retainTextSize
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import org.tukaani.xz.SingleXZInputStream
 
 data class TypographyConfig(
     val fontScale: Float = 1.0f,
@@ -56,6 +57,40 @@ fun TypographyScope(
 
 object FontRegistry {
     private val cache = ConcurrentHashMap<String, FontFamily>()
+    private val files = ConcurrentHashMap<String, File>()
+
+    // Each asset name includes the source digest so upgrades cannot reuse stale fonts.
+    private fun bundledFile(context: Context, path: String): File {
+        files[path]?.takeIf { it.isFile }?.let { return it }
+        val name = path.removePrefix("fonts/")
+        val asset = context.assets.list("fonts").orEmpty().single {
+            it.startsWith("$name.") && it.endsWith(".xz")
+        }
+        val folder = File(context.cacheDir, "bundled-fonts").apply { mkdirs() }
+        val target = File(folder, asset.removeSuffix(".xz"))
+        if (!target.isFile) {
+            val temp = File.createTempFile("font", ".tmp", folder)
+            try {
+                context.assets.open("fonts/$asset").use { input ->
+                    SingleXZInputStream(input.buffered(), 10240).use { decoded ->
+                        temp.outputStream().use { decoded.copyTo(it) }
+                    }
+                }
+                check(temp.renameTo(target) || target.isFile)
+            } finally {
+                temp.delete()
+            }
+        }
+        files[path] = target
+        return target
+    }
+
+    internal fun warmFonts(context: Context) {
+        context.assets.list("fonts").orEmpty().filter { it.endsWith(".xz") }.forEach {
+            val name = it.removeSuffix(".xz").substringBeforeLast('.')
+            runCatching { bundledFile(context, "fonts/$name") }
+        }
+    }
 
     fun resolveFontFamily(
         context: Context,
@@ -159,7 +194,7 @@ object FontRegistry {
     ): FontFamily {
         return runCatching {
             val fonts = entries.map { (assetPath, weight) ->
-                Font(path = assetPath, assetManager = context.assets, weight = weight)
+                Font(file = bundledFile(context, assetPath), weight = weight)
             }
             FontFamily(fonts)
         }.getOrDefault(FontFamily.Default)
@@ -180,8 +215,7 @@ object FontRegistry {
             )
             val fonts = weights.map { weight ->
                 Font(
-                    path = assetPath,
-                    assetManager = context.assets,
+                    file = bundledFile(context, assetPath),
                     weight = weight,
                     variationSettings = FontVariation.Settings(
                         FontVariation.weight((axisWeights[weight] ?: weight).weight)
@@ -211,7 +245,7 @@ object FontRegistry {
             } else {
                 // Also try asset path fallback if someone passed a bundled font file name
                 val assetCandidate = if (pathOrUri.startsWith("fonts/")) pathOrUri else "fonts/$pathOrUri"
-                FontFamily(Font(path = assetCandidate, assetManager = context.assets))
+                FontFamily(Font(file = bundledFile(context, assetCandidate)))
             }
         }.getOrDefault(FontFamily.Default)
     }

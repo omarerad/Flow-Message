@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Pacchetti vocali</string>
+    <string name="voice_manage">Gestisci pacchetti vocali</string>
+    <string name="voice_description">Scarica e gestisci le voci offline.</string>
+    <string name="voice_source">Origine della voce</string>
+    <string name="voice_system">Voce di sistema Android</string>
+    <string name="voice_offline">Voce offline scaricata</string>
+    <string name="voice_search">Cerca lingua o modello</string>
+    <string name="voice_available">Voci disponibili</string>
+    <string name="voice_installed">Scaricate</string>
+    <string name="voice_downloading">Download in corso</string>
+    <string name="voice_queued">In coda</string>
+    <string name="voice_waiting">In attesa di una rete non a consumo</string>
+    <string name="voice_wifi">Usa solo reti non a consumo</string>
+    <string name="voice_pause">Metti in pausa</string>
+    <string name="voice_paused">In pausa</string>
+    <string name="voice_resume">Riprendi</string>
+    <string name="voice_cancel">Annulla</string>
+    <string name="voice_retry">Riprova</string>
+    <string name="voice_download">Scarica</string>
+    <string name="voice_verifying">Verifica in corso</string>
+    <string name="voice_extracting">Estrazione in corso</string>
+    <string name="voice_installing">Prova della voce in corso</string>
+    <string name="voice_download_failed">Download interrotto. Controlla la connessione a internet e riprova.</string>
+    <string name="voice_invalid">Verifica della voce non riuscita. Scarica di nuovo il pacchetto.</string>
+    <string name="voice_storage">Spazio insufficiente per installare questa voce.</string>
+    <string name="voice_device">Questo dispositivo non supporta la voce.</string>
+    <string name="voice_missing">Voce non disponibile. È stata selezionata la voce di sistema Android.</string>
+    <string name="voice_removed">Voce rimossa. Ora è selezionata la voce di sistema Android.</string>
+    <string name="voice_failed">Impossibile riprodurre questa voce.</string>
+    <string name="voice_language">Questa voce non supporta la lingua del messaggio.</string>
+    <string name="voice_delete">Elimina voce</string>
+    <string name="voice_confirm">Eliminare %1$s? I file condivisi restano finché non elimini l’ultima voce. Se elimini la voce attiva, verrà ripristinata quella di sistema Android.</string>
+    <string name="voice_info">Informazioni sulla voce</string>
+    <string name="voice_more">Altre opzioni</string>
+    <string name="voice_restore">Ripristina voci</string>
+    <string name="voice_updates">Controlla aggiornamenti</string>
+    <string name="voice_latest">Ultima versione in questa app</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Modello condiviso</string>
+    <string name="voice_preview">Ascolta anteprima</string>
+    <string name="voice_stop">Interrompi anteprima</string>
+    <string name="voice_preparing_preview">Preparazione della voce per il primo utilizzo. Potrebbero volerci alcuni secondi.</string>
+</resources>

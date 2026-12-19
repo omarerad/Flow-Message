@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Bozza protetta</string>
+    <string name="privacy_protected_scheduled">Messaggi programmati protetti</string>
+    <string name="privacy_protected_archive">Archivio protetto</string>
+    <string name="privacy_protected_trash">Cestino protetto</string>
+    <string name="privacy_protected_note">Nota protetta</string>
+    <string name="privacy_protected_storage">Backup e spazio di archiviazione protetti</string>
+    <string name="conversation_pinned">Fissata</string>
+    <string name="conversation_muted">Silenziata</string>
+    <string name="schedule_navigate_to_year">Vai all’anno %1$s</string>
+    <string name="appearance_use_material_you">Usa il design Material You</string>
+    <string name="appearance_accent_color">Colore principale</string>
+    <string name="appearance_accent_summary">Personalizza pulsanti, evidenziazioni e badge.</string>
+    <string name="quick_message_settings">Impostazioni messaggi rapidi</string>
+    <string name="appearance_glass_style">Stile Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Scegli l’aspetto delle superfici in vetro traslucido nell’app.</string>
+    <string name="accessibility_decrease_value">Riduci %1$s di %2$s</string>
+    <string name="accessibility_increase_value">Aumenta %1$s di %2$s</string>
+    <string name="sound_app_notifications">Notifiche dell’app</string>
+    <string name="sound_app_info_battery">Info app e batteria</string>
+    <string name="backup_preview">Anteprima backup</string>
+    <string name="backup_timeframe">Periodo: %1$s</string>
+</resources>

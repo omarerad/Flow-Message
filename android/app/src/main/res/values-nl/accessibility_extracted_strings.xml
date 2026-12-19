@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Beveiligd concept</string>
+    <string name="privacy_protected_scheduled">Beveiligde geplande berichten</string>
+    <string name="privacy_protected_archive">Beveiligd archief</string>
+    <string name="privacy_protected_trash">Beveiligde prullenbak</string>
+    <string name="privacy_protected_note">Beveiligde notitie</string>
+    <string name="privacy_protected_storage">Beveiligde back-ups en opslag</string>
+    <string name="conversation_pinned">Vastgezet</string>
+    <string name="conversation_muted">Gedempt</string>
+    <string name="schedule_navigate_to_year">Naar jaar %1$s gaan</string>
+    <string name="appearance_use_material_you">Material You gebruiken</string>
+    <string name="appearance_accent_color">Accentkleur</string>
+    <string name="appearance_accent_summary">Pas knoppen, markeringen en badges aan.</string>
+    <string name="quick_message_settings">Instellingen voor snelle berichten</string>
+    <string name="appearance_glass_style">Liquid Glass-stijl</string>
+    <string name="appearance_glass_style_summary">Kies hoe doorschijnende glasvlakken eruitzien in de app.</string>
+    <string name="accessibility_decrease_value">%1$s verlagen met %2$s</string>
+    <string name="accessibility_increase_value">%1$s verhogen met %2$s</string>
+    <string name="sound_app_notifications">App-meldingen</string>
+    <string name="sound_app_info_battery">App-info en batterij</string>
+    <string name="backup_preview">Voorbeeld van back-up</string>
+    <string name="backup_timeframe">Periode: %1$s</string>
+</resources>

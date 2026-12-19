@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Instellingen openen</string>
+    <string name="home_block_number_prompt">%1$s blokkeren? Berichten van dit nummer worden in quarantaine geplaatst.</string>
+    <string name="home_delete_named_thread">Gesprek met %1$s verwijderen? Het gesprek wordt met alle berichten naar de prullenbak verplaatst.</string>
+    <string name="home_delete_selected_title">Gesprekken verwijderen</string>
+    <string name="home_delete_selected_threads">Geselecteerde gesprekken (%1$d) met alle berichten naar de prullenbak verplaatsen?</string>
+    <string name="home_hide_otp">Verbergen bij verificatiecodes</string>
+    <string name="home_hide_otp_prompt">Verbergen bij verificatiecodes?</string>
+    <string name="home_hide_otp_hint">Je vindt dit bericht nog steeds in het oorspronkelijke gesprek.</string>
+    <string name="common_hide">Verbergen</string>
+    <string name="archive_unarchive_selected">Selectie uit archief halen</string>
+    <string name="archive_search">Gearchiveerde gesprekken doorzoeken</string>
+</resources>

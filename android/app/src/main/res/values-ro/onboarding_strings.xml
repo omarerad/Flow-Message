@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Un nou mod de a trimite mesaje.</string>
+    <string name="onboarding_personalization_title">Personalizează aplicația.</string>
+    <string name="onboarding_personalization_description">Alege un stil care ți se potrivește.</string>
+    <string name="onboarding_messaging_title">Toate mesajele tale\nîntr-un singur loc.</string>
+    <string name="onboarding_messaging_description">Setează Flow Message ca aplicație prestabilită pentru SMS ca să trimiți și să primești SMS-uri și MMS-uri.</string>
+    <string name="onboarding_messaging_action">Setează ca aplicație SMS prestabilită</string>
+    <string name="onboarding_notifications_action">Permite notificările</string>
+    <string name="onboarding_contacts">Contacte</string>
+    <string name="onboarding_contacts_description">Găsește contacte și trimite-le mesaje</string>
+    <string name="onboarding_background_description">Ajută la primirea mesajelor fără întreruperi</string>
+    <string name="onboarding_background_action">Permite activitatea în fundal</string>
+    <string name="onboarding_get_started">Începe</string>
+    <string name="onboarding_next">Înainte</string>
+    <string name="onboarding_skip">Omite</string>
+    <string name="onboarding_finish">Începe să scrii mesaje</string>
+    <string name="onboarding_back">Înapoi</string>
+    <string name="onboarding_light_mode">Treci la modul luminos</string>
+    <string name="onboarding_dark_mode">Treci la modul întunecat</string>
+    <string name="onboarding_step">Pasul %1$d din %2$d</string>
+</resources>

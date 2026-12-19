@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Колір вихідних бульбашок</string>
+    <string name="bubble_color_sent_text">Колір вихідного тексту</string>
+    <string name="bubble_color_received_background">Колір вхідних бульбашок</string>
+    <string name="bubble_color_received_text">Колір вхідного тексту</string>
+    <string name="bubble_manual_colors_saved">Вибрані вручну кольори зберігаються, поки ви використовуєте кольори аватара.</string>
+    <string name="bubble_contact_avatar">Аватар контакту</string>
+    <string name="bubble_low_contrast">Низька контрастність тексту. Контраст налаштовано автоматично.</string>
+    <string name="bubble_shape_title">Форма бульбашок</string>
+    <string name="bubble_capsule_radius">Щоб повністю заокруглити кінці капсули, використайте заданий радіус.</string>
+    <string name="bubble_show_tails">Показувати хвостики бульбашок для сумісних форм.</string>
+    <string name="bubble_no_tails">Форма «%1$s» не підтримує хвостиків.</string>
+    <string name="bubble_shape_summary">Виберіть вигляд бульбашок повідомлень.</string>
+    <string name="bubble_spacing_summary">Виберіть відстань між повідомленнями.</string>
+    <string name="bubble_spacing_compact">Компактно</string>
+    <string name="bubble_spacing_spacious">Просторо</string>
+    <string name="bubble_spacing_compact_description">Показувати повідомлення ближче одне до одного.</string>
+    <string name="bubble_spacing_default_description">Помірна відстань між повідомленнями.</string>
+    <string name="bubble_spacing_spacious_description">Більше простору між повідомленнями.</string>
+    <string name="bubble_preview_coffee">То як, ідемо на каву?</string>
+    <string name="bubble_preview_park">Є одне місце біля парку.</string>
+    <string name="bubble_preview_agree">Звучить чудово!</string>
+    <string name="bubble_preview_ten">До зустрічі о десятій.</string>
+    <string name="bubble_automatic_contrast">Автоматичний контраст</string>
+    <string name="bubble_theme_default">Як у темі</string>
+    <string name="bubble_collapse_preview">Згорнути перегляд у реальному часі</string>
+    <string name="bubble_expand_preview">Розгорнути перегляд у реальному часі</string>
+    <string name="bubble_shape_default_description">Класичні бульбашки Flow Message.</string>
+    <string name="bubble_shape_classic_description">Традиційні бульбашки повідомлень.</string>
+    <string name="bubble_shape_rounded_description">Рівномірно заокруглені кути.</string>
+    <string name="bubble_shape_soft_description">Більш заокруглені кути.</string>
+    <string name="bubble_shape_capsule_description">Повністю заокруглені кінці.</string>
+    <string name="bubble_shape_minimal_description">Ледь заокруглені кути.</string>
+    <string name="bubble_shape_asymmetric_description">Один нижній кут гостріший.</string>
+    <string name="bubble_shape_classic">Класична</string>
+    <string name="bubble_shape_rounded">Заокруглена</string>
+    <string name="bubble_shape_soft">М’яка</string>
+    <string name="bubble_shape_capsule">Капсула</string>
+    <string name="bubble_shape_minimal">Мінімалістична</string>
+    <string name="bubble_shape_asymmetric">Асиметрична</string>
+    <string name="widget_mark_read_failed">Не вдалося позначити повідомлення як прочитане</string>
+    <string name="widget_share_profile_title">Поділитися профілем</string>
+    <string name="bubble_default_option">Типовий</string>
+</resources>

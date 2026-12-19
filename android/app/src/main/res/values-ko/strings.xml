@@ -132,4 +132,5 @@
     <string name="adaptive_select_note">메모를 선택하세요</string>
     <string name="adaptive_select_reminder">알림을 선택하세요</string>
     <string name="adaptive_select_scheduled">편집할 예약 메시지를 선택하세요</string>
+    <string name="incoming_speech">%1$s님의 새 메시지입니다. %2$s</string>
 </resources>

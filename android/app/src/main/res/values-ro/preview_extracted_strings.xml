@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Fișierele sunt gata.</string>
+    <string name="widget_sample_review">Poți să verifici?</string>
+    <string name="widget_sample_meeting">Ședință azi după-amiază.</string>
+    <string name="widget_sample_coffee">Mai ieșim la o cafea?</string>
+    <string name="widget_sample_see_you">Pe curând!</string>
+    <string name="widget_sample_on_my_way">Sunt pe drum.</string>
+    <string name="widget_sample_reminder">Trimite prezentarea înainte de ședință.</string>
+    <string name="notification_importance_high">Prioritate ridicată</string>
+    <string name="notification_importance_default">Prioritate prestabilită</string>
+    <string name="notification_importance_low">Prioritate scăzută</string>
+    <string name="notification_importance_min">Prioritate minimă</string>
+    <string name="notification_importance_none">Dezactivate</string>
+    <string name="notification_importance_unknown">Prioritate necunoscută</string>
+    <string name="notification_channel_setup">Configurează sunetul, vibrațiile și notificările flotante ale canalului.</string>
+    <string name="notes_just_now">Chiar acum</string>
+    <string name="notes_minutes_ago">Acum %1$d min</string>
+    <string name="profile_share_basic_description">Trimite numele, numărul de telefon, adresa de e-mail și adresa poștală.</string>
+    <string name="profile_share_select_description">Alege ce date personale vrei să trimiți.</string>
+    <string name="wallpaper_use_system_description">Folosește imaginea de fundal a dispozitivului în Mesaje.</string>
+    <string name="wallpaper_use_custom_description">Alege sau resetează o imagine.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Збереження…</string>
+    <string name="notes_saved">Збережено</string>
+    <string name="notes_editor_title">Заголовок</string>
+    <string name="notes_editor_placeholder">Почніть писати нотатку…</string>
+    <string name="media_close_viewer">Закрити перегляд</string>
+    <string name="media_share">Поділитися медіафайлом</string>
+    <string name="media_group_mms">Групове MMS · Одержувачів: %1$d</string>
+    <string name="media_retry_download">Завантажити ще раз</string>
+    <string name="media_download_mms">Завантажити MMS</string>
+    <string name="media_play_video">Відтворити відео</string>
+    <string name="wallpaper_reset">Скинути зображення</string>
+    <string name="wallpaper_use_system">Використовувати системні шпалери</string>
+    <string name="wallpaper_use_custom">Використовувати власне зображення</string>
+    <string name="profile_message_format">Формат повідомлення</string>
+    <string name="profile_message_format_value">Формат повідомлення · %1$s</string>
+    <string name="profile_share_basic">Поділитися основними даними</string>
+    <string name="profile_share_selectable">Вибрати дані для поширення</string>
+    <string name="profile_share_selected">Поділитися вибраними даними</string>
+    <string name="gesture_swipe_actions">Дії гортання</string>
+    <string name="gesture_swipe_right">Провести праворуч (дія зліва)</string>
+    <string name="gesture_swipe_left">Провести ліворуч (дія справа)</string>
+    <string name="gesture_choose_swipe">Виберіть дію, яка виконується, коли проводите по розмові.</string>
+    <string name="haptic_choose_style">Виберіть бажаний тип вібрації.</string>
+    <string name="haptic_save_preferences">Зберегти налаштування</string>
+    <string name="haptic_test_vibration">Перевірити вібрацію</string>
+    <string name="haptic_pulse_pattern">Ритм вібрації</string>
+    <string name="display_active_date_format">Поточний формат дати</string>
+    <string name="display_avatar_existing">Наявні стилі</string>
+    <string name="display_avatar_additional">Додаткові стилі ілюстрацій</string>
+    <string name="home_tabs_choose">Виберіть додаткові вкладки для головного екрана.</string>
+    <string name="home_tabs_save_failed">Не вдалося зберегти вкладки. Спробуйте ще раз.</string>
+    <string name="date_filter_start_only">Лише початкова дата</string>
+    <string name="date_filter_clear">Очистити фільтр за датою</string>
+</resources>

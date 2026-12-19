@@ -27,8 +27,8 @@ data class MotionConfig(val mode: MotionMode = MotionMode.NORMAL) {
     val allowsMovement: Boolean get() = mode == MotionMode.NORMAL
     val allowsEffects: Boolean get() = mode != MotionMode.NONE
 
-    fun <T> fastEffects(): FiniteAnimationSpec<T> = effects(130)
-    fun <T> defaultEffects(): FiniteAnimationSpec<T> = effects(190)
+    fun <T> fastEffects(): FiniteAnimationSpec<T> = effects(180)
+    fun <T> defaultEffects(): FiniteAnimationSpec<T> = effects(250)
     fun effectDuration(durationMillis: Int): Int =
         when (mode) {
             MotionMode.NORMAL -> durationMillis
@@ -38,7 +38,7 @@ data class MotionConfig(val mode: MotionMode = MotionMode.NORMAL) {
 
     fun <T> effects(durationMillis: Int): FiniteAnimationSpec<T> =
         when (mode) {
-            MotionMode.NORMAL -> tween(durationMillis, easing = MotionEasings.SmoothOut)
+            MotionMode.NORMAL -> tween(durationMillis, easing = MotionEasings.EaseInOut)
             MotionMode.REDUCED -> tween(effectDuration(durationMillis), easing = MotionEasings.EaseOut)
             MotionMode.NONE -> snap()
         }

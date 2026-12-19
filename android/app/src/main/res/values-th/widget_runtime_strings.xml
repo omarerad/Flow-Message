@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">ทำเครื่องหมายว่าอ่านแล้ว</string>
+    <string name="widget_unread_at_position">ข้อความที่ยังไม่ได้อ่านลำดับที่ %1$d</string>
+    <string name="widget_unread_next">ข้อความที่ยังไม่ได้อ่านถัดไป</string>
+    <string name="widget_open_from_sender">เปิดข้อความจาก %1$s</string>
+    <string name="widget_open_named_conversation">เปิดการสนทนากับ %1$s</string>
+    <string name="widget_preview_online">ออนไลน์</string>
+    <string name="widget_call">โทร</string>
+    <string name="widget_reply_to">ตอบกลับ %1$s</string>
+    <string name="widget_reminder_heading">การช่วยเตือน</string>
+    <string name="widget_reminder_upcoming">ใกล้ถึงเวลา</string>
+    <string name="widget_reminder_pending">รอดำเนินการ</string>
+    <string name="widget_reminder_open">เปิดการช่วยเตือน</string>
+    <string name="widget_mark_done_short">เสร็จแล้ว</string>
+    <string name="widget_open">เปิด</string>
+    <string name="widget_unlock_counter">เปิดแอปเพื่อดู</string>
+    <string name="widget_open_inbox">เปิดกล่องจดหมาย</string>
+    <string name="widget_compose">เขียน</string>
+    <string name="widget_search">ค้นหา</string>
+    <string name="widget_profile">โปรไฟล์</string>
+    <string name="widget_nothing_to_show">ยังไม่มีอะไรให้แสดง</string>
+    <string name="widget_now">ตอนนี้</string>
+    <string name="widget_relative_minutes">%1$d นาที</string>
+    <string name="widget_relative_hours">%1$d ชม.</string>
+    <string name="widget_relative_days">%1$d วัน</string>
+    <string name="widget_profile_picture">รูปโปรไฟล์</string>
+    <string name="widget_open_protected">เปิด Flow Message เพื่อดูข้อมูลที่มีการป้องกัน</string>
+    <string name="widget_choose_shortcuts">เลือกทางลัด</string>
+    <string name="widget_no_unread_conversations">ไม่มีการสนทนาที่ยังไม่ได้อ่าน</string>
+    <string name="widget_add_favorites">เพิ่มรายการโปรด</string>
+    <string name="widget_choose_contact">เลือกรายชื่อติดต่อ</string>
+    <string name="widget_no_messages_yet">ยังไม่มีข้อความ</string>
+    <string name="widget_choose_message">เลือกข้อความ</string>
+    <string name="widget_message_unavailable">ข้อความนี้ไม่พร้อมใช้งาน</string>
+    <string name="widget_no_saved_messages">ไม่มีข้อความที่บันทึกไว้</string>
+    <string name="widget_no_recent_attachments">ไม่มีไฟล์แนบล่าสุด</string>
+    <string name="widget_no_drafts">ไม่มีฉบับร่าง</string>
+    <string name="widget_no_scheduled_messages">ไม่มีข้อความที่ตั้งเวลาส่ง</string>
+    <string name="widget_counter_label">ข้อความที่ยังไม่ได้อ่าน</string>
+</resources>

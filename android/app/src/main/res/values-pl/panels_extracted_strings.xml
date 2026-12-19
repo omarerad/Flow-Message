@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Zapisywanie…</string>
+    <string name="notes_saved">Zapisano</string>
+    <string name="notes_editor_title">Tytuł</string>
+    <string name="notes_editor_placeholder">Zacznij pisać notatkę…</string>
+    <string name="media_close_viewer">Zamknij podgląd</string>
+    <string name="media_share">Udostępnij multimedia</string>
+    <string name="media_group_mms">MMS grupowy · Liczba odbiorców: %1$d</string>
+    <string name="media_retry_download">Ponów pobieranie</string>
+    <string name="media_download_mms">Pobierz MMS</string>
+    <string name="media_play_video">Odtwórz film</string>
+    <string name="wallpaper_reset">Resetuj obraz</string>
+    <string name="wallpaper_use_system">Użyj tapety systemowej</string>
+    <string name="wallpaper_use_custom">Użyj własnego obrazu</string>
+    <string name="profile_message_format">Format wiadomości</string>
+    <string name="profile_message_format_value">Format wiadomości · %1$s</string>
+    <string name="profile_share_basic">Udostępnij podstawowe dane</string>
+    <string name="profile_share_selectable">Wybierz dane do udostępnienia</string>
+    <string name="profile_share_selected">Udostępnij wybrane dane</string>
+    <string name="gesture_swipe_actions">Działania po przesunięciu</string>
+    <string name="gesture_swipe_right">Przesuń w prawo (działanie po lewej)</string>
+    <string name="gesture_swipe_left">Przesuń w lewo (działanie po prawej)</string>
+    <string name="gesture_choose_swipe">Wybierz działanie po przesunięciu rozmowy.</string>
+    <string name="haptic_choose_style">Wybierz preferowany rodzaj wibracji.</string>
+    <string name="haptic_save_preferences">Zapisz preferencje</string>
+    <string name="haptic_test_vibration">Przetestuj wibracje</string>
+    <string name="haptic_pulse_pattern">Rytm wibracji</string>
+    <string name="display_active_date_format">Bieżący format daty</string>
+    <string name="display_avatar_existing">Obecne style</string>
+    <string name="display_avatar_additional">Dodatkowe style ilustracji</string>
+    <string name="home_tabs_choose">Wybierz dodatkowe karty widoczne na ekranie głównym.</string>
+    <string name="home_tabs_save_failed">Nie udało się zapisać kart. Spróbuj ponownie.</string>
+    <string name="date_filter_start_only">Tylko data początkowa</string>
+    <string name="date_filter_clear">Wyczyść filtr daty</string>
+</resources>

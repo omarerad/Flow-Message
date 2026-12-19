@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Spambeveiliging</string>
+    <string name="spam_protection_switch">Automatische spambeveiliging</string>
+    <string name="spam_protection_description">Controleer inkomende berichten offline en toon waarschuwingen in gesprekken.</string>
+    <string name="spam_sensitivity">Gevoeligheid van het filter</string>
+    <string name="spam_conservative">Laag</string>
+    <string name="spam_balanced">Gebalanceerd</string>
+    <string name="spam_aggressive">Hoog</string>
+    <string name="spam_conservative_description">Waarschuw bij meerdere duidelijke tekenen van oplichting.</string>
+    <string name="spam_balanced_description">Waarschuw ook bij bepaalde verdachte links en verzoeken.</string>
+    <string name="spam_aggressive_description">Waarschuw bij meer verdachte kenmerken. Ook gewone berichten kunnen een waarschuwing krijgen.</string>
+    <string name="spam_folder">Spammeldingen</string>
+    <string name="spam_folder_empty">Geen berichten gemarkeerd als spam.</string>
+    <string name="spam_warning">Dit bericht is mogelijk spam.</string>
+    <string name="spam_warning_link">Dit bericht bevat een mogelijk verdachte link.</string>
+    <string name="spam_report">Als spam markeren</string>
+    <string name="spam_not_spam">Geen spam</string>
+    <string name="spam_update_failed">Kan de spammelding niet bijwerken.</string>
+    <string name="spam_unknown_sender">Onbekende afzender</string>
+    <string name="spam_allowed_explanation">Bij toegestane afzenders krijg je geen automatische spamwaarschuwingen. Handmatige blokkeringen blijven gelden.</string>
+    <string name="spam_always_allow">Afzender altijd toestaan</string>
+    <string name="spam_protection_summary">Offline detectie en waarschuwingen</string>
+</resources>

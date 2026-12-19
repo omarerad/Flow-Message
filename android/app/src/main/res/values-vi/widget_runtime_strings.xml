@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Đánh dấu đã đọc</string>
+    <string name="widget_unread_at_position">Tin nhắn chưa đọc thứ %1$d</string>
+    <string name="widget_unread_next">Tin nhắn chưa đọc tiếp theo</string>
+    <string name="widget_open_from_sender">Mở tin nhắn từ %1$s</string>
+    <string name="widget_open_named_conversation">Mở cuộc trò chuyện với %1$s</string>
+    <string name="widget_preview_online">Trực tuyến</string>
+    <string name="widget_call">Gọi</string>
+    <string name="widget_reply_to">Trả lời %1$s</string>
+    <string name="widget_reminder_heading">Lời nhắc</string>
+    <string name="widget_reminder_upcoming">Sắp tới</string>
+    <string name="widget_reminder_pending">Đang chờ</string>
+    <string name="widget_reminder_open">Mở lời nhắc</string>
+    <string name="widget_mark_done_short">Đã xong</string>
+    <string name="widget_open">Mở</string>
+    <string name="widget_unlock_counter">Mở ứng dụng để xem</string>
+    <string name="widget_open_inbox">Mở hộp thư đến</string>
+    <string name="widget_compose">Soạn tin</string>
+    <string name="widget_search">Tìm kiếm</string>
+    <string name="widget_profile">Hồ sơ</string>
+    <string name="widget_nothing_to_show">Chưa có gì để hiển thị</string>
+    <string name="widget_now">Bây giờ</string>
+    <string name="widget_relative_minutes">%1$d phút</string>
+    <string name="widget_relative_hours">%1$d giờ</string>
+    <string name="widget_relative_days">%1$d ngày</string>
+    <string name="widget_profile_picture">Ảnh hồ sơ</string>
+    <string name="widget_open_protected">Mở Flow Message để xem thông tin được bảo vệ.</string>
+    <string name="widget_choose_shortcuts">Chọn lối tắt</string>
+    <string name="widget_no_unread_conversations">Không có cuộc trò chuyện chưa đọc</string>
+    <string name="widget_add_favorites">Thêm vào mục yêu thích</string>
+    <string name="widget_choose_contact">Chọn liên hệ</string>
+    <string name="widget_no_messages_yet">Chưa có tin nhắn</string>
+    <string name="widget_choose_message">Chọn tin nhắn</string>
+    <string name="widget_message_unavailable">Tin nhắn này không còn khả dụng</string>
+    <string name="widget_no_saved_messages">Không có tin nhắn đã lưu</string>
+    <string name="widget_no_recent_attachments">Không có tệp đính kèm gần đây</string>
+    <string name="widget_no_drafts">Không có bản nháp</string>
+    <string name="widget_no_scheduled_messages">Không có tin nhắn đã lên lịch</string>
+    <string name="widget_counter_label">Tin nhắn chưa đọc</string>
+</resources>

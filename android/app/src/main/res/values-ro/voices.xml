@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Pachete de voci</string>
+    <string name="voice_manage">Gestionează pachetele de voci</string>
+    <string name="voice_description">Descarcă și gestionează vocile offline.</string>
+    <string name="voice_source">Sursa vocii</string>
+    <string name="voice_system">Vocea de sistem Android</string>
+    <string name="voice_offline">Voce offline descărcată</string>
+    <string name="voice_search">Caută o limbă sau un model</string>
+    <string name="voice_available">Voci disponibile</string>
+    <string name="voice_installed">Descărcate</string>
+    <string name="voice_downloading">Se descarcă</string>
+    <string name="voice_queued">În așteptare</string>
+    <string name="voice_waiting">Se așteaptă o rețea fără limită de date</string>
+    <string name="voice_wifi">Folosește doar rețele fără limită de date</string>
+    <string name="voice_pause">Întrerupe</string>
+    <string name="voice_paused">Întrerupt</string>
+    <string name="voice_resume">Reia</string>
+    <string name="voice_cancel">Anulează</string>
+    <string name="voice_retry">Reîncearcă</string>
+    <string name="voice_download">Descarcă</string>
+    <string name="voice_verifying">Se verifică</string>
+    <string name="voice_extracting">Se extrag fișierele</string>
+    <string name="voice_installing">Se testează vocea</string>
+    <string name="voice_download_failed">Descărcare întreruptă. Verifică conexiunea la internet și încearcă din nou.</string>
+    <string name="voice_invalid">Verificarea vocii a eșuat. Descarcă din nou pachetul.</string>
+    <string name="voice_storage">Spațiu insuficient pentru a instala această voce.</string>
+    <string name="voice_device">Dispozitivul nu acceptă această voce.</string>
+    <string name="voice_missing">Voce indisponibilă. S-a selectat vocea de sistem Android.</string>
+    <string name="voice_removed">Voce eliminată. Acum este selectată vocea de sistem Android.</string>
+    <string name="voice_failed">Vocea nu a putut fi redată.</string>
+    <string name="voice_language">Vocea nu acceptă limba mesajului.</string>
+    <string name="voice_delete">Șterge vocea</string>
+    <string name="voice_confirm">Ștergi vocea %1$s? Fișierele comune se păstrează până la ștergerea ultimei voci. Dacă ștergi vocea activă, se va folosi din nou vocea de sistem Android.</string>
+    <string name="voice_info">Informații despre voce</string>
+    <string name="voice_more">Mai multe opțiuni</string>
+    <string name="voice_restore">Restabilește vocile</string>
+    <string name="voice_updates">Caută actualizări</string>
+    <string name="voice_latest">Cea mai recentă versiune din aplicație</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Model comun</string>
+    <string name="voice_preview">Ascultă o mostră</string>
+    <string name="voice_stop">Oprește redarea</string>
+    <string name="voice_preparing_preview">Pregătim această voce pentru prima utilizare. Poate dura câteva secunde.</string>
+</resources>

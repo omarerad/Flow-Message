@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">แพ็กเสียง</string>
+    <string name="voice_manage">จัดการแพ็กเสียง</string>
+    <string name="voice_description">ดาวน์โหลดและจัดการเสียงออฟไลน์</string>
+    <string name="voice_source">แหล่งที่มาของเสียง</string>
+    <string name="voice_system">เสียงของระบบ Android</string>
+    <string name="voice_offline">เสียงออฟไลน์ที่ดาวน์โหลดไว้</string>
+    <string name="voice_search">ค้นหาภาษาหรือโมเดล</string>
+    <string name="voice_available">เสียงที่ใช้ได้</string>
+    <string name="voice_installed">ดาวน์โหลดแล้ว</string>
+    <string name="voice_downloading">กำลังดาวน์โหลด</string>
+    <string name="voice_queued">อยู่ในคิว</string>
+    <string name="voice_waiting">กำลังรอเครือข่ายที่ไม่จำกัดปริมาณข้อมูล</string>
+    <string name="voice_wifi">ใช้เฉพาะเครือข่ายที่ไม่จำกัดปริมาณข้อมูล</string>
+    <string name="voice_pause">หยุดชั่วคราว</string>
+    <string name="voice_paused">หยุดชั่วคราวแล้ว</string>
+    <string name="voice_resume">ดำเนินการต่อ</string>
+    <string name="voice_cancel">ยกเลิก</string>
+    <string name="voice_retry">ลองอีกครั้ง</string>
+    <string name="voice_download">ดาวน์โหลด</string>
+    <string name="voice_verifying">กำลังตรวจสอบ</string>
+    <string name="voice_extracting">กำลังแตกไฟล์</string>
+    <string name="voice_installing">กำลังทดสอบเสียง</string>
+    <string name="voice_download_failed">การดาวน์โหลดหยุดชะงัก ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="voice_invalid">ตรวจสอบเสียงไม่สำเร็จ โปรดดาวน์โหลดแพ็กอีกครั้ง</string>
+    <string name="voice_storage">มีพื้นที่ไม่พอสำหรับติดตั้งเสียงนี้</string>
+    <string name="voice_device">อุปกรณ์นี้ไม่รองรับเสียงนี้</string>
+    <string name="voice_missing">เสียงไม่พร้อมใช้งาน เปลี่ยนเป็นเสียงของระบบ Android แล้ว</string>
+    <string name="voice_removed">นำเสียงออกแล้ว ตอนนี้เลือกเสียงของระบบ Android อยู่</string>
+    <string name="voice_failed">เล่นเสียงนี้ไม่ได้</string>
+    <string name="voice_language">เสียงนี้ไม่รองรับภาษาของข้อความ</string>
+    <string name="voice_delete">ลบเสียง</string>
+    <string name="voice_confirm">ลบ %1$s ไหม ระบบจะเก็บไฟล์ที่ใช้ร่วมกันไว้จนกว่าจะลบเสียงสุดท้าย หากลบเสียงที่ใช้อยู่ แอปจะกลับไปใช้เสียงของระบบ Android</string>
+    <string name="voice_info">ข้อมูลเสียง</string>
+    <string name="voice_more">ตัวเลือกเพิ่มเติม</string>
+    <string name="voice_restore">กู้คืนเสียง</string>
+    <string name="voice_updates">ตรวจหาการอัปเดต</string>
+    <string name="voice_latest">เวอร์ชันล่าสุดในแอปนี้</string>
+    <string name="voice_ok">ตกลง</string>
+    <string name="voice_shared">โมเดลที่ใช้ร่วมกัน</string>
+    <string name="voice_preview">ฟังตัวอย่างเสียง</string>
+    <string name="voice_stop">หยุดฟังตัวอย่าง</string>
+    <string name="voice_preparing_preview">กำลังเตรียมเสียงนี้สำหรับการใช้งานครั้งแรก อาจใช้เวลาสักครู่</string>
+</resources>

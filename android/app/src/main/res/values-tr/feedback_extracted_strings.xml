@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">En az bir alıcı girin veya seçin.</string>
+    <string name="compose_message_required">Önce bir mesaj yazın.</string>
+    <string name="compose_shorten_for_contact">Bu kişiyi eklemeden önce taslağı kısaltın.</string>
+    <string name="compose_shorten_for_location">Konumunuzu eklemeden önce taslağı kısaltın.</string>
+    <string name="compose_schedule_sms_only">Yalnızca SMS gönderimi planlanabilir.</string>
+    <string name="chat_wait_for_mms">Mevcut MMS işleminin bitmesini bekleyin.</string>
+    <string name="privacy_lock_chat_failed">Sohbet kilitlenemedi.</string>
+    <string name="privacy_chat_lock_removed">Sohbet kilidi kaldırıldı.</string>
+    <string name="media_saved_to_device">Cihaza kaydedildi</string>
+    <string name="media_save_failed">Medya kaydedilemedi</string>
+    <string name="media_attachment_share_failed">Ek paylaşılamadı</string>
+    <string name="media_share_failed">Medya paylaşılamadı</string>
+    <string name="appearance_choose_font_file">TTF veya OTF biçiminde bir yazı tipi dosyası seçin.</string>
+    <string name="appearance_choose_blur">Bulanıklık veya Buzlu cam’ı seçin.</string>
+    <string name="appearance_custom_theme_solid">Özel temalarda Opak stili kullanılır.</string>
+    <string name="appearance_material_choose_another">Malzemeyi değiştirmek için başka bir tema seçin.</string>
+    <string name="appearance_choose_solid_first">Önce Opak stilini seçin.</string>
+    <string name="profile_details_copied">Profil bilgileri kopyalandı.</string>
+    <string name="profile_qr_saved">QR kodu görseli kaydedildi.</string>
+    <string name="profile_image_destination_failed">Görseli kaydetmek için konum seçici açılamadı.</string>
+    <string name="profile_field_missing">Eklenmedi</string>
+    <string name="profile_format_summary">Bilgilerinizin mesajda nasıl görüneceğini seçin.</string>
+    <string name="profile_save_format_failed">Mesaj biçimi kaydedilemedi.</string>
+    <string name="advanced_sms_active">Flow Message varsayılan SMS uygulamanız.</string>
+    <string name="advanced_sms_set">Flow Message’ı varsayılan SMS uygulaması yapın.</string>
+    <string name="advanced_sms_default_badge">Varsayılan</string>
+    <string name="advanced_sms_not_default_badge">Varsayılan değil</string>
+    <string name="advanced_sms_active_prompt">Flow Message varsayılan SMS uygulamanız. Kontrol etmek veya değiştirmek için Android ayarları açılsın mı?</string>
+    <string name="schedule_failed_missed">Başarısız veya zamanı geçmiş</string>
+</resources>

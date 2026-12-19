@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Przypomnienie o wiadomości</string>
+    <string name="widget_reminders_description">Przeglądaj przypomnienia o wiadomościach i zarządzaj nimi.</string>
+    <string name="widget_reminders_empty">Brak przypomnień</string>
+    <string name="widget_reminders_caught_up">Wszystko gotowe.</string>
+    <string name="widget_reminders_manage">Zarządzaj przypomnieniami</string>
+    <string name="widget_reminders_contact">Otwórz rozmowę</string>
+    <string name="widget_reminders_next">Następne przypomnienie</string>
+    <string name="widget_reminders_view">Pokaż wiadomość</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Odłóż</string>
+    <string name="widget_reminders_due">Czas przypomnienia</string>
+    <string name="widget_reminders_overdue">Po terminie</string>
+    <string name="widget_reminders_today">Dzisiaj, %1$s</string>
+    <string name="widget_reminders_tomorrow">Jutro, %1$s</string>
+    <string name="widget_reminders_protected">Otwórz Flow Message, aby zobaczyć przypomnienia</string>
+    <string name="widget_reminders_unavailable">Otwórz Flow Message, aby zezwolić na dostęp do wiadomości</string>
+    <string name="widget_reminders_attachment">Załącznik</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Bericht sturen</string>
+    <string name="info_add">Contact toevoegen</string>
+    <string name="info_total">Totaal</string>
+    <string name="info_received">Ontvangen</string>
+    <string name="info_first">Eerste bericht</string>
+    <string name="info_last">Laatste bericht</string>
+    <string name="info_activity">Gespreksactiviteit</string>
+    <string name="info_call">Bellen</string>
+    <string name="info_edit">Bewerken</string>
+    <string name="info_sent">Verzonden</string>
+</resources>

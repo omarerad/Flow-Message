@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 1.4.0
+
+### New features
+
+- Use Flow Message in ten more languages: Turkish, Russian, German, Italian, Polish, Vietnamese, Ukrainian, Thai, Dutch and Romanian.
+- Download third-party voice packs for Read Aloud in Persian, Russian, German, Spanish, Brazilian Portuguese, English, Mandarin Chinese and Arabic. Once downloaded, voices work offline.
+- Chats now group message bubbles by date. Each day has a heading and each bubble shows the time. Turn off date grouping in General settings to restore full timestamps.
+
+### Fixes and improvements
+
+- Restored SF Pro, MiSans and DotMatrix in the GitHub APKs.
+- Smoother animations when opening a conversation and returning to the inbox.
+- Refined spacing, typography and controls in chats and settings.
+
 ## 1.3.1
 
 ### New features

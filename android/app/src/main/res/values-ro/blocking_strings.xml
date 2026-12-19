@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Doar mesaje</string>
+    <string name="blocking_system_tab">Blocate de sistem</string>
+    <string name="blocking_local_title">Blochează doar mesajele</string>
+    <string name="blocking_system_title">Blochează apelurile și mesajele</string>
+    <string name="blocking_local_list_desc">Flow Message blochează mesajele de la acești expeditori. Apelurile nu sunt afectate.</string>
+    <string name="blocking_system_list_desc">Android blochează apelurile și mesajele de la aceste numere.</string>
+    <string name="blocking_local_desc">Nu mai primi mesaje de la acest număr în Flow Message. Vei primi în continuare apeluri.</string>
+    <string name="blocking_system_desc">Adaugă numărul în lista de numere blocate din Android. Apelurile și mesajele vor fi blocate pe acest dispozitiv.</string>
+    <string name="blocking_system_delivery">Android poate elimina mesajele blocate înainte să ajungă în Flow Message.</string>
+    <string name="blocking_system_unavailable">Blocarea la nivel de sistem nu este disponibilă pe acest dispozitiv. Poți bloca în continuare mesaje în Flow Message.</string>
+    <string name="blocking_sms_required">Setează Flow Message ca aplicație SMS prestabilită pentru a gestiona numerele blocate în Android.</string>
+    <string name="blocking_request_role">Setează ca aplicație SMS prestabilită</string>
+    <string name="blocking_empty_local">Niciun expeditor blocat</string>
+    <string name="blocking_empty_system">Niciun număr blocat</string>
+    <string name="blocking_no_matches">Niciun rezultat</string>
+    <string name="blocking_system_count">Numere blocate (%1$d)</string>
+    <string name="blocking_system_heading">Numere blocate</string>
+    <string name="blocking_add_short">Adaugă</string>
+    <string name="blocking_exceptions_heading">Excepții</string>
+    <string name="blocking_allowed_senders">Expeditori permiși</string>
+    <string name="blocking_allowed_desc">Regulile locale de blocare din Flow Message nu se aplică acestor expeditori. Android poate elimina mesajele de la numerele blocate de sistem înainte să ajungă în aplicație.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d excepție</item>
+        <item quantity="few">%d excepții</item>
+        <item quantity="other">%d de excepții</item>
+    </plurals>
+    <string name="blocking_alert_all">Toate notificările</string>
+    <string name="blocking_alert_all_desc">Anunță la fiecare mesaj</string>
+    <string name="blocking_alert_badge">Doar insignă</string>
+    <string name="blocking_alert_badge_desc">Fără sunet sau vibrații</string>
+    <string name="blocking_alert_silent">Silențios</string>
+    <string name="blocking_alert_silent_desc">Ascunde alertele pentru mesajele blocate</string>
+    <string name="blocking_contact_pick_error">Nu s-a putut deschide numărul persoanei de contact. Îl poți introduce manual.</string>
+    <string name="blocking_exception_invalid">Introdu un număr sau un ID de expeditor valid</string>
+    <string name="blocking_exception_duplicate">Excepția există deja</string>
+    <string name="blocking_exception_added">Excepție adăugată</string>
+    <string name="blocking_exception_removed">Excepție eliminată</string>
+    <string name="blocking_search">Caută nume sau numere</string>
+    <string name="blocking_add">Adaugă număr</string>
+    <string name="blocking_manual">Introdu numere manual</string>
+    <string name="blocking_contacts">Alege din contacte</string>
+    <string name="blocking_conversations">Alege din conversații</string>
+    <string name="blocking_participants">Selectează participanții</string>
+    <string name="blocking_group_hint">Selectează fiecare participant pe care vrei să-l blochezi.</string>
+    <string name="blocking_group_local">Blochează mesajele din acest grup</string>
+    <string name="blocking_group_local_desc">Filtrează această conversație de grup în Flow Message.</string>
+    <string name="blocking_group_unblock">Deblochează acest grup</string>
+    <string name="blocking_contact_permission">Permite accesul la contacte pentru a selecta numere de telefon din agendă.</string>
+    <string name="blocking_allow_contacts">Permite accesul la contacte</string>
+    <string name="blocking_select_all">Selectează tot ce se afișează</string>
+    <string name="blocking_deselect_all">Deselectează tot</string>
+    <string name="blocking_selected">Selecție: %1$d</string>
+    <string name="blocking_conversations_selected">Conversații selectate: %1$d</string>
+    <string name="blocking_already_label">Deja blocat</string>
+    <string name="blocking_input_label">Numere sau ID-uri de expeditor</string>
+    <string name="blocking_input_hint">Separă intrările prin rând nou, virgulă sau punct și virgulă.</string>
+    <string name="blocking_entry_count">Introduse: %1$d · Noi: %2$d · Deja blocate: %3$d</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d intrare duplicată</item>
+        <item quantity="few">%d intrări duplicate</item>
+        <item quantity="other">%d de intrări duplicate</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d intrare nevalidă</item>
+        <item quantity="few">%d intrări nevalide</item>
+        <item quantity="other">%d de intrări nevalide</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d intrare neacceptată</item>
+        <item quantity="few">%d intrări neacceptate</item>
+        <item quantity="other">%d de intrări neacceptate</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Verifică metoda aleasă, intrările cu numărul tău și excepțiile locale.</string>
+    <string name="blocking_review_more">Mai verifică (%1$d)</string>
+    <string name="blocking_limit">Introdu cel mult %1$d numere odată, fără a depăși 100.000 de caractere.</string>
+    <string name="blocking_block">Blochează</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">Blochează %d număr</item>
+        <item quantity="few">Blochează %d numere</item>
+        <item quantity="other">Blochează %d de numere</item>
+    </plurals>
+    <string name="blocking_edit_title">Blochează sau deblochează</string>
+    <string name="blocking_unblock_local">Deblochează mesajele</string>
+    <string name="blocking_unblock_system">Elimină din lista de blocare a sistemului</string>
+    <string name="blocking_unblock_both">Deblochează din ambele liste</string>
+    <string name="blocking_unblock">Deblochează</string>
+    <string name="blocking_unblock_named">Deblochează %1$s</string>
+    <string name="blocking_unblock_prompt">Elimini selecția (%1$d) din %2$s?</string>
+    <string name="blocking_both_status">Blocat în ambele liste</string>
+    <string name="blocking_local_status">Blocat în Flow Message</string>
+    <string name="blocking_system_status">Blocat de Android</string>
+    <string name="blocking_result">Modificate: %1$d · Deja aplicate: %2$d · Erori: %3$d</string>
+    <string name="blocking_role_unavailable">Android nu a putut deschide fereastra de alegere a aplicației SMS prestabilite.</string>
+    <string name="blocking_busy">Se aplică modificările…</string>
+</resources>

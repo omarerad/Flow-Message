@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Ciornă protejată</string>
+    <string name="privacy_protected_scheduled">Mesaje programate protejate</string>
+    <string name="privacy_protected_archive">Arhivă protejată</string>
+    <string name="privacy_protected_trash">Coș de gunoi protejat</string>
+    <string name="privacy_protected_note">Notiță protejată</string>
+    <string name="privacy_protected_storage">Copii de siguranță și spațiu de stocare protejate</string>
+    <string name="conversation_pinned">Fixată</string>
+    <string name="conversation_muted">Sunet dezactivat</string>
+    <string name="schedule_navigate_to_year">Mergi la anul %1$s</string>
+    <string name="appearance_use_material_you">Folosește designul Material You</string>
+    <string name="appearance_accent_color">Culoare de accent</string>
+    <string name="appearance_accent_summary">Personalizează butoanele, evidențierile și insignele.</string>
+    <string name="quick_message_settings">Setări pentru mesaje rapide</string>
+    <string name="appearance_glass_style">Stil Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Alege aspectul suprafețelor de sticlă translucidă din aplicație.</string>
+    <string name="accessibility_decrease_value">Redu %1$s cu %2$s</string>
+    <string name="accessibility_increase_value">Mărește %1$s cu %2$s</string>
+    <string name="sound_app_notifications">Notificările aplicației</string>
+    <string name="sound_app_info_battery">Informații despre aplicație și baterie</string>
+    <string name="backup_preview">Previzualizarea copiei de siguranță</string>
+    <string name="backup_timeframe">Perioadă: %1$s</string>
+</resources>

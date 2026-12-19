@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">ทางลัดแอป</string>
+    <string name="recent_conversation_shortcuts">ทางลัดการสนทนาล่าสุด</string>
+    <string name="recent_conversation_shortcuts_summary">แตะไอคอน Flow Message ค้างไว้เพื่อดูการสนทนาสูงสุด 3 รายการ</string>
+    <string name="shortcut_conversation_selection">เลือกการสนทนา</string>
+    <string name="shortcut_conversation_selection_summary">เลือกการสนทนาที่จะแสดงในทางลัดแอป</string>
+    <string name="shortcut_recently_messaged">ส่งข้อความล่าสุด</string>
+    <string name="shortcut_recently_messaged_summary">แสดงการสนทนาที่มีข้อความล่าสุด</string>
+    <string name="shortcut_frequently_messaged">ส่งข้อความบ่อยที่สุด</string>
+    <string name="shortcut_frequently_messaged_summary">แสดงการสนทนาที่ใช้บ่อยที่สุดในช่วง 30 วันที่ผ่านมา</string>
+    <string name="shortcut_contact_photos">รูปภาพรายชื่อติดต่อ</string>
+    <string name="shortcut_contact_photos_summary">ใช้รูปภาพสำหรับทางลัดการสนทนา</string>
+    <string name="shortcut_conversation_unavailable">การสนทนาไม่พร้อมใช้งาน</string>
+</resources>

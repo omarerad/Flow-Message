@@ -17,7 +17,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,7 +50,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.SettingsVoice
-import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -67,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -91,6 +94,7 @@ private val RATE_OPTIONS = listOf(
     1.25f to "1.25×",
     1.5f to "1.5×"
 )
+private val RATE_LABELS = RATE_OPTIONS.map { it.second }
 
 @Composable
 fun SoundScreen(
@@ -107,6 +111,16 @@ fun SoundScreen(
     var showHapticStyles by remember { mutableStateOf(false) }
     var showCustomHaptics by remember { mutableStateOf(false) }
     var showReadAloudPicker by remember { mutableStateOf(false) }
+    var showVoices by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val catalog by viewModel.voices.catalog.collectAsState()
+    val selected = viewModel.voices.find(settings.offlineVoice)
+    val voiceError by viewModel.voices.error.collectAsState()
+    LaunchedEffect(voiceError, showVoices) {
+        if (!showVoices) voiceError?.let {
+            toastState.show(viewModel.voices.context.getString(it), type = ToastType.INFO)
+            viewModel.voices.error.value = null
+        }
+    }
     val motion = LocalMotionConfig.current
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -119,7 +133,7 @@ fun SoundScreen(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
-            viewModel.stopSpeech()
+            viewModel.dismissPreview()
         }
     }
 
@@ -261,74 +275,65 @@ fun SoundScreen(
                             feedbackAction = HapticAction.MODAL_OPEN,
                             onClick = { showReadAloudPicker = true }
                         )
+                        if (settings.readOutLoud == ReadOutLoudOption.ALWAYS) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 16.dp),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                verticalAlignment = Alignment.Top
+                            ) {
+                                Box(Modifier.width(22.dp), contentAlignment = Alignment.Center) {
+                                    Icon(Icons.Outlined.WarningAmber, null, Modifier.size(16.dp), theme.textSecondary)
+                                }
+                                Text(
+                                    text = stringResource(R.string.sound_read_aloud_privacy),
+                                    color = theme.textSecondary,
+                                    fontSize = scaledSp(12f),
+                                    lineHeight = scaledSp(16f)
+                                )
+                            }
+                        }
+                        if (catalog.isNotEmpty()) {
+                            VoiceDivider(dividerColor)
+                            VoiceOptions(
+                                title = stringResource(R.string.voice_source),
+                                icon = R.drawable.hi_audio_wave01,
+                                labels = listOf(stringResource(R.string.voice_system), stringResource(R.string.voice_offline)),
+                                selectedIndex = if (selected == null) 0 else 1
+                            ) { index ->
+                                if (index == 0) viewModel.selectVoice(null) else showVoices = true
+                            }
+                            VoiceDivider(dividerColor)
+                            selected?.let { p ->
+                                SettingsRow(hugeIcon = R.drawable.hi_mic01,
+                                    title = settings.offlineVoice.orEmpty().substringAfterLast('/'),
+                                    subtitle = "${p.locale(p.index(settings.offlineVoice)).displayName} · ${p.family} ${p.name}",
+                                    type = SettingsRowType.LINK, onClick = { showVoices = true })
+                            }
+                            SettingsRow(hugeIcon = R.drawable.hi_sliders_horizontal,
+                                title = stringResource(R.string.voice_manage),
+                                subtitle = stringResource(R.string.voice_description),
+                                type = SettingsRowType.LINK, feedbackAction = HapticAction.MODAL_OPEN,
+                                showDivider = false,
+                                onClick = { showVoices = true })
+                        }
 
                         AnimatedVisibility(
-                            visible = settings.readOutLoud != ReadOutLoudOption.OFF,
+                            visible = settings.readOutLoud != ReadOutLoudOption.OFF || selected != null,
                             enter = fadeIn(motion.defaultEffects()) +
                                 expandVertically(motion.spatial(motion.defaultEffects()), expandFrom = Alignment.Top),
                             exit = fadeOut(motion.fastEffects()) +
                                 shrinkVertically(motion.spatial(motion.defaultEffects()), shrinkTowards = Alignment.Top)
                         ) {
                             Column(Modifier.fillMaxWidth()) {
-                                if (settings.readOutLoud == ReadOutLoudOption.ALWAYS) {
-                                    Row(
-                                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        verticalAlignment = Alignment.Top
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Outlined.WarningAmber,
-                                            contentDescription = null,
-                                            tint = theme.textSecondary,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.sound_read_aloud_privacy),
-                                            color = theme.textSecondary,
-                                            fontSize = scaledSp(12f)
-                                        )
-                                    }
-                                }
-
-                                HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Outlined.Speed,
-                                            contentDescription = null,
-                                            tint = theme.accent,
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                        Text(
-                                            text = stringResource(R.string.sound_speech_speed),
-                                            color = theme.textPrimary,
-                                            fontSize = scaledSp(14f),
-                                            fontWeight = FontWeight.SemiBold
-                                        )
-                                    }
-                                    FlowRow(
-                                        modifier = Modifier.selectableGroup(),
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        RATE_OPTIONS.forEach { (rate, label) ->
-                                            TuningOptionPill(
-                                                label = label,
-                                                selected = settings.ttsRate == rate,
-                                                onClick = { viewModel.setTtsRate(rate) }
-                                            )
-                                        }
-                                    }
-                                }
-
-                                HorizontalDivider(color = dividerColor, thickness = 0.5.dp)
-                                SettingsRow(
+                                VoiceDivider(dividerColor)
+                                VoiceOptions(
+                                    title = stringResource(R.string.sound_speech_speed),
+                                    icon = R.drawable.hi_dashboard_speed01,
+                                    labels = RATE_LABELS,
+                                    selectedIndex = RATE_OPTIONS.indexOfFirst { it.first == settings.ttsRate }
+                                ) { viewModel.setTtsRate(RATE_OPTIONS[it].first) }
+                                if (selected == null) VoiceDivider(dividerColor)
+                                if (selected == null) SettingsRow(
                                     hugeIcon = R.drawable.hi_sliders_horizontal,
                                     title = stringResource(R.string.sound_voice_settings),
                                     subtitle = stringResource(R.string.sound_system_tts_description),
@@ -339,9 +344,16 @@ fun SoundScreen(
                                     onClick = viewModel::openTtsSettings
                                 )
                                 val sample = stringResource(R.string.sound_voice_preview_sample)
+                                val preparing by viewModel.voices.engine.preparingPreview.collectAsState()
+                                if (!showVoices && isSpeaking && preparing != null && preparing == settings.offlineVoice) {
+                                    Text(stringResource(R.string.voice_preparing_preview),
+                                        modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 8.dp),
+                                        color = theme.textSecondary, fontSize = scaledSp(13f))
+                                }
                                 Button(
                                     onClick = { viewModel.toggleVoicePreview(sample) },
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+                                        .padding(bottom = 12.dp).heightIn(min = 48.dp),
                                     shape = RoundedCornerShape(16.dp),
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = if (isSpeaking) theme.dangerColor else theme.accent,
@@ -356,6 +368,7 @@ fun SoundScreen(
                                     Spacer(Modifier.width(8.dp))
                                     Text(
                                         text = stringResource(if (isSpeaking) R.string.sound_voice_preview_stop else R.string.sound_voice_preview),
+                                        textAlign = TextAlign.Center,
                                         fontSize = scaledSp(14f),
                                         fontWeight = FontWeight.SemiBold
                                     )
@@ -367,6 +380,7 @@ fun SoundScreen(
             }
         }
 
+        if (showVoices) VoiceSheet(viewModel) { showVoices = false }
         HapticStyleModal(
             visible = showHapticStyles,
             selectedStyle = settings.hapticStyle,
@@ -526,25 +540,65 @@ private fun NotificationDiagnosticsCard(
 }
 
 @Composable
-private fun TuningOptionPill(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit
+private fun VoiceDivider(color: Color) {
+    HorizontalDivider(Modifier.padding(horizontal = 20.dp), thickness = 0.5.dp, color = color)
+}
+
+@Composable
+private fun VoiceOptions(
+    title: String,
+    @androidx.annotation.DrawableRes icon: Int,
+    labels: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit
 ) {
     val theme = LocalFlowTheme.current
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (selected) theme.accent else theme.searchBg)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+    val labelSize = scaledSp(12f)
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = label,
-            color = if (selected) theme.accentText else theme.textPrimary,
-            fontSize = scaledSp(12f),
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Icon(hugeIcon = icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = theme.accent)
+            Text(title, color = theme.textPrimary, fontSize = scaledSp(15f), fontWeight = FontWeight.SemiBold)
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+            // Keep complete rows when a narrow screen or larger type needs more room.
+            val minCell = with(androidx.compose.ui.platform.LocalDensity.current) { labelSize.toDp() } * (if (labels.size == 2) 11f else 5f)
+            val columns = when {
+                maxWidth >= minCell * labels.size + 8.dp * (labels.size - 1) -> labels.size
+                maxWidth >= minCell * 2 + 8.dp -> 2
+                else -> 1
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (start in labels.indices step columns) {
+                    Row(
+                        Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        for (index in start until minOf(start + columns, labels.size)) {
+                            val selected = selectedIndex == index
+                            Box(
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp)
+                                    .clip(RoundedCornerShape(24.dp))
+                                    .background(if (selected) theme.accent else theme.searchBg)
+                                    .selectable(selected = selected, role = Role.RadioButton) { onSelect(index) }
+                                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = labels[index],
+                                    color = if (selected) theme.accentText else theme.textPrimary,
+                                    fontSize = labelSize,
+                                    textAlign = TextAlign.Center,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

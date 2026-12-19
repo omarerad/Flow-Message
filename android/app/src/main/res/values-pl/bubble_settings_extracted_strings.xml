@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Kolor wysłanych dymków</string>
+    <string name="bubble_color_sent_text">Kolor wysłanego tekstu</string>
+    <string name="bubble_color_received_background">Kolor odebranych dymków</string>
+    <string name="bubble_color_received_text">Kolor odebranego tekstu</string>
+    <string name="bubble_manual_colors_saved">Kolory wybrane ręcznie zostaną zachowane podczas korzystania z kolorów awatara.</string>
+    <string name="bubble_contact_avatar">Awatar kontaktu</string>
+    <string name="bubble_low_contrast">Za mały kontrast tekstu. Zostanie dostosowany automatycznie.</string>
+    <string name="bubble_shape_title">Kształt dymków</string>
+    <string name="bubble_capsule_radius">Użyj gotowego promienia, aby całkowicie zaokrąglić końce kapsułki.</string>
+    <string name="bubble_show_tails">Pokazuj ogonki dymków przy obsługiwanych kształtach.</string>
+    <string name="bubble_no_tails">Kształt „%1$s” nie obsługuje ogonków.</string>
+    <string name="bubble_shape_summary">Wybierz wygląd dymków wiadomości.</string>
+    <string name="bubble_spacing_summary">Wybierz odstęp między wiadomościami.</string>
+    <string name="bubble_spacing_compact">Mały</string>
+    <string name="bubble_spacing_spacious">Duży</string>
+    <string name="bubble_spacing_compact_description">Wyświetlaj wiadomości bliżej siebie.</string>
+    <string name="bubble_spacing_default_description">Umiarkowane odstępy między wiadomościami.</string>
+    <string name="bubble_spacing_spacious_description">Więcej miejsca między wiadomościami.</string>
+    <string name="bubble_preview_coffee">Kawa nadal aktualna?</string>
+    <string name="bubble_preview_park">Znam lokal blisko parku.</string>
+    <string name="bubble_preview_agree">Brzmi dobrze!</string>
+    <string name="bubble_preview_ten">Do zobaczenia o dziesiątej.</string>
+    <string name="bubble_automatic_contrast">Automatyczny kontrast</string>
+    <string name="bubble_theme_default">Domyślny dla motywu</string>
+    <string name="bubble_collapse_preview">Zwiń podgląd na żywo</string>
+    <string name="bubble_expand_preview">Rozwiń podgląd na żywo</string>
+    <string name="bubble_shape_default_description">Oryginalne dymki Flow Message.</string>
+    <string name="bubble_shape_classic_description">Tradycyjne dymki wiadomości.</string>
+    <string name="bubble_shape_rounded_description">Równomiernie zaokrąglone rogi.</string>
+    <string name="bubble_shape_soft_description">Mocniej zaokrąglone rogi.</string>
+    <string name="bubble_shape_capsule_description">Całkowicie zaokrąglone końce.</string>
+    <string name="bubble_shape_minimal_description">Delikatnie zaokrąglone rogi.</string>
+    <string name="bubble_shape_asymmetric_description">Jeden dolny róg mniej zaokrąglony.</string>
+    <string name="bubble_shape_classic">Klasyczny</string>
+    <string name="bubble_shape_rounded">Zaokrąglony</string>
+    <string name="bubble_shape_soft">Łagodny</string>
+    <string name="bubble_shape_capsule">Kapsułka</string>
+    <string name="bubble_shape_minimal">Minimalistyczny</string>
+    <string name="bubble_shape_asymmetric">Asymetryczny</string>
+    <string name="widget_mark_read_failed">Nie udało się oznaczyć wiadomości jako przeczytanej</string>
+    <string name="widget_share_profile_title">Udostępnij profil</string>
+    <string name="bubble_default_option">Domyślny</string>
+</resources>

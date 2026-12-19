@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Захищена чернетка</string>
+    <string name="privacy_protected_scheduled">Захищені заплановані повідомлення</string>
+    <string name="privacy_protected_archive">Захищений архів</string>
+    <string name="privacy_protected_trash">Захищений кошик</string>
+    <string name="privacy_protected_note">Захищена нотатка</string>
+    <string name="privacy_protected_storage">Захищені резервні копії та сховище</string>
+    <string name="conversation_pinned">Закріплено</string>
+    <string name="conversation_muted">Сповіщення вимкнено</string>
+    <string name="schedule_navigate_to_year">Перейти до %1$s року</string>
+    <string name="appearance_use_material_you">Використовувати дизайн Material You</string>
+    <string name="appearance_accent_color">Акцентний колір</string>
+    <string name="appearance_accent_summary">Налаштуйте кнопки, виділення й позначки.</string>
+    <string name="quick_message_settings">Налаштування швидких повідомлень</string>
+    <string name="appearance_glass_style">Стиль Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Виберіть вигляд напівпрозорих скляних поверхонь у застосунку.</string>
+    <string name="accessibility_decrease_value">Зменшити «%1$s» на %2$s</string>
+    <string name="accessibility_increase_value">Збільшити «%1$s» на %2$s</string>
+    <string name="sound_app_notifications">Сповіщення застосунку</string>
+    <string name="sound_app_info_battery">Про застосунок і акумулятор</string>
+    <string name="backup_preview">Перегляд резервної копії</string>
+    <string name="backup_timeframe">Період: %1$s</string>
+</resources>

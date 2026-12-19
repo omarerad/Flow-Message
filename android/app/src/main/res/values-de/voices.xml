@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Stimmpakete</string>
+    <string name="voice_manage">Stimmpakete verwalten</string>
+    <string name="voice_description">Offlinestimmen herunterladen und verwalten.</string>
+    <string name="voice_source">Stimmquelle</string>
+    <string name="voice_system">Android-Systemstimme</string>
+    <string name="voice_offline">Heruntergeladene Offlinestimme</string>
+    <string name="voice_search">Sprache oder Modell suchen</string>
+    <string name="voice_available">Verfügbare Stimmen</string>
+    <string name="voice_installed">Heruntergeladen</string>
+    <string name="voice_downloading">Wird heruntergeladen</string>
+    <string name="voice_queued">In Warteschlange</string>
+    <string name="voice_waiting">Warten auf ein ungetaktetes Netzwerk</string>
+    <string name="voice_wifi">Nur ungetaktete Netzwerke verwenden</string>
+    <string name="voice_pause">Pausieren</string>
+    <string name="voice_paused">Pausiert</string>
+    <string name="voice_resume">Fortsetzen</string>
+    <string name="voice_cancel">Abbrechen</string>
+    <string name="voice_retry">Erneut versuchen</string>
+    <string name="voice_download">Herunterladen</string>
+    <string name="voice_verifying">Wird überprüft</string>
+    <string name="voice_extracting">Wird entpackt</string>
+    <string name="voice_installing">Stimme wird getestet</string>
+    <string name="voice_download_failed">Download unterbrochen. Prüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="voice_invalid">Stimme konnte nicht überprüft werden. Lade das Paket erneut herunter.</string>
+    <string name="voice_storage">Nicht genug Speicherplatz zum Installieren dieser Stimme.</string>
+    <string name="voice_device">Dieses Gerät unterstützt die Stimme nicht.</string>
+    <string name="voice_missing">Stimme nicht verfügbar. Die Android-Systemstimme wurde ausgewählt.</string>
+    <string name="voice_removed">Stimme entfernt. Die Android-Systemstimme ist jetzt ausgewählt.</string>
+    <string name="voice_failed">Stimme konnte nicht wiedergegeben werden.</string>
+    <string name="voice_language">Diese Stimme unterstützt die Sprache der Nachricht nicht.</string>
+    <string name="voice_delete">Stimme löschen</string>
+    <string name="voice_confirm">„%1$s“ löschen? Gemeinsame Dateien bleiben erhalten, bis die letzte Stimme gelöscht ist. Löschst du die aktive Stimme, wird wieder die Android-Systemstimme verwendet.</string>
+    <string name="voice_info">Stimminformationen</string>
+    <string name="voice_more">Weitere Optionen</string>
+    <string name="voice_restore">Stimmen wiederherstellen</string>
+    <string name="voice_updates">Nach Updates suchen</string>
+    <string name="voice_latest">Neueste Version in dieser App</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Gemeinsames Modell</string>
+    <string name="voice_preview">Stimme anhören</string>
+    <string name="voice_stop">Wiedergabe stoppen</string>
+    <string name="voice_preparing_preview">Diese Stimme wird zum ersten Mal vorbereitet. Das kann einige Sekunden dauern.</string>
+</resources>

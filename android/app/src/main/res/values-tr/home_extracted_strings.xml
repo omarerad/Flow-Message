@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Ayarları aç</string>
+    <string name="home_block_number_prompt">%1$s engellensin mi? Bu numaradan gelen mesajlar karantinaya alınacak.</string>
+    <string name="home_delete_named_thread">%1$s ile yapılan sohbet silinsin mi? Sohbet ve içindeki mesajlar çöp kutusuna taşınacak.</string>
+    <string name="home_delete_selected_title">Sohbetleri sil</string>
+    <string name="home_delete_selected_threads">Seçilen sohbetler (%1$d) ve içlerindeki mesajlar çöp kutusuna taşınsın mı?</string>
+    <string name="home_hide_otp">Doğrulama kodlarında gizle</string>
+    <string name="home_hide_otp_prompt">Doğrulama kodlarında gizlensin mi?</string>
+    <string name="home_hide_otp_hint">Bu mesajı asıl sohbette bulmaya devam edebilirsiniz.</string>
+    <string name="common_hide">Gizle</string>
+    <string name="archive_unarchive_selected">Seçilenleri arşivden çıkar</string>
+    <string name="archive_search">Arşivlenmiş sohbetlerde ara</string>
+</resources>

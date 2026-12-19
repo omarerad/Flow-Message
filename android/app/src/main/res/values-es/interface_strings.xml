@@ -624,4 +624,6 @@
     <string name="search_filter_links">Enlaces</string>
     <string name="search_remove_filter">Quitar filtro</string>
     <string name="search_failed">No se pudieron buscar los mensajes.</string>
+    <string name="group_messages_by_date">Agrupar mensajes por fecha</string>
+    <string name="group_messages_by_date_summary">Separa los mensajes por fecha y muestra solo la hora en cada uno.</string>
 </resources>

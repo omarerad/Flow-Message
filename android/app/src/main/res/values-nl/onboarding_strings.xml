@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Berichten in een nieuw jasje.</string>
+    <string name="onboarding_personalization_title">Maak de app van jou.</string>
+    <string name="onboarding_personalization_description">Kies een stijl die bij je past.</string>
+    <string name="onboarding_messaging_title">Al je berichten\nop één plek.</string>
+    <string name="onboarding_messaging_description">Stel Flow Message in als standaard sms-app om sms en mms te versturen en te ontvangen.</string>
+    <string name="onboarding_messaging_action">Instellen als standaard sms-app</string>
+    <string name="onboarding_notifications_action">Meldingen toestaan</string>
+    <string name="onboarding_contacts">Contacten</string>
+    <string name="onboarding_contacts_description">Vind je contacten en stuur ze een bericht</string>
+    <string name="onboarding_background_description">Helpt berichten betrouwbaar te ontvangen</string>
+    <string name="onboarding_background_action">Achtergrondactiviteit toestaan</string>
+    <string name="onboarding_get_started">Aan de slag</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_finish">Begin met berichten sturen</string>
+    <string name="onboarding_back">Terug</string>
+    <string name="onboarding_light_mode">Naar lichte modus</string>
+    <string name="onboarding_dark_mode">Naar donkere modus</string>
+    <string name="onboarding_step">Stap %1$d van %2$d</string>
+</resources>

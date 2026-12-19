@@ -180,14 +180,21 @@ interface WallpaperRepository {
 }
 
 interface TtsController {
+    suspend fun prepareReadAloud(preset: String)
     val events: Flow<TtsEventType>
     val isSpeaking: StateFlow<Boolean>
+    val isLoadingVoice: StateFlow<Boolean>
     suspend fun speak(
         text: String,
         utteranceId: String = java.util.UUID.randomUUID().toString(),
-        rate: Float = 1.0f
+        rate: Float = 1.0f,
+        previewPreset: String? = null,
+        incomingBody: String? = null,
+        headphonesOnly: Boolean = false,
+        pressedAt: Long = android.os.SystemClock.elapsedRealtimeNanos()
     )
     fun stop()
+    fun stopIfCurrent(utteranceId: String)
     suspend fun isHeadphonesConnected(): Boolean
     fun shutdown()
 }

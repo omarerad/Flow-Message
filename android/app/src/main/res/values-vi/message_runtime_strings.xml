@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Không có tin nhắn phù hợp</string>
+    <string name="chat_try_search">Thử tìm bằng cụm từ khác.</string>
+    <string name="chat_start_message">Gửi tin nhắn để bắt đầu cuộc trò chuyện.</string>
+    <string name="notes_title">Ghi chú</string>
+    <string name="notes_search">Tìm ghi chú…</string>
+    <string name="notes_no_matches">Không có ghi chú phù hợp</string>
+    <string name="notes_empty">Chưa có ghi chú</string>
+    <string name="notes_no_matching_query">Không tìm thấy ghi chú nào khớp với “%1$s”.</string>
+    <string name="notes_empty_description">Ghi lại ý tưởng, bản nháp và lời nhắc. Tất cả đều được lưu tự động.</string>
+    <string name="notes_create">Tạo ghi chú</string>
+    <string name="notes_new">Ghi chú mới</string>
+    <string name="notes_delete">Xóa ghi chú</string>
+    <string name="notes_untitled">Ghi chú không có tiêu đề</string>
+    <string name="notes_no_content">Không có nội dung</string>
+    <string name="notes_select_item">Chọn mục</string>
+    <string name="notes_send_as_message">Gửi dưới dạng tin nhắn</string>
+    <string name="reminders_empty_description">Đặt lời nhắc cho tin nhắn bất kỳ để nhận thông báo đúng lúc.</string>
+    <string name="reminders_delete">Xóa lời nhắc</string>
+    <string name="reminders_active">Đang hoạt động</string>
+    <string name="reminders_attention">Cần chú ý</string>
+    <string name="reminders_completed">Đã hoàn thành</string>
+</resources>

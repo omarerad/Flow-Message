@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Nu s-au găsit mesaje</string>
+    <string name="chat_try_search">Încearcă alți termeni de căutare.</string>
+    <string name="chat_start_message">Trimite un mesaj pentru a începe conversația.</string>
+    <string name="notes_title">Notițe</string>
+    <string name="notes_search">Caută în notițe…</string>
+    <string name="notes_no_matches">Nu s-au găsit notițe</string>
+    <string name="notes_empty">Nu ai încă notițe</string>
+    <string name="notes_no_matching_query">Nu s-au găsit notițe pentru „%1$s”.</string>
+    <string name="notes_empty_description">Notează idei, ciorne și mementouri. Totul se salvează automat.</string>
+    <string name="notes_create">Creează o notiță</string>
+    <string name="notes_new">Notiță nouă</string>
+    <string name="notes_delete">Șterge notița</string>
+    <string name="notes_untitled">Notiță fără titlu</string>
+    <string name="notes_no_content">Fără conținut</string>
+    <string name="notes_select_item">Selectează elementul</string>
+    <string name="notes_send_as_message">Trimite ca mesaj</string>
+    <string name="reminders_empty_description">Setează un memento pentru orice mesaj ca să primești o notificare la momentul potrivit.</string>
+    <string name="reminders_delete">Șterge mementoul</string>
+    <string name="reminders_active">Active</string>
+    <string name="reminders_attention">Necesită atenție</string>
+    <string name="reminders_completed">Finalizate</string>
+</resources>

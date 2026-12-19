@@ -623,4 +623,6 @@
     <string name="search_filter_links">链接</string>
     <string name="search_remove_filter">移除筛选条件</string>
     <string name="search_failed">无法搜索消息。</string>
+    <string name="group_messages_by_date">按日期分组显示消息</string>
+    <string name="group_messages_by_date_summary">用日期分隔每天的消息，每条消息只显示时间。</string>
 </resources>

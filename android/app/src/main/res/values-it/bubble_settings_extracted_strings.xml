@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Colore fumetti inviati</string>
+    <string name="bubble_color_sent_text">Colore testo inviato</string>
+    <string name="bubble_color_received_background">Colore fumetti ricevuti</string>
+    <string name="bubble_color_received_text">Colore testo ricevuto</string>
+    <string name="bubble_manual_colors_saved">I colori scelti a mano restano salvati mentre usi quelli dell’avatar.</string>
+    <string name="bubble_contact_avatar">Avatar del contatto</string>
+    <string name="bubble_low_contrast">Contrasto del testo basso. Verrà regolato automaticamente.</string>
+    <string name="bubble_shape_title">Forma dei fumetti</string>
+    <string name="bubble_capsule_radius">Usa il raggio predefinito per arrotondare del tutto le estremità della capsula.</string>
+    <string name="bubble_show_tails">Mostra le codine dei fumetti per le forme compatibili.</string>
+    <string name="bubble_no_tails">La forma %1$s non supporta le codine.</string>
+    <string name="bubble_shape_summary">Scegli l’aspetto dei fumetti.</string>
+    <string name="bubble_spacing_summary">Scegli la distanza tra i messaggi.</string>
+    <string name="bubble_spacing_compact">Compatta</string>
+    <string name="bubble_spacing_spacious">Ampia</string>
+    <string name="bubble_spacing_compact_description">Avvicina i messaggi tra loro.</string>
+    <string name="bubble_spacing_default_description">Spazio equilibrato tra i messaggi.</string>
+    <string name="bubble_spacing_spacious_description">Più spazio tra i messaggi.</string>
+    <string name="bubble_preview_coffee">Ci vediamo ancora per un caffè?</string>
+    <string name="bubble_preview_park">Ho trovato un posto vicino al parco.</string>
+    <string name="bubble_preview_agree">Ottima idea!</string>
+    <string name="bubble_preview_ten">Ci vediamo alle dieci.</string>
+    <string name="bubble_automatic_contrast">Contrasto automatico</string>
+    <string name="bubble_theme_default">Predefinito del tema</string>
+    <string name="bubble_collapse_preview">Comprimi anteprima in tempo reale</string>
+    <string name="bubble_expand_preview">Espandi anteprima in tempo reale</string>
+    <string name="bubble_shape_default_description">Fumetti originali di Flow Message.</string>
+    <string name="bubble_shape_classic_description">Fumetti tradizionali.</string>
+    <string name="bubble_shape_rounded_description">Angoli arrotondati uniformemente.</string>
+    <string name="bubble_shape_soft_description">Angoli molto arrotondati.</string>
+    <string name="bubble_shape_capsule_description">Estremità completamente arrotondate.</string>
+    <string name="bubble_shape_minimal_description">Angoli appena arrotondati.</string>
+    <string name="bubble_shape_asymmetric_description">Un angolo inferiore meno arrotondato.</string>
+    <string name="bubble_shape_classic">Classica</string>
+    <string name="bubble_shape_rounded">Arrotondata</string>
+    <string name="bubble_shape_soft">Morbida</string>
+    <string name="bubble_shape_capsule">Capsula</string>
+    <string name="bubble_shape_minimal">Essenziale</string>
+    <string name="bubble_shape_asymmetric">Asimmetrica</string>
+    <string name="widget_mark_read_failed">Impossibile contrassegnare il messaggio come letto</string>
+    <string name="widget_share_profile_title">Condividi profilo</string>
+    <string name="bubble_default_option">Predefinita</string>
+</resources>

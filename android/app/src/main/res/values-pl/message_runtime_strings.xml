@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Brak pasujących wiadomości</string>
+    <string name="chat_try_search">Spróbuj wyszukać inną frazę.</string>
+    <string name="chat_start_message">Wyślij wiadomość, aby rozpocząć rozmowę.</string>
+    <string name="notes_title">Notatki</string>
+    <string name="notes_search">Szukaj w notatkach…</string>
+    <string name="notes_no_matches">Brak pasujących notatek</string>
+    <string name="notes_empty">Nie masz jeszcze notatek</string>
+    <string name="notes_no_matching_query">Nie znaleziono notatek pasujących do „%1$s”.</string>
+    <string name="notes_empty_description">Zapisuj pomysły, wersje robocze i przypomnienia. Wszystko zapisze się automatycznie.</string>
+    <string name="notes_create">Utwórz notatkę</string>
+    <string name="notes_new">Nowa notatka</string>
+    <string name="notes_delete">Usuń notatkę</string>
+    <string name="notes_untitled">Notatka bez tytułu</string>
+    <string name="notes_no_content">Brak treści</string>
+    <string name="notes_select_item">Wybierz element</string>
+    <string name="notes_send_as_message">Wyślij jako wiadomość</string>
+    <string name="reminders_empty_description">Ustaw przypomnienie dla dowolnej wiadomości, by dostać powiadomienie w odpowiednim momencie.</string>
+    <string name="reminders_delete">Usuń przypomnienie</string>
+    <string name="reminders_active">Aktywne</string>
+    <string name="reminders_attention">Wymagają uwagi</string>
+    <string name="reminders_completed">Ukończone</string>
+</resources>

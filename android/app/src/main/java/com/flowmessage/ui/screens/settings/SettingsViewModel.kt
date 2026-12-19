@@ -562,6 +562,11 @@ class SettingsViewModel @Inject constructor(
         updateSettings { it.copy(keepScreenAwake = enabled) }
     }
 
+    fun setGroupMessagesByDate(enabled: Boolean) {
+        hapticController.tick()
+        updateSettings { it.copy(groupMessagesByDate = enabled) }
+    }
+
     fun setRememberChatPosition(enabled: Boolean) {
         hapticController.tick()
         updateSettings { it.copy(rememberChatPosition = enabled) }

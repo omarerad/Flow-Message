@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Scheda profilo</string>
+    <string name="catalog_widget_sliding">Scorri i messaggi non letti</string>
+    <string name="catalog_widget_favorites">Contatti preferiti</string>
+    <string name="catalog_widget_conversation">Conversazione</string>
+    <string name="catalog_widget_inbox">Posta in arrivo</string>
+    <string name="catalog_widget_actions">Azioni rapide</string>
+    <string name="catalog_widget_counter">Contatore messaggi non letti</string>
+    <string name="catalog_widget_pinned">Messaggio fissato</string>
+    <string name="catalog_widget_contact">Scorciatoia contatto</string>
+    <string name="catalog_widget_saved">Messaggi salvati</string>
+    <string name="catalog_widget_media">File multimediali recenti</string>
+    <string name="catalog_widget_drafts">Bozze</string>
+    <string name="catalog_widget_scheduled">Messaggi programmati</string>
+</resources>

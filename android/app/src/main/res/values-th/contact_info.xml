@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">ส่งข้อความ</string>
+    <string name="info_add">เพิ่มผู้ติดต่อ</string>
+    <string name="info_total">ทั้งหมด</string>
+    <string name="info_received">ได้รับ</string>
+    <string name="info_first">ข้อความแรก</string>
+    <string name="info_last">ข้อความล่าสุด</string>
+    <string name="info_activity">กิจกรรมในการสนทนา</string>
+    <string name="info_call">โทร</string>
+    <string name="info_edit">แก้ไข</string>
+    <string name="info_sent">ส่ง</string>
+</resources>

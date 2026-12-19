@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Korumalı taslak</string>
+    <string name="privacy_protected_scheduled">Korumalı planlanmış mesajlar</string>
+    <string name="privacy_protected_archive">Korumalı arşiv</string>
+    <string name="privacy_protected_trash">Korumalı çöp kutusu</string>
+    <string name="privacy_protected_note">Korumalı not</string>
+    <string name="privacy_protected_storage">Korumalı yedekleme ve depolama</string>
+    <string name="conversation_pinned">Sabitlendi</string>
+    <string name="conversation_muted">Sessizde</string>
+    <string name="schedule_navigate_to_year">%1$s yılına git</string>
+    <string name="appearance_use_material_you">Material You tasarımını kullan</string>
+    <string name="appearance_accent_color">Vurgu rengi</string>
+    <string name="appearance_accent_summary">Düğmeleri, vurguları ve rozetleri özelleştirin.</string>
+    <string name="quick_message_settings">Hızlı mesaj ayarları</string>
+    <string name="appearance_glass_style">Liquid Glass stili</string>
+    <string name="appearance_glass_style_summary">Uygulamadaki cam yüzeylerin saydamlığını seçin.</string>
+    <string name="accessibility_decrease_value">%1$s değerini %2$s azalt</string>
+    <string name="accessibility_increase_value">%1$s değerini %2$s artır</string>
+    <string name="sound_app_notifications">Uygulama bildirimleri</string>
+    <string name="sound_app_info_battery">Uygulama bilgileri ve pil</string>
+    <string name="backup_preview">Yedek önizlemesi</string>
+    <string name="backup_timeframe">Dönem: %1$s</string>
+</resources>

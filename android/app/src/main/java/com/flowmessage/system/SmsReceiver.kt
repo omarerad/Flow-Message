@@ -261,7 +261,9 @@ class SmsReceiver : BroadcastReceiver() {
                 receiverScope.launch(Dispatchers.Main) {
                     runCatching {
                         ttsController.speak(
-                            text = "New message from $contactName. $body",
+                            text = context.notificationResources().getString(R.string.incoming_speech, contactName, body),
+                            incomingBody = body,
+                            headphonesOnly = settings.readOutLoud == ReadOutLoudOption.HEADPHONES,
                             rate = settings.ttsRate
                         )
                     }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Введіть або виберіть хоча б одного одержувача.</string>
+    <string name="compose_message_required">Спочатку введіть повідомлення.</string>
+    <string name="compose_shorten_for_contact">Скоротіть чернетку, перш ніж додати цей контакт.</string>
+    <string name="compose_shorten_for_location">Скоротіть чернетку, перш ніж додати своє місцеперебування.</string>
+    <string name="compose_schedule_sms_only">Запланувати можна лише надсилання SMS.</string>
+    <string name="chat_wait_for_mms">Дочекайтеся завершення обробки поточного MMS.</string>
+    <string name="privacy_lock_chat_failed">Не вдалося обмежити доступ до розмови.</string>
+    <string name="privacy_chat_lock_removed">Захист чату знято.</string>
+    <string name="media_saved_to_device">Збережено на пристрої</string>
+    <string name="media_save_failed">Не вдалося зберегти медіафайли</string>
+    <string name="media_attachment_share_failed">Не вдалося поділитися вкладенням</string>
+    <string name="media_share_failed">Не вдалося поділитися медіафайлами</string>
+    <string name="appearance_choose_font_file">Виберіть файл шрифту TTF або OTF.</string>
+    <string name="appearance_choose_blur">Виберіть «Розмиття» або «Матове скло».</string>
+    <string name="appearance_custom_theme_solid">Власні теми використовують стиль «Суцільний колір».</string>
+    <string name="appearance_material_choose_another">Щоб змінити матеріал, виберіть іншу тему.</string>
+    <string name="appearance_choose_solid_first">Спочатку виберіть стиль «Суцільний колір».</string>
+    <string name="profile_details_copied">Дані профілю скопійовано.</string>
+    <string name="profile_qr_saved">Зображення QR-коду збережено.</string>
+    <string name="profile_image_destination_failed">Не вдалося відкрити вікно вибору місця для збереження зображення.</string>
+    <string name="profile_field_missing">Не додано</string>
+    <string name="profile_format_summary">Виберіть, як ваші дані відображатимуться в повідомленні.</string>
+    <string name="profile_save_format_failed">Не вдалося зберегти формат повідомлення.</string>
+    <string name="advanced_sms_active">Flow Message — типовий застосунок для SMS.</string>
+    <string name="advanced_sms_set">Виберіть Flow Message як типовий застосунок для SMS.</string>
+    <string name="advanced_sms_default_badge">Типовий</string>
+    <string name="advanced_sms_not_default_badge">Не типовий</string>
+    <string name="advanced_sms_active_prompt">Flow Message — типовий застосунок для SMS. Відкрити налаштування Android, щоб перевірити чи змінити вибір?</string>
+    <string name="schedule_failed_missed">Помилки й пропуски</string>
+</resources>

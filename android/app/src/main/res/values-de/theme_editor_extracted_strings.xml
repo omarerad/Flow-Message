@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">„%1$s“ exportiert.</string>
+    <string name="theme_export_failed">Design konnte nicht exportiert werden.</string>
+    <string name="theme_draft_imported">Design als Entwurf importiert. Speichere es unter „Meine Designs“.</string>
+    <string name="theme_file_unsupported">Diese Datei ist kein unterstütztes Design.</string>
+    <string name="theme_file_read_failed">Designdatei konnte nicht gelesen werden.</string>
+    <string name="theme_applied_name">„%1$s“ angewendet.</string>
+    <string name="theme_saved_name">„%1$s“ gespeichert.</string>
+    <string name="theme_save_failed">Design konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="theme_draft_duplicated">Design als Entwurf dupliziert.</string>
+    <string name="theme_colors_interface">Oberflächenfarben</string>
+    <string name="theme_colors_typography">Textfarben</string>
+    <string name="theme_colors_conversation">Unterhaltungsfarben</string>
+    <string name="theme_colors_expand">Weitere Farben einblenden</string>
+    <string name="theme_colors_collapse">Weitere Farben ausblenden</string>
+    <string name="theme_contrast_warning">Geringer Kontrast bei „%1$s“.</string>
+    <string name="theme_choose_color">Wähle eine Farbe für diesen Designentwurf.</string>
+    <string name="theme_use_automatic_color">Farbe automatisch wählen</string>
+    <string name="theme_apply_prompt">Dieses Design anwenden?</string>
+    <string name="theme_apply_summary">Bei diesem Design verwendet Flow Message einfarbige Flächen. Deine bisherigen Materialeinstellungen bleiben gespeichert.</string>
+    <string name="theme_delete_prompt">Dieses Design löschen?</string>
+    <string name="theme_delete_summary">Ist dieses Design aktiv, stellt Flow Message die vorherige Darstellung wieder her.</string>
+    <string name="theme_palette_reset_prompt">Farbpalette zurücksetzen?</string>
+    <string name="theme_palette_reset_summary">Die Farben beim Öffnen des Editors wiederherstellen.</string>
+    <string name="theme_import_prompt">Designdatei öffnen?</string>
+    <string name="theme_import_summary">Die Datei ersetzt diesen Entwurf und wird als neues Design geöffnet.</string>
+    <string name="theme_replace_prompt">Entwurfsfarben ersetzen?</string>
+    <string name="theme_replace_summary">Die Ausgangspalette ersetzt die Farben in diesem Entwurf.</string>
+    <string name="theme_replace">Ersetzen</string>
+    <string name="theme_discard_prompt">Ungespeicherte Änderungen verwerfen?</string>
+    <string name="theme_discard_summary">Änderungen an diesem Entwurf gehen verloren.</string>
+    <string name="theme_discard">Verwerfen</string>
+    <string name="theme_preview_controls">Bedienelemente</string>
+    <string name="theme_preview_send">Senden</string>
+    <string name="theme_preview_display_name">Anzeigename</string>
+</resources>

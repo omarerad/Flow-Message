@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Opslaan…</string>
+    <string name="notes_saved">Opgeslagen</string>
+    <string name="notes_editor_title">Titel</string>
+    <string name="notes_editor_placeholder">Begin aan je notitie…</string>
+    <string name="media_close_viewer">Weergave sluiten</string>
+    <string name="media_share">Media delen</string>
+    <string name="media_group_mms">Groeps-mms · Ontvangers: %1$d</string>
+    <string name="media_retry_download">Opnieuw downloaden</string>
+    <string name="media_download_mms">Mms downloaden</string>
+    <string name="media_play_video">Video afspelen</string>
+    <string name="wallpaper_reset">Afbeelding herstellen</string>
+    <string name="wallpaper_use_system">Systeemachtergrond gebruiken</string>
+    <string name="wallpaper_use_custom">Eigen afbeelding gebruiken</string>
+    <string name="profile_message_format">Berichtindeling</string>
+    <string name="profile_message_format_value">Berichtindeling · %1$s</string>
+    <string name="profile_share_basic">Basisgegevens delen</string>
+    <string name="profile_share_selectable">Kies welke gegevens je deelt</string>
+    <string name="profile_share_selected">Geselecteerde gegevens delen</string>
+    <string name="gesture_swipe_actions">Veegacties</string>
+    <string name="gesture_swipe_right">Veeg naar rechts (linkeractie)</string>
+    <string name="gesture_swipe_left">Veeg naar links (rechteractie)</string>
+    <string name="gesture_choose_swipe">Kies wat er gebeurt als je over een gesprek veegt.</string>
+    <string name="haptic_choose_style">Kies hoe je apparaat trilt.</string>
+    <string name="haptic_save_preferences">Voorkeuren opslaan</string>
+    <string name="haptic_test_vibration">Trillen testen</string>
+    <string name="haptic_pulse_pattern">Trilpatroon</string>
+    <string name="display_active_date_format">Huidige datumnotatie</string>
+    <string name="display_avatar_existing">Bestaande stijlen</string>
+    <string name="display_avatar_additional">Extra illustratiestijlen</string>
+    <string name="home_tabs_choose">Kies welke extra tabbladen op het startscherm staan.</string>
+    <string name="home_tabs_save_failed">Tabbladen opslaan is mislukt. Probeer het opnieuw.</string>
+    <string name="date_filter_start_only">Alleen begindatum</string>
+    <string name="date_filter_clear">Datumfilter wissen</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Segna come letto</string>
+    <string name="widget_unread_at_position">Messaggio non letto %1$d</string>
+    <string name="widget_unread_next">Messaggio non letto successivo</string>
+    <string name="widget_open_from_sender">Apri messaggio di %1$s</string>
+    <string name="widget_open_named_conversation">Apri conversazione con %1$s</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Chiama</string>
+    <string name="widget_reply_to">Rispondi a %1$s</string>
+    <string name="widget_reminder_heading">Promemoria</string>
+    <string name="widget_reminder_upcoming">In arrivo</string>
+    <string name="widget_reminder_pending">In attesa</string>
+    <string name="widget_reminder_open">Apri promemoria</string>
+    <string name="widget_mark_done_short">Completato</string>
+    <string name="widget_open">Apri</string>
+    <string name="widget_unlock_counter">Apri l’app per vedere il conteggio</string>
+    <string name="widget_open_inbox">Apri posta in arrivo</string>
+    <string name="widget_compose">Scrivi</string>
+    <string name="widget_search">Cerca</string>
+    <string name="widget_profile">Profilo</string>
+    <string name="widget_nothing_to_show">Ancora nulla da mostrare</string>
+    <string name="widget_now">Ora</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d h</string>
+    <string name="widget_relative_days">%1$d g</string>
+    <string name="widget_profile_picture">Immagine del profilo</string>
+    <string name="widget_open_protected">Apri Flow Message per vedere le informazioni protette.</string>
+    <string name="widget_choose_shortcuts">Scegli scorciatoie</string>
+    <string name="widget_no_unread_conversations">Nessuna conversazione non letta</string>
+    <string name="widget_add_favorites">Aggiungi preferiti</string>
+    <string name="widget_choose_contact">Scegli un contatto</string>
+    <string name="widget_no_messages_yet">Ancora nessun messaggio</string>
+    <string name="widget_choose_message">Scegli un messaggio</string>
+    <string name="widget_message_unavailable">Messaggio non disponibile</string>
+    <string name="widget_no_saved_messages">Nessun messaggio salvato</string>
+    <string name="widget_no_recent_attachments">Nessun allegato recente</string>
+    <string name="widget_no_drafts">Nessuna bozza</string>
+    <string name="widget_no_scheduled_messages">Nessun messaggio programmato</string>
+    <string name="widget_counter_label">Messaggi non letti</string>
+</resources>

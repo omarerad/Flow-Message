@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">ส่งออก %1$s แล้ว</string>
+    <string name="theme_export_failed">ส่งออกธีมไม่ได้</string>
+    <string name="theme_draft_imported">นำเข้าธีมเป็นฉบับร่างแล้ว บันทึกไว้ในธีมของฉัน</string>
+    <string name="theme_file_unsupported">ไม่รองรับไฟล์ธีมนี้</string>
+    <string name="theme_file_read_failed">อ่านไฟล์ธีมไม่ได้</string>
+    <string name="theme_applied_name">ใช้ %1$s แล้ว</string>
+    <string name="theme_saved_name">บันทึก %1$s แล้ว</string>
+    <string name="theme_save_failed">บันทึกธีมไม่ได้ ลองอีกครั้ง</string>
+    <string name="theme_draft_duplicated">คัดลอกธีมเป็นฉบับร่างแล้ว</string>
+    <string name="theme_colors_interface">สีของอินเทอร์เฟซ</string>
+    <string name="theme_colors_typography">สีข้อความ</string>
+    <string name="theme_colors_conversation">สีการสนทนา</string>
+    <string name="theme_colors_expand">แสดงตัวเลือกสีขั้นสูง</string>
+    <string name="theme_colors_collapse">ซ่อนตัวเลือกสีขั้นสูง</string>
+    <string name="theme_contrast_warning">คอนทราสต์ต่ำสำหรับ %1$s</string>
+    <string name="theme_choose_color">เลือกสีสำหรับธีมฉบับร่างนี้</string>
+    <string name="theme_use_automatic_color">เลือกสีอัตโนมัติ</string>
+    <string name="theme_apply_prompt">ใช้ธีมนี้ไหม</string>
+    <string name="theme_apply_summary">ขณะใช้ธีมนี้ Flow Message จะใช้สีทึบและเก็บการตั้งค่าวัสดุเดิมไว้</string>
+    <string name="theme_delete_prompt">ลบธีมนี้ไหม</string>
+    <string name="theme_delete_summary">หากใช้ธีมนี้อยู่ Flow Message จะคืนค่ารูปลักษณ์เดิม</string>
+    <string name="theme_palette_reset_prompt">รีเซ็ตชุดสีไหม</string>
+    <string name="theme_palette_reset_summary">คืนค่าสีที่ใช้ตอนเปิดตัวแก้ไข</string>
+    <string name="theme_import_prompt">เปิดไฟล์ธีมไหม</string>
+    <string name="theme_import_summary">ไฟล์จะแทนที่ฉบับร่างนี้และเปิดเป็นธีมใหม่</string>
+    <string name="theme_replace_prompt">แทนที่สีในฉบับร่างไหม</string>
+    <string name="theme_replace_summary">ชุดสีเริ่มต้นจะแทนที่สีในฉบับร่างนี้</string>
+    <string name="theme_replace">แทนที่</string>
+    <string name="theme_discard_prompt">ทิ้งการเปลี่ยนแปลงที่ยังไม่ได้บันทึกไหม</string>
+    <string name="theme_discard_summary">การเปลี่ยนแปลงในฉบับร่างนี้จะหายไป</string>
+    <string name="theme_discard">ทิ้ง</string>
+    <string name="theme_preview_controls">ปุ่มควบคุม</string>
+    <string name="theme_preview_send">ส่ง</string>
+    <string name="theme_preview_display_name">ชื่อที่แสดง</string>
+</resources>

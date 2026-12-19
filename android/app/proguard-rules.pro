@@ -22,3 +22,4 @@
     void markProcessStart();
     void log*(...);
 }
+-keep class com.k2fsa.sherpa.onnx.** { *; }

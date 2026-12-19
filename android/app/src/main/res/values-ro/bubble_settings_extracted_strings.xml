@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Culoarea bulelor trimise</string>
+    <string name="bubble_color_sent_text">Culoarea textului trimis</string>
+    <string name="bubble_color_received_background">Culoarea bulelor primite</string>
+    <string name="bubble_color_received_text">Culoarea textului primit</string>
+    <string name="bubble_manual_colors_saved">Culorile alese manual rămân salvate cât timp folosești culorile avatarului.</string>
+    <string name="bubble_contact_avatar">Avatarul persoanei de contact</string>
+    <string name="bubble_low_contrast">Contrastul textului este redus. Se ajustează automat.</string>
+    <string name="bubble_shape_title">Forma bulelor</string>
+    <string name="bubble_capsule_radius">Folosește raza prestabilită pentru capetele complet rotunjite ale capsulei.</string>
+    <string name="bubble_show_tails">Arată codițele bulelor pentru formele compatibile.</string>
+    <string name="bubble_no_tails">Forma „%1$s” nu acceptă codițe.</string>
+    <string name="bubble_shape_summary">Alege aspectul bulelor de mesaj.</string>
+    <string name="bubble_spacing_summary">Alege spațiul dintre mesaje.</string>
+    <string name="bubble_spacing_compact">Compact</string>
+    <string name="bubble_spacing_spacious">Spațios</string>
+    <string name="bubble_spacing_compact_description">Apropie mesajele între ele.</string>
+    <string name="bubble_spacing_default_description">Spațiu echilibrat între mesaje.</string>
+    <string name="bubble_spacing_spacious_description">Mai mult spațiu între mesaje.</string>
+    <string name="bubble_preview_coffee">Mai mergem la o cafea?</string>
+    <string name="bubble_preview_park">Am găsit un loc lângă parc.</string>
+    <string name="bubble_preview_agree">Sună bine!</string>
+    <string name="bubble_preview_ten">Ne vedem la zece.</string>
+    <string name="bubble_automatic_contrast">Contrast automat</string>
+    <string name="bubble_theme_default">Implicit pentru temă</string>
+    <string name="bubble_collapse_preview">Restrânge previzualizarea în timp real</string>
+    <string name="bubble_expand_preview">Extinde previzualizarea în timp real</string>
+    <string name="bubble_shape_default_description">Bulele originale Flow Message.</string>
+    <string name="bubble_shape_classic_description">Bule de mesaj tradiționale.</string>
+    <string name="bubble_shape_rounded_description">Colțuri rotunjite uniform.</string>
+    <string name="bubble_shape_soft_description">Colțuri mai rotunjite.</string>
+    <string name="bubble_shape_capsule_description">Capete complet rotunjite.</string>
+    <string name="bubble_shape_minimal_description">Colțuri discret rotunjite.</string>
+    <string name="bubble_shape_asymmetric_description">Un colț de jos mai puțin rotunjit.</string>
+    <string name="bubble_shape_classic">Clasică</string>
+    <string name="bubble_shape_rounded">Rotunjită</string>
+    <string name="bubble_shape_soft">Fină</string>
+    <string name="bubble_shape_capsule">Capsulă</string>
+    <string name="bubble_shape_minimal">Minimalistă</string>
+    <string name="bubble_shape_asymmetric">Asimetrică</string>
+    <string name="widget_mark_read_failed">Mesajul nu a putut fi marcat ca citit</string>
+    <string name="widget_share_profile_title">Distribuie profilul</string>
+    <string name="bubble_default_option">Prestabilit</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Dostosuj skrzynkę odbiorczą.</string>
+    <string name="guide_tabs_description">Przytrzymaj pasek kart, aby dodawać własne karty i nimi zarządzać.</string>
+    <string name="guide_chat_title">Odkryj więcej w czacie.</string>
+    <string name="guide_chat_description">Otwórz dowolną rozmowę, by poznać inne sposoby zarządzania wiadomościami.</string>
+    <string name="guide_chat_waiting">Gdy pojawi się rozmowa, otwórz ją. Tam będzie ciąg dalszy przewodnika.</string>
+    <string name="guide_quick_messages_title">Miej odpowiedzi pod ręką.</string>
+    <string name="guide_quick_messages_description">Na pasku Szybkie wiadomości dotknij zapisanej odpowiedzi, by wstawić ją do wersji roboczej.</string>
+    <string name="guide_quick_messages_options">Dotknij trzech kropek, aby dodać lub edytować odpowiedzi i wybrać te widoczne na pasku.</string>
+    <string name="guide_quick_messages_unavailable">Wypróbuj pasek w czacie, w którym możesz wysyłać wiadomości, lub przejdź dalej.</string>
+    <string name="guide_quick_messages_example">Brzmi dobrze!</string>
+    <string name="guide_schedule_title">Wyślij później.</string>
+    <string name="guide_schedule_description">Przytrzymaj przycisk Wyślij, aby zaplanować wiadomość.</string>
+    <string name="guide_schedule_type">Najpierw napisz krótką wiadomość. Możesz zamknąć okno planowania bez jej wysyłania.</string>
+    <string name="guide_schedule_unavailable">Wypróbuj w czacie, w którym możesz wysyłać SMS-y, lub przejdź dalej.</string>
+    <string name="guide_reminder_title">Pamiętaj o wszystkim.</string>
+    <string name="guide_reminder_description">Ustaw przypomnienie o czymś, do czego chcesz wrócić później.</string>
+    <string name="guide_reminder_hold">Przytrzymaj wiadomość i wybierz „Dodaj przypomnienie”.</string>
+    <string name="guide_reminder_choose">Wybierz „Dodaj przypomnienie”, aby otworzyć okno wyboru.</string>
+    <string name="guide_reminder_manage">Wybierz „Zarządzaj przypomnieniem”, aby zobaczyć opcje.</string>
+    <string name="guide_reminder_unavailable">Wypróbuj w rozmowie z wysłaną lub odebraną wiadomością albo przejdź dalej.</string>
+    <string name="guide_note_title">Miej ważne myśli pod ręką.</string>
+    <string name="guide_note_description">Dodaj szybko notatkę bez opuszczania rozmowy.</string>
+    <string name="guide_note_hold">Przytrzymaj wiadomość i wybierz „Dodaj do notatki”.</string>
+    <string name="guide_note_choose">Wybierz „Dodaj do notatki”, by otworzyć wersję roboczą. Możesz ją zamknąć bez zapisywania.</string>
+    <string name="guide_note_unavailable">Wypróbuj w rozmowie z wiadomością tekstową lub przejdź dalej.</string>
+    <string name="guide_note_draft">Wersja robocza</string>
+    <string name="guide_note_save_failed">Nie udało się zapisać notatki. Spróbuj ponownie.</string>
+    <string name="guide_complete_title">Wszystko gotowe.</string>
+    <string name="guide_complete_description">Odkrywaj możliwości aplikacji i pisz po swojemu.</string>
+    <string name="guide_next">Dalej</string>
+    <string name="guide_skip">Pomiń przewodnik</string>
+    <string name="guide_step_indicator">%1$d z %2$d</string>
+    <string name="guide_replay">Powtórz przewodnik po funkcjach</string>
+    <string name="guide_translate_title">Przetłumacz wiadomość.</string>
+    <string name="guide_translate_description">Dotknij „Przetłumacz” nad polem tekstowym, aby zobaczyć wersję roboczą w innym języku. Przytrzymaj przycisk, by otworzyć ustawienia tłumaczenia.</string>
+    <string name="guide_translate_setup">Jeśli tłumaczenie jest wyłączone, przycisk otworzy ustawienia, w których je włączysz.</string>
+    <string name="guide_translate_attachment_title">Tłumacz z menu załączników.</string>
+    <string name="guide_translate_attachment_description">Gdy tłumaczenie jest włączone, dotknij + i wybierz „Przetłumacz”, by zobaczyć podgląd. Możesz zastąpić tekst lub zostawić oryginał.</string>
+    <string name="guide_translate_received">Aby przetłumaczyć odebraną wiadomość, przytrzymaj ją i wybierz „Przetłumacz”.</string>
+</resources>

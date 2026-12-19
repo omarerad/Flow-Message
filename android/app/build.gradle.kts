@@ -1,5 +1,13 @@
+import java.security.MessageDigest
+import java.net.URI
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.tukaani.xz.LZMA2Options
+import org.tukaani.xz.XZOutputStream
+
+buildscript {
+    dependencies { classpath("org.tukaani:xz:1.10") }
+}
 
 plugins {
     alias(libs.plugins.android.application)
@@ -12,6 +20,7 @@ plugins {
 val distribution = providers.gradleProperty("flowDistribution").orElse("github").get()
 require(distribution in setOf("github", "play")) { "flowDistribution must be github or play" }
 val splitReleaseAbis = providers.gradleProperty("flowSplitAbis").orNull == "true"
+val internalVoices = providers.gradleProperty("internalVoiceEvaluation").orNull == "true"
 require(!splitReleaseAbis || !providers.gradleProperty("targetAbi").isPresent) {
     "Use flowSplitAbis or targetAbi, not both"
 }
@@ -42,7 +51,41 @@ val bundleAboutDocuments by tasks.registering(BundleAboutDocuments::class) {
     assets.set(layout.buildDirectory.dir("generated/aboutAssets"))
 }
 
+abstract class PackAssets : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val source: DirectoryProperty
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun pack() {
+        val root = source.get().asFile
+        val dest = output.get().asFile
+        dest.deleteRecursively()
+        root.walkTopDown().filter { it.isFile }.forEach { file ->
+            val path = file.relativeTo(root).invariantSeparatorsPath
+            val target = dest.resolve(path)
+            target.parentFile.mkdirs()
+            if (path.startsWith("fonts/") && file.extension in setOf("ttf", "otf")) {
+                val hash = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
+                    .joinToString("") { "%02x".format(it) }
+                val options = LZMA2Options(9).apply { dictSize = minOf(8388608, file.length().toInt()) }
+                XZOutputStream(dest.resolve("$path.$hash.xz").outputStream().buffered(), options).use { out ->
+                    file.inputStream().use { it.copyTo(out) }
+                }
+            } else file.copyTo(target)
+        }
+    }
+}
+
+val packAssets by tasks.registering(PackAssets::class) {
+    source.set(layout.projectDirectory.dir("src/main/assets"))
+    output.set(layout.buildDirectory.dir("generated/packedAssets"))
+}
+
 androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(packAssets, PackAssets::output)
     variant.sources.assets?.addGeneratedSourceDirectory(bundleAboutDocuments, BundleAboutDocuments::assets)
     if (distribution == "github") {
         variant.sources.manifests.addStaticManifestFile("src/github/AndroidManifest.xml")
@@ -50,6 +93,8 @@ androidComponents.onVariants { variant ->
 }
 
 android {
+    sourceSets.getByName("main").assets.setSrcDirs(emptyList<String>())
+    androidResources.noCompress += "xz"
     namespace = "com.flowmessage"
     compileSdk = 36
 
@@ -58,8 +103,9 @@ android {
         providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters.add(it) }
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.3.1"
+        versionCode = 12
+        versionName = "1.4.0"
+        buildConfigField("boolean", "INTERNAL_VOICES", internalVoices.toString())
         buildConfigField("String", "DISTRIBUTION", "\"$distribution\"")
         buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")
 
@@ -112,6 +158,12 @@ android {
     }
 
     buildTypes {
+        if (providers.gradleProperty("voiceProfile").orNull == "true") {
+            getByName("debug") {
+                isDebuggable = false
+                isProfileable = true
+            }
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = (findProperty("android.enableMinifyInReleaseBuilds") as String?)?.toBoolean() ?: true
@@ -136,6 +188,7 @@ android {
     packaging {
         // Compress native engines in standalone APKs. Android extracts them on install.
         jniLibs.useLegacyPackaging = true
+        jniLibs.excludes += setOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
         resources {
             excludes += setOf(
                 "/META-INF/{AL2.0,LGPL2.1}",
@@ -157,7 +210,38 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    if (!internalVoices) {
+        variant.packaging.jniLibs.excludes.add("**/libsherpa-onnx-jni.so")
+        variant.packaging.jniLibs.excludes.add("**/libonnxruntime.so")
+    }
+}
+
+val sherpaArchive = layout.buildDirectory.file("voices/sherpa-static.aar")
+val verifySherpa by tasks.registering {
+    outputs.file(sherpaArchive)
+    outputs.upToDateWhen { false }
+    doLast {
+        val archive = outputs.files.singleFile
+        val expected = "9f065fe6f2cab09fd48eaa580097293e077637ad53a5e89c5c58a36509386ac7"
+        fun valid(file: File) = file.isFile && MessageDigest.getInstance("SHA-256")
+            .digest(file.readBytes()).joinToString("") { "%02x".format(it) } == expected
+        if (!valid(archive)) {
+            archive.parentFile.mkdirs()
+            val part = archive.resolveSibling("sherpa.part")
+            URI("https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.3/sherpa-onnx-static-link-onnxruntime-1.13.3.aar")
+                .toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
+            check(valid(part)) { "Invalid Sherpa AAR checksum" }
+            part.copyTo(archive, overwrite = true)
+            part.delete()
+        }
+    }
+}
+
 dependencies {
+    implementation("org.tukaani:xz:1.10")
+    implementation(files(sherpaArchive).builtBy(verifySherpa))
+    implementation("org.apache.commons:commons-compress:1.28.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

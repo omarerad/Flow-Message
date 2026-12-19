@@ -23,6 +23,7 @@ import androidx.compose.material.icons.outlined.Label
 import androidx.compose.material.icons.outlined.Animation
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Home
@@ -48,6 +49,7 @@ import com.flowmessage.system.AppLocales
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.flowmessage.data.model.AppLanguageOption
+import com.flowmessage.ui.components.FlowSearchBar
 import com.flowmessage.data.model.OtpRetention
 import androidx.compose.material3.Text
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -222,6 +224,16 @@ fun GeneralScreen(
                     contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)
                 ) {
                     SettingsRow(
+                        hugeIcon = R.drawable.hi_calendar03,
+                        title = stringResource(R.string.group_messages_by_date),
+                        subtitle = stringResource(R.string.group_messages_by_date_summary),
+                        icon = Icons.Outlined.DateRange,
+                        iconColor = Color(0xFF3B82F6),
+                        type = SettingsRowType.TOGGLE,
+                        isEnabled = settings.groupMessagesByDate,
+                        onToggle = viewModel::setGroupMessagesByDate
+                    )
+                    SettingsRow(
                         hugeIcon = R.drawable.hi_phone_lock,
                         title = stringResource(R.string.keep_screen_awake),
                         subtitle = stringResource(R.string.keep_screen_awake_summary),
@@ -340,18 +352,28 @@ fun GeneralScreen(
         }
 
         // App Language Modal
+        var languageQuery by remember(showLanguageModal) { mutableStateOf("") }
+        val languages = remember(languageQuery) {
+            AppLanguageOption.entries.filter { it.matchesLanguage(languageQuery) }
+        }
         SettingsSelectionModal(
             visible = showLanguageModal,
             title = stringResource(R.string.app_language),
             subtitle = stringResource(R.string.app_language_prompt),
-            onDismiss = { showLanguageModal = false }
+            onDismiss = { showLanguageModal = false },
+            avoidKeyboard = true,
+            fixedHeight = true,
+            topContent = {
+                FlowSearchBar(languageQuery, { languageQuery = it }, Modifier.fillMaxWidth(),
+                    placeholder = stringResource(R.string.tr_search))
+            }
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
                 contentPadding = PaddingValues(horizontal = SettingsDimensions.ModalHorizontalPadding),
                 verticalArrangement = Arrangement.spacedBy(SettingsDimensions.ModalListItemSpacing)
             ) {
-                items(AppLanguageOption.entries, key = { it.tag }) { language ->
+                items(languages, key = { it.tag }) { language ->
                     SettingsSelectionCard(
                         title = language.label(),
                         description = if (language == AppLanguageOption.SYSTEM) {

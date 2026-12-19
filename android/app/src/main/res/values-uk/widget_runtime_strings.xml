@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Позначити прочитаним</string>
+    <string name="widget_unread_at_position">Непрочитане повідомлення %1$d</string>
+    <string name="widget_unread_next">Наступне непрочитане повідомлення</string>
+    <string name="widget_open_from_sender">Відкрити повідомлення від %1$s</string>
+    <string name="widget_open_named_conversation">Відкрити розмову з %1$s</string>
+    <string name="widget_preview_online">У мережі</string>
+    <string name="widget_call">Зателефонувати</string>
+    <string name="widget_reply_to">Відповісти: %1$s</string>
+    <string name="widget_reminder_heading">Нагадування</string>
+    <string name="widget_reminder_upcoming">Незабаром</string>
+    <string name="widget_reminder_pending">В очікуванні</string>
+    <string name="widget_reminder_open">Відкрити нагадування</string>
+    <string name="widget_mark_done_short">Виконано</string>
+    <string name="widget_open">Відкрити</string>
+    <string name="widget_unlock_counter">Відкрийте застосунок для перегляду</string>
+    <string name="widget_open_inbox">Відкрити вхідні</string>
+    <string name="widget_compose">Написати</string>
+    <string name="widget_search">Пошук</string>
+    <string name="widget_profile">Профіль</string>
+    <string name="widget_nothing_to_show">Тут поки що порожньо</string>
+    <string name="widget_now">Зараз</string>
+    <string name="widget_relative_minutes">%1$d хв</string>
+    <string name="widget_relative_hours">%1$d год</string>
+    <string name="widget_relative_days">%1$d дн.</string>
+    <string name="widget_profile_picture">Фото профілю</string>
+    <string name="widget_open_protected">Відкрийте Flow Message, щоб переглянути захищені дані.</string>
+    <string name="widget_choose_shortcuts">Вибрати ярлики</string>
+    <string name="widget_no_unread_conversations">Немає непрочитаних розмов</string>
+    <string name="widget_add_favorites">Додати до обраного</string>
+    <string name="widget_choose_contact">Вибрати контакт</string>
+    <string name="widget_no_messages_yet">Повідомлень поки немає</string>
+    <string name="widget_choose_message">Вибрати повідомлення</string>
+    <string name="widget_message_unavailable">Це повідомлення недоступне</string>
+    <string name="widget_no_saved_messages">Немає збережених повідомлень</string>
+    <string name="widget_no_recent_attachments">Немає нещодавніх вкладень</string>
+    <string name="widget_no_drafts">Немає чернеток</string>
+    <string name="widget_no_scheduled_messages">Немає запланованих повідомлень</string>
+    <string name="widget_counter_label">Непрочитані повідомлення</string>
+</resources>

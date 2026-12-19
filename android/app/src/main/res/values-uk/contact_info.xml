@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Написати</string>
+    <string name="info_add">Додати контакт</string>
+    <string name="info_total">Усього</string>
+    <string name="info_received">Отримано</string>
+    <string name="info_first">Перше повідомлення</string>
+    <string name="info_last">Останнє повідомлення</string>
+    <string name="info_activity">Активність у розмові</string>
+    <string name="info_call">Зателефонувати</string>
+    <string name="info_edit">Редагувати</string>
+    <string name="info_sent">Надіслано</string>
+</resources>

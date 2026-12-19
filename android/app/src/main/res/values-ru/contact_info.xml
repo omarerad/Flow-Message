@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Написать</string>
+    <string name="info_add">Добавить контакт</string>
+    <string name="info_total">Всего</string>
+    <string name="info_received">Получено</string>
+    <string name="info_first">Первое сообщение</string>
+    <string name="info_last">Последнее сообщение</string>
+    <string name="info_activity">Активность переписки</string>
+    <string name="info_call">Позвонить</string>
+    <string name="info_edit">Изменить</string>
+    <string name="info_sent">Отправлено</string>
+</resources>

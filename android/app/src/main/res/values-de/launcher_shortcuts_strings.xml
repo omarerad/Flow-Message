@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">App-Verknüpfungen</string>
+    <string name="recent_conversation_shortcuts">Verknüpfungen zu letzten Unterhaltungen</string>
+    <string name="recent_conversation_shortcuts_summary">Halte das Flow Message-Symbol gedrückt, um bis zu drei Unterhaltungen zu sehen.</string>
+    <string name="shortcut_conversation_selection">Unterhaltungen auswählen</string>
+    <string name="shortcut_conversation_selection_summary">Wähle aus, welche Unterhaltungen als App-Verknüpfungen erscheinen.</string>
+    <string name="shortcut_recently_messaged">Zuletzt aktiv</string>
+    <string name="shortcut_recently_messaged_summary">Unterhaltungen mit den neuesten Nachrichten anzeigen.</string>
+    <string name="shortcut_frequently_messaged">Am häufigsten aktiv</string>
+    <string name="shortcut_frequently_messaged_summary">Zeige die aktivsten Unterhaltungen der letzten 30 Tage.</string>
+    <string name="shortcut_contact_photos">Kontaktfotos</string>
+    <string name="shortcut_contact_photos_summary">Fotos für Unterhaltungsverknüpfungen verwenden.</string>
+    <string name="shortcut_conversation_unavailable">Unterhaltung nicht verfügbar</string>
+</resources>

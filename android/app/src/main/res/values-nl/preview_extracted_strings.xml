@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">De bestanden zijn klaar.</string>
+    <string name="widget_sample_review">Kun je dit nakijken?</string>
+    <string name="widget_sample_meeting">Vanmiddag is er overleg.</string>
+    <string name="widget_sample_coffee">Gaan we nog koffie drinken?</string>
+    <string name="widget_sample_see_you">Tot snel!</string>
+    <string name="widget_sample_on_my_way">Ik ben onderweg.</string>
+    <string name="widget_sample_reminder">Presentatie voor het overleg versturen.</string>
+    <string name="notification_importance_high">Hoge prioriteit</string>
+    <string name="notification_importance_default">Standaardprioriteit</string>
+    <string name="notification_importance_low">Lage prioriteit</string>
+    <string name="notification_importance_min">Laagste prioriteit</string>
+    <string name="notification_importance_none">Uit</string>
+    <string name="notification_importance_unknown">Prioriteit onbekend</string>
+    <string name="notification_channel_setup">Stel geluid, trillen en pop-upmeldingen voor dit kanaal in.</string>
+    <string name="notes_just_now">Zojuist</string>
+    <string name="notes_minutes_ago">%1$d min geleden</string>
+    <string name="profile_share_basic_description">Deel je naam, telefoonnummer, e-mailadres en adres.</string>
+    <string name="profile_share_select_description">Kies welke persoonlijke gegevens je wilt delen.</string>
+    <string name="wallpaper_use_system_description">Toon de achtergrond van je apparaat in Berichten.</string>
+    <string name="wallpaper_use_custom_description">Kies een afbeelding of stel deze opnieuw in.</string>
+</resources>

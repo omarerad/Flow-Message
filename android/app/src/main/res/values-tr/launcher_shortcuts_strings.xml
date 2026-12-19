@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Uygulama kısayolları</string>
+    <string name="recent_conversation_shortcuts">Son sohbetlerin kısayolları</string>
+    <string name="recent_conversation_shortcuts_summary">Flow Message simgesine basılı tuttuğunuzda en fazla üç sohbet gösterilsin.</string>
+    <string name="shortcut_conversation_selection">Sohbet seçimi</string>
+    <string name="shortcut_conversation_selection_summary">Uygulama kısayollarında gösterilecek sohbetleri seçin.</string>
+    <string name="shortcut_recently_messaged">Son yazışılanlar</string>
+    <string name="shortcut_recently_messaged_summary">En son mesaj gönderilen veya alınan sohbetleri göster.</string>
+    <string name="shortcut_frequently_messaged">En sık yazışılanlar</string>
+    <string name="shortcut_frequently_messaged_summary">Son 30 günde en sık yazıştığınız sohbetleri göster.</string>
+    <string name="shortcut_contact_photos">Kişi fotoğrafları</string>
+    <string name="shortcut_contact_photos_summary">Sohbet kısayollarında fotoğrafları kullan.</string>
+    <string name="shortcut_conversation_unavailable">Sohbet kullanılamıyor</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Kleur uitgaande tekstballonnen</string>
+    <string name="bubble_color_sent_text">Tekstkleur uitgaande berichten</string>
+    <string name="bubble_color_received_background">Kleur inkomende tekstballonnen</string>
+    <string name="bubble_color_received_text">Tekstkleur inkomende berichten</string>
+    <string name="bubble_manual_colors_saved">Handmatig gekozen kleuren blijven bewaard als je kleuren van de contactfoto gebruikt.</string>
+    <string name="bubble_contact_avatar">Contactfoto</string>
+    <string name="bubble_low_contrast">Te weinig tekstcontrast. Het contrast wordt automatisch aangepast.</string>
+    <string name="bubble_shape_title">Vorm van tekstballonnen</string>
+    <string name="bubble_capsule_radius">Gebruik de vooraf ingestelde radius voor volledig afgeronde uiteinden van de capsule.</string>
+    <string name="bubble_show_tails">Toon puntjes bij vormen die dit ondersteunen.</string>
+    <string name="bubble_no_tails">%1$s ondersteunt geen puntjes.</string>
+    <string name="bubble_shape_summary">Kies hoe tekstballonnen eruitzien.</string>
+    <string name="bubble_spacing_summary">Kies de afstand tussen berichten.</string>
+    <string name="bubble_spacing_compact">Compact</string>
+    <string name="bubble_spacing_spacious">Ruim</string>
+    <string name="bubble_spacing_compact_description">Zet berichten dichter bij elkaar.</string>
+    <string name="bubble_spacing_default_description">Evenwichtige afstand tussen berichten.</string>
+    <string name="bubble_spacing_spacious_description">Meer ruimte tussen berichten.</string>
+    <string name="bubble_preview_coffee">Nog steeds zin in koffie?</string>
+    <string name="bubble_preview_park">Ik heb een plek bij het park gevonden.</string>
+    <string name="bubble_preview_agree">Klinkt goed!</string>
+    <string name="bubble_preview_ten">Tot tien uur.</string>
+    <string name="bubble_automatic_contrast">Automatisch contrast</string>
+    <string name="bubble_theme_default">Standaard van thema</string>
+    <string name="bubble_collapse_preview">Livevoorbeeld inklappen</string>
+    <string name="bubble_expand_preview">Livevoorbeeld uitklappen</string>
+    <string name="bubble_shape_default_description">Oorspronkelijke tekstballonnen van Flow Message.</string>
+    <string name="bubble_shape_classic_description">Traditionele tekstballonnen.</string>
+    <string name="bubble_shape_rounded_description">Gelijkmatig afgeronde hoeken.</string>
+    <string name="bubble_shape_soft_description">Extra afgeronde hoeken.</string>
+    <string name="bubble_shape_capsule_description">Volledig afgeronde uiteinden.</string>
+    <string name="bubble_shape_minimal_description">Subtiel afgeronde hoeken.</string>
+    <string name="bubble_shape_asymmetric_description">Eén onderhoek is minder rond.</string>
+    <string name="bubble_shape_classic">Klassiek</string>
+    <string name="bubble_shape_rounded">Afgerond</string>
+    <string name="bubble_shape_soft">Zacht</string>
+    <string name="bubble_shape_capsule">Capsule</string>
+    <string name="bubble_shape_minimal">Minimalistisch</string>
+    <string name="bubble_shape_asymmetric">Asymmetrisch</string>
+    <string name="widget_mark_read_failed">Kan bericht niet als gelezen markeren</string>
+    <string name="widget_share_profile_title">Profiel delen</string>
+    <string name="bubble_default_option">Standaard</string>
+</resources>

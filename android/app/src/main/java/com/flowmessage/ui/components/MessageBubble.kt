@@ -160,7 +160,8 @@ internal fun MessageBubble(
     coachTarget: Modifier = Modifier,
     sendFlight: SendFlight? = null,
     hasPendingLinkPreview: Boolean = false,
-    allowLinkPreviewUpdates: Boolean = true
+    allowLinkPreviewUpdates: Boolean = true,
+    timeOnly: String? = null
 ) {
     val motion = LocalMotionConfig.current
     val theme = LocalFlowTheme.current
@@ -217,7 +218,7 @@ internal fun MessageBubble(
     val isOtpCard = message.isOtp && smartMessaging && !message.otpCode.isNullOrBlank() &&
         translation?.session?.get(message.original()) == null
     val msgSim = message.simSlot ?: simSlot
-    val timeDateText = remember(message.id, message.dateTimestamp, message.dateLabel, message.timestamp, dateFormat, use24HourTime) {
+    val timeDateText = timeOnly ?: remember(message.id, message.dateTimestamp, message.dateLabel, message.timestamp, dateFormat, use24HourTime) {
         DateFormatter.formatMessageDateHeader(message, dateFormat, use24HourTime)
     }
 
@@ -256,7 +257,7 @@ internal fun MessageBubble(
                 if (theme.isDark) Color(0xFFCBD5E1) else Color(0xFF475569)
             }
             Text(
-                text = timeDateText.uppercase(),
+                text = timeDateText.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                 color = headerColor,
                 fontFamily = if (theme.isRetro) androidx.compose.ui.text.font.FontFamily.Monospace else null,
                 fontSize = scaledSp(10.5f),

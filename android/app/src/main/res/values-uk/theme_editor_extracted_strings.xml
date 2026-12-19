@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Експортовано: %1$s.</string>
+    <string name="theme_export_failed">Не вдалося експортувати тему.</string>
+    <string name="theme_draft_imported">Тему імпортовано як чернетку. Збережіть її в розділі «Мої теми».</string>
+    <string name="theme_file_unsupported">Цей файл не містить підтримуваної теми.</string>
+    <string name="theme_file_read_failed">Не вдалося прочитати файл теми.</string>
+    <string name="theme_applied_name">Застосовано: %1$s.</string>
+    <string name="theme_saved_name">Збережено: %1$s.</string>
+    <string name="theme_save_failed">Не вдалося зберегти тему. Спробуйте ще раз.</string>
+    <string name="theme_draft_duplicated">Створено чернетку з копією теми.</string>
+    <string name="theme_colors_interface">Кольори інтерфейсу</string>
+    <string name="theme_colors_typography">Кольори тексту</string>
+    <string name="theme_colors_conversation">Кольори розмови</string>
+    <string name="theme_colors_expand">Показати додаткові кольори</string>
+    <string name="theme_colors_collapse">Сховати додаткові кольори</string>
+    <string name="theme_contrast_warning">Низька контрастність: %1$s.</string>
+    <string name="theme_choose_color">Виберіть колір для цієї чернетки теми.</string>
+    <string name="theme_use_automatic_color">Дібрати колір автоматично</string>
+    <string name="theme_apply_prompt">Застосувати цю тему?</string>
+    <string name="theme_apply_summary">Поки тема активна, Flow Message використовує суцільну заливку й зберігає попередні налаштування матеріалу.</string>
+    <string name="theme_delete_prompt">Видалити цю тему?</string>
+    <string name="theme_delete_summary">Якщо тема активна, Flow Message відновить попередній вигляд.</string>
+    <string name="theme_palette_reset_prompt">Скинути палітру?</string>
+    <string name="theme_palette_reset_summary">Відновити кольори, які були на час відкриття редактора.</string>
+    <string name="theme_import_prompt">Відкрити файл теми?</string>
+    <string name="theme_import_summary">Файл замінить цю чернетку й відкриється як нова тема.</string>
+    <string name="theme_replace_prompt">Замінити кольори чернетки?</string>
+    <string name="theme_replace_summary">Початкова палітра замінить кольори цієї чернетки.</string>
+    <string name="theme_replace">Замінити</string>
+    <string name="theme_discard_prompt">Скасувати незбережені зміни?</string>
+    <string name="theme_discard_summary">Зміни в цій чернетці буде втрачено.</string>
+    <string name="theme_discard">Скасувати зміни</string>
+    <string name="theme_preview_controls">Елементи керування</string>
+    <string name="theme_preview_send">Надіслати</string>
+    <string name="theme_preview_display_name">Відображуване ім’я</string>
+</resources>

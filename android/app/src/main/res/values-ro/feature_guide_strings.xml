@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Personalizează lista de mesaje primite.</string>
+    <string name="guide_tabs_description">Ține apăsată bara de file pentru a adăuga și a gestiona file personalizate.</string>
+    <string name="guide_chat_title">Descoperă mai multe în chat.</string>
+    <string name="guide_chat_description">Deschide orice conversație pentru a descoperi alte moduri de a gestiona mesajele.</string>
+    <string name="guide_chat_waiting">Când apare o conversație, deschide-o. Ghidul va continua acolo.</string>
+    <string name="guide_quick_messages_title">Ține răspunsurile la îndemână.</string>
+    <string name="guide_quick_messages_description">Atinge un răspuns salvat din bara Mesaje rapide pentru a-l insera în ciornă.</string>
+    <string name="guide_quick_messages_options">Atinge cele trei puncte ca să adaugi sau să modifici răspunsuri ori să alegi care apar în bară.</string>
+    <string name="guide_quick_messages_unavailable">Încearcă bara într-un chat în care poți trimite mesaje sau treci la pasul următor.</string>
+    <string name="guide_quick_messages_example">Sună bine!</string>
+    <string name="guide_schedule_title">Trimite mai târziu.</string>
+    <string name="guide_schedule_description">Ține apăsat pe Trimite pentru a programa un mesaj.</string>
+    <string name="guide_schedule_type">Scrie mai întâi o ciornă scurtă. Poți închide fereastra de programare fără a trimite mesajul.</string>
+    <string name="guide_schedule_unavailable">Încearcă într-un chat în care poți trimite SMS-uri sau treci la pasul următor.</string>
+    <string name="guide_reminder_title">Nu mai uita nimic.</string>
+    <string name="guide_reminder_description">Setează un memento pentru ceva la care vrei să revii mai târziu.</string>
+    <string name="guide_reminder_hold">Ține apăsat pe un mesaj, apoi alege „Adaugă un memento”.</string>
+    <string name="guide_reminder_choose">Alege „Adaugă un memento” pentru a deschide fereastra de selecție.</string>
+    <string name="guide_reminder_manage">Alege „Gestionează mementoul” pentru a vedea opțiunile.</string>
+    <string name="guide_reminder_unavailable">Încearcă într-o conversație cu un mesaj trimis sau primit ori treci la pasul următor.</string>
+    <string name="guide_note_title">Păstrează ideile importante la îndemână.</string>
+    <string name="guide_note_description">Adaugă rapid o notiță fără să ieși din conversație.</string>
+    <string name="guide_note_hold">Ține apăsat pe un mesaj, apoi alege „Adaugă la notiță”.</string>
+    <string name="guide_note_choose">Alege „Adaugă la notiță” pentru a deschide o ciornă. O poți închide fără să o salvezi.</string>
+    <string name="guide_note_unavailable">Încearcă într-o conversație cu un mesaj text sau treci la pasul următor.</string>
+    <string name="guide_note_draft">Ciornă</string>
+    <string name="guide_note_save_failed">Nu s-a putut salva notița. Încearcă din nou.</string>
+    <string name="guide_complete_title">Totul e gata.</string>
+    <string name="guide_complete_description">Descoperă plăcerea de a trimite mesaje în stilul tău.</string>
+    <string name="guide_next">Înainte</string>
+    <string name="guide_skip">Omite ghidul</string>
+    <string name="guide_step_indicator">%1$d din %2$d</string>
+    <string name="guide_replay">Reia ghidul funcțiilor</string>
+    <string name="guide_translate_title">Tradu un mesaj.</string>
+    <string name="guide_translate_description">Atinge „Tradu” deasupra câmpului de text ca să vezi ciorna în altă limbă. Ține apăsat pentru setările de traducere.</string>
+    <string name="guide_translate_setup">Dacă traducerea este dezactivată, atinge butonul pentru a deschide setările și a o activa.</string>
+    <string name="guide_translate_attachment_title">Tradu din meniul de atașamente.</string>
+    <string name="guide_translate_attachment_description">Cu traducerea activată, atinge + și alege „Tradu” pentru a previzualiza ciorna. Poți înlocui textul sau păstra originalul.</string>
+    <string name="guide_translate_received">Pentru a traduce un mesaj primit, ține apăsat pe el și alege „Tradu”.</string>
+</resources>

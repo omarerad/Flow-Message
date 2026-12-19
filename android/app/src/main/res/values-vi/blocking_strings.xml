@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Chỉ tin nhắn</string>
+    <string name="blocking_system_tab">Hệ thống đã chặn</string>
+    <string name="blocking_local_title">Chỉ chặn tin nhắn</string>
+    <string name="blocking_system_title">Chặn cuộc gọi và tin nhắn</string>
+    <string name="blocking_local_list_desc">Flow Message chặn tin nhắn từ những người gửi này. Cuộc gọi không bị ảnh hưởng.</string>
+    <string name="blocking_system_list_desc">Android chặn cả cuộc gọi và tin nhắn từ các số này.</string>
+    <string name="blocking_local_desc">Ngừng nhận tin nhắn từ số này trong Flow Message. Bạn vẫn nhận được cuộc gọi.</string>
+    <string name="blocking_system_desc">Thêm số này vào danh sách chặn của Android. Cuộc gọi và tin nhắn từ số này sẽ bị chặn trên thiết bị.</string>
+    <string name="blocking_system_delivery">Android có thể loại bỏ tin nhắn bị chặn trước khi đến Flow Message.</string>
+    <string name="blocking_system_unavailable">Thiết bị này không hỗ trợ chặn ở cấp hệ thống. Bạn vẫn có thể chặn tin nhắn trong Flow Message.</string>
+    <string name="blocking_sms_required">Đặt Flow Message làm ứng dụng SMS mặc định để quản lý các số bị chặn trên Android.</string>
+    <string name="blocking_request_role">Đặt làm ứng dụng SMS mặc định</string>
+    <string name="blocking_empty_local">Không có người gửi bị chặn</string>
+    <string name="blocking_empty_system">Không có số bị chặn</string>
+    <string name="blocking_no_matches">Không có kết quả phù hợp</string>
+    <string name="blocking_system_count">Số bị chặn (%1$d)</string>
+    <string name="blocking_system_heading">Số bị chặn</string>
+    <string name="blocking_add_short">Thêm</string>
+    <string name="blocking_exceptions_heading">Ngoại lệ</string>
+    <string name="blocking_allowed_senders">Người gửi được phép</string>
+    <string name="blocking_allowed_desc">Các quy tắc chặn riêng của Flow Message không áp dụng cho những người gửi này. Android có thể loại bỏ tin nhắn từ các số bị hệ thống chặn trước khi đến ứng dụng.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="other">%d ngoại lệ</item>
+    </plurals>
+    <string name="blocking_alert_all">Tất cả thông báo</string>
+    <string name="blocking_alert_all_desc">Thông báo mỗi khi có tin nhắn</string>
+    <string name="blocking_alert_badge">Chỉ hiện huy hiệu</string>
+    <string name="blocking_alert_badge_desc">Không có âm thanh hay rung</string>
+    <string name="blocking_alert_silent">Im lặng</string>
+    <string name="blocking_alert_silent_desc">Ẩn thông báo tin nhắn bị chặn</string>
+    <string name="blocking_contact_pick_error">Không mở được số trong danh bạ. Bạn có thể nhập số theo cách thủ công.</string>
+    <string name="blocking_exception_invalid">Nhập số hoặc mã người gửi hợp lệ</string>
+    <string name="blocking_exception_duplicate">Ngoại lệ đã tồn tại</string>
+    <string name="blocking_exception_added">Đã thêm ngoại lệ</string>
+    <string name="blocking_exception_removed">Đã xóa ngoại lệ</string>
+    <string name="blocking_search">Tìm theo tên hoặc số</string>
+    <string name="blocking_add">Thêm số</string>
+    <string name="blocking_manual">Nhập số thủ công</string>
+    <string name="blocking_contacts">Chọn từ danh bạ</string>
+    <string name="blocking_conversations">Chọn từ cuộc trò chuyện</string>
+    <string name="blocking_participants">Chọn người tham gia</string>
+    <string name="blocking_group_hint">Chọn từng người tham gia mà bạn muốn chặn.</string>
+    <string name="blocking_group_local">Chặn tin nhắn trong nhóm này</string>
+    <string name="blocking_group_local_desc">Lọc cuộc trò chuyện nhóm này trong Flow Message.</string>
+    <string name="blocking_group_unblock">Bỏ chặn nhóm này</string>
+    <string name="blocking_contact_permission">Cho phép truy cập danh bạ để chọn số điện thoại.</string>
+    <string name="blocking_allow_contacts">Cho phép truy cập danh bạ</string>
+    <string name="blocking_select_all">Chọn tất cả mục đang hiển thị</string>
+    <string name="blocking_deselect_all">Bỏ chọn tất cả</string>
+    <string name="blocking_selected">Đã chọn %1$d</string>
+    <string name="blocking_conversations_selected">Đã chọn %1$d cuộc trò chuyện</string>
+    <string name="blocking_already_label">Đã chặn trước đó</string>
+    <string name="blocking_input_label">Số hoặc mã người gửi</string>
+    <string name="blocking_input_hint">Phân tách các mục bằng cách xuống dòng, dùng dấu phẩy hoặc dấu chấm phẩy.</string>
+    <string name="blocking_entry_count">Đã nhập %1$d · Mới %2$d · Đã chặn %3$d</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="other">%d mục trùng lặp</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="other">%d mục không hợp lệ</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="other">%d mục không được hỗ trợ</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Kiểm tra cách chặn đã chọn, các mục có số của bạn và ngoại lệ trong ứng dụng.</string>
+    <string name="blocking_review_more">Xem thêm %1$d mục</string>
+    <string name="blocking_limit">Mỗi lần nhập tối đa %1$d số, không quá 100.000 ký tự.</string>
+    <string name="blocking_block">Chặn</string>
+    <plurals name="blocking_apply">
+        <item quantity="other">Chặn %d số</item>
+    </plurals>
+    <string name="blocking_edit_title">Chặn hoặc bỏ chặn</string>
+    <string name="blocking_unblock_local">Bỏ chặn tin nhắn</string>
+    <string name="blocking_unblock_system">Xóa khỏi danh sách chặn của hệ thống</string>
+    <string name="blocking_unblock_both">Bỏ chặn trong cả hai danh sách</string>
+    <string name="blocking_unblock">Bỏ chặn</string>
+    <string name="blocking_unblock_named">Bỏ chặn %1$s</string>
+    <string name="blocking_unblock_prompt">Xóa %1$d mục đã chọn khỏi %2$s?</string>
+    <string name="blocking_both_status">Bị chặn trong cả hai danh sách</string>
+    <string name="blocking_local_status">Bị chặn trong Flow Message</string>
+    <string name="blocking_system_status">Bị Android chặn</string>
+    <string name="blocking_result">Đã đổi %1$d · Đã áp dụng trước đó %2$d · Lỗi %3$d</string>
+    <string name="blocking_role_unavailable">Android không mở được yêu cầu đặt ứng dụng SMS mặc định.</string>
+    <string name="blocking_busy">Đang áp dụng thay đổi…</string>
+</resources>

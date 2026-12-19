@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Dışa aktarıldı: %1$s.</string>
+    <string name="theme_export_failed">Tema dışa aktarılamadı.</string>
+    <string name="theme_draft_imported">Tema taslak olarak içe aktarıldı. Temalarım’a kaydedin.</string>
+    <string name="theme_file_unsupported">Bu tema dosyası desteklenmiyor.</string>
+    <string name="theme_file_read_failed">Tema dosyası okunamadı.</string>
+    <string name="theme_applied_name">Uygulandı: %1$s.</string>
+    <string name="theme_saved_name">Kaydedildi: %1$s.</string>
+    <string name="theme_save_failed">Tema kaydedilemedi. Tekrar deneyin.</string>
+    <string name="theme_draft_duplicated">Tema taslak olarak kopyalandı.</string>
+    <string name="theme_colors_interface">Arayüz renkleri</string>
+    <string name="theme_colors_typography">Metin renkleri</string>
+    <string name="theme_colors_conversation">Sohbet renkleri</string>
+    <string name="theme_colors_expand">Gelişmiş renk ayarlarını göster</string>
+    <string name="theme_colors_collapse">Gelişmiş renk ayarlarını gizle</string>
+    <string name="theme_contrast_warning">Düşük kontrast: %1$s.</string>
+    <string name="theme_choose_color">Bu tema taslağı için bir renk seçin.</string>
+    <string name="theme_use_automatic_color">Rengi otomatik seç</string>
+    <string name="theme_apply_prompt">Bu tema uygulansın mı?</string>
+    <string name="theme_apply_summary">Bu tema etkinken Flow Message düz renk kullanır ve önceki malzeme ayarlarınızı saklar.</string>
+    <string name="theme_delete_prompt">Bu tema silinsin mi?</string>
+    <string name="theme_delete_summary">Bu tema etkinse Flow Message önceki görünümü geri yükler.</string>
+    <string name="theme_palette_reset_prompt">Palet sıfırlansın mı?</string>
+    <string name="theme_palette_reset_summary">Düzenleyici açıldığında kullanılan renkleri geri yükle.</string>
+    <string name="theme_import_prompt">Tema dosyası açılsın mı?</string>
+    <string name="theme_import_summary">Dosya bu taslağın yerini alıp yeni bir tema olarak açılacak.</string>
+    <string name="theme_replace_prompt">Taslak renkleri değiştirilsin mi?</string>
+    <string name="theme_replace_summary">Başlangıç paleti bu taslaktaki renklerin yerini alacak.</string>
+    <string name="theme_replace">Değiştir</string>
+    <string name="theme_discard_prompt">Kaydedilmemiş değişikliklerden vazgeçilsin mi?</string>
+    <string name="theme_discard_summary">Bu taslaktaki değişiklikler kaybolacak.</string>
+    <string name="theme_discard">Vazgeç</string>
+    <string name="theme_preview_controls">Denetimler</string>
+    <string name="theme_preview_send">Gönder</string>
+    <string name="theme_preview_display_name">Görünen ad</string>
+</resources>

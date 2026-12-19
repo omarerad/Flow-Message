@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Sistem și mediu de execuție</string>
+    <string name="advanced_restart">Repornește aplicația</string>
+    <string name="advanced_restart_summary">Repornește aplicația în siguranță și reîncarcă serviciile native.</string>
+    <string name="advanced_clear_temporary">Șterge datele temporare</string>
+    <string name="advanced_clear_temporary_summary">Șterge fișierele temporare din memoria cache (%1$s) fără a șterge mesajele sau setările.</string>
+    <string name="advanced_reset_settings">Resetează setările aplicației</string>
+    <string name="advanced_reset_settings_summary">Restabilește setările prestabilite fără să ștergi datele.</string>
+    <string name="advanced_restart_title">Repornești Flow Message?</string>
+    <string name="advanced_restart_prompt">Repornești aplicația? Mesajele, notițele și elementele programate se păstrează.</string>
+    <string name="advanced_reset_title">Resetezi toate setările?</string>
+    <string name="advanced_reset_prompt">Restabilești setările prestabilite pentru mesaje, aspect și sunet? Conversațiile, notițele și mesajele programate se păstrează.</string>
+    <string name="advanced_reset_defaults">Restabilește valorile prestabilite</string>
+    <string name="advanced_clear_prompt">Ștergi fișierele temporare pentru avatare, previzualizări de linkuri și imagini de fundal (%1$s)? Mesajele, atașamentele, setările, copiile de siguranță și numerele blocate se păstrează.</string>
+    <string name="common_clear">Șterge</string>
+    <string name="common_reset">Resetează</string>
+</resources>

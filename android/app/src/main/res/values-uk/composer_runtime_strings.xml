@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Введіть ім’я або номер телефону</string>
+    <string name="recipient_add_more">Додати ще…</string>
+    <string name="compose_sms_hint">Текст повідомлення (SMS)</string>
+    <string name="compose_mms_hint">Текст повідомлення (MMS)</string>
+    <string name="chat_reading_message">Читаємо повідомлення вголос…</string>
+    <string name="chat_stop_reading">Зупинити читання</string>
+    <string name="chat_read_aloud_stop">Зупинити</string>
+    <string name="chat_results_count">Результатів: %1$d</string>
+    <string name="schedule_empty_description">Напишіть повідомлення в розмові, а потім натисніть і утримуйте «Надіслати», щоб запланувати надсилання.</string>
+    <string name="schedule_delete_multiple_title">Видалити заплановані повідомлення?</string>
+    <string name="schedule_delete_multiple_description">Видалити вибрані повідомлення (%1$d)? Їх надсилання буде скасовано.</string>
+    <string name="schedule_send_now_title">Надіслати повідомлення зараз?</string>
+    <string name="schedule_send_now_description">Надіслати заплановане повідомлення зараз? Одержувач: %1$s.</string>
+    <string name="schedule_cancel_title">Скасувати заплановане надсилання?</string>
+    <string name="schedule_cancel_description">Скасувати заплановане надсилання для %1$s? Повідомлення не буде надіслано автоматично.</string>
+    <string name="schedule_delete_title">Видалити заплановане повідомлення?</string>
+    <string name="schedule_delete_description">Запис про це заплановане повідомлення буде видалено назавжди.</string>
+    <string name="schedule_scheduled_at">Заплановано: %1$s</string>
+    <string name="schedule_edit_message">Редагувати повідомлення</string>
+</resources>

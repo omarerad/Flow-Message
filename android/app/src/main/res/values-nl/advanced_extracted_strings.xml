@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Systeem en runtime</string>
+    <string name="advanced_restart">App opnieuw starten</string>
+    <string name="advanced_restart_summary">Start de app veilig opnieuw en laad ingebouwde services opnieuw.</string>
+    <string name="advanced_clear_temporary">Tijdelijke gegevens wissen</string>
+    <string name="advanced_clear_temporary_summary">Wis tijdelijke cachebestanden (%1$s) zonder berichten of instellingen te verwijderen.</string>
+    <string name="advanced_reset_settings">App-instellingen resetten</string>
+    <string name="advanced_reset_settings_summary">Herstel alle standaardinstellingen zonder gegevens te wissen.</string>
+    <string name="advanced_restart_title">Flow Message opnieuw starten?</string>
+    <string name="advanced_restart_prompt">App opnieuw starten? Je berichten, notities en geplande items blijven bewaard.</string>
+    <string name="advanced_reset_title">Alle instellingen resetten?</string>
+    <string name="advanced_reset_prompt">Standaardinstellingen voor berichten, weergave en geluid herstellen? Gesprekken, notities en geplande berichten blijven bewaard.</string>
+    <string name="advanced_reset_defaults">Standaardinstellingen herstellen</string>
+    <string name="advanced_clear_prompt">Tijdelijke bestanden voor profielfoto’s, linkvoorbeelden en achtergronden wissen (%1$s)? Berichten, bijlagen, instellingen, back-ups en geblokkeerde nummers blijven bewaard.</string>
+    <string name="common_clear">Wissen</string>
+    <string name="common_reset">Resetten</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Wpisz lub wybierz co najmniej jednego odbiorcę.</string>
+    <string name="compose_message_required">Najpierw wpisz wiadomość.</string>
+    <string name="compose_shorten_for_contact">Skróć wersję roboczą przed dodaniem tego kontaktu.</string>
+    <string name="compose_shorten_for_location">Skróć wersję roboczą przed dodaniem lokalizacji.</string>
+    <string name="compose_schedule_sms_only">Można zaplanować tylko wysyłkę SMS-ów.</string>
+    <string name="chat_wait_for_mms">Poczekaj na zakończenie przetwarzania bieżącego MMS-a.</string>
+    <string name="privacy_lock_chat_failed">Nie udało się zablokować dostępu do rozmowy.</string>
+    <string name="privacy_chat_lock_removed">Usunięto blokadę czatu.</string>
+    <string name="media_saved_to_device">Zapisano na urządzeniu</string>
+    <string name="media_save_failed">Nie udało się zapisać multimediów</string>
+    <string name="media_attachment_share_failed">Nie można udostępnić załącznika</string>
+    <string name="media_share_failed">Nie udało się udostępnić multimediów</string>
+    <string name="appearance_choose_font_file">Wybierz plik czcionki TTF lub OTF.</string>
+    <string name="appearance_choose_blur">Wybierz „Rozmycie” lub „Matowe szkło”.</string>
+    <string name="appearance_custom_theme_solid">Własne motywy używają stylu „Nieprzezroczysty”.</string>
+    <string name="appearance_material_choose_another">Wybierz inny motyw, aby zmienić materiał.</string>
+    <string name="appearance_choose_solid_first">Najpierw wybierz styl „Nieprzezroczysty”.</string>
+    <string name="profile_details_copied">Skopiowano dane profilu.</string>
+    <string name="profile_qr_saved">Zapisano obraz kodu QR.</string>
+    <string name="profile_image_destination_failed">Nie udało się otworzyć okna wyboru miejsca zapisu obrazu.</string>
+    <string name="profile_field_missing">Nie dodano</string>
+    <string name="profile_format_summary">Wybierz sposób wyświetlania swoich danych w wiadomości.</string>
+    <string name="profile_save_format_failed">Nie udało się zapisać formatu wiadomości.</string>
+    <string name="advanced_sms_active">Flow Message to domyślna aplikacja do SMS-ów.</string>
+    <string name="advanced_sms_set">Ustaw Flow Message jako domyślną aplikację do SMS-ów.</string>
+    <string name="advanced_sms_default_badge">Domyślna</string>
+    <string name="advanced_sms_not_default_badge">Nie jest domyślna</string>
+    <string name="advanced_sms_active_prompt">Flow Message to domyślna aplikacja do SMS-ów. Otworzyć ustawienia Androida, by to sprawdzić lub zmienić?</string>
+    <string name="schedule_failed_missed">Nieudane lub pominięte</string>
+</resources>

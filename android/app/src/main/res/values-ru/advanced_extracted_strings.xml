@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Система и среда выполнения</string>
+    <string name="advanced_restart">Перезапустить приложение</string>
+    <string name="advanced_restart_summary">Безопасно перезапустить приложение и заново загрузить встроенные службы.</string>
+    <string name="advanced_clear_temporary">Очистить временные данные</string>
+    <string name="advanced_clear_temporary_summary">Удалить временные файлы кеша (%1$s), сохранив сообщения и настройки.</string>
+    <string name="advanced_reset_settings">Сбросить настройки приложения</string>
+    <string name="advanced_reset_settings_summary">Восстановить настройки по умолчанию без удаления данных.</string>
+    <string name="advanced_restart_title">Перезапустить Flow Message?</string>
+    <string name="advanced_restart_prompt">Перезапустить приложение? Сообщения, заметки и запланированные действия сохранятся.</string>
+    <string name="advanced_reset_title">Сбросить все настройки?</string>
+    <string name="advanced_reset_prompt">Сбросить настройки сообщений, оформления и звука? Переписки, заметки и запланированные сообщения сохранятся.</string>
+    <string name="advanced_reset_defaults">Вернуть настройки по умолчанию</string>
+    <string name="advanced_clear_prompt">Удалить временные файлы аватаров, предпросмотра ссылок и обоев (%1$s)? Сообщения, вложения, настройки, резервные копии и заблокированные номера сохранятся.</string>
+    <string name="common_clear">Очистить</string>
+    <string name="common_reset">Сбросить</string>
+</resources>

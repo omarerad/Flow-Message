@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Nhập hoặc chọn ít nhất một người nhận.</string>
+    <string name="compose_message_required">Nhập tin nhắn trước.</string>
+    <string name="compose_shorten_for_contact">Rút ngắn bản nháp trước khi thêm liên hệ này.</string>
+    <string name="compose_shorten_for_location">Rút ngắn bản nháp trước khi thêm vị trí của bạn.</string>
+    <string name="compose_schedule_sms_only">Chỉ có thể lên lịch gửi SMS.</string>
+    <string name="chat_wait_for_mms">Chờ xử lý xong MMS hiện tại.</string>
+    <string name="privacy_lock_chat_failed">Không thể khóa cuộc trò chuyện này.</string>
+    <string name="privacy_chat_lock_removed">Đã bỏ khóa cuộc trò chuyện.</string>
+    <string name="media_saved_to_device">Đã lưu vào thiết bị</string>
+    <string name="media_save_failed">Không thể lưu nội dung đa phương tiện</string>
+    <string name="media_attachment_share_failed">Không thể chia sẻ tệp đính kèm</string>
+    <string name="media_share_failed">Không thể chia sẻ nội dung đa phương tiện</string>
+    <string name="appearance_choose_font_file">Chọn tệp phông chữ TTF hoặc OTF.</string>
+    <string name="appearance_choose_blur">Chọn Làm mờ hoặc Kính mờ.</string>
+    <string name="appearance_custom_theme_solid">Giao diện tùy chỉnh dùng kiểu Không trong suốt.</string>
+    <string name="appearance_material_choose_another">Chọn giao diện khác để thay đổi chất liệu.</string>
+    <string name="appearance_choose_solid_first">Trước tiên, chọn kiểu Không trong suốt.</string>
+    <string name="profile_details_copied">Đã sao chép thông tin hồ sơ.</string>
+    <string name="profile_qr_saved">Đã lưu ảnh mã QR.</string>
+    <string name="profile_image_destination_failed">Không mở được trình chọn nơi lưu ảnh.</string>
+    <string name="profile_field_missing">Chưa thêm</string>
+    <string name="profile_format_summary">Chọn cách hiển thị thông tin của bạn trong tin nhắn.</string>
+    <string name="profile_save_format_failed">Không thể lưu định dạng tin nhắn.</string>
+    <string name="advanced_sms_active">Flow Message là ứng dụng SMS mặc định.</string>
+    <string name="advanced_sms_set">Đặt Flow Message làm ứng dụng SMS mặc định.</string>
+    <string name="advanced_sms_default_badge">Mặc định</string>
+    <string name="advanced_sms_not_default_badge">Không phải mặc định</string>
+    <string name="advanced_sms_active_prompt">Flow Message là ứng dụng SMS mặc định. Mở phần Cài đặt của Android để xem hoặc thay đổi?</string>
+    <string name="schedule_failed_missed">Không gửi được hoặc lỡ giờ gửi</string>
+</resources>

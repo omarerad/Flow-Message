@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Pliki są gotowe.</string>
+    <string name="widget_sample_review">Możesz na to zerknąć?</string>
+    <string name="widget_sample_meeting">Dziś po południu zebranie.</string>
+    <string name="widget_sample_coffee">Nadal jesteśmy umówieni na kawę?</string>
+    <string name="widget_sample_see_you">Do zobaczenia!</string>
+    <string name="widget_sample_on_my_way">Już jestem w drodze.</string>
+    <string name="widget_sample_reminder">Wysłać prezentację przed zebraniem.</string>
+    <string name="notification_importance_high">Wysoki priorytet</string>
+    <string name="notification_importance_default">Domyślny priorytet</string>
+    <string name="notification_importance_low">Niski priorytet</string>
+    <string name="notification_importance_min">Najniższy priorytet</string>
+    <string name="notification_importance_none">Wyłączone</string>
+    <string name="notification_importance_unknown">Nieznany priorytet</string>
+    <string name="notification_channel_setup">Ustaw dźwięk, wibracje i wyskakujące powiadomienia kanału.</string>
+    <string name="notes_just_now">Przed chwilą</string>
+    <string name="notes_minutes_ago">%1$d min temu</string>
+    <string name="profile_share_basic_description">Udostępnij imię i nazwisko, numer telefonu, e-mail i adres.</string>
+    <string name="profile_share_select_description">Wybierz, które dane osobowe chcesz udostępnić.</string>
+    <string name="wallpaper_use_system_description">Używaj tapety urządzenia w aplikacji Wiadomości.</string>
+    <string name="wallpaper_use_custom_description">Wybierz lub zresetuj obraz.</string>
+</resources>

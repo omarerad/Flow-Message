@@ -50,29 +50,26 @@ object MotionEasings {
 }
 
 object MotionSprings {
-    /** Snappy interactive release for buttons and rows */
-    fun <T> interactive(visibilityThreshold: T? = null): SpringSpec<T> =
-        spring(dampingRatio = 0.65f, stiffness = 260f, visibilityThreshold = visibilityThreshold)
+    // Material 3 standard spatial springs. Tiny scale changes need a finer
+    // threshold than Compose's default 0.01f (a row press moves just 0.015f).
+    fun interactive(): SpringSpec<Float> =
+        spring(dampingRatio = 0.9f, stiffness = 700f, visibilityThreshold = 0.0005f)
 
-    /** Strict settle without overshoot */
-    fun <T> settle(visibilityThreshold: T? = null): SpringSpec<T> =
-        spring(dampingRatio = 0.95f, stiffness = 300f, visibilityThreshold = visibilityThreshold)
+    fun <T> switchToggle(): SpringSpec<T> =
+        spring(dampingRatio = 0.9f, stiffness = 700f)
 
-    /** Responsive spring for switch thumbs */
-    fun <T> switchToggle(visibilityThreshold: T? = null): SpringSpec<T> =
-        spring(dampingRatio = 0.68f, stiffness = 280f, visibilityThreshold = visibilityThreshold)
+    fun <T> settle(): SpringSpec<T> =
+        spring(dampingRatio = 0.9f, stiffness = 300f)
 
-    /** Damped horizontal placement for moving list items */
     fun navSlide(): SpringSpec<IntOffset> =
         spring(
-            dampingRatio = 0.92f,
-            stiffness = 380f,
+            dampingRatio = 0.9f,
+            stiffness = 300f,
             visibilityThreshold = IntOffset.VisibilityThreshold
         )
 
-    /** Small, quickly damped scale for content changing state */
     fun modalScale(): SpringSpec<Float> =
-        spring(dampingRatio = 0.82f, stiffness = 460f, visibilityThreshold = 0.001f)
+        spring(dampingRatio = 0.9f, stiffness = 300f, visibilityThreshold = 0.001f)
 
 }
 
@@ -179,24 +176,33 @@ object ModalMotion {
     }
 }
 
-private const val NavigationDuration = 290
-private val navigationEasing = CubicBezierEasing(0.25f, 0f, 0.25f, 1f)
+// Inbox and chat move and crossfade together, including on Back.
+private const val NavigationDuration = 350
+private const val ChatDuration = 380
+private val chatEasing = CubicBezierEasing(0.28f, 0f, 0.22f, 1f)
+private val chatFade = tween<Float>(ChatDuration, easing = chatEasing)
+private val chatSlide = tween<IntOffset>(ChatDuration, easing = chatEasing)
+private val navigationEasing = MotionEasings.EaseInOut
 private val navigationFade = tween<Float>(NavigationDuration, easing = navigationEasing)
 private val navigationSlide = tween<IntOffset>(NavigationDuration, easing = navigationEasing)
 
-internal fun MotionConfig.navigationEnter(travel: Int, forward: Boolean = true): EnterTransition {
+internal fun MotionConfig.navigationEnter(travel: Int, forward: Boolean = true, inboxChat: Boolean = false): EnterTransition {
     if (!allowsEffects) return EnterTransition.None
     if (!allowsMovement) return fadeIn(effects(100))
-    return fadeIn(navigationFade) + slideInHorizontally(navigationSlide) {
-        if (forward) travel else -travel / 2
+    val fade = if (inboxChat) chatFade else navigationFade
+    return fadeIn(fade) + slideInHorizontally(if (inboxChat) chatSlide else navigationSlide) {
+        val distance = if (inboxChat) travel * 5 / 8 else travel
+        if (forward) distance else -distance / 2
     }
 }
 
-internal fun MotionConfig.navigationExit(travel: Int, forward: Boolean = true): ExitTransition {
+internal fun MotionConfig.navigationExit(travel: Int, forward: Boolean = true, inboxChat: Boolean = false): ExitTransition {
     if (!allowsEffects) return ExitTransition.None
     if (!allowsMovement) return fadeOut(effects(100))
-    return fadeOut(navigationFade) + slideOutHorizontally(navigationSlide) {
-        if (forward) -travel / 2 else travel
+    val fade = if (inboxChat) chatFade else navigationFade
+    return fadeOut(fade) + slideOutHorizontally(if (inboxChat) chatSlide else navigationSlide) {
+        val distance = if (inboxChat) travel * 5 / 8 else travel
+        if (forward) -distance / 2 else distance
     }
 }
 internal fun MotionConfig.contentEnter(scale: Float = 1f): EnterTransition {
@@ -211,7 +217,7 @@ internal fun MotionConfig.contentExit(scale: Float = 1f): ExitTransition {
     if (!allowsEffects) return ExitTransition.None
     val fade = fadeOut(fastEffects())
     return if (allowsMovement && scale != 1f) {
-        fade + scaleOut(targetScale = scale, animationSpec = fastEffects())
+        fade + scaleOut(targetScale = scale, animationSpec = MotionSprings.modalScale())
     } else fade
 }
 
@@ -226,13 +232,13 @@ internal fun MotionConfig.expandEnter() = contentEnter() +
     if (allowsMovement) expandVertically(MotionSprings.settle()) else EnterTransition.None
 
 internal fun MotionConfig.expandExit() = contentExit() +
-    if (allowsMovement) shrinkVertically(fastEffects()) else ExitTransition.None
+    if (allowsMovement) shrinkVertically(MotionSprings.settle()) else ExitTransition.None
 
 internal fun MotionConfig.revealEnter() = contentEnter() +
     if (allowsMovement) expandHorizontally(MotionSprings.settle()) else EnterTransition.None
 
 internal fun MotionConfig.revealExit() = contentExit() +
-    if (allowsMovement) shrinkHorizontally(fastEffects()) else ExitTransition.None
+    if (allowsMovement) shrinkHorizontally(MotionSprings.settle()) else ExitTransition.None
 
 @Composable
 internal fun rememberLoadingPulse(loading: Boolean): State<Float>? {
@@ -259,8 +265,8 @@ internal fun LazyItemScope.motionItem(motion: MotionConfig): Modifier =
         placementSpec = MotionSprings.navSlide()
     )
 
-private const val ListItemExitDurationMillis = 110
-private const val ListItemExitStaggerMillis = 15
+private const val ListItemExitDurationMillis = 180
+private const val ListItemExitStaggerMillis = 5
 private const val ListItemExitMaxStaggerIndex = 7
 internal const val MaxListItemExitDurationMillis =
     ListItemExitDurationMillis + ListItemExitStaggerMillis * ListItemExitMaxStaggerIndex
@@ -274,6 +280,7 @@ internal fun LazyItemScope.removableListItem(
     fadeInSpec = null,
     fadeOutSpec = tween(
         durationMillis = ListItemExitDurationMillis,
+        easing = MotionEasings.EaseInOut,
         delayMillis = if (stagger) {
             viewportIndex.coerceIn(0, ListItemExitMaxStaggerIndex) * ListItemExitStaggerMillis
         } else 0

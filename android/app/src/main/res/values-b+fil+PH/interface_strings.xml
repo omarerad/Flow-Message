@@ -624,4 +624,6 @@
     <string name="greeting_night">Magandang gabi</string>
     <string name="widget_profile_default_name">User</string>
     <string name="widget_profile_set_up">I-set up ang profile mo</string>
+    <string name="group_messages_by_date">Pangkatin ang mga mensahe ayon sa petsa</string>
+    <string name="group_messages_by_date_summary">Ipakita ang petsa sa itaas ng bawat pangkat at oras lang sa bawat mensahe.</string>
 </resources>

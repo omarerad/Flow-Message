@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">เปิดการตั้งค่า</string>
+    <string name="home_block_number_prompt">บล็อก %1$s ไหม ระบบจะแยกกักข้อความจากหมายเลขนี้ไว้</string>
+    <string name="home_delete_named_thread">ลบการสนทนากับ %1$s ไหม ระบบจะย้ายการสนทนาพร้อมข้อความไปที่ถังขยะ</string>
+    <string name="home_delete_selected_title">ลบการสนทนา</string>
+    <string name="home_delete_selected_threads">ย้ายการสนทนาที่เลือก %1$d รายการพร้อมข้อความไปที่ถังขยะไหม</string>
+    <string name="home_hide_otp">ซ่อนจากรหัสยืนยัน</string>
+    <string name="home_hide_otp_prompt">ซ่อนจากรหัสยืนยันไหม</string>
+    <string name="home_hide_otp_hint">คุณยังดูข้อความนี้ได้ในการสนทนาเดิม</string>
+    <string name="common_hide">ซ่อน</string>
+    <string name="archive_unarchive_selected">นำรายการที่เลือกออกจากที่เก็บถาวร</string>
+    <string name="archive_search">ค้นหาการสนทนาที่เก็บถาวร</string>
+</resources>

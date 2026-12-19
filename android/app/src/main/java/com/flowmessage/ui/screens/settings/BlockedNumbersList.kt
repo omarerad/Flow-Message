@@ -155,7 +155,7 @@ internal fun BlockedNumbersList(
                             SenderDescription(
                                 stringResource(if (local) R.string.blocking_local_list_desc else R.string.blocking_system_list_desc),
                                 Modifier.padding(top = 12.dp, bottom = 16.dp)
-                                    .animateContentSize(motion.spatial(MotionSprings.interactive()))
+                                    .animateContentSize(motion.spatial(MotionSprings.settle()))
                             )
                             SenderSectionHeading(
                                 title = if (available) stringResource(

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Lối tắt ứng dụng</string>
+    <string name="recent_conversation_shortcuts">Lối tắt đến cuộc trò chuyện gần đây</string>
+    <string name="recent_conversation_shortcuts_summary">Nhấn giữ biểu tượng Flow Message để xem tối đa ba cuộc trò chuyện.</string>
+    <string name="shortcut_conversation_selection">Chọn cuộc trò chuyện</string>
+    <string name="shortcut_conversation_selection_summary">Chọn cuộc trò chuyện hiển thị trong lối tắt ứng dụng.</string>
+    <string name="shortcut_recently_messaged">Nhắn tin gần đây</string>
+    <string name="shortcut_recently_messaged_summary">Hiện cuộc trò chuyện có tin nhắn mới nhất.</string>
+    <string name="shortcut_frequently_messaged">Nhắn tin thường xuyên nhất</string>
+    <string name="shortcut_frequently_messaged_summary">Hiện các cuộc trò chuyện thường dùng nhất trong 30 ngày qua.</string>
+    <string name="shortcut_contact_photos">Ảnh liên hệ</string>
+    <string name="shortcut_contact_photos_summary">Dùng ảnh cho lối tắt cuộc trò chuyện.</string>
+    <string name="shortcut_conversation_unavailable">Cuộc trò chuyện không khả dụng</string>
+</resources>

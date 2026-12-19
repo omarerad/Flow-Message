@@ -729,6 +729,8 @@ data class AppSettings(
     val deliverySoundEnabled: Boolean = true,
     val readOutLoud: ReadOutLoudOption = ReadOutLoudOption.OFF,
     val ttsRate: Float = 1.0f,
+    val offlineVoice: String? = null,
+    val voiceWifiOnly: Boolean = false,
     // Legacy voice overrides are retained for compatibility with existing settings and backups.
     val ttsVoice: String? = null,
     val ttsVoiceName: String? = null,
@@ -773,6 +775,7 @@ data class AppSettings(
     val confirmBeforeBlocking: Boolean = true,
     val keepScreenAwake: Boolean = false,
     val rememberChatPosition: Boolean = true,
+    val groupMessagesByDate: Boolean = true,
     val animationsEnabled: Boolean = true,
     val reduceMotion: Boolean = false,
     val messageSendAnimationEnabled: Boolean = true,
@@ -833,7 +836,25 @@ enum class AppLanguageOption(val tag: String, val label: String) {
     INDONESIAN("id-ID", "Bahasa Indonesia"),
     FILIPINO("fil-PH", "Filipino"),
     PERSIAN("fa-IR", "فارسی"),
-    ARABIC("ar", "العربية")
+    ARABIC("ar", "العربية"),
+    TURKISH("tr", "Türkçe"),
+    RUSSIAN("ru", "Русский"),
+    GERMAN("de", "Deutsch"),
+    ITALIAN("it", "Italiano"),
+    POLISH("pl", "Polski"),
+    VIETNAMESE("vi", "Tiếng Việt"),
+    UKRAINIAN("uk", "Українська"),
+    THAI("th", "ไทย"),
+    DUTCH("nl", "Nederlands"),
+    ROMANIAN("ro", "Română");
+
+    private val searchTerms by lazy {
+        val locale = java.util.Locale.forLanguageTag(tag)
+        listOf(tag, label, locale.getDisplayName(java.util.Locale.ENGLISH))
+    }
+
+    fun matchesLanguage(query: String): Boolean =
+        this == SYSTEM || query.isBlank() || searchTerms.any { it.contains(query.trim(), ignoreCase = true) }
 }
 
 @Serializable

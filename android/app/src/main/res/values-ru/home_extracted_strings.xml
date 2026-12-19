@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Открыть настройки</string>
+    <string name="home_block_number_prompt">Заблокировать %1$s? Сообщения с этого номера будут помещены в карантин.</string>
+    <string name="home_delete_named_thread">Удалить переписку с %1$s? Она переместится в корзину вместе с сообщениями.</string>
+    <string name="home_delete_selected_title">Удалить переписки</string>
+    <string name="home_delete_selected_threads">Переместить выбранные переписки (%1$d) вместе с сообщениями в корзину?</string>
+    <string name="home_hide_otp">Скрыть из кодов подтверждения</string>
+    <string name="home_hide_otp_prompt">Скрыть из кодов подтверждения?</string>
+    <string name="home_hide_otp_hint">Сообщение останется в исходной переписке.</string>
+    <string name="common_hide">Скрыть</string>
+    <string name="archive_unarchive_selected">Вернуть выбранные из архива</string>
+    <string name="archive_search">Поиск в архиве переписок</string>
+</resources>

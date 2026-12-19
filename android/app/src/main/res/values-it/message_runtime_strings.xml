@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Nessun messaggio corrispondente</string>
+    <string name="chat_try_search">Prova a cercare altre parole.</string>
+    <string name="chat_start_message">Invia un messaggio per iniziare la conversazione.</string>
+    <string name="notes_title">Note</string>
+    <string name="notes_search">Cerca nelle note…</string>
+    <string name="notes_no_matches">Nessuna nota corrispondente</string>
+    <string name="notes_empty">Ancora nessuna nota</string>
+    <string name="notes_no_matching_query">Nessuna nota trovata per “%1$s”.</string>
+    <string name="notes_empty_description">Annota idee, bozze e promemoria. Tutto si salva in automatico.</string>
+    <string name="notes_create">Crea nota</string>
+    <string name="notes_new">Nuova nota</string>
+    <string name="notes_delete">Elimina nota</string>
+    <string name="notes_untitled">Nota senza titolo</string>
+    <string name="notes_no_content">Nessun contenuto</string>
+    <string name="notes_select_item">Seleziona elemento</string>
+    <string name="notes_send_as_message">Invia come messaggio</string>
+    <string name="reminders_empty_description">Imposta un promemoria per qualsiasi messaggio per ricevere un avviso al momento giusto.</string>
+    <string name="reminders_delete">Elimina promemoria</string>
+    <string name="reminders_active">Attivi</string>
+    <string name="reminders_attention">Da controllare</string>
+    <string name="reminders_completed">Completati</string>
+</resources>

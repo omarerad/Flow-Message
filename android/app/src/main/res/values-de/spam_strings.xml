@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Spamschutz</string>
+    <string name="spam_protection_switch">Automatischer Spamschutz</string>
+    <string name="spam_protection_description">Eingehende Nachrichten offline prüfen und in Unterhaltungen warnen.</string>
+    <string name="spam_sensitivity">Empfindlichkeit des Filters</string>
+    <string name="spam_conservative">Niedrig</string>
+    <string name="spam_balanced">Ausgewogen</string>
+    <string name="spam_aggressive">Hoch</string>
+    <string name="spam_conservative_description">Bei mehreren klaren Anzeichen für Betrug warnen.</string>
+    <string name="spam_balanced_description">Auch bei bestimmten verdächtigen Links und Anfragen warnen.</string>
+    <string name="spam_aggressive_description">Bei mehr verdächtigen Merkmalen warnen. Auch harmlose Nachrichten können eine Warnung auslösen.</string>
+    <string name="spam_folder">Spammeldungen</string>
+    <string name="spam_folder_empty">Keine Nachrichten als Spam markiert.</string>
+    <string name="spam_warning">Diese Nachricht ist möglicherweise Spam.</string>
+    <string name="spam_warning_link">Diese Nachricht enthält einen möglicherweise verdächtigen Link.</string>
+    <string name="spam_report">Als Spam markieren</string>
+    <string name="spam_not_spam">Kein Spam</string>
+    <string name="spam_update_failed">Spammeldung konnte nicht aktualisiert werden.</string>
+    <string name="spam_unknown_sender">Unbekannter Absender</string>
+    <string name="spam_allowed_explanation">Bei zugelassenen Absendern entfallen automatische Spamwarnungen. Manuelle Sperren bleiben bestehen.</string>
+    <string name="spam_always_allow">Absender immer zulassen</string>
+    <string name="spam_protection_summary">Offline-Erkennung und Warnungen</string>
+</resources>

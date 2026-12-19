@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">S-a exportat %1$s.</string>
+    <string name="theme_export_failed">Nu s-a putut exporta tema.</string>
+    <string name="theme_draft_imported">Tema a fost importată ca ciornă. Salveaz-o în „Temele mele”.</string>
+    <string name="theme_file_unsupported">Fișierul nu conține o temă compatibilă.</string>
+    <string name="theme_file_read_failed">Nu s-a putut citi fișierul temei.</string>
+    <string name="theme_applied_name">S-a aplicat %1$s.</string>
+    <string name="theme_saved_name">S-a salvat %1$s.</string>
+    <string name="theme_save_failed">Nu s-a putut salva tema. Încearcă din nou.</string>
+    <string name="theme_draft_duplicated">Tema a fost copiată ca ciornă.</string>
+    <string name="theme_colors_interface">Culorile interfeței</string>
+    <string name="theme_colors_typography">Culorile textului</string>
+    <string name="theme_colors_conversation">Culorile conversației</string>
+    <string name="theme_colors_expand">Arată culorile avansate</string>
+    <string name="theme_colors_collapse">Ascunde culorile avansate</string>
+    <string name="theme_contrast_warning">Contrast redus pentru %1$s.</string>
+    <string name="theme_choose_color">Alege o culoare pentru această ciornă a temei.</string>
+    <string name="theme_use_automatic_color">Alege automat culoarea</string>
+    <string name="theme_apply_prompt">Aplici această temă?</string>
+    <string name="theme_apply_summary">Cât timp tema este activă, Flow Message folosește o culoare uniformă și păstrează setările anterioare ale materialului.</string>
+    <string name="theme_delete_prompt">Ștergi această temă?</string>
+    <string name="theme_delete_summary">Dacă tema este activă, Flow Message va restabili aspectul anterior.</string>
+    <string name="theme_palette_reset_prompt">Resetezi paleta?</string>
+    <string name="theme_palette_reset_summary">Restabilește culorile de la deschiderea editorului.</string>
+    <string name="theme_import_prompt">Deschizi un fișier de temă?</string>
+    <string name="theme_import_summary">Fișierul va înlocui această ciornă și se va deschide ca temă nouă.</string>
+    <string name="theme_replace_prompt">Înlocuiești culorile ciornei?</string>
+    <string name="theme_replace_summary">Paleta inițială va înlocui culorile acestei ciorne.</string>
+    <string name="theme_replace">Înlocuiește</string>
+    <string name="theme_discard_prompt">Renunți la modificările nesalvate?</string>
+    <string name="theme_discard_summary">Modificările din această ciornă se vor pierde.</string>
+    <string name="theme_discard">Renunță</string>
+    <string name="theme_preview_controls">Comenzi</string>
+    <string name="theme_preview_send">Trimite</string>
+    <string name="theme_preview_display_name">Nume afișat</string>
+</resources>

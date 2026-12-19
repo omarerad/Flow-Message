@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Eşleşen mesaj yok</string>
+    <string name="chat_try_search">Başka bir ifadeyle arayın.</string>
+    <string name="chat_start_message">Sohbeti başlatmak için mesaj gönderin.</string>
+    <string name="notes_title">Notlar</string>
+    <string name="notes_search">Notlarda ara…</string>
+    <string name="notes_no_matches">Eşleşen not yok</string>
+    <string name="notes_empty">Henüz not yok</string>
+    <string name="notes_no_matching_query">“%1$s” ile eşleşen not bulunamadı.</string>
+    <string name="notes_empty_description">Fikirlerinizi, taslaklarınızı ve hatırlatıcılarınızı buraya yazın. Hepsi otomatik kaydedilir.</string>
+    <string name="notes_create">Not oluştur</string>
+    <string name="notes_new">Yeni not</string>
+    <string name="notes_delete">Notu sil</string>
+    <string name="notes_untitled">Başlıksız not</string>
+    <string name="notes_no_content">İçerik yok</string>
+    <string name="notes_select_item">Öğe seç</string>
+    <string name="notes_send_as_message">Mesaj olarak gönder</string>
+    <string name="reminders_empty_description">İstediğiniz mesaja hatırlatıcı ekleyin, zamanı geldiğinde bildirim alın.</string>
+    <string name="reminders_delete">Hatırlatıcıyı sil</string>
+    <string name="reminders_active">Etkin</string>
+    <string name="reminders_attention">İlgilenmeniz gerekiyor</string>
+    <string name="reminders_completed">Tamamlananlar</string>
+</resources>

@@ -219,7 +219,7 @@ internal fun getContactInitials(name: String?): String? {
     } else {
         first.value + wordInitials.last().value
     }
-    return initials.uppercase()
+    return initials.uppercase(java.util.Locale.getDefault())
 }
 
 @Composable

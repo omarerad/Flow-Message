@@ -625,4 +625,6 @@
     <string name="greeting_night">Good evening</string>
     <string name="widget_profile_default_name">User</string>
     <string name="widget_profile_set_up">Set up your profile</string>
+    <string name="group_messages_by_date">Group messages by date</string>
+    <string name="group_messages_by_date_summary">Group messages under date separators and display only the time on individual messages.</string>
 </resources>

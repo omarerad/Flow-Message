@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Экспортировано: %1$s.</string>
+    <string name="theme_export_failed">Не удалось экспортировать тему.</string>
+    <string name="theme_draft_imported">Тема импортирована как черновик. Сохраните её в разделе «Мои темы».</string>
+    <string name="theme_file_unsupported">Формат файла темы не поддерживается.</string>
+    <string name="theme_file_read_failed">Не удалось прочитать файл темы.</string>
+    <string name="theme_applied_name">Применено: %1$s.</string>
+    <string name="theme_saved_name">Сохранено: %1$s.</string>
+    <string name="theme_save_failed">Не удалось сохранить тему. Повторите попытку.</string>
+    <string name="theme_draft_duplicated">Создан черновик с копией темы.</string>
+    <string name="theme_colors_interface">Цвета интерфейса</string>
+    <string name="theme_colors_typography">Цвета текста</string>
+    <string name="theme_colors_conversation">Цвета переписки</string>
+    <string name="theme_colors_expand">Показать дополнительные цвета</string>
+    <string name="theme_colors_collapse">Скрыть дополнительные цвета</string>
+    <string name="theme_contrast_warning">Низкая контрастность: %1$s.</string>
+    <string name="theme_choose_color">Выберите цвет для черновика темы.</string>
+    <string name="theme_use_automatic_color">Подобрать цвет автоматически</string>
+    <string name="theme_apply_prompt">Применить эту тему?</string>
+    <string name="theme_apply_summary">Пока тема активна, Flow Message использует сплошную заливку. Прежние настройки материала сохранятся.</string>
+    <string name="theme_delete_prompt">Удалить эту тему?</string>
+    <string name="theme_delete_summary">Если тема активна, Flow Message восстановит прежнее оформление.</string>
+    <string name="theme_palette_reset_prompt">Сбросить палитру?</string>
+    <string name="theme_palette_reset_summary">Вернуть цвета, которые были при открытии редактора.</string>
+    <string name="theme_import_prompt">Открыть файл темы?</string>
+    <string name="theme_import_summary">Файл заменит этот черновик и откроется как новая тема.</string>
+    <string name="theme_replace_prompt">Заменить цвета черновика?</string>
+    <string name="theme_replace_summary">Начальная палитра заменит цвета черновика.</string>
+    <string name="theme_replace">Заменить</string>
+    <string name="theme_discard_prompt">Отменить несохранённые изменения?</string>
+    <string name="theme_discard_summary">Изменения в черновике будут потеряны.</string>
+    <string name="theme_discard">Отменить изменения</string>
+    <string name="theme_preview_controls">Элементы управления</string>
+    <string name="theme_preview_send">Отправить</string>
+    <string name="theme_preview_display_name">Отображаемое имя</string>
+</resources>

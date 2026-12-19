@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Nhắn tin</string>
+    <string name="info_add">Thêm liên hệ</string>
+    <string name="info_total">Tổng cộng</string>
+    <string name="info_received">Đã nhận</string>
+    <string name="info_first">Tin nhắn đầu tiên</string>
+    <string name="info_last">Tin nhắn mới nhất</string>
+    <string name="info_activity">Hoạt động trò chuyện</string>
+    <string name="info_call">Gọi</string>
+    <string name="info_edit">Chỉnh sửa</string>
+    <string name="info_sent">Đã gửi</string>
+</resources>

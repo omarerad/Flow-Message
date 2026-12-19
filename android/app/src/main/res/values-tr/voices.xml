@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Ses paketleri</string>
+    <string name="voice_manage">Ses paketlerini yönet</string>
+    <string name="voice_description">Çevrimdışı sesleri indirin ve yönetin.</string>
+    <string name="voice_source">Ses kaynağı</string>
+    <string name="voice_system">Android sistem sesi</string>
+    <string name="voice_offline">İndirilen çevrimdışı ses</string>
+    <string name="voice_search">Dil veya model ara</string>
+    <string name="voice_available">Kullanılabilir sesler</string>
+    <string name="voice_installed">İndirilenler</string>
+    <string name="voice_downloading">İndiriliyor</string>
+    <string name="voice_queued">Sırada</string>
+    <string name="voice_waiting">Kotasız ağ bekleniyor</string>
+    <string name="voice_wifi">Yalnızca kotasız ağları kullan</string>
+    <string name="voice_pause">Duraklat</string>
+    <string name="voice_paused">Duraklatıldı</string>
+    <string name="voice_resume">Devam et</string>
+    <string name="voice_cancel">İptal</string>
+    <string name="voice_retry">Tekrar dene</string>
+    <string name="voice_download">İndir</string>
+    <string name="voice_verifying">Doğrulanıyor</string>
+    <string name="voice_extracting">Dosyalar çıkarılıyor</string>
+    <string name="voice_installing">Ses test ediliyor</string>
+    <string name="voice_download_failed">İndirme kesildi. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="voice_invalid">Ses doğrulanamadı. Paketi yeniden indirin.</string>
+    <string name="voice_storage">Bu sesi yüklemek için yeterli alan yok.</string>
+    <string name="voice_device">Bu cihaz bu sesi desteklemiyor.</string>
+    <string name="voice_missing">Ses kullanılamıyor. Android sistem sesine geçildi.</string>
+    <string name="voice_removed">Ses kaldırıldı. Artık Android sistem sesi seçili.</string>
+    <string name="voice_failed">Bu ses çalınamadı.</string>
+    <string name="voice_language">Bu ses mesajın dilini desteklemiyor.</string>
+    <string name="voice_delete">Sesi sil</string>
+    <string name="voice_confirm">%1$s silinsin mi? Ortak dosyalar son ses silinene kadar saklanır. Etkin sesi silerseniz Android sistem sesine dönülür.</string>
+    <string name="voice_info">Ses bilgileri</string>
+    <string name="voice_more">Diğer seçenekler</string>
+    <string name="voice_restore">Sesleri geri yükle</string>
+    <string name="voice_updates">Güncellemeleri kontrol et</string>
+    <string name="voice_latest">Uygulamadaki en son sürüm</string>
+    <string name="voice_ok">Tamam</string>
+    <string name="voice_shared">Ortak model</string>
+    <string name="voice_preview">Sesi dinle</string>
+    <string name="voice_stop">Önizlemeyi durdur</string>
+    <string name="voice_preparing_preview">Bu ses ilk kullanım için hazırlanıyor. Birkaç saniye sürebilir.</string>
+</resources>

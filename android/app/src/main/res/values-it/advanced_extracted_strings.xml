@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Sistema e ambiente di esecuzione</string>
+    <string name="advanced_restart">Riavvia app</string>
+    <string name="advanced_restart_summary">Riavvia l’app in sicurezza e ricarica i servizi nativi.</string>
+    <string name="advanced_clear_temporary">Cancella dati temporanei</string>
+    <string name="advanced_clear_temporary_summary">Elimina i file temporanei della cache (%1$s) senza cancellare messaggi o impostazioni.</string>
+    <string name="advanced_reset_settings">Ripristina impostazioni app</string>
+    <string name="advanced_reset_settings_summary">Ripristina le impostazioni predefinite senza eliminare i dati.</string>
+    <string name="advanced_restart_title">Riavviare Flow Message?</string>
+    <string name="advanced_restart_prompt">Riavviare l’app? I messaggi, le note e gli elementi programmati verranno conservati.</string>
+    <string name="advanced_reset_title">Ripristinare tutte le impostazioni?</string>
+    <string name="advanced_reset_prompt">Ripristinare le impostazioni predefinite di messaggi, aspetto e suoni? Conversazioni, note e messaggi programmati verranno conservati.</string>
+    <string name="advanced_reset_defaults">Ripristina valori predefiniti</string>
+    <string name="advanced_clear_prompt">Eliminare i file temporanei di avatar, anteprime dei link e sfondi (%1$s)? Messaggi, allegati, impostazioni, backup e numeri bloccati verranno conservati.</string>
+    <string name="common_clear">Cancella</string>
+    <string name="common_reset">Ripristina</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Новий погляд на повідомлення.</string>
+    <string name="onboarding_personalization_title">Налаштуйте під себе.</string>
+    <string name="onboarding_personalization_description">Виберіть оформлення до смаку.</string>
+    <string name="onboarding_messaging_title">Усі повідомлення\nв одному місці.</string>
+    <string name="onboarding_messaging_description">Щоб надсилати й отримувати SMS та MMS, виберіть Flow Message як стандартний застосунок для SMS.</string>
+    <string name="onboarding_messaging_action">Вибрати стандартним для SMS</string>
+    <string name="onboarding_notifications_action">Дозволити сповіщення</string>
+    <string name="onboarding_contacts">Контакти</string>
+    <string name="onboarding_contacts_description">Знаходьте контакти й надсилайте їм повідомлення</string>
+    <string name="onboarding_background_description">Допомагає отримувати повідомлення без перебоїв</string>
+    <string name="onboarding_background_action">Дозволити роботу у фоні</string>
+    <string name="onboarding_get_started">Почати</string>
+    <string name="onboarding_next">Далі</string>
+    <string name="onboarding_skip">Пропустити</string>
+    <string name="onboarding_finish">Почати спілкування</string>
+    <string name="onboarding_back">Назад</string>
+    <string name="onboarding_light_mode">Увімкнути світлу тему</string>
+    <string name="onboarding_dark_mode">Увімкнути темну тему</string>
+    <string name="onboarding_step">Крок %1$d із %2$d</string>
+</resources>

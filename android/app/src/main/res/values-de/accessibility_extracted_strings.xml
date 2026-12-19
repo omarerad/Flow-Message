@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Geschützter Entwurf</string>
+    <string name="privacy_protected_scheduled">Geschützte geplante Nachrichten</string>
+    <string name="privacy_protected_archive">Geschütztes Archiv</string>
+    <string name="privacy_protected_trash">Geschützter Papierkorb</string>
+    <string name="privacy_protected_note">Geschützte Notiz</string>
+    <string name="privacy_protected_storage">Geschützte Sicherungen und Speicher</string>
+    <string name="conversation_pinned">Angepinnt</string>
+    <string name="conversation_muted">Stummgeschaltet</string>
+    <string name="schedule_navigate_to_year">Zum Jahr %1$s wechseln</string>
+    <string name="appearance_use_material_you">Material You verwenden</string>
+    <string name="appearance_accent_color">Akzentfarbe</string>
+    <string name="appearance_accent_summary">Passe Schaltflächen, Hervorhebungen und Kennzeichen an.</string>
+    <string name="quick_message_settings">Einstellungen für Schnellnachrichten</string>
+    <string name="appearance_glass_style">Liquid-Glass-Stil</string>
+    <string name="appearance_glass_style_summary">Wähle aus, wie durchscheinende Glasflächen in der App aussehen.</string>
+    <string name="accessibility_decrease_value">%1$s um %2$s verringern</string>
+    <string name="accessibility_increase_value">%1$s um %2$s erhöhen</string>
+    <string name="sound_app_notifications">App-Benachrichtigungen</string>
+    <string name="sound_app_info_battery">App-Info und Akku</string>
+    <string name="backup_preview">Sicherungsvorschau</string>
+    <string name="backup_timeframe">Zeitraum: %1$s</string>
+</resources>

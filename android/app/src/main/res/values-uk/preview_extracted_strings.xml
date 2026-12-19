@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Файли готові.</string>
+    <string name="widget_sample_review">Можеш переглянути?</string>
+    <string name="widget_sample_meeting">Сьогодні по обіді зустріч.</string>
+    <string name="widget_sample_coffee">Плани на каву в силі?</string>
+    <string name="widget_sample_see_you">До зустрічі!</string>
+    <string name="widget_sample_on_my_way">Уже в дорозі.</string>
+    <string name="widget_sample_reminder">Надіслати презентацію до зустрічі.</string>
+    <string name="notification_importance_high">Високий пріоритет</string>
+    <string name="notification_importance_default">Пріоритет за умовчанням</string>
+    <string name="notification_importance_low">Низький пріоритет</string>
+    <string name="notification_importance_min">Найнижчий пріоритет</string>
+    <string name="notification_importance_none">Вимкнено</string>
+    <string name="notification_importance_unknown">Невідомий пріоритет</string>
+    <string name="notification_channel_setup">Налаштуйте звук, вібрацію та спливні сповіщення каналу.</string>
+    <string name="notes_just_now">Щойно</string>
+    <string name="notes_minutes_ago">%1$d хв тому</string>
+    <string name="profile_share_basic_description">Поділіться іменем, номером телефону, електронною поштою й адресою.</string>
+    <string name="profile_share_select_description">Виберіть, якими особистими даними поділитися.</string>
+    <string name="wallpaper_use_system_description">Показувати шпалери пристрою в застосунку «Повідомлення».</string>
+    <string name="wallpaper_use_custom_description">Виберіть або скиньте зображення.</string>
+</resources>

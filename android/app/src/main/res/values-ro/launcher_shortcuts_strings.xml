@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Comenzi rapide ale aplicației</string>
+    <string name="recent_conversation_shortcuts">Comenzi rapide pentru conversații recente</string>
+    <string name="recent_conversation_shortcuts_summary">Apasă lung pe pictograma Flow Message ca să vezi până la trei conversații.</string>
+    <string name="shortcut_conversation_selection">Selectarea conversațiilor</string>
+    <string name="shortcut_conversation_selection_summary">Alege conversațiile care apar în comenzile rapide ale aplicației.</string>
+    <string name="shortcut_recently_messaged">Cele mai recente</string>
+    <string name="shortcut_recently_messaged_summary">Afișează conversațiile cu cele mai recente mesaje.</string>
+    <string name="shortcut_frequently_messaged">Cele mai frecvente</string>
+    <string name="shortcut_frequently_messaged_summary">Afișează conversațiile cele mai active din ultimele 30 de zile.</string>
+    <string name="shortcut_contact_photos">Fotografii de contact</string>
+    <string name="shortcut_contact_photos_summary">Folosește fotografii pentru comenzile rapide ale conversațiilor.</string>
+    <string name="shortcut_conversation_unavailable">Conversație indisponibilă</string>
+</resources>

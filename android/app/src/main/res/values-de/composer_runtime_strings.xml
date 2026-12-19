@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Name oder Telefonnummer eingeben</string>
+    <string name="recipient_add_more">Weitere hinzufügen…</string>
+    <string name="compose_sms_hint">Textnachricht (SMS)</string>
+    <string name="compose_mms_hint">Textnachricht (MMS)</string>
+    <string name="chat_reading_message">Nachricht wird vorgelesen…</string>
+    <string name="chat_stop_reading">Vorlesen beenden</string>
+    <string name="chat_read_aloud_stop">Stoppen</string>
+    <string name="chat_results_count">Ergebnisse: %1$d</string>
+    <string name="schedule_empty_description">Schreibe eine Nachricht in einer Unterhaltung und halte „Senden“ gedrückt, um den Versand zu planen.</string>
+    <string name="schedule_delete_multiple_title">Geplante Nachrichten löschen?</string>
+    <string name="schedule_delete_multiple_description">Ausgewählte Nachrichten (%1$d) löschen? Der geplante Versand wird abgebrochen.</string>
+    <string name="schedule_send_now_title">Nachricht jetzt senden?</string>
+    <string name="schedule_send_now_description">Geplante Nachricht jetzt an %1$s senden?</string>
+    <string name="schedule_cancel_title">Geplanten Versand abbrechen?</string>
+    <string name="schedule_cancel_description">Geplanten Versand an %1$s abbrechen? Die Nachricht wird nicht automatisch gesendet.</string>
+    <string name="schedule_delete_title">Geplante Nachricht löschen?</string>
+    <string name="schedule_delete_description">Der Eintrag für diese geplante Nachricht wird endgültig gelöscht.</string>
+    <string name="schedule_scheduled_at">Geplant: %1$s</string>
+    <string name="schedule_edit_message">Nachricht bearbeiten</string>
+</resources>

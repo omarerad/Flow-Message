@@ -634,6 +634,7 @@ fun FlowSearchBar(
     requestFocus: Boolean = false,
     minimumHeight: androidx.compose.ui.unit.Dp? = null,
     keyboardOptions: androidx.compose.foundation.text.KeyboardOptions = androidx.compose.foundation.text.KeyboardOptions.Default,
+    wrapHint: Boolean = false,
     onFocusRequested: () -> Unit = {}
 ) {
     val motion = LocalMotionConfig.current
@@ -689,6 +690,12 @@ fun FlowSearchBar(
         modifier = modifier
             .fillMaxWidth()
             .then(if (minimumHeight == null) Modifier.height(44.dp) else Modifier.heightIn(min = minimumHeight))
+            .then(if (wrapHint && enabled) Modifier.clickable(
+                interactionSource = remember { MutableInteractionSource() }, indication = null
+            ) {
+                focusRequester.requestFocus()
+                keyboard?.show()
+            } else Modifier)
             .clip(shape)
             .then(fieldSurface)
             .then(border)
@@ -705,7 +712,7 @@ fun FlowSearchBar(
         Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxHeight(),
+                .then(if (wrapHint) Modifier.padding(vertical = 8.dp) else Modifier.fillMaxHeight()),
             contentAlignment = Alignment.CenterStart
         ) {
             if (value.isEmpty()) {
@@ -714,7 +721,7 @@ fun FlowSearchBar(
                     color = placeholderColor,
                     fontSize = scaledSp(14f),
                     fontWeight = FontWeight.Medium,
-                    maxLines = 1,
+                    maxLines = if (wrapHint) Int.MAX_VALUE else 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.clearAndSetSemantics {}
                 )

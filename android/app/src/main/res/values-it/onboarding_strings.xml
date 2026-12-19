@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Un nuovo modo di scambiarsi messaggi.</string>
+    <string name="onboarding_personalization_title">Personalizza l’app.</string>
+    <string name="onboarding_personalization_description">Scegli lo stile che fa per te.</string>
+    <string name="onboarding_messaging_title">Tutti i messaggi\nin un unico posto.</string>
+    <string name="onboarding_messaging_description">Imposta Flow Message come app SMS predefinita per inviare e ricevere SMS e MMS.</string>
+    <string name="onboarding_messaging_action">Imposta come app SMS predefinita</string>
+    <string name="onboarding_notifications_action">Consenti notifiche</string>
+    <string name="onboarding_contacts">Contatti</string>
+    <string name="onboarding_contacts_description">Trova i tuoi contatti e invia loro messaggi</string>
+    <string name="onboarding_background_description">Aiuta a ricevere i messaggi senza interruzioni</string>
+    <string name="onboarding_background_action">Consenti attività in background</string>
+    <string name="onboarding_get_started">Inizia</string>
+    <string name="onboarding_next">Avanti</string>
+    <string name="onboarding_skip">Salta</string>
+    <string name="onboarding_finish">Inizia a scrivere</string>
+    <string name="onboarding_back">Indietro</string>
+    <string name="onboarding_light_mode">Passa alla modalità chiara</string>
+    <string name="onboarding_dark_mode">Passa alla modalità scura</string>
+    <string name="onboarding_step">Passaggio %1$d di %2$d</string>
+</resources>

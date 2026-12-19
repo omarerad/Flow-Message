@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">การช่วยเตือนข้อความ</string>
+    <string name="widget_reminders_description">ดูและจัดการการช่วยเตือนสำหรับข้อความ</string>
+    <string name="widget_reminders_empty">ไม่มีการช่วยเตือน</string>
+    <string name="widget_reminders_caught_up">เสร็จครบแล้ว</string>
+    <string name="widget_reminders_manage">จัดการการช่วยเตือน</string>
+    <string name="widget_reminders_contact">เปิดการสนทนา</string>
+    <string name="widget_reminders_next">การช่วยเตือนถัดไป</string>
+    <string name="widget_reminders_view">ดูข้อความ</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">เลื่อน</string>
+    <string name="widget_reminders_due">ถึงเวลาเตือนแล้ว</string>
+    <string name="widget_reminders_overdue">เลยกำหนด</string>
+    <string name="widget_reminders_today">วันนี้ %1$s</string>
+    <string name="widget_reminders_tomorrow">พรุ่งนี้ %1$s</string>
+    <string name="widget_reminders_protected">เปิด Flow Message เพื่อดูการช่วยเตือน</string>
+    <string name="widget_reminders_unavailable">เปิด Flow Message เพื่ออนุญาตให้เข้าถึงข้อความ</string>
+    <string name="widget_reminders_attachment">ไฟล์แนบ</string>
+</resources>

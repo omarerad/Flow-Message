@@ -121,4 +121,5 @@
     <string name="adaptive_select_note">اختَر ملاحظة</string>
     <string name="adaptive_select_reminder">اختَر تذكيرًا</string>
     <string name="adaptive_select_scheduled">اختَر رسالة مجدولة لتعديلها</string>
+    <string name="incoming_speech">رسالة جديدة من %1$s. %2$s</string>
 </resources>

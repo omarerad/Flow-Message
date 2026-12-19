@@ -1,5 +1,6 @@
 package com.flowmessage
 
+import androidx.core.view.doOnPreDraw
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -52,6 +53,15 @@ class FlowMessageApp : Application(), Configuration.Provider {
     @Inject internal lateinit var systemBlocklistProvider: Lazy<SystemBlocklist>
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    @Inject lateinit var voiceProvider: Lazy<com.flowmessage.voice.VoicePacks>
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (::voiceProvider.isInitialized && (level in 10..15 || level >= 40)) applicationScope.launch {
+            if (settingsRepository.getSettings().offlineVoice != null)
+                voiceProvider.get().engine.trim()
+        }
+    }
     internal val deviceContactProfile by lazy { DeviceContactProfileStore(this, applicationScope) }
 
     override val workManagerConfiguration: Configuration
@@ -69,7 +79,12 @@ class FlowMessageApp : Application(), Configuration.Provider {
         val t0 = SystemClock.elapsedRealtime()
         super.onCreate()
         val hiltMs = SystemClock.elapsedRealtime() - t0
+        applicationScope.launch { com.flowmessage.ui.theme.FontRegistry.warmFonts(this@FlowMessageApp) }
         applicationScope.launch { appShortcuts.start(applicationScope) }
+        applicationScope.launch {
+            if (settingsRepositoryProvider.get().getSettings().offlineVoice != null)
+                voiceProvider.get().validateSelection()
+        }
         StartupProfiler.logStage("app_hilt_super_onCreate", hiltMs)
         if (Build.VERSION.SDK_INT >= 33) {
             AppLocales.reconcilePreference(this) { settingsRepository.getInitialSettings().appLanguage }
@@ -106,7 +121,22 @@ class FlowMessageApp : Application(), Configuration.Provider {
                 }
             }
 
+            private var firstWindow = true
+
             override fun onActivityResumed(activity: Activity) {
+                if (firstWindow && activity is MainActivity) {
+                    firstWindow = false
+                    activity.window.decorView.doOnPreDraw { view ->
+                        view.post {
+                            applicationScope.launch {
+                                val id = settingsRepository.getSettings().offlineVoice ?: return@launch
+                                val packs = voiceProvider.get()
+                                packs.awaitCatalog()
+                                if (SmsForegroundState.isAppInForeground) packs.prewarm(id)
+                            }
+                        }
+                    }
+                }
                 SmsForegroundState.isAppInForeground = true
             }
 

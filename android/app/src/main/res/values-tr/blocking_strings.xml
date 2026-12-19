@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Yalnızca mesajlar</string>
+    <string name="blocking_system_tab">Sistemde engellenenler</string>
+    <string name="blocking_local_title">Yalnızca mesajları engelle</string>
+    <string name="blocking_system_title">Aramaları ve mesajları engelle</string>
+    <string name="blocking_local_list_desc">Flow Message bu kişilerden gelen mesajları engeller. Aramalar etkilenmez.</string>
+    <string name="blocking_system_list_desc">Android bu numaralardan gelen aramaları ve mesajları engeller.</string>
+    <string name="blocking_local_desc">Flow Message’ta bu numaradan mesaj almayı durdurun. Aramalar gelmeye devam eder.</string>
+    <string name="blocking_system_desc">Bu numarayı Android’in engellenen numaralar listesine ekleyin. Bu cihazda aramalar ve mesajlar engellenir.</string>
+    <string name="blocking_system_delivery">Android, engellenen mesajları Flow Message’a ulaşmadan silebilir.</string>
+    <string name="blocking_system_unavailable">Bu cihazda sistem düzeyinde engelleme kullanılamıyor. Flow Message’ta mesajları yine de engelleyebilirsiniz.</string>
+    <string name="blocking_sms_required">Android’de engellenen numaraları yönetmek için Flow Message’ı varsayılan SMS uygulaması yapın.</string>
+    <string name="blocking_request_role">Varsayılan SMS uygulaması yap</string>
+    <string name="blocking_empty_local">Engellenen gönderen yok</string>
+    <string name="blocking_empty_system">Engellenen numara yok</string>
+    <string name="blocking_no_matches">Eşleşen sonuç yok</string>
+    <string name="blocking_system_count">Engellenen numaralar (%1$d)</string>
+    <string name="blocking_system_heading">Engellenen numaralar</string>
+    <string name="blocking_add_short">Ekle</string>
+    <string name="blocking_exceptions_heading">İstisnalar</string>
+    <string name="blocking_allowed_senders">İzin verilen gönderenler</string>
+    <string name="blocking_allowed_desc">Flow Message’ın yerel engelleme kuralları bu gönderenler için geçerli değildir. Android, sistemde engellenen numaralardan gelen mesajları uygulamaya ulaşmadan silebilir.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d istisna</item>
+        <item quantity="other">%d istisna</item>
+    </plurals>
+    <string name="blocking_alert_all">Tüm bildirimler</string>
+    <string name="blocking_alert_all_desc">Her mesaj için bildirim gönder</string>
+    <string name="blocking_alert_badge">Yalnızca rozet</string>
+    <string name="blocking_alert_badge_desc">Ses ve titreşim yok</string>
+    <string name="blocking_alert_silent">Sessiz</string>
+    <string name="blocking_alert_silent_desc">Engellenen mesaj uyarılarını gizle</string>
+    <string name="blocking_contact_pick_error">Kişinin numarası açılamadı. Numarayı elle girebilirsiniz.</string>
+    <string name="blocking_exception_invalid">Geçerli bir numara veya gönderen kimliği girin</string>
+    <string name="blocking_exception_duplicate">Bu istisna zaten var</string>
+    <string name="blocking_exception_added">İstisna eklendi</string>
+    <string name="blocking_exception_removed">İstisna kaldırıldı</string>
+    <string name="blocking_search">Ad veya numara ara</string>
+    <string name="blocking_add">Numara ekle</string>
+    <string name="blocking_manual">Numaraları elle gir</string>
+    <string name="blocking_contacts">Kişilerden seç</string>
+    <string name="blocking_conversations">Sohbetlerden seç</string>
+    <string name="blocking_participants">Katılımcıları seç</string>
+    <string name="blocking_group_hint">Engellemek istediğiniz katılımcıları tek tek seçin.</string>
+    <string name="blocking_group_local">Bu gruptaki mesajları engelle</string>
+    <string name="blocking_group_local_desc">Bu grup sohbetini Flow Message’ta filtreleyin.</string>
+    <string name="blocking_group_unblock">Bu grubun engelini kaldır</string>
+    <string name="blocking_contact_permission">Rehberinizden numara seçmek için kişilere erişime izin verin.</string>
+    <string name="blocking_allow_contacts">Kişilere erişime izin ver</string>
+    <string name="blocking_select_all">Gösterilenlerin tümünü seç</string>
+    <string name="blocking_deselect_all">Tüm seçimleri kaldır</string>
+    <string name="blocking_selected">%1$d seçildi</string>
+    <string name="blocking_conversations_selected">Seçilen sohbet sayısı: %1$d</string>
+    <string name="blocking_already_label">Zaten engellendi</string>
+    <string name="blocking_input_label">Numaralar veya gönderen kimlikleri</string>
+    <string name="blocking_input_hint">Girdileri yeni satır, virgül veya noktalı virgülle ayırın.</string>
+    <string name="blocking_entry_count">%1$d girildi · %2$d yeni · %3$d zaten engelli</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d yinelenen kayıt</item>
+        <item quantity="other">%d yinelenen kayıt</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d geçersiz kayıt</item>
+        <item quantity="other">%d geçersiz kayıt</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d desteklenmeyen kayıt</item>
+        <item quantity="other">%d desteklenmeyen kayıt</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Seçilen yöntemi, kendi numaranızı içeren kayıtları ve yerel istisnaları kontrol edin.</string>
+    <string name="blocking_review_more">%1$d kayıt daha incele</string>
+    <string name="blocking_limit">Tek seferde en fazla %1$d numara ve 100.000 karakter girin.</string>
+    <string name="blocking_block">Engelle</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">%d numarayı engelle</item>
+        <item quantity="other">%d numarayı engelle</item>
+    </plurals>
+    <string name="blocking_edit_title">Engelle veya engeli kaldır</string>
+    <string name="blocking_unblock_local">Mesaj engelini kaldır</string>
+    <string name="blocking_unblock_system">Sistem engelleme listesinden kaldır</string>
+    <string name="blocking_unblock_both">Her iki listede de engeli kaldır</string>
+    <string name="blocking_unblock">Engeli kaldır</string>
+    <string name="blocking_unblock_named">%1$s için engeli kaldır</string>
+    <string name="blocking_unblock_prompt">Seçilen %1$d kayıt şu listeden kaldırılsın mı: %2$s?</string>
+    <string name="blocking_both_status">Her iki listede de engelli</string>
+    <string name="blocking_local_status">Flow Message’ta engelli</string>
+    <string name="blocking_system_status">Android tarafından engellendi</string>
+    <string name="blocking_result">%1$d değiştirildi · %2$d zaten uygulanmış · %3$d başarısız</string>
+    <string name="blocking_role_unavailable">Android, varsayılan SMS uygulaması seçim ekranını açamadı.</string>
+    <string name="blocking_busy">Değişiklikler uygulanıyor…</string>
+</resources>

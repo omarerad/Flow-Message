@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Ярлыки приложения</string>
+    <string name="recent_conversation_shortcuts">Ярлыки недавних чатов</string>
+    <string name="recent_conversation_shortcuts_summary">Удерживайте значок Flow Message, чтобы увидеть до трёх чатов.</string>
+    <string name="shortcut_conversation_selection">Выбор чатов</string>
+    <string name="shortcut_conversation_selection_summary">Выберите чаты для ярлыков приложения.</string>
+    <string name="shortcut_recently_messaged">Недавние</string>
+    <string name="shortcut_recently_messaged_summary">Показывать чаты с самыми свежими сообщениями.</string>
+    <string name="shortcut_frequently_messaged">Частые</string>
+    <string name="shortcut_frequently_messaged_summary">Показывать чаты, в которых вы чаще всего общались за последние 30 дней.</string>
+    <string name="shortcut_contact_photos">Фото контактов</string>
+    <string name="shortcut_contact_photos_summary">Использовать фото для ярлыков чатов.</string>
+    <string name="shortcut_conversation_unavailable">Чат недоступен</string>
+</resources>

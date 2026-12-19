@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Ярлики застосунку</string>
+    <string name="recent_conversation_shortcuts">Ярлики останніх розмов</string>
+    <string name="recent_conversation_shortcuts_summary">Утримуйте значок Flow Message, щоб побачити до трьох розмов.</string>
+    <string name="shortcut_conversation_selection">Вибір розмов</string>
+    <string name="shortcut_conversation_selection_summary">Виберіть розмови для ярликів застосунку.</string>
+    <string name="shortcut_recently_messaged">Нещодавні</string>
+    <string name="shortcut_recently_messaged_summary">Показувати розмови з найновішими повідомленнями.</string>
+    <string name="shortcut_frequently_messaged">Найчастіші</string>
+    <string name="shortcut_frequently_messaged_summary">Показувати розмови, у яких ви найчастіше спілкувалися за останні 30 днів.</string>
+    <string name="shortcut_contact_photos">Фото контактів</string>
+    <string name="shortcut_contact_photos_summary">Використовувати фото для ярликів розмов.</string>
+    <string name="shortcut_conversation_unavailable">Розмова недоступна</string>
+</resources>

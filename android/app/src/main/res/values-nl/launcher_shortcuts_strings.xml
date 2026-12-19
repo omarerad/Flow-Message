@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">App-snelkoppelingen</string>
+    <string name="recent_conversation_shortcuts">Snelkoppelingen naar recente gesprekken</string>
+    <string name="recent_conversation_shortcuts_summary">Houd het pictogram van Flow Message ingedrukt om maximaal drie gesprekken te zien.</string>
+    <string name="shortcut_conversation_selection">Gesprekken kiezen</string>
+    <string name="shortcut_conversation_selection_summary">Kies welke gesprekken als app-snelkoppeling verschijnen.</string>
+    <string name="shortcut_recently_messaged">Onlangs gechat</string>
+    <string name="shortcut_recently_messaged_summary">Toon gesprekken met de nieuwste berichten.</string>
+    <string name="shortcut_frequently_messaged">Vaakst gechat</string>
+    <string name="shortcut_frequently_messaged_summary">Toon de gesprekken waarin je de afgelopen 30 dagen het vaakst hebt gechat.</string>
+    <string name="shortcut_contact_photos">Contactfoto’s</string>
+    <string name="shortcut_contact_photos_summary">Gebruik foto’s voor gesprekssnelkoppelingen.</string>
+    <string name="shortcut_conversation_unavailable">Gesprek niet beschikbaar</string>
+</resources>

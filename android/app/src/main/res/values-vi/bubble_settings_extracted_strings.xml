@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Màu bong bóng tin gửi</string>
+    <string name="bubble_color_sent_text">Màu chữ tin gửi</string>
+    <string name="bubble_color_received_background">Màu bong bóng tin nhận</string>
+    <string name="bubble_color_received_text">Màu chữ tin nhận</string>
+    <string name="bubble_manual_colors_saved">Các màu đã chọn thủ công vẫn được lưu khi dùng màu ảnh đại diện.</string>
+    <string name="bubble_contact_avatar">Ảnh đại diện của liên hệ</string>
+    <string name="bubble_low_contrast">Màu chữ có độ tương phản thấp. Đang tự động điều chỉnh độ tương phản.</string>
+    <string name="bubble_shape_title">Hình dạng bong bóng</string>
+    <string name="bubble_capsule_radius">Dùng bán kính đặt sẵn để bo tròn hoàn toàn hai đầu hình viên thuốc.</string>
+    <string name="bubble_show_tails">Hiện đuôi bong bóng cho các hình dạng hỗ trợ.</string>
+    <string name="bubble_no_tails">%1$s không hỗ trợ đuôi bong bóng.</string>
+    <string name="bubble_shape_summary">Chọn kiểu hiển thị bong bóng tin nhắn.</string>
+    <string name="bubble_spacing_summary">Chọn khoảng cách giữa các tin nhắn.</string>
+    <string name="bubble_spacing_compact">Thu gọn</string>
+    <string name="bubble_spacing_spacious">Rộng</string>
+    <string name="bubble_spacing_compact_description">Hiển thị các tin nhắn sát nhau hơn.</string>
+    <string name="bubble_spacing_default_description">Khoảng cách vừa phải giữa các tin nhắn.</string>
+    <string name="bubble_spacing_spacious_description">Thêm khoảng trống giữa các tin nhắn.</string>
+    <string name="bubble_preview_coffee">Vẫn đi cà phê chứ?</string>
+    <string name="bubble_preview_park">Có một quán gần công viên đấy.</string>
+    <string name="bubble_preview_agree">Nghe hay đấy!</string>
+    <string name="bubble_preview_ten">Mười giờ gặp nhé.</string>
+    <string name="bubble_automatic_contrast">Độ tương phản tự động</string>
+    <string name="bubble_theme_default">Mặc định theo giao diện</string>
+    <string name="bubble_collapse_preview">Thu gọn bản xem trước trực tiếp</string>
+    <string name="bubble_expand_preview">Mở rộng bản xem trước trực tiếp</string>
+    <string name="bubble_shape_default_description">Bong bóng gốc của Flow Message.</string>
+    <string name="bubble_shape_classic_description">Bong bóng tin nhắn truyền thống.</string>
+    <string name="bubble_shape_rounded_description">Các góc bo tròn đều.</string>
+    <string name="bubble_shape_soft_description">Các góc bo tròn nhiều hơn.</string>
+    <string name="bubble_shape_capsule_description">Hai đầu bo tròn hoàn toàn.</string>
+    <string name="bubble_shape_minimal_description">Các góc bo nhẹ.</string>
+    <string name="bubble_shape_asymmetric_description">Một góc dưới ít bo tròn hơn.</string>
+    <string name="bubble_shape_classic">Cổ điển</string>
+    <string name="bubble_shape_rounded">Bo tròn</string>
+    <string name="bubble_shape_soft">Mềm mại</string>
+    <string name="bubble_shape_capsule">Viên thuốc</string>
+    <string name="bubble_shape_minimal">Tối giản</string>
+    <string name="bubble_shape_asymmetric">Bất đối xứng</string>
+    <string name="widget_mark_read_failed">Không thể đánh dấu tin nhắn là đã đọc</string>
+    <string name="widget_share_profile_title">Chia sẻ hồ sơ</string>
+    <string name="bubble_default_option">Mặc định</string>
+</resources>

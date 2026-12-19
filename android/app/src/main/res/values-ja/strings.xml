@@ -132,4 +132,5 @@
     <string name="adaptive_select_note">メモを選択</string>
     <string name="adaptive_select_reminder">リマインダーを選択</string>
     <string name="adaptive_select_scheduled">編集する予約メッセージを選択</string>
+    <string name="incoming_speech">%1$sさんからの新着メッセージ。%2$s</string>
 </resources>

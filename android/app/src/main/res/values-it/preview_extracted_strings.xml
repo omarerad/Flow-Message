@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">I file sono pronti.</string>
+    <string name="widget_sample_review">Puoi dare un’occhiata?</string>
+    <string name="widget_sample_meeting">Riunione oggi pomeriggio.</string>
+    <string name="widget_sample_coffee">Ci vediamo ancora per un caffè?</string>
+    <string name="widget_sample_see_you">A presto!</string>
+    <string name="widget_sample_on_my_way">Sto arrivando.</string>
+    <string name="widget_sample_reminder">Inviare la presentazione prima della riunione.</string>
+    <string name="notification_importance_high">Priorità alta</string>
+    <string name="notification_importance_default">Priorità predefinita</string>
+    <string name="notification_importance_low">Priorità bassa</string>
+    <string name="notification_importance_min">Priorità minima</string>
+    <string name="notification_importance_none">Disattivate</string>
+    <string name="notification_importance_unknown">Priorità sconosciuta</string>
+    <string name="notification_channel_setup">Configura suono, vibrazione e notifiche a comparsa del canale.</string>
+    <string name="notes_just_now">Ora</string>
+    <string name="notes_minutes_ago">%1$d min fa</string>
+    <string name="profile_share_basic_description">Condividi nome, numero di telefono, email e indirizzo.</string>
+    <string name="profile_share_select_description">Scegli quali dati personali condividere.</string>
+    <string name="wallpaper_use_system_description">Usa lo sfondo del dispositivo in Messaggi.</string>
+    <string name="wallpaper_use_custom_description">Scegli o reimposta un’immagine.</string>
+</resources>

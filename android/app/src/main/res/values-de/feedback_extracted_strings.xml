@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Gib mindestens einen Empfänger ein oder wähle einen aus.</string>
+    <string name="compose_message_required">Gib zuerst eine Nachricht ein.</string>
+    <string name="compose_shorten_for_contact">Kürze den Entwurf, bevor du diesen Kontakt hinzufügst.</string>
+    <string name="compose_shorten_for_location">Kürze den Entwurf, bevor du deinen Standort hinzufügst.</string>
+    <string name="compose_schedule_sms_only">Nur SMS lassen sich planen.</string>
+    <string name="chat_wait_for_mms">Warte, bis die aktuelle MMS verarbeitet ist.</string>
+    <string name="privacy_lock_chat_failed">Unterhaltung konnte nicht gesperrt werden.</string>
+    <string name="privacy_chat_lock_removed">Chatsperre aufgehoben.</string>
+    <string name="media_saved_to_device">Auf Gerät gespeichert</string>
+    <string name="media_save_failed">Medien konnten nicht gespeichert werden</string>
+    <string name="media_attachment_share_failed">Anhang konnte nicht geteilt werden</string>
+    <string name="media_share_failed">Medien konnten nicht geteilt werden</string>
+    <string name="appearance_choose_font_file">Wähle eine TTF- oder OTF-Schriftdatei aus.</string>
+    <string name="appearance_choose_blur">Wähle „Weichzeichnung“ oder „Milchglas“.</string>
+    <string name="appearance_custom_theme_solid">Eigene Designs verwenden das Material „Deckend“.</string>
+    <string name="appearance_material_choose_another">Wähle ein anderes Design, um das Material zu ändern.</string>
+    <string name="appearance_choose_solid_first">Wähle zuerst „Deckend“.</string>
+    <string name="profile_details_copied">Profildaten kopiert.</string>
+    <string name="profile_qr_saved">QR-Code als Bild gespeichert.</string>
+    <string name="profile_image_destination_failed">Die Auswahl des Speicherorts für das Bild konnte nicht geöffnet werden.</string>
+    <string name="profile_field_missing">Nicht hinzugefügt</string>
+    <string name="profile_format_summary">Wähle, wie deine Angaben in der Nachricht erscheinen.</string>
+    <string name="profile_save_format_failed">Nachrichtenformat konnte nicht gespeichert werden.</string>
+    <string name="advanced_sms_active">Flow Message ist deine Standard-SMS-App.</string>
+    <string name="advanced_sms_set">Lege Flow Message als Standard-SMS-App fest.</string>
+    <string name="advanced_sms_default_badge">Standard</string>
+    <string name="advanced_sms_not_default_badge">Nicht Standard</string>
+    <string name="advanced_sms_active_prompt">Flow Message ist deine Standard-SMS-App. Android-Einstellungen öffnen, um die Auswahl zu prüfen oder zu ändern?</string>
+    <string name="schedule_failed_missed">Fehlgeschlagen oder verpasst</string>
+</resources>

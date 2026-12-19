@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Personalizza la posta in arrivo.</string>
+    <string name="guide_tabs_description">Tieni premuta la barra delle schede per aggiungere e gestire le tue schede.</string>
+    <string name="guide_chat_title">Scopri di più in chat.</string>
+    <string name="guide_chat_description">Apri una conversazione per scoprire altri modi di gestire i messaggi.</string>
+    <string name="guide_chat_waiting">Appena hai una conversazione, aprila. La guida riprenderà da lì.</string>
+    <string name="guide_quick_messages_title">Risposte sempre pronte.</string>
+    <string name="guide_quick_messages_description">Tocca una risposta salvata nella barra Messaggi rapidi per inserirla nella bozza.</string>
+    <string name="guide_quick_messages_options">Tocca i tre puntini per aggiungere o modificare le risposte e scegliere quali mostrare nella barra.</string>
+    <string name="guide_quick_messages_unavailable">Prova la barra in una chat in cui puoi inviare messaggi oppure passa al punto successivo.</string>
+    <string name="guide_quick_messages_example">Ottima idea!</string>
+    <string name="guide_schedule_title">Invia più tardi.</string>
+    <string name="guide_schedule_description">Tieni premuto Invia per programmare un messaggio.</string>
+    <string name="guide_schedule_type">Scrivi prima una breve bozza. Puoi chiudere la programmazione senza inviarla.</string>
+    <string name="guide_schedule_unavailable">Prova in una chat in cui puoi inviare SMS oppure passa al punto successivo.</string>
+    <string name="guide_reminder_title">Non dimenticare più nulla.</string>
+    <string name="guide_reminder_description">Imposta un promemoria per qualcosa che vuoi riprendere in seguito.</string>
+    <string name="guide_reminder_hold">Tieni premuto un messaggio e scegli Aggiungi promemoria.</string>
+    <string name="guide_reminder_choose">Scegli Aggiungi promemoria per aprire il selettore.</string>
+    <string name="guide_reminder_manage">Scegli Gestisci promemoria per vedere le opzioni.</string>
+    <string name="guide_reminder_unavailable">Prova in una conversazione con un messaggio inviato o ricevuto oppure passa al punto successivo.</string>
+    <string name="guide_note_title">Tieni a portata di mano le idee importanti.</string>
+    <string name="guide_note_description">Aggiungi una nota al volo senza uscire dalla conversazione.</string>
+    <string name="guide_note_hold">Tieni premuto un messaggio e scegli Aggiungi alla nota.</string>
+    <string name="guide_note_choose">Scegli Aggiungi alla nota per aprire una bozza. Puoi chiuderla senza salvarla.</string>
+    <string name="guide_note_unavailable">Prova in una conversazione con un messaggio di testo oppure passa al punto successivo.</string>
+    <string name="guide_note_draft">Bozza</string>
+    <string name="guide_note_save_failed">Impossibile salvare la nota. Riprova.</string>
+    <string name="guide_complete_title">È tutto pronto.</string>
+    <string name="guide_complete_description">Scopri il piacere di scambiare messaggi a modo tuo.</string>
+    <string name="guide_next">Avanti</string>
+    <string name="guide_skip">Salta guida</string>
+    <string name="guide_step_indicator">%1$d di %2$d</string>
+    <string name="guide_replay">Rivedi guida alle funzioni</string>
+    <string name="guide_translate_title">Traduci un messaggio.</string>
+    <string name="guide_translate_description">Tocca Traduci sopra il campo di testo per vedere la bozza in un’altra lingua. Tieni premuto per aprire le impostazioni di traduzione.</string>
+    <string name="guide_translate_setup">Se la traduzione è disattivata, tocca il pulsante per aprire le impostazioni e attivarla.</string>
+    <string name="guide_translate_attachment_title">Traduci dal menu degli allegati.</string>
+    <string name="guide_translate_attachment_description">Con la traduzione attiva, tocca + e scegli Traduci per vedere l’anteprima della bozza. Puoi sostituire il testo o mantenere l’originale.</string>
+    <string name="guide_translate_received">Per tradurre un messaggio ricevuto, tienilo premuto e scegli Traduci.</string>
+</resources>

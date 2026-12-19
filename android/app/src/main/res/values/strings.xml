@@ -116,4 +116,5 @@
     <string name="adaptive_select_note">Select a note</string>
     <string name="adaptive_select_reminder">Select a reminder</string>
     <string name="adaptive_select_scheduled">Select a scheduled message to edit</string>
+    <string name="incoming_speech">New message from %1$s. %2$s</string>
 </resources>

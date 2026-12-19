@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Цвет исходящих пузырьков</string>
+    <string name="bubble_color_sent_text">Цвет исходящего текста</string>
+    <string name="bubble_color_received_background">Цвет входящих пузырьков</string>
+    <string name="bubble_color_received_text">Цвет входящего текста</string>
+    <string name="bubble_manual_colors_saved">При использовании цветов аватара выбранные вручную цвета сохраняются.</string>
+    <string name="bubble_contact_avatar">Аватар контакта</string>
+    <string name="bubble_low_contrast">Низкая контрастность текста. Контраст настроен автоматически.</string>
+    <string name="bubble_shape_title">Форма пузырьков</string>
+    <string name="bubble_capsule_radius">Для полностью закруглённых краёв капсулы используйте заданный радиус.</string>
+    <string name="bubble_show_tails">Показывать хвостики у подходящих форм пузырьков.</string>
+    <string name="bubble_no_tails">Для формы «%1$s» хвостики недоступны.</string>
+    <string name="bubble_shape_summary">Выберите вид пузырьков сообщений.</string>
+    <string name="bubble_spacing_summary">Выберите интервал между сообщениями.</string>
+    <string name="bubble_spacing_compact">Компактно</string>
+    <string name="bubble_spacing_spacious">Свободно</string>
+    <string name="bubble_spacing_compact_description">Сообщения ближе друг к другу.</string>
+    <string name="bubble_spacing_default_description">Умеренный интервал между сообщениями.</string>
+    <string name="bubble_spacing_spacious_description">Больше места между сообщениями.</string>
+    <string name="bubble_preview_coffee">Встречаемся на кофе?</string>
+    <string name="bubble_preview_park">Есть одно место рядом с парком.</string>
+    <string name="bubble_preview_agree">Отлично!</string>
+    <string name="bubble_preview_ten">До встречи в десять.</string>
+    <string name="bubble_automatic_contrast">Автоконтраст</string>
+    <string name="bubble_theme_default">Как в теме</string>
+    <string name="bubble_collapse_preview">Свернуть предпросмотр</string>
+    <string name="bubble_expand_preview">Развернуть предпросмотр</string>
+    <string name="bubble_shape_default_description">Исходные пузырьки Flow Message.</string>
+    <string name="bubble_shape_classic_description">Традиционные пузырьки сообщений.</string>
+    <string name="bubble_shape_rounded_description">Равномерно скруглённые углы.</string>
+    <string name="bubble_shape_soft_description">Сильно скруглённые углы.</string>
+    <string name="bubble_shape_capsule_description">Полностью закруглённые края.</string>
+    <string name="bubble_shape_minimal_description">Едва скруглённые углы.</string>
+    <string name="bubble_shape_asymmetric_description">Один нижний угол острее.</string>
+    <string name="bubble_shape_classic">Классическая</string>
+    <string name="bubble_shape_rounded">Скруглённая</string>
+    <string name="bubble_shape_soft">Мягкая</string>
+    <string name="bubble_shape_capsule">Капсула</string>
+    <string name="bubble_shape_minimal">Минималистичная</string>
+    <string name="bubble_shape_asymmetric">Асимметричная</string>
+    <string name="widget_mark_read_failed">Не удалось отметить сообщение как прочитанное</string>
+    <string name="widget_share_profile_title">Поделиться профилем</string>
+    <string name="bubble_default_option">По умолчанию</string>
+</resources>

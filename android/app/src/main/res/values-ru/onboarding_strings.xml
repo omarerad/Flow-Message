@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Новый взгляд на сообщения.</string>
+    <string name="onboarding_personalization_title">Настройте под себя.</string>
+    <string name="onboarding_personalization_description">Выберите оформление по вкусу.</string>
+    <string name="onboarding_messaging_title">Все сообщения\nв одном месте.</string>
+    <string name="onboarding_messaging_description">Чтобы отправлять и получать SMS и MMS, назначьте Flow Message приложением для SMS по умолчанию.</string>
+    <string name="onboarding_messaging_action">Сделать основным приложением для SMS</string>
+    <string name="onboarding_notifications_action">Разрешить уведомления</string>
+    <string name="onboarding_contacts">Контакты</string>
+    <string name="onboarding_contacts_description">Поиск контактов и отправка им сообщений</string>
+    <string name="onboarding_background_description">Помогает получать сообщения без перебоев</string>
+    <string name="onboarding_background_action">Разрешить работу в фоне</string>
+    <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_finish">Начать общение</string>
+    <string name="onboarding_back">Назад</string>
+    <string name="onboarding_light_mode">Включить светлую тему</string>
+    <string name="onboarding_dark_mode">Включить тёмную тему</string>
+    <string name="onboarding_step">Шаг %1$d из %2$d</string>
+</resources>

@@ -132,4 +132,5 @@
     <string name="adaptive_select_note">选择笔记</string>
     <string name="adaptive_select_reminder">选择提醒</string>
     <string name="adaptive_select_scheduled">选择要编辑的定时消息</string>
+    <string name="incoming_speech">%1$s 发来新消息。%2$s</string>
 </resources>

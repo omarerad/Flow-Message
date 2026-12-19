@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Profilkarte</string>
+    <string name="catalog_widget_sliding">Durch ungelesene Nachrichten wischen</string>
+    <string name="catalog_widget_favorites">Bevorzugte Kontakte</string>
+    <string name="catalog_widget_conversation">Unterhaltung</string>
+    <string name="catalog_widget_inbox">Posteingang</string>
+    <string name="catalog_widget_actions">Schnellaktionen</string>
+    <string name="catalog_widget_counter">Zähler für ungelesene Nachrichten</string>
+    <string name="catalog_widget_pinned">Angepinnte Nachricht</string>
+    <string name="catalog_widget_contact">Kontaktverknüpfung</string>
+    <string name="catalog_widget_saved">Gespeicherte Nachrichten</string>
+    <string name="catalog_widget_media">Letzte Medien</string>
+    <string name="catalog_widget_drafts">Entwürfe</string>
+    <string name="catalog_widget_scheduled">Geplante Nachrichten</string>
+</resources>

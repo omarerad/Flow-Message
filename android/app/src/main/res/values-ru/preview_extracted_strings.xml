@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Файлы готовы.</string>
+    <string name="widget_sample_review">Посмотришь?</string>
+    <string name="widget_sample_meeting">Сегодня после обеда встреча.</string>
+    <string name="widget_sample_coffee">Всё в силе насчёт кофе?</string>
+    <string name="widget_sample_see_you">До скорого!</string>
+    <string name="widget_sample_on_my_way">Уже в пути.</string>
+    <string name="widget_sample_reminder">Отправить презентацию до встречи.</string>
+    <string name="notification_importance_high">Высокий приоритет</string>
+    <string name="notification_importance_default">Приоритет по умолчанию</string>
+    <string name="notification_importance_low">Низкий приоритет</string>
+    <string name="notification_importance_min">Минимальный приоритет</string>
+    <string name="notification_importance_none">Отключено</string>
+    <string name="notification_importance_unknown">Приоритет неизвестен</string>
+    <string name="notification_channel_setup">Настройте звук, вибрацию и всплывающие уведомления канала.</string>
+    <string name="notes_just_now">Только что</string>
+    <string name="notes_minutes_ago">%1$d мин назад</string>
+    <string name="profile_share_basic_description">Поделитесь именем, номером телефона, электронной почтой и адресом.</string>
+    <string name="profile_share_select_description">Выберите, какими личными данными поделиться.</string>
+    <string name="wallpaper_use_system_description">Использовать обои устройства в приложении «Сообщения».</string>
+    <string name="wallpaper_use_custom_description">Выберите или сбросьте изображение.</string>
+</resources>

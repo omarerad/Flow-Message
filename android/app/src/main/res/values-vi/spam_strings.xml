@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Chống tin nhắn rác</string>
+    <string name="spam_protection_switch">Tự động chống tin nhắn rác</string>
+    <string name="spam_protection_description">Phân tích tin nhắn đến ngay trên thiết bị mà không cần mạng và hiện cảnh báo trong cuộc trò chuyện.</string>
+    <string name="spam_sensitivity">Độ nhạy phát hiện</string>
+    <string name="spam_conservative">Thấp</string>
+    <string name="spam_balanced">Cân bằng</string>
+    <string name="spam_aggressive">Cao</string>
+    <string name="spam_conservative_description">Cảnh báo khi có nhiều dấu hiệu lừa đảo rõ ràng cùng lúc.</string>
+    <string name="spam_balanced_description">Cảnh báo thêm về một số đường liên kết và yêu cầu đáng ngờ.</string>
+    <string name="spam_aggressive_description">Cảnh báo khi có thêm các dấu hiệu đáng ngờ khác. Một số tin nhắn hợp lệ cũng có thể bị cảnh báo.</string>
+    <string name="spam_folder">Báo cáo tin nhắn rác</string>
+    <string name="spam_folder_empty">Chưa có tin nhắn nào được đánh dấu là rác.</string>
+    <string name="spam_warning">Đây có thể là tin nhắn rác.</string>
+    <string name="spam_warning_link">Tin nhắn này chứa đường liên kết có dấu hiệu đáng ngờ.</string>
+    <string name="spam_report">Đánh dấu là tin nhắn rác</string>
+    <string name="spam_not_spam">Không phải tin nhắn rác</string>
+    <string name="spam_update_failed">Không cập nhật được báo cáo tin nhắn rác.</string>
+    <string name="spam_unknown_sender">Người gửi không xác định</string>
+    <string name="spam_allowed_explanation">Không tự động cảnh báo tin nhắn rác từ người gửi được phép. Các lệnh chặn thủ công vẫn có hiệu lực.</string>
+    <string name="spam_always_allow">Luôn cho phép người gửi này</string>
+    <string name="spam_protection_summary">Phát hiện và cảnh báo ngoại tuyến</string>
+</resources>

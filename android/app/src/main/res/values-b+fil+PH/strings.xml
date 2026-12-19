@@ -113,4 +113,5 @@
     <string name="adaptive_select_note">Pumili ng tala</string>
     <string name="adaptive_select_reminder">Pumili ng paalala</string>
     <string name="adaptive_select_scheduled">Pumili ng nakaiskedyul na mensaheng ie-edit</string>
+    <string name="incoming_speech">Bagong mensahe mula kay %1$s. %2$s</string>
 </resources>

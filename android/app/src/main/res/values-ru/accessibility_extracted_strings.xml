@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Защищённый черновик</string>
+    <string name="privacy_protected_scheduled">Защищённые запланированные сообщения</string>
+    <string name="privacy_protected_archive">Защищённый архив</string>
+    <string name="privacy_protected_trash">Защищённая корзина</string>
+    <string name="privacy_protected_note">Защищённая заметка</string>
+    <string name="privacy_protected_storage">Защищённые резервные копии и хранилище</string>
+    <string name="conversation_pinned">Закреплено</string>
+    <string name="conversation_muted">Уведомления отключены</string>
+    <string name="schedule_navigate_to_year">Перейти к %1$s году</string>
+    <string name="appearance_use_material_you">Использовать дизайн Material You</string>
+    <string name="appearance_accent_color">Акцентный цвет</string>
+    <string name="appearance_accent_summary">Настройте кнопки, выделение и значки.</string>
+    <string name="quick_message_settings">Настройки быстрых сообщений</string>
+    <string name="appearance_glass_style">Стиль Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Выберите вид полупрозрачных стеклянных поверхностей в приложении.</string>
+    <string name="accessibility_decrease_value">Уменьшить «%1$s» на %2$s</string>
+    <string name="accessibility_increase_value">Увеличить «%1$s» на %2$s</string>
+    <string name="sound_app_notifications">Уведомления приложения</string>
+    <string name="sound_app_info_battery">О приложении и батарее</string>
+    <string name="backup_preview">Просмотр резервной копии</string>
+    <string name="backup_timeframe">Период: %1$s</string>
+</resources>

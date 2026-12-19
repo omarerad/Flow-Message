@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">Cỡ chữ trong bong bóng</string>
+    <string name="bubble_text_size_summary">Tin nhắn đã gửi và đã nhận</string>
+</resources>

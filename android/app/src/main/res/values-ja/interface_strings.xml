@@ -623,4 +623,6 @@
     <string name="search_filter_links">リンク</string>
     <string name="search_remove_filter">フィルタを削除</string>
     <string name="search_failed">メッセージを検索できませんでした。</string>
+    <string name="group_messages_by_date">日付ごとにメッセージをまとめる</string>
+    <string name="group_messages_by_date_summary">日付を区切りとして表示し、個々のメッセージには時刻のみを表示します。</string>
 </resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Farbe gesendeter Sprechblasen</string>
+    <string name="bubble_color_sent_text">Textfarbe gesendeter Nachrichten</string>
+    <string name="bubble_color_received_background">Farbe empfangener Sprechblasen</string>
+    <string name="bubble_color_received_text">Textfarbe empfangener Nachrichten</string>
+    <string name="bubble_manual_colors_saved">Manuell gewählte Farben bleiben gespeichert, wenn du Kontaktfarben verwendest.</string>
+    <string name="bubble_contact_avatar">Kontaktbild</string>
+    <string name="bubble_low_contrast">Zu geringer Textkontrast. Der Kontrast wird automatisch angepasst.</string>
+    <string name="bubble_shape_title">Form der Sprechblasen</string>
+    <string name="bubble_capsule_radius">Verwende den vorgegebenen Radius für vollständig abgerundete Kapselenden.</string>
+    <string name="bubble_show_tails">Spitzen bei unterstützten Formen anzeigen.</string>
+    <string name="bubble_no_tails">„%1$s“ unterstützt keine Spitzen.</string>
+    <string name="bubble_shape_summary">Wähle das Aussehen der Sprechblasen.</string>
+    <string name="bubble_spacing_summary">Wähle den Abstand zwischen Nachrichten.</string>
+    <string name="bubble_spacing_compact">Kompakt</string>
+    <string name="bubble_spacing_spacious">Großzügig</string>
+    <string name="bubble_spacing_compact_description">Nachrichten näher zusammen anzeigen.</string>
+    <string name="bubble_spacing_default_description">Ausgewogener Nachrichtenabstand.</string>
+    <string name="bubble_spacing_spacious_description">Mehr Platz zwischen Nachrichten.</string>
+    <string name="bubble_preview_coffee">Bleibt es beim Kaffee?</string>
+    <string name="bubble_preview_park">Ich habe ein Café am Park gefunden.</string>
+    <string name="bubble_preview_agree">Klingt gut!</string>
+    <string name="bubble_preview_ten">Bis um zehn.</string>
+    <string name="bubble_automatic_contrast">Automatischer Kontrast</string>
+    <string name="bubble_theme_default">Designstandard</string>
+    <string name="bubble_collapse_preview">Livevorschau einklappen</string>
+    <string name="bubble_expand_preview">Livevorschau ausklappen</string>
+    <string name="bubble_shape_default_description">Originalsprechblasen von Flow Message.</string>
+    <string name="bubble_shape_classic_description">Klassische Sprechblasen.</string>
+    <string name="bubble_shape_rounded_description">Gleichmäßig abgerundete Ecken.</string>
+    <string name="bubble_shape_soft_description">Stark abgerundete Ecken.</string>
+    <string name="bubble_shape_capsule_description">Vollständig abgerundete Enden.</string>
+    <string name="bubble_shape_minimal_description">Dezent abgerundete Ecken.</string>
+    <string name="bubble_shape_asymmetric_description">Eine untere Ecke ist weniger rund.</string>
+    <string name="bubble_shape_classic">Klassisch</string>
+    <string name="bubble_shape_rounded">Abgerundet</string>
+    <string name="bubble_shape_soft">Weich</string>
+    <string name="bubble_shape_capsule">Kapsel</string>
+    <string name="bubble_shape_minimal">Minimalistisch</string>
+    <string name="bubble_shape_asymmetric">Asymmetrisch</string>
+    <string name="widget_mark_read_failed">Nachricht konnte nicht als gelesen markiert werden</string>
+    <string name="widget_share_profile_title">Profil teilen</string>
+    <string name="bubble_default_option">Standard</string>
+</resources>

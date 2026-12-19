@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Kaydediliyor…</string>
+    <string name="notes_saved">Kaydedildi</string>
+    <string name="notes_editor_title">Başlık</string>
+    <string name="notes_editor_placeholder">Notunuzu yazmaya başlayın…</string>
+    <string name="media_close_viewer">Görüntüleyiciyi kapat</string>
+    <string name="media_share">Medyayı paylaş</string>
+    <string name="media_group_mms">Grup MMS’i · Alıcı sayısı: %1$d</string>
+    <string name="media_retry_download">İndirmeyi yeniden dene</string>
+    <string name="media_download_mms">MMS’i indir</string>
+    <string name="media_play_video">Videoyu oynat</string>
+    <string name="wallpaper_reset">Resmi sıfırla</string>
+    <string name="wallpaper_use_system">Sistem duvar kâğıdını kullan</string>
+    <string name="wallpaper_use_custom">Kendi resmini kullan</string>
+    <string name="profile_message_format">Mesaj biçimi</string>
+    <string name="profile_message_format_value">Mesaj biçimi · %1$s</string>
+    <string name="profile_share_basic">Temel bilgileri paylaş</string>
+    <string name="profile_share_selectable">Paylaşılacak bilgileri seç</string>
+    <string name="profile_share_selected">Seçili bilgileri paylaş</string>
+    <string name="gesture_swipe_actions">Kaydırma işlemleri</string>
+    <string name="gesture_swipe_right">Sağa kaydır (soldaki işlem)</string>
+    <string name="gesture_swipe_left">Sola kaydır (sağdaki işlem)</string>
+    <string name="gesture_choose_swipe">Sohbeti kaydırdığınızda yapılacak işlemi seçin.</string>
+    <string name="haptic_choose_style">Tercih ettiğiniz titreşim stilini seçin.</string>
+    <string name="haptic_save_preferences">Tercihleri kaydet</string>
+    <string name="haptic_test_vibration">Titreşimi dene</string>
+    <string name="haptic_pulse_pattern">Titreşim düzeni</string>
+    <string name="display_active_date_format">Geçerli tarih biçimi</string>
+    <string name="display_avatar_existing">Mevcut stiller</string>
+    <string name="display_avatar_additional">Diğer çizim stilleri</string>
+    <string name="home_tabs_choose">Ana ekranda hangi ek sekmelerin görüneceğini seçin.</string>
+    <string name="home_tabs_save_failed">Sekmeler kaydedilemedi. Tekrar deneyin.</string>
+    <string name="date_filter_start_only">Yalnızca başlangıç</string>
+    <string name="date_filter_clear">Tarih filtresini temizle</string>
+</resources>

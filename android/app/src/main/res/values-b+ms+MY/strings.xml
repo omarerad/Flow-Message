@@ -111,4 +111,5 @@
     <string name="adaptive_select_note">Pilih nota</string>
     <string name="adaptive_select_reminder">Pilih peringatan</string>
     <string name="adaptive_select_scheduled">Pilih mesej berjadual untuk diedit</string>
+    <string name="incoming_speech">Mesej baharu daripada %1$s. %2$s</string>
 </resources>

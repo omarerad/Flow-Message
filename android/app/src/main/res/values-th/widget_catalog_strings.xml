@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">การ์ดโปรไฟล์</string>
+    <string name="catalog_widget_sliding">ปัดดูข้อความที่ยังไม่ได้อ่าน</string>
+    <string name="catalog_widget_favorites">รายชื่อติดต่อโปรด</string>
+    <string name="catalog_widget_conversation">การสนทนา</string>
+    <string name="catalog_widget_inbox">กล่องจดหมาย</string>
+    <string name="catalog_widget_actions">การทำงานด่วน</string>
+    <string name="catalog_widget_counter">ตัวนับข้อความที่ยังไม่ได้อ่าน</string>
+    <string name="catalog_widget_pinned">ข้อความที่ปักหมุด</string>
+    <string name="catalog_widget_contact">ทางลัดรายชื่อติดต่อ</string>
+    <string name="catalog_widget_saved">ข้อความที่บันทึกไว้</string>
+    <string name="catalog_widget_media">สื่อล่าสุด</string>
+    <string name="catalog_widget_drafts">ฉบับร่าง</string>
+    <string name="catalog_widget_scheduled">ข้อความที่ตั้งเวลาส่ง</string>
+</resources>

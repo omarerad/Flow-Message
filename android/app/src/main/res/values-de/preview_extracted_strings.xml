@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Die Dateien sind fertig.</string>
+    <string name="widget_sample_review">Kannst du das prüfen?</string>
+    <string name="widget_sample_meeting">Heute Nachmittag ist Besprechung.</string>
+    <string name="widget_sample_coffee">Klappt es noch mit dem Kaffee?</string>
+    <string name="widget_sample_see_you">Bis bald!</string>
+    <string name="widget_sample_on_my_way">Bin unterwegs.</string>
+    <string name="widget_sample_reminder">Präsentation vor der Besprechung senden.</string>
+    <string name="notification_importance_high">Hohe Priorität</string>
+    <string name="notification_importance_default">Standardpriorität</string>
+    <string name="notification_importance_low">Niedrige Priorität</string>
+    <string name="notification_importance_min">Niedrigste Priorität</string>
+    <string name="notification_importance_none">Aus</string>
+    <string name="notification_importance_unknown">Priorität unbekannt</string>
+    <string name="notification_channel_setup">Ton, Vibration und Pop-up-Benachrichtigungen für diesen Kanal einstellen.</string>
+    <string name="notes_just_now">Gerade eben</string>
+    <string name="notes_minutes_ago">Vor %1$d Min.</string>
+    <string name="profile_share_basic_description">Teile deinen Namen, deine Telefonnummer, deine E-Mail-Adresse und deine Anschrift.</string>
+    <string name="profile_share_select_description">Wähle aus, welche persönlichen Angaben du teilen möchtest.</string>
+    <string name="wallpaper_use_system_description">Gerätehintergrund in der Nachrichten-App anzeigen.</string>
+    <string name="wallpaper_use_custom_description">Bild auswählen oder zurücksetzen.</string>
+</resources>

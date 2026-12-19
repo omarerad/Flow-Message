@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">กำลังบันทึก…</string>
+    <string name="notes_saved">บันทึกแล้ว</string>
+    <string name="notes_editor_title">ชื่อเรื่อง</string>
+    <string name="notes_editor_placeholder">เริ่มพิมพ์โน้ต…</string>
+    <string name="media_close_viewer">ปิดตัวแสดงผล</string>
+    <string name="media_share">แชร์สื่อ</string>
+    <string name="media_group_mms">MMS กลุ่ม · ผู้รับ %1$d คน</string>
+    <string name="media_retry_download">ลองดาวน์โหลดอีกครั้ง</string>
+    <string name="media_download_mms">ดาวน์โหลด MMS</string>
+    <string name="media_play_video">เล่นวิดีโอ</string>
+    <string name="wallpaper_reset">รีเซ็ตรูปภาพ</string>
+    <string name="wallpaper_use_system">ใช้วอลเปเปอร์ของระบบ</string>
+    <string name="wallpaper_use_custom">ใช้รูปภาพของคุณ</string>
+    <string name="profile_message_format">รูปแบบข้อความ</string>
+    <string name="profile_message_format_value">รูปแบบข้อความ · %1$s</string>
+    <string name="profile_share_basic">แชร์ข้อมูลพื้นฐาน</string>
+    <string name="profile_share_selectable">เลือกข้อมูลที่จะแชร์</string>
+    <string name="profile_share_selected">แชร์ข้อมูลที่เลือก</string>
+    <string name="gesture_swipe_actions">การทำงานเมื่อปัด</string>
+    <string name="gesture_swipe_right">ปัดขวา (การทำงานด้านซ้าย)</string>
+    <string name="gesture_swipe_left">ปัดซ้าย (การทำงานด้านขวา)</string>
+    <string name="gesture_choose_swipe">เลือกสิ่งที่จะเกิดขึ้นเมื่อปัดการสนทนา</string>
+    <string name="haptic_choose_style">เลือกรูปแบบการสั่นที่ต้องการ</string>
+    <string name="haptic_save_preferences">บันทึกการตั้งค่า</string>
+    <string name="haptic_test_vibration">ทดสอบการสั่น</string>
+    <string name="haptic_pulse_pattern">จังหวะการสั่น</string>
+    <string name="display_active_date_format">รูปแบบวันที่ที่ใช้อยู่</string>
+    <string name="display_avatar_existing">สไตล์ที่มีอยู่</string>
+    <string name="display_avatar_additional">สไตล์ภาพประกอบเพิ่มเติม</string>
+    <string name="home_tabs_choose">เลือกแท็บเพิ่มเติมที่จะแสดงบนหน้าหลัก</string>
+    <string name="home_tabs_save_failed">บันทึกแท็บไม่ได้ ลองอีกครั้ง</string>
+    <string name="date_filter_start_only">เฉพาะวันที่เริ่มต้น</string>
+    <string name="date_filter_clear">ล้างตัวกรองวันที่</string>
+</resources>

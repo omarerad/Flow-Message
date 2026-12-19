@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Keine passenden Nachrichten</string>
+    <string name="chat_try_search">Versuch es mit einem anderen Suchbegriff.</string>
+    <string name="chat_start_message">Sende eine Nachricht, um die Unterhaltung zu beginnen.</string>
+    <string name="notes_title">Notizen</string>
+    <string name="notes_search">Notizen durchsuchen…</string>
+    <string name="notes_no_matches">Keine passenden Notizen</string>
+    <string name="notes_empty">Noch keine Notizen</string>
+    <string name="notes_no_matching_query">Keine Notizen für „%1$s“ gefunden.</string>
+    <string name="notes_empty_description">Halte Ideen, Entwürfe und Erinnerungen fest. Alles wird automatisch gespeichert.</string>
+    <string name="notes_create">Notiz erstellen</string>
+    <string name="notes_new">Neue Notiz</string>
+    <string name="notes_delete">Notiz löschen</string>
+    <string name="notes_untitled">Notiz ohne Titel</string>
+    <string name="notes_no_content">Kein Inhalt</string>
+    <string name="notes_select_item">Element auswählen</string>
+    <string name="notes_send_as_message">Als Nachricht senden</string>
+    <string name="reminders_empty_description">Lege für eine Nachricht eine Erinnerung fest, um rechtzeitig benachrichtigt zu werden.</string>
+    <string name="reminders_delete">Erinnerung löschen</string>
+    <string name="reminders_active">Aktiv</string>
+    <string name="reminders_attention">Handlungsbedarf</string>
+    <string name="reminders_completed">Erledigt</string>
+</resources>

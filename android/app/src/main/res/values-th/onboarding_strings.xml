@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">มิติใหม่ของการรับส่งข้อความ</string>
+    <string name="onboarding_personalization_title">ปรับแต่งในแบบคุณ</string>
+    <string name="onboarding_personalization_description">เลือกรูปแบบที่เหมาะกับคุณ</string>
+    <string name="onboarding_messaging_title">รวมทุกข้อความ\nไว้ในที่เดียว</string>
+    <string name="onboarding_messaging_description">ตั้ง Flow Message เป็นแอป SMS เริ่มต้นเพื่อรับส่ง SMS และ MMS</string>
+    <string name="onboarding_messaging_action">ตั้งเป็นแอป SMS เริ่มต้น</string>
+    <string name="onboarding_notifications_action">อนุญาตการแจ้งเตือน</string>
+    <string name="onboarding_contacts">รายชื่อติดต่อ</string>
+    <string name="onboarding_contacts_description">ค้นหาและส่งข้อความถึงคนในรายชื่อติดต่อ</string>
+    <string name="onboarding_background_description">ช่วยให้รับข้อความได้อย่างต่อเนื่อง</string>
+    <string name="onboarding_background_action">อนุญาตให้ทำงานเบื้องหลัง</string>
+    <string name="onboarding_get_started">เริ่มต้น</string>
+    <string name="onboarding_next">ถัดไป</string>
+    <string name="onboarding_skip">ข้าม</string>
+    <string name="onboarding_finish">เริ่มส่งข้อความ</string>
+    <string name="onboarding_back">ย้อนกลับ</string>
+    <string name="onboarding_light_mode">เปลี่ยนเป็นโหมดสว่าง</string>
+    <string name="onboarding_dark_mode">เปลี่ยนเป็นโหมดมืด</string>
+    <string name="onboarding_step">ขั้นตอนที่ %1$d จาก %2$d</string>
+</resources>

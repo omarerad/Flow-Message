@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">ไม่พบข้อความที่ตรงกัน</string>
+    <string name="chat_try_search">ลองใช้คำค้นหาอื่น</string>
+    <string name="chat_start_message">ส่งข้อความเพื่อเริ่มการสนทนา</string>
+    <string name="notes_title">โน้ต</string>
+    <string name="notes_search">ค้นหาโน้ต…</string>
+    <string name="notes_no_matches">ไม่พบโน้ตที่ตรงกัน</string>
+    <string name="notes_empty">ยังไม่มีโน้ต</string>
+    <string name="notes_no_matching_query">ไม่พบโน้ตที่ตรงกับ “%1$s”</string>
+    <string name="notes_empty_description">จดไอเดีย ร่างข้อความ และสร้างการช่วยเตือน ระบบจะบันทึกให้โดยอัตโนมัติ</string>
+    <string name="notes_create">สร้างโน้ต</string>
+    <string name="notes_new">โน้ตใหม่</string>
+    <string name="notes_delete">ลบโน้ต</string>
+    <string name="notes_untitled">โน้ตไม่มีชื่อ</string>
+    <string name="notes_no_content">ไม่มีเนื้อหา</string>
+    <string name="notes_select_item">เลือกรายการ</string>
+    <string name="notes_send_as_message">ส่งเป็นข้อความ</string>
+    <string name="reminders_empty_description">ตั้งการช่วยเตือนจากข้อความใดก็ได้เพื่อรับการแจ้งเตือนเมื่อถึงเวลา</string>
+    <string name="reminders_delete">ลบการช่วยเตือน</string>
+    <string name="reminders_active">ใช้งานอยู่</string>
+    <string name="reminders_attention">ต้องตรวจสอบ</string>
+    <string name="reminders_completed">เสร็จแล้ว</string>
+</resources>

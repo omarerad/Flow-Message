@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">พิมพ์ชื่อหรือหมายเลขโทรศัพท์</string>
+    <string name="recipient_add_more">เพิ่มผู้รับ…</string>
+    <string name="compose_sms_hint">ข้อความ (SMS)</string>
+    <string name="compose_mms_hint">ข้อความ (MMS)</string>
+    <string name="chat_reading_message">กำลังอ่านข้อความออกเสียง…</string>
+    <string name="chat_stop_reading">หยุดอ่าน</string>
+    <string name="chat_read_aloud_stop">หยุด</string>
+    <string name="chat_results_count">ผลลัพธ์: %1$d</string>
+    <string name="schedule_empty_description">พิมพ์ข้อความในการสนทนา แล้วแตะปุ่มส่งค้างไว้เพื่อตั้งเวลาส่ง</string>
+    <string name="schedule_delete_multiple_title">ลบข้อความที่ตั้งเวลาส่งไหม</string>
+    <string name="schedule_delete_multiple_description">ลบข้อความที่เลือก %1$d ข้อความไหม ระบบจะยกเลิกการส่งที่รอดำเนินการอยู่</string>
+    <string name="schedule_send_now_title">ส่งข้อความตอนนี้ไหม</string>
+    <string name="schedule_send_now_description">ส่งข้อความที่ตั้งเวลาไว้ถึง %1$s ทันทีไหม</string>
+    <string name="schedule_cancel_title">ยกเลิกการตั้งเวลาส่งข้อความไหม</string>
+    <string name="schedule_cancel_description">ยกเลิกการตั้งเวลาส่งถึง %1$s ไหม ระบบจะไม่ส่งข้อความนี้โดยอัตโนมัติ</string>
+    <string name="schedule_delete_title">ลบข้อความที่ตั้งเวลาส่งนี้ไหม</string>
+    <string name="schedule_delete_description">ระบบจะลบข้อมูลของข้อความที่ตั้งเวลาส่งนี้อย่างถาวร</string>
+    <string name="schedule_scheduled_at">ตั้งเวลาส่ง: %1$s</string>
+    <string name="schedule_edit_message">แก้ไขข้อความ</string>
+</resources>

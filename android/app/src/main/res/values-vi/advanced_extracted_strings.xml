@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Hệ thống và môi trường chạy</string>
+    <string name="advanced_restart">Khởi động lại ứng dụng</string>
+    <string name="advanced_restart_summary">Khởi động lại ứng dụng an toàn và tải lại các dịch vụ gốc.</string>
+    <string name="advanced_clear_temporary">Xóa dữ liệu tạm thời</string>
+    <string name="advanced_clear_temporary_summary">Xóa tệp tạm trong bộ nhớ đệm (%1$s) và giữ lại tin nhắn cùng các chế độ cài đặt.</string>
+    <string name="advanced_reset_settings">Đặt lại cài đặt ứng dụng</string>
+    <string name="advanced_reset_settings_summary">Khôi phục toàn bộ cài đặt mặc định mà không xóa dữ liệu.</string>
+    <string name="advanced_restart_title">Khởi động lại Flow Message?</string>
+    <string name="advanced_restart_prompt">Khởi động lại ứng dụng? Tin nhắn, ghi chú và các mục đã lên lịch sẽ được giữ lại.</string>
+    <string name="advanced_reset_title">Đặt lại mọi cài đặt?</string>
+    <string name="advanced_reset_prompt">Khôi phục cài đặt mặc định cho tin nhắn, giao diện và âm thanh? Cuộc trò chuyện, ghi chú và tin nhắn đã lên lịch sẽ được giữ lại.</string>
+    <string name="advanced_reset_defaults">Khôi phục mặc định</string>
+    <string name="advanced_clear_prompt">Xóa %1$s tệp tạm của ảnh đại diện, bản xem trước liên kết và hình nền? Tin nhắn, tệp đính kèm, cài đặt, bản sao lưu và số bị chặn sẽ được giữ lại.</string>
+    <string name="common_clear">Xóa</string>
+    <string name="common_reset">Đặt lại</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Сохранение…</string>
+    <string name="notes_saved">Сохранено</string>
+    <string name="notes_editor_title">Заголовок</string>
+    <string name="notes_editor_placeholder">Начните писать заметку…</string>
+    <string name="media_close_viewer">Закрыть просмотр</string>
+    <string name="media_share">Поделиться медиафайлом</string>
+    <string name="media_group_mms">Групповое MMS · Получателей: %1$d</string>
+    <string name="media_retry_download">Скачать ещё раз</string>
+    <string name="media_download_mms">Скачать MMS</string>
+    <string name="media_play_video">Воспроизвести видео</string>
+    <string name="wallpaper_reset">Сбросить изображение</string>
+    <string name="wallpaper_use_system">Использовать системные обои</string>
+    <string name="wallpaper_use_custom">Выбрать своё изображение</string>
+    <string name="profile_message_format">Формат сообщения</string>
+    <string name="profile_message_format_value">Формат сообщения · %1$s</string>
+    <string name="profile_share_basic">Поделиться основными данными</string>
+    <string name="profile_share_selectable">Выбрать данные для отправки</string>
+    <string name="profile_share_selected">Поделиться выбранными данными</string>
+    <string name="gesture_swipe_actions">Действия при смахивании</string>
+    <string name="gesture_swipe_right">Вправо (действие слева)</string>
+    <string name="gesture_swipe_left">Влево (действие справа)</string>
+    <string name="gesture_choose_swipe">Выберите действие при смахивании чата.</string>
+    <string name="haptic_choose_style">Выберите подходящий тип вибрации.</string>
+    <string name="haptic_save_preferences">Сохранить настройки</string>
+    <string name="haptic_test_vibration">Проверить вибрацию</string>
+    <string name="haptic_pulse_pattern">Ритм вибрации</string>
+    <string name="display_active_date_format">Текущий формат даты</string>
+    <string name="display_avatar_existing">Существующие стили</string>
+    <string name="display_avatar_additional">Дополнительные стили иллюстраций</string>
+    <string name="home_tabs_choose">Выберите дополнительные вкладки для главного экрана.</string>
+    <string name="home_tabs_save_failed">Не удалось сохранить вкладки. Повторите попытку.</string>
+    <string name="date_filter_start_only">Только начальная дата</string>
+    <string name="date_filter_clear">Сбросить фильтр по дате</string>
+</resources>

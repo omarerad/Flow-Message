@@ -73,3 +73,6 @@ graphify-out/
 
 # Unused variant of the bundled Roboto presets
 /android/app/src/main/assets/fonts/Roboto-VariableFont.ttf
+
+# Local signed release bundles
+/releases/

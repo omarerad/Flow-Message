@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Gestalte deinen Posteingang.</string>
+    <string name="guide_tabs_description">Halte die Tableiste gedrückt, um eigene Tabs hinzuzufügen und zu verwalten.</string>
+    <string name="guide_chat_title">Entdecke mehr im Chat.</string>
+    <string name="guide_chat_description">Öffne eine Unterhaltung und entdecke weitere Möglichkeiten, deine Nachrichten zu verwalten.</string>
+    <string name="guide_chat_waiting">Öffne eine Unterhaltung, sobald eine verfügbar ist. Die Einführung geht dort weiter.</string>
+    <string name="guide_quick_messages_title">Halte Antworten bereit.</string>
+    <string name="guide_quick_messages_description">Tippe unter „Schnellnachrichten“ auf eine gespeicherte Antwort, um sie in deinen Entwurf einzufügen.</string>
+    <string name="guide_quick_messages_options">Tippe auf die drei Punkte, um Antworten hinzuzufügen, zu bearbeiten oder für die Leiste auszuwählen.</string>
+    <string name="guide_quick_messages_unavailable">Probiere die Leiste in einem Chat aus, in dem du Nachrichten senden kannst, oder gehe zum nächsten Schritt.</string>
+    <string name="guide_quick_messages_example">Klingt gut!</string>
+    <string name="guide_schedule_title">Später senden.</string>
+    <string name="guide_schedule_description">Halte „Senden“ gedrückt, um eine Nachricht zu planen.</string>
+    <string name="guide_schedule_type">Schreibe zuerst einen kurzen Entwurf. Du kannst die Planung schließen, ohne etwas zu senden.</string>
+    <string name="guide_schedule_unavailable">Probiere es in einem Chat mit SMS-Versand aus oder gehe zum nächsten Schritt.</string>
+    <string name="guide_reminder_title">Vergiss nichts mehr.</string>
+    <string name="guide_reminder_description">Erstelle eine Erinnerung für etwas, auf das du später zurückkommen möchtest.</string>
+    <string name="guide_reminder_hold">Halte eine Nachricht gedrückt und wähle „Erinnerung hinzufügen“.</string>
+    <string name="guide_reminder_choose">Wähle „Erinnerung hinzufügen“, um die Auswahl zu öffnen.</string>
+    <string name="guide_reminder_manage">Wähle „Erinnerung verwalten“, um die Optionen zu sehen.</string>
+    <string name="guide_reminder_unavailable">Probiere es in einer Unterhaltung mit einer gesendeten oder empfangenen Nachricht aus oder gehe zum nächsten Schritt.</string>
+    <string name="guide_note_title">Halte wichtige Gedanken fest.</string>
+    <string name="guide_note_description">Erstelle schnell eine Notiz, ohne die Unterhaltung zu verlassen.</string>
+    <string name="guide_note_hold">Halte eine Nachricht gedrückt und wähle „Zur Notiz hinzufügen“.</string>
+    <string name="guide_note_choose">Wähle „Zur Notiz hinzufügen“, um einen Entwurf zu öffnen. Du kannst ihn ohne Speichern schließen.</string>
+    <string name="guide_note_unavailable">Probiere es in einer Unterhaltung mit einer Textnachricht aus oder gehe zum nächsten Schritt.</string>
+    <string name="guide_note_draft">Entwurf</string>
+    <string name="guide_note_save_failed">Notiz konnte nicht gespeichert werden. Versuche es noch einmal.</string>
+    <string name="guide_complete_title">Alles bereit.</string>
+    <string name="guide_complete_description">Entdecke deine eigene Art, Nachrichten zu schreiben.</string>
+    <string name="guide_next">Weiter</string>
+    <string name="guide_skip">Einführung überspringen</string>
+    <string name="guide_step_indicator">%1$d von %2$d</string>
+    <string name="guide_replay">Einführung erneut anzeigen</string>
+    <string name="guide_translate_title">Übersetze eine Nachricht.</string>
+    <string name="guide_translate_description">Tippe über dem Eingabefeld auf „Übersetzen“, um den Entwurf in einer anderen Sprache zu sehen. Halte die Taste für die Übersetzungseinstellungen gedrückt.</string>
+    <string name="guide_translate_setup">Ist die Übersetzung aus, öffnet ein Tipp die Einstellungen. Dort kannst du sie aktivieren.</string>
+    <string name="guide_translate_attachment_title">Über das Anhangmenü übersetzen.</string>
+    <string name="guide_translate_attachment_description">Tippe bei aktivierter Übersetzung auf + und wähle „Übersetzen“, um eine Vorschau zu sehen. Du kannst den Text ersetzen oder das Original behalten.</string>
+    <string name="guide_translate_received">Halte eine empfangene Nachricht gedrückt und wähle „Übersetzen“.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Marchează ca citit</string>
+    <string name="widget_unread_at_position">Mesaj necitit %1$d</string>
+    <string name="widget_unread_next">Următorul mesaj necitit</string>
+    <string name="widget_open_from_sender">Deschide mesajul de la %1$s</string>
+    <string name="widget_open_named_conversation">Deschide conversația cu %1$s</string>
+    <string name="widget_preview_online">Online</string>
+    <string name="widget_call">Apelează</string>
+    <string name="widget_reply_to">Răspunde: %1$s</string>
+    <string name="widget_reminder_heading">Memento</string>
+    <string name="widget_reminder_upcoming">În curând</string>
+    <string name="widget_reminder_pending">În așteptare</string>
+    <string name="widget_reminder_open">Deschide mementoul</string>
+    <string name="widget_mark_done_short">Finalizat</string>
+    <string name="widget_open">Deschide</string>
+    <string name="widget_unlock_counter">Deschide aplicația pentru a vedea numărul</string>
+    <string name="widget_open_inbox">Deschide mesajele primite</string>
+    <string name="widget_compose">Scrie</string>
+    <string name="widget_search">Caută</string>
+    <string name="widget_profile">Profil</string>
+    <string name="widget_nothing_to_show">Încă nu este nimic de afișat</string>
+    <string name="widget_now">Acum</string>
+    <string name="widget_relative_minutes">%1$d min</string>
+    <string name="widget_relative_hours">%1$d h</string>
+    <string name="widget_relative_days">%1$d z</string>
+    <string name="widget_profile_picture">Fotografie de profil</string>
+    <string name="widget_open_protected">Deschide Flow Message pentru a vedea informațiile protejate.</string>
+    <string name="widget_choose_shortcuts">Alege comenzile rapide</string>
+    <string name="widget_no_unread_conversations">Nicio conversație necitită</string>
+    <string name="widget_add_favorites">Adaugă favorite</string>
+    <string name="widget_choose_contact">Alege un contact</string>
+    <string name="widget_no_messages_yet">Încă nu există mesaje</string>
+    <string name="widget_choose_message">Alege un mesaj</string>
+    <string name="widget_message_unavailable">Mesajul nu este disponibil</string>
+    <string name="widget_no_saved_messages">Niciun mesaj salvat</string>
+    <string name="widget_no_recent_attachments">Niciun atașament recent</string>
+    <string name="widget_no_drafts">Nicio ciornă</string>
+    <string name="widget_no_scheduled_messages">Niciun mesaj programat</string>
+    <string name="widget_counter_label">Mesaje necitite</string>
+</resources>

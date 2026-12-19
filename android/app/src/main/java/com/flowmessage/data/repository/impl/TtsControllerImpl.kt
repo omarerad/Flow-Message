@@ -26,15 +26,21 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.min
+import kotlinx.coroutines.*
+import com.flowmessage.R
+import com.flowmessage.voice.VoicePacks
+import com.flowmessage.voice.SpeechText
 
 @Singleton
 class TtsControllerImpl @Inject constructor(
     @param:ApplicationContext private val context: Context,
-    private val smsEventBus: SmsEventBus
+    private val smsEventBus: SmsEventBus,
+    private val voices: VoicePacks
 ) : TtsController {
 
     companion object {
@@ -47,6 +53,9 @@ class TtsControllerImpl @Inject constructor(
     private val _isSpeaking = MutableStateFlow(false)
     override val isSpeaking: StateFlow<Boolean> = _isSpeaking.asStateFlow()
 
+    override val isLoadingVoice = MutableStateFlow(false)
+    private val manualSequence = java.util.concurrent.atomic.AtomicLong()
+    private val stopEpoch = java.util.concurrent.atomic.AtomicLong()
     private val initMutex = Mutex()
     private var textToSpeech: TextToSpeech? = null
     private var isInitialized = false
@@ -56,13 +65,150 @@ class TtsControllerImpl @Inject constructor(
     @Volatile
     private var lastQueuedUtteranceId: String? = null
 
+    @Volatile private var playback: Job? = null
+    @Volatile private var lastRequest: String? = null
+    private val pending = java.util.concurrent.CopyOnWriteArraySet<Job>()
+
+    private val detectorPrepared = java.util.concurrent.atomic.AtomicBoolean()
+
+    override suspend fun prepareReadAloud(preset: String) = withContext(Dispatchers.IO) {
+        if (isSpeaking.value) return@withContext
+        try {
+            voices.awaitCatalog()
+            val pack = voices.find(preset) ?: return@withContext
+            if (preset in voices.installed.value && voices.valid(pack) && !isSpeaking.value) {
+                // Initialize the existing detector alongside model loading without
+                // inspecting a conversation or generating any audio.
+                val speaker = pack.index(preset)
+                val lang = pack.locale(speaker).language
+                if (lang != "zh" && lang != "ru" && detectorPrepared.compareAndSet(false, true)) {
+                    launch(Dispatchers.Default) {
+                        SpeechText.supports(pack.sample(speaker), lang)
+                    }.invokeOnCompletion { if (it != null) detectorPrepared.set(false) }
+                }
+                voices.engine.prepareModel(pack, voices.dir(pack)) {
+                    voices.settings.getSettings().offlineVoice == preset
+                }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Optional warm-up. Normal playback will validate the pack again.
+        } catch (_: LinkageError) {
+            // The normal playback path reports unsupported native runtimes.
+        }
+    }
+
     override suspend fun speak(
         text: String,
         utteranceId: String,
-        rate: Float
+        rate: Float,
+        previewPreset: String?,
+        incomingBody: String?,
+        headphonesOnly: Boolean,
+        pressedAt: Long
     ) {
+        val trace = com.flowmessage.voice.SpeechTrace(pressedAt)
+        trace.mark("request")
+        val epoch = stopEpoch.get()
+        val ticket = if (incomingBody == null) manualSequence.incrementAndGet() else null
         val cleanText = text.trim()
         if (cleanText.isEmpty()) return
+        val preset = previewPreset ?: voices.settings.getSettings().offlineVoice
+        trace.mark("preferences")
+        if (preset != null) {
+            withContext(Dispatchers.Main.immediate) {
+                if (stopEpoch.get() != epoch || (ticket != null && ticket != manualSequence.get())) return@withContext
+                val previous = playback.takeIf { incomingBody != null }
+                if (previous != null && pending.size >= 8) return@withContext
+                if (previous == null) stop()
+                lastRequest = utteranceId
+                isLoadingVoice.value = !voices.engine.readyFor(preset)
+                trace.mark("acknowledged")
+                _isSpeaking.value = true
+                val next = voices.scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
+                    trace.mark("scheduled")
+                    var result = TtsEventType.ERROR
+                    val am = context.getSystemService(AudioManager::class.java)
+                    fun routes() = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).map { it.id }.toSet()
+                    try {
+                        val initial = routes()
+                        previous?.join()
+                        if (previous != null) withContext(Dispatchers.Main.immediate) { abandonAudioFocus() }
+                        voices.awaitCatalog()
+                        trace.mark("catalog")
+                        val pack = voices.find(preset)
+                        if (pack == null || preset !in voices.installed.value ||
+                            !voices.valid(pack)) {
+                            voices.error.value = R.string.voice_missing
+                            if (previewPreset == null) voices.select(null)
+                            return@launch
+                        }
+                        trace.mark("validated")
+                        val speaker = pack.index(preset)
+                        val lang = pack.locale(speaker).language
+                        // Overlap cold native setup with the language detector.
+                        if (previewPreset == null && !voices.engine.readyFor(preset)) voices.prewarm(preset)
+                        val message = withContext(Dispatchers.Default) {
+                            SpeechText.normalize(incomingBody ?: cleanText,lang)
+                        }
+                        trace.mark("normalized")
+                        if (previewPreset == null && !withContext(Dispatchers.Default) { SpeechText.supports(message,lang) }) {
+                            voices.error.value = R.string.voice_language
+                            return@launch
+                        }
+                        trace.mark("language")
+                        if (headphonesOnly && !isHeadphonesConnected()) return@launch
+                        val chunks = withContext(Dispatchers.Default) {
+                            val normalized = if (incomingBody != null && lang == "en")
+                                SpeechText.normalize(cleanText,lang) else message
+                            SpeechText.chunks(normalized, lang)
+                        }
+                        check(chunks.isNotEmpty())
+                        // Avoid ducking other audio during model load and synthesis.
+                        voices.engine.play(pack, voices.dir(pack), speaker, rate, chunks,
+                            trace = trace,
+                            onReady = { if (lastRequest == utteranceId) isLoadingVoice.value = false },
+                            isPreview = previewPreset != null && incomingBody == null,
+                            onStart = { _, _, _ -> emitState(TtsEventType.START, utteranceId) },
+                            beforePlayback = {
+                                withContext(Dispatchers.Main.immediate) {
+                                    ensureActive()
+                                    check(!headphonesOnly || isHeadphonesConnected())
+                                    ensureActive()
+                                    check(requestAudioFocus(true))
+                                    trace.mark("focus")
+                                }
+                            }) {
+                            am.mode == AudioManager.MODE_NORMAL && initial == routes()
+                        }
+                        result = TtsEventType.DONE
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: LinkageError) {
+                        voices.error.value = R.string.voice_device
+                    } catch (_: Exception) {
+                        voices.error.value = R.string.voice_failed
+                    } finally {
+                        val finished = coroutineContext[Job]
+                        pending.remove(finished)
+                        withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main.immediate) {
+                            if (playback == finished) {
+                                isLoadingVoice.value = false
+                                playback = null
+                                _isSpeaking.value = false
+                                abandonAudioFocus()
+                                emitState(result, utteranceId)
+                            }
+                        }
+                    }
+                }
+                playback = next
+                pending.add(next)
+                next.start()
+            }
+            return
+        }
 
         val ready = ensureInitialized()
         val tts = textToSpeech
@@ -73,6 +219,7 @@ class TtsControllerImpl @Inject constructor(
 
         withContext(Dispatchers.Main) {
             try {
+                lastRequest = utteranceId
                 tts.stop()
 
                 // Refresh the system voice in case its language or voice changed in Android settings.
@@ -105,7 +252,7 @@ class TtsControllerImpl @Inject constructor(
                     }
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "speak error: ${e.message}", e)
+                Log.e(TAG, "System speech failed")
                 _isSpeaking.value = false
                 abandonAudioFocus()
                 emitState(TtsEventType.ERROR, utteranceId)
@@ -113,7 +260,18 @@ class TtsControllerImpl @Inject constructor(
         }
     }
 
+    override fun stopIfCurrent(utteranceId: String) {
+        if (lastRequest == utteranceId) stop()
+    }
+
     override fun stop() {
+        stopEpoch.incrementAndGet()
+        isLoadingVoice.value = false
+        lastRequest = null
+        pending.forEach { it.cancel() }
+        pending.clear()
+        playback?.cancel()
+        playback = null
         runCatching {
             lastQueuedUtteranceId = null
             textToSpeech?.stop()
@@ -146,6 +304,8 @@ class TtsControllerImpl @Inject constructor(
     }
 
     override fun shutdown() {
+        stop()
+        voices.scope.launch { voices.engine.serial { voices.engine.keep(null) } }
         runCatching {
             lastQueuedUtteranceId = null
             _isSpeaking.value = false
@@ -211,11 +371,13 @@ class TtsControllerImpl @Inject constructor(
         runCatching {
             tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String) {
+                    if (playback != null) return
                     _isSpeaking.value = true
                     emitState(TtsEventType.START, utteranceId)
                 }
 
                 override fun onDone(utteranceId: String) {
+                    if (playback != null) return
                     if (lastQueuedUtteranceId == null || utteranceId == lastQueuedUtteranceId) {
                         _isSpeaking.value = false
                         abandonAudioFocus()
@@ -225,18 +387,21 @@ class TtsControllerImpl @Inject constructor(
 
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String) {
+                    if (playback != null) return
                     _isSpeaking.value = false
                     abandonAudioFocus()
                     emitState(TtsEventType.ERROR, utteranceId)
                 }
 
                 override fun onError(utteranceId: String, errorCode: Int) {
+                    if (playback != null) return
                     _isSpeaking.value = false
                     abandonAudioFocus()
                     emitState(TtsEventType.ERROR, utteranceId)
                 }
 
                 override fun onStop(utteranceId: String, interrupted: Boolean) {
+                    if (playback != null) return
                     _isSpeaking.value = false
                     abandonAudioFocus()
                     emitState(TtsEventType.STOP, utteranceId)
@@ -245,20 +410,24 @@ class TtsControllerImpl @Inject constructor(
         }
     }
 
-    private fun requestAudioFocus() {
+    private fun requestAudioFocus(offline: Boolean = false): Boolean =
         runCatching {
-            val am = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return
+            val am = context.getSystemService(AudioManager::class.java)
             val aa = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_ASSISTANT)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                 .build()
             val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                 .setAudioAttributes(aa)
+                .apply {
+                    if (offline) setOnAudioFocusChangeListener { change ->
+                        if (change < 0 && playback != null) stop()
+                    }
+                }
                 .build()
             audioFocusRequest = req
-            am.requestAudioFocus(req)
-        }
-    }
+            am.requestAudioFocus(req) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        }.getOrDefault(false)
 
     private fun abandonAudioFocus() {
         runCatching {

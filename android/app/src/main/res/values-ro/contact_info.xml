@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Trimite mesaj</string>
+    <string name="info_add">Adaugă un contact</string>
+    <string name="info_total">Total</string>
+    <string name="info_received">Primite</string>
+    <string name="info_first">Primul mesaj</string>
+    <string name="info_last">Ultimul mesaj</string>
+    <string name="info_activity">Activitatea conversației</string>
+    <string name="info_call">Apelează</string>
+    <string name="info_edit">Editează</string>
+    <string name="info_sent">Trimise</string>
+</resources>

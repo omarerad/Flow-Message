@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Otwórz ustawienia</string>
+    <string name="home_block_number_prompt">Zablokować %1$s? Wiadomości z tego numeru trafią do kwarantanny.</string>
+    <string name="home_delete_named_thread">Usunąć rozmowę z %1$s? Rozmowa i jej wiadomości trafią do kosza.</string>
+    <string name="home_delete_selected_title">Usuń rozmowy</string>
+    <string name="home_delete_selected_threads">Przenieść wybrane rozmowy (%1$d) wraz z wiadomościami do kosza?</string>
+    <string name="home_hide_otp">Ukryj w kodach weryfikacyjnych</string>
+    <string name="home_hide_otp_prompt">Ukryć w kodach weryfikacyjnych?</string>
+    <string name="home_hide_otp_hint">Ta wiadomość pozostanie w pierwotnej rozmowie.</string>
+    <string name="common_hide">Ukryj</string>
+    <string name="archive_unarchive_selected">Przywróć zaznaczone z archiwum</string>
+    <string name="archive_search">Szukaj w zarchiwizowanych rozmowach</string>
+</resources>

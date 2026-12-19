@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Introdu sau selectează cel puțin un destinatar.</string>
+    <string name="compose_message_required">Scrie mai întâi un mesaj.</string>
+    <string name="compose_shorten_for_contact">Scurtează ciorna înainte de a adăuga acest contact.</string>
+    <string name="compose_shorten_for_location">Scurtează ciorna înainte de a adăuga locația.</string>
+    <string name="compose_schedule_sms_only">Poți programa doar mesaje SMS.</string>
+    <string name="chat_wait_for_mms">Așteaptă finalizarea procesării MMS-ului curent.</string>
+    <string name="privacy_lock_chat_failed">Nu s-a putut securiza conversația.</string>
+    <string name="privacy_chat_lock_removed">Blocarea chatului a fost eliminată.</string>
+    <string name="media_saved_to_device">Salvat pe dispozitiv</string>
+    <string name="media_save_failed">Nu s-au putut salva fișierele media</string>
+    <string name="media_attachment_share_failed">Nu s-a putut distribui atașamentul</string>
+    <string name="media_share_failed">Nu s-au putut distribui fișierele media</string>
+    <string name="appearance_choose_font_file">Selectează un fișier de font TTF sau OTF.</string>
+    <string name="appearance_choose_blur">Alege „Estompare” sau „Sticlă mată”.</string>
+    <string name="appearance_custom_theme_solid">Temele personalizate folosesc stilul „Opac”.</string>
+    <string name="appearance_material_choose_another">Alege altă temă pentru a schimba materialul.</string>
+    <string name="appearance_choose_solid_first">Selectează mai întâi stilul „Opac”.</string>
+    <string name="profile_details_copied">Datele profilului au fost copiate.</string>
+    <string name="profile_qr_saved">Imaginea codului QR a fost salvată.</string>
+    <string name="profile_image_destination_failed">Nu s-a putut deschide fereastra pentru alegerea locului de salvare a imaginii.</string>
+    <string name="profile_field_missing">Neadăugat</string>
+    <string name="profile_format_summary">Alege cum apar datele tale în mesaj.</string>
+    <string name="profile_save_format_failed">Nu s-a putut salva formatul mesajului.</string>
+    <string name="advanced_sms_active">Flow Message este aplicația SMS prestabilită.</string>
+    <string name="advanced_sms_set">Setează Flow Message ca aplicație SMS prestabilită.</string>
+    <string name="advanced_sms_default_badge">Prestabilită</string>
+    <string name="advanced_sms_not_default_badge">Nu este prestabilită</string>
+    <string name="advanced_sms_active_prompt">Flow Message este aplicația SMS prestabilită. Deschizi setările Android pentru a verifica sau schimba alegerea?</string>
+    <string name="schedule_failed_missed">Eșuate sau omise</string>
+</resources>

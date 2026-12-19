@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Картка профілю</string>
+    <string name="catalog_widget_sliding">Гортайте непрочитані повідомлення</string>
+    <string name="catalog_widget_favorites">Обрані контакти</string>
+    <string name="catalog_widget_conversation">Розмова</string>
+    <string name="catalog_widget_inbox">Вхідні</string>
+    <string name="catalog_widget_actions">Швидкі дії</string>
+    <string name="catalog_widget_counter">Лічильник непрочитаних</string>
+    <string name="catalog_widget_pinned">Закріплене повідомлення</string>
+    <string name="catalog_widget_contact">Ярлик контакту</string>
+    <string name="catalog_widget_saved">Збережені повідомлення</string>
+    <string name="catalog_widget_media">Нещодавні медіафайли</string>
+    <string name="catalog_widget_drafts">Чернетки</string>
+    <string name="catalog_widget_scheduled">Заплановані повідомлення</string>
+</resources>

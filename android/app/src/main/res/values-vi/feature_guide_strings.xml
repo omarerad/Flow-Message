@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Tùy chỉnh hộp thư đến.</string>
+    <string name="guide_tabs_description">Nhấn giữ thanh thẻ để thêm và quản lý các thẻ tùy chỉnh.</string>
+    <string name="guide_chat_title">Khám phá thêm trong cuộc trò chuyện.</string>
+    <string name="guide_chat_description">Mở một cuộc trò chuyện bất kỳ để tìm hiểu thêm cách quản lý tin nhắn.</string>
+    <string name="guide_chat_waiting">Khi có cuộc trò chuyện, hãy mở để tiếp tục xem hướng dẫn.</string>
+    <string name="guide_quick_messages_title">Chuẩn bị sẵn câu trả lời.</string>
+    <string name="guide_quick_messages_description">Nhấn vào câu trả lời đã lưu trên thanh Tin nhắn nhanh để chèn vào bản nháp.</string>
+    <string name="guide_quick_messages_options">Nhấn vào dấu ba chấm để thêm, chỉnh sửa hoặc chọn câu trả lời hiển thị trên thanh.</string>
+    <string name="guide_quick_messages_unavailable">Mở cuộc trò chuyện có thể gửi tin nhắn để thử thanh này hoặc chuyển sang bước tiếp theo.</string>
+    <string name="guide_quick_messages_example">Nghe hay đấy!</string>
+    <string name="guide_schedule_title">Gửi sau.</string>
+    <string name="guide_schedule_description">Nhấn giữ nút Gửi để lên lịch gửi tin nhắn.</string>
+    <string name="guide_schedule_type">Trước tiên, nhập một bản nháp ngắn. Bạn có thể đóng phần lên lịch mà không gửi tin.</string>
+    <string name="guide_schedule_unavailable">Thử trong cuộc trò chuyện có thể gửi SMS hoặc chuyển sang bước tiếp theo.</string>
+    <string name="guide_reminder_title">Không bỏ sót điều gì.</string>
+    <string name="guide_reminder_description">Đặt lời nhắc cho việc bạn muốn xem lại sau.</string>
+    <string name="guide_reminder_hold">Nhấn giữ tin nhắn rồi chọn Thêm lời nhắc.</string>
+    <string name="guide_reminder_choose">Chọn Thêm lời nhắc để mở trình chọn lời nhắc.</string>
+    <string name="guide_reminder_manage">Chọn Quản lý lời nhắc để xem các tùy chọn.</string>
+    <string name="guide_reminder_unavailable">Thử trong cuộc trò chuyện có tin nhắn đã gửi hoặc nhận hay chuyển sang bước tiếp theo.</string>
+    <string name="guide_note_title">Ghi lại những ý tưởng quan trọng.</string>
+    <string name="guide_note_description">Thêm nhanh ghi chú mà không cần rời cuộc trò chuyện.</string>
+    <string name="guide_note_hold">Nhấn giữ tin nhắn rồi chọn Thêm vào ghi chú.</string>
+    <string name="guide_note_choose">Chọn Thêm vào ghi chú để mở bản nháp. Bạn có thể đóng mà không cần lưu.</string>
+    <string name="guide_note_unavailable">Thử trong cuộc trò chuyện có tin nhắn văn bản hoặc chuyển sang bước tiếp theo.</string>
+    <string name="guide_note_draft">Bản nháp</string>
+    <string name="guide_note_save_failed">Không thể lưu ghi chú. Hãy thử lại.</string>
+    <string name="guide_complete_title">Mọi thứ đã sẵn sàng.</string>
+    <string name="guide_complete_description">Khám phá và nhắn tin theo cách của bạn.</string>
+    <string name="guide_next">Tiếp theo</string>
+    <string name="guide_skip">Bỏ qua hướng dẫn</string>
+    <string name="guide_step_indicator">%1$d trên %2$d</string>
+    <string name="guide_replay">Xem lại hướng dẫn tính năng</string>
+    <string name="guide_translate_title">Dịch tin nhắn.</string>
+    <string name="guide_translate_description">Nhấn Dịch phía trên ô soạn tin để xem trước bản nháp bằng ngôn ngữ khác. Nhấn giữ để mở cài đặt dịch.</string>
+    <string name="guide_translate_setup">Nếu tính năng dịch đang tắt, nhấn nút để mở phần cài đặt và bật lại.</string>
+    <string name="guide_translate_attachment_title">Dịch từ trình đơn đính kèm.</string>
+    <string name="guide_translate_attachment_description">Khi đã bật tính năng dịch, nhấn + rồi chọn Dịch để xem trước bản nháp. Bạn có thể thay thế văn bản hoặc giữ nguyên bản gốc.</string>
+    <string name="guide_translate_received">Để dịch tin nhắn đã nhận, nhấn giữ tin nhắn rồi chọn Dịch.</string>
+</resources>

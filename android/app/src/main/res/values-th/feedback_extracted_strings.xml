@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">ป้อนหรือเลือกผู้รับอย่างน้อยหนึ่งคน</string>
+    <string name="compose_message_required">พิมพ์ข้อความก่อน</string>
+    <string name="compose_shorten_for_contact">ย่อฉบับร่างก่อนเพิ่มผู้ติดต่อนี้</string>
+    <string name="compose_shorten_for_location">ย่อฉบับร่างก่อนเพิ่มตำแหน่งของคุณ</string>
+    <string name="compose_schedule_sms_only">ตั้งเวลาส่งได้เฉพาะ SMS</string>
+    <string name="chat_wait_for_mms">รอให้ระบบจัดการ MMS ปัจจุบันเสร็จก่อน</string>
+    <string name="privacy_lock_chat_failed">ล็อกการสนทนานี้ไม่ได้</string>
+    <string name="privacy_chat_lock_removed">นำการล็อกแชทออกแล้ว</string>
+    <string name="media_saved_to_device">บันทึกลงอุปกรณ์แล้ว</string>
+    <string name="media_save_failed">บันทึกสื่อไม่ได้</string>
+    <string name="media_attachment_share_failed">แชร์ไฟล์แนบไม่ได้</string>
+    <string name="media_share_failed">แชร์สื่อไม่ได้</string>
+    <string name="appearance_choose_font_file">เลือกไฟล์แบบอักษร TTF หรือ OTF</string>
+    <string name="appearance_choose_blur">เลือกเบลอหรือกระจกฝ้า</string>
+    <string name="appearance_custom_theme_solid">ธีมที่กำหนดเองใช้รูปแบบทึบแสง</string>
+    <string name="appearance_material_choose_another">เลือกธีมอื่นเพื่อเปลี่ยนวัสดุ</string>
+    <string name="appearance_choose_solid_first">เลือกรูปแบบทึบแสงก่อน</string>
+    <string name="profile_details_copied">คัดลอกข้อมูลโปรไฟล์แล้ว</string>
+    <string name="profile_qr_saved">บันทึกรูปคิวอาร์โค้ดแล้ว</string>
+    <string name="profile_image_destination_failed">เปิดหน้าต่างเลือกตำแหน่งบันทึกรูปไม่ได้</string>
+    <string name="profile_field_missing">ยังไม่ได้เพิ่ม</string>
+    <string name="profile_format_summary">เลือกวิธีแสดงข้อมูลของคุณในข้อความ</string>
+    <string name="profile_save_format_failed">บันทึกรูปแบบข้อความไม่ได้</string>
+    <string name="advanced_sms_active">Flow Message เป็นแอป SMS เริ่มต้น</string>
+    <string name="advanced_sms_set">ตั้ง Flow Message เป็นแอป SMS เริ่มต้น</string>
+    <string name="advanced_sms_default_badge">ค่าเริ่มต้น</string>
+    <string name="advanced_sms_not_default_badge">ไม่ใช่ค่าเริ่มต้น</string>
+    <string name="advanced_sms_active_prompt">Flow Message เป็นแอป SMS เริ่มต้น เปิดการตั้งค่า Android เพื่อตรวจสอบหรือเปลี่ยนไหม</string>
+    <string name="schedule_failed_missed">ไม่สำเร็จหรือเลยเวลา</string>
+</resources>

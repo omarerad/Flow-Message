@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Lời nhắc về tin nhắn</string>
+    <string name="widget_reminders_description">Xem và quản lý lời nhắc về tin nhắn.</string>
+    <string name="widget_reminders_empty">Không có lời nhắc</string>
+    <string name="widget_reminders_caught_up">Đã xong hết.</string>
+    <string name="widget_reminders_manage">Quản lý lời nhắc</string>
+    <string name="widget_reminders_contact">Mở cuộc trò chuyện</string>
+    <string name="widget_reminders_next">Lần nhắc tiếp theo</string>
+    <string name="widget_reminders_view">Xem tin nhắn</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Hoãn</string>
+    <string name="widget_reminders_due">Đến giờ nhắc</string>
+    <string name="widget_reminders_overdue">Quá hạn</string>
+    <string name="widget_reminders_today">Hôm nay, %1$s</string>
+    <string name="widget_reminders_tomorrow">Ngày mai, %1$s</string>
+    <string name="widget_reminders_protected">Mở Flow Message để xem lời nhắc</string>
+    <string name="widget_reminders_unavailable">Mở Flow Message để cho phép truy cập tin nhắn</string>
+    <string name="widget_reminders_attachment">Tệp đính kèm</string>
+</resources>

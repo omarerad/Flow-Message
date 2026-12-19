@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Карточка профиля</string>
+    <string name="catalog_widget_sliding">Листайте непрочитанные сообщения</string>
+    <string name="catalog_widget_favorites">Избранные контакты</string>
+    <string name="catalog_widget_conversation">Переписка</string>
+    <string name="catalog_widget_inbox">Входящие</string>
+    <string name="catalog_widget_actions">Быстрые действия</string>
+    <string name="catalog_widget_counter">Счётчик непрочитанных</string>
+    <string name="catalog_widget_pinned">Закреплённое сообщение</string>
+    <string name="catalog_widget_contact">Ярлык контакта</string>
+    <string name="catalog_widget_saved">Сохранённые сообщения</string>
+    <string name="catalog_widget_media">Недавние медиафайлы</string>
+    <string name="catalog_widget_drafts">Черновики</string>
+    <string name="catalog_widget_scheduled">Запланированные сообщения</string>
+</resources>

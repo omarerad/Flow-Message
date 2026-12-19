@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Đang lưu…</string>
+    <string name="notes_saved">Đã lưu</string>
+    <string name="notes_editor_title">Tiêu đề</string>
+    <string name="notes_editor_placeholder">Bắt đầu viết ghi chú…</string>
+    <string name="media_close_viewer">Đóng trình xem</string>
+    <string name="media_share">Chia sẻ nội dung nghe nhìn</string>
+    <string name="media_group_mms">MMS nhóm · Người nhận: %1$d</string>
+    <string name="media_retry_download">Thử tải lại</string>
+    <string name="media_download_mms">Tải MMS xuống</string>
+    <string name="media_play_video">Phát video</string>
+    <string name="wallpaper_reset">Đặt lại ảnh</string>
+    <string name="wallpaper_use_system">Dùng hình nền hệ thống</string>
+    <string name="wallpaper_use_custom">Dùng ảnh riêng</string>
+    <string name="profile_message_format">Định dạng tin nhắn</string>
+    <string name="profile_message_format_value">Định dạng tin nhắn · %1$s</string>
+    <string name="profile_share_basic">Chia sẻ thông tin cơ bản</string>
+    <string name="profile_share_selectable">Chọn thông tin để chia sẻ</string>
+    <string name="profile_share_selected">Chia sẻ thông tin đã chọn</string>
+    <string name="gesture_swipe_actions">Thao tác vuốt</string>
+    <string name="gesture_swipe_right">Vuốt sang phải (thao tác bên trái)</string>
+    <string name="gesture_swipe_left">Vuốt sang trái (thao tác bên phải)</string>
+    <string name="gesture_choose_swipe">Chọn thao tác khi vuốt cuộc trò chuyện.</string>
+    <string name="haptic_choose_style">Chọn kiểu rung bạn thích.</string>
+    <string name="haptic_save_preferences">Lưu tùy chọn</string>
+    <string name="haptic_test_vibration">Thử rung</string>
+    <string name="haptic_pulse_pattern">Nhịp rung</string>
+    <string name="display_active_date_format">Định dạng ngày hiện tại</string>
+    <string name="display_avatar_existing">Kiểu hiện có</string>
+    <string name="display_avatar_additional">Kiểu minh họa khác</string>
+    <string name="home_tabs_choose">Chọn các thẻ bổ sung để hiện trên màn hình chính.</string>
+    <string name="home_tabs_save_failed">Không lưu được các thẻ. Hãy thử lại.</string>
+    <string name="date_filter_start_only">Chỉ ngày bắt đầu</string>
+    <string name="date_filter_clear">Xóa bộ lọc ngày</string>
+</resources>

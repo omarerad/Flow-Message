@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Настройте входящие под себя.</string>
+    <string name="guide_tabs_description">Нажмите и удерживайте панель вкладок, чтобы добавлять и настраивать свои вкладки.</string>
+    <string name="guide_chat_title">Узнайте, что ещё можно делать в чате.</string>
+    <string name="guide_chat_description">Откройте любую переписку и посмотрите, как ещё можно управлять сообщениями.</string>
+    <string name="guide_chat_waiting">Когда появится переписка, откройте её. Подсказки продолжатся там.</string>
+    <string name="guide_quick_messages_title">Ответы всегда под рукой.</string>
+    <string name="guide_quick_messages_description">Нажмите на сохранённый ответ на панели «Быстрые сообщения», чтобы вставить его в черновик.</string>
+    <string name="guide_quick_messages_options">Нажмите на три точки, чтобы добавить или изменить ответы либо выбрать, какие из них показывать на панели.</string>
+    <string name="guide_quick_messages_unavailable">Попробуйте панель в чате, где можно отправлять сообщения, или перейдите к следующему шагу.</string>
+    <string name="guide_quick_messages_example">Отлично!</string>
+    <string name="guide_schedule_title">Отправьте позже.</string>
+    <string name="guide_schedule_description">Нажмите и удерживайте кнопку «Отправить», чтобы запланировать отправку.</string>
+    <string name="guide_schedule_type">Сначала напишите короткий текст. Окно планирования можно закрыть без отправки.</string>
+    <string name="guide_schedule_unavailable">Попробуйте в чате, где можно отправлять SMS, или перейдите к следующему шагу.</string>
+    <string name="guide_reminder_title">Не упустите важное.</string>
+    <string name="guide_reminder_description">Создайте напоминание о том, к чему хотите вернуться позже.</string>
+    <string name="guide_reminder_hold">Нажмите и удерживайте сообщение, затем выберите «Добавить напоминание».</string>
+    <string name="guide_reminder_choose">Выберите «Добавить напоминание», чтобы настроить его.</string>
+    <string name="guide_reminder_manage">Чтобы увидеть параметры, выберите «Управление напоминанием».</string>
+    <string name="guide_reminder_unavailable">Попробуйте в переписке с отправленным или полученным сообщением либо перейдите к следующему шагу.</string>
+    <string name="guide_note_title">Важные мысли всегда под рукой.</string>
+    <string name="guide_note_description">Быстро добавьте заметку, не выходя из переписки.</string>
+    <string name="guide_note_hold">Нажмите и удерживайте сообщение, затем выберите «Добавить в заметку».</string>
+    <string name="guide_note_choose">Выберите «Добавить в заметку», чтобы открыть черновик. Его можно закрыть без сохранения.</string>
+    <string name="guide_note_unavailable">Попробуйте в переписке с текстовым сообщением или перейдите к следующему шагу.</string>
+    <string name="guide_note_draft">Черновик</string>
+    <string name="guide_note_save_failed">Не удалось сохранить заметку. Повторите попытку.</string>
+    <string name="guide_complete_title">Всё готово.</string>
+    <string name="guide_complete_description">Общайтесь так, как удобно вам.</string>
+    <string name="guide_next">Далее</string>
+    <string name="guide_skip">Пропустить подсказки</string>
+    <string name="guide_step_indicator">%1$d из %2$d</string>
+    <string name="guide_replay">Повторить обзор функций</string>
+    <string name="guide_translate_title">Переведите сообщение.</string>
+    <string name="guide_translate_description">Нажмите «Перевести» над полем ввода, чтобы увидеть черновик на другом языке. Удерживайте кнопку, чтобы открыть настройки перевода.</string>
+    <string name="guide_translate_setup">Если перевод отключён, кнопка откроет настройки, где его можно включить.</string>
+    <string name="guide_translate_attachment_title">Перевод через меню вложений.</string>
+    <string name="guide_translate_attachment_description">Включите перевод, нажмите + и выберите «Перевести», чтобы увидеть перевод черновика. Можно заменить текст или оставить оригинал.</string>
+    <string name="guide_translate_received">Чтобы перевести входящее сообщение, нажмите и удерживайте его, затем выберите «Перевести».</string>
+</resources>

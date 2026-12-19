@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Відкрити налаштування</string>
+    <string name="home_block_number_prompt">Заблокувати %1$s? Повідомлення з цього номера потраплять у карантин.</string>
+    <string name="home_delete_named_thread">Видалити розмову з %1$s? Її разом із повідомленнями буде переміщено в кошик.</string>
+    <string name="home_delete_selected_title">Видалити розмови</string>
+    <string name="home_delete_selected_threads">Перемістити вибрані розмови (%1$d) разом із повідомленнями в кошик?</string>
+    <string name="home_hide_otp">Приховати в кодах підтвердження</string>
+    <string name="home_hide_otp_prompt">Приховати в кодах підтвердження?</string>
+    <string name="home_hide_otp_hint">Повідомлення залишиться в початковій розмові.</string>
+    <string name="common_hide">Приховати</string>
+    <string name="archive_unarchive_selected">Повернути вибрані з архіву</string>
+    <string name="archive_search">Пошук в архіві розмов</string>
+</resources>

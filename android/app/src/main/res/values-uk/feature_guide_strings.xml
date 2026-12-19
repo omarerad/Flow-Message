@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Налаштуйте вхідні на свій смак.</string>
+    <string name="guide_tabs_description">Натисніть і утримуйте панель вкладок, щоб додавати й налаштовувати власні вкладки.</string>
+    <string name="guide_chat_title">Дізнайтеся більше про можливості чату.</string>
+    <string name="guide_chat_description">Відкрийте будь-яку розмову, щоб дізнатися про інші способи керування повідомленнями.</string>
+    <string name="guide_chat_waiting">Коли з’явиться розмова, відкрийте її. Підказки продовжаться там.</string>
+    <string name="guide_quick_messages_title">Відповіді завжди напохваті.</string>
+    <string name="guide_quick_messages_description">Торкніться збереженої відповіді на панелі «Швидкі повідомлення», щоб вставити її в чернетку.</string>
+    <string name="guide_quick_messages_options">Торкніться трьох крапок, щоб додати чи змінити відповіді або вибрати, які показувати на панелі.</string>
+    <string name="guide_quick_messages_unavailable">Спробуйте панель у чаті, де можна надсилати повідомлення, або перейдіть до наступного кроку.</string>
+    <string name="guide_quick_messages_example">Звучить чудово!</string>
+    <string name="guide_schedule_title">Надішліть пізніше.</string>
+    <string name="guide_schedule_description">Натисніть і утримуйте кнопку «Надіслати», щоб запланувати повідомлення.</string>
+    <string name="guide_schedule_type">Спочатку напишіть коротку чернетку. Вікно планування можна закрити без надсилання.</string>
+    <string name="guide_schedule_unavailable">Спробуйте в чаті, де можна надсилати SMS, або перейдіть до наступного кроку.</string>
+    <string name="guide_reminder_title">Не забувайте про важливе.</string>
+    <string name="guide_reminder_description">Створіть нагадування про те, до чого хочете повернутися згодом.</string>
+    <string name="guide_reminder_hold">Натисніть і утримуйте повідомлення, а потім виберіть «Додати нагадування».</string>
+    <string name="guide_reminder_choose">Виберіть «Додати нагадування», щоб відкрити вікно вибору.</string>
+    <string name="guide_reminder_manage">Виберіть «Керувати нагадуванням», щоб побачити доступні дії.</string>
+    <string name="guide_reminder_unavailable">Спробуйте в розмові з надісланим чи отриманим повідомленням або перейдіть до наступного кроку.</string>
+    <string name="guide_note_title">Важливі думки завжди напохваті.</string>
+    <string name="guide_note_description">Швидко додайте нотатку, не виходячи з розмови.</string>
+    <string name="guide_note_hold">Натисніть і утримуйте повідомлення, а потім виберіть «Додати до нотатки».</string>
+    <string name="guide_note_choose">Виберіть «Додати до нотатки», щоб відкрити чернетку. Її можна закрити без збереження.</string>
+    <string name="guide_note_unavailable">Спробуйте в розмові з текстовим повідомленням або перейдіть до наступного кроку.</string>
+    <string name="guide_note_draft">Чернетка</string>
+    <string name="guide_note_save_failed">Не вдалося зберегти нотатку. Спробуйте ще раз.</string>
+    <string name="guide_complete_title">Усе готово.</string>
+    <string name="guide_complete_description">Спілкуйтеся так, як зручно вам.</string>
+    <string name="guide_next">Далі</string>
+    <string name="guide_skip">Пропустити підказки</string>
+    <string name="guide_step_indicator">%1$d із %2$d</string>
+    <string name="guide_replay">Повторити огляд функцій</string>
+    <string name="guide_translate_title">Перекладіть повідомлення.</string>
+    <string name="guide_translate_description">Торкніться «Перекласти» над полем введення, щоб переглянути чернетку іншою мовою. Утримуйте кнопку, щоб відкрити налаштування перекладу.</string>
+    <string name="guide_translate_setup">Якщо переклад вимкнено, кнопка відкриє налаштування, де його можна ввімкнути.</string>
+    <string name="guide_translate_attachment_title">Переклад через меню вкладень.</string>
+    <string name="guide_translate_attachment_description">Коли переклад увімкнено, торкніться + і виберіть «Перекласти», щоб переглянути чернетку. Можна замінити текст або залишити оригінал.</string>
+    <string name="guide_translate_received">Щоб перекласти отримане повідомлення, натисніть і утримуйте його, а потім виберіть «Перекласти».</string>
+</resources>

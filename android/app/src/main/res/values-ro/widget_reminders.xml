@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Memento pentru mesaj</string>
+    <string name="widget_reminders_description">Vezi și gestionează mementourile pentru mesaje.</string>
+    <string name="widget_reminders_empty">Niciun memento</string>
+    <string name="widget_reminders_caught_up">Ai terminat totul.</string>
+    <string name="widget_reminders_manage">Gestionează mementourile</string>
+    <string name="widget_reminders_contact">Deschide conversația</string>
+    <string name="widget_reminders_next">Următorul memento</string>
+    <string name="widget_reminders_view">Vezi mesajul</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Amână</string>
+    <string name="widget_reminders_due">A sosit momentul</string>
+    <string name="widget_reminders_overdue">Termen depășit</string>
+    <string name="widget_reminders_today">Azi, %1$s</string>
+    <string name="widget_reminders_tomorrow">Mâine, %1$s</string>
+    <string name="widget_reminders_protected">Deschide Flow Message pentru a vedea mementourile</string>
+    <string name="widget_reminders_unavailable">Deschide Flow Message pentru a permite accesul la mesaje</string>
+    <string name="widget_reminders_attachment">Atașament</string>
+</resources>

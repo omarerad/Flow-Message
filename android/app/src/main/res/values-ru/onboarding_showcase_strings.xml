@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">стилей</string>
+    <string name="onboarding_themes_short">тем</string>
+    <string name="onboarding_theme_preview">Предпросмотр темы %1$d из %2$d</string>
+    <string name="onboarding_plan_title">Планируйте заранее.</string>
+    <string name="onboarding_plan_description">Делайте заметки, ставьте напоминания и планируйте отправку сообщений.</string>
+    <string name="onboarding_note">Заметка</string>
+    <string name="onboarding_note_title">Планы на выходные</string>
+    <string name="onboarding_note_body">По дороге купить кофе в зёрнах.</string>
+    <string name="onboarding_reminder">Напоминание о сообщении</string>
+    <string name="onboarding_reminder_body">Захватишь запасной ключ?</string>
+    <string name="onboarding_reminder_time">Завтра, 9:00</string>
+    <string name="onboarding_schedules_status">Запланированное сообщение</string>
+    <string name="onboarding_schedules_body">С днём рождения! Желаю чудесного дня.</string>
+    <string name="onboarding_schedules_time">Завтра, 8:30</string>
+    <string name="onboarding_privacy_title">Защитите личное.</string>
+    <string name="onboarding_privacy_description">Заблокируйте приложение или отдельные чаты и выберите, что показывать в уведомлениях.</string>
+    <string name="onboarding_privacy_notifications">Содержимое уведомлений</string>
+    <string name="onboarding_widgets_title">Прямо на главном экране.</string>
+    <string name="onboarding_widgets_description">Любимые чаты прямо на главном экране.</string>
+    <string name="onboarding_connected_title">Оставайтесь на связи.</string>
+    <string name="onboarding_connected_description">Предоставьте несколько разрешений, чтобы переписываться было удобнее.</string>
+    <string name="onboarding_read_sms">Чтение SMS</string>
+    <string name="onboarding_read_sms_description">Показывать имеющиеся сообщения во входящих</string>
+    <string name="home_allow_sms_access">Разрешить доступ к SMS</string>
+    <string name="home_finish_permission_setup">Завершите настройку разрешений</string>
+    <string name="home_allow_contacts">Разрешить доступ к контактам</string>
+    <string name="home_allow_sim_access">Разрешить доступ к SIM-карте</string>
+    <string name="home_xiaomi_permission_title">Оповещения на экране блокировки и всплывающие уведомления HyperOS</string>
+    <string name="home_xiaomi_permission_action">Открыть разрешения HyperOS</string>
+    <string name="onboarding_ready_title">Всё готово.</string>
+    <string name="onboarding_ready_description">Общайтесь легко и свободно.</string>
+</resources>

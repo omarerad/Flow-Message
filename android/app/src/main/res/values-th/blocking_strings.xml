@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">เฉพาะข้อความ</string>
+    <string name="blocking_system_tab">ระบบบล็อก</string>
+    <string name="blocking_local_title">บล็อกเฉพาะข้อความ</string>
+    <string name="blocking_system_title">บล็อกสายโทรเข้าและข้อความ</string>
+    <string name="blocking_local_list_desc">Flow Message บล็อกข้อความจากผู้ส่งเหล่านี้ โดยยังรับสายได้ตามปกติ</string>
+    <string name="blocking_system_list_desc">Android บล็อกทั้งสายโทรเข้าและข้อความจากหมายเลขเหล่านี้</string>
+    <string name="blocking_local_desc">หยุดรับข้อความจากหมายเลขนี้ใน Flow Message โดยยังรับสายได้ตามปกติ</string>
+    <string name="blocking_system_desc">เพิ่มหมายเลขนี้ในรายการบล็อกของ Android อุปกรณ์นี้จะบล็อกทั้งสายโทรเข้าและข้อความจากหมายเลขนี้</string>
+    <string name="blocking_system_delivery">Android อาจทิ้งข้อความที่บล็อกไว้ก่อนจะถึง Flow Message</string>
+    <string name="blocking_system_unavailable">อุปกรณ์นี้ไม่รองรับการบล็อกโดยระบบ แต่คุณยังบล็อกข้อความใน Flow Message ได้</string>
+    <string name="blocking_sms_required">ตั้ง Flow Message เป็นแอป SMS เริ่มต้นเพื่อจัดการหมายเลขที่บล็อกใน Android</string>
+    <string name="blocking_request_role">ตั้งเป็นแอป SMS เริ่มต้น</string>
+    <string name="blocking_empty_local">ไม่มีผู้ส่งที่ถูกบล็อก</string>
+    <string name="blocking_empty_system">ไม่มีหมายเลขที่ถูกบล็อก</string>
+    <string name="blocking_no_matches">ไม่พบผลลัพธ์ที่ตรงกัน</string>
+    <string name="blocking_system_count">หมายเลขที่บล็อก (%1$d)</string>
+    <string name="blocking_system_heading">หมายเลขที่บล็อก</string>
+    <string name="blocking_add_short">เพิ่ม</string>
+    <string name="blocking_exceptions_heading">ข้อยกเว้น</string>
+    <string name="blocking_allowed_senders">ผู้ส่งที่อนุญาต</string>
+    <string name="blocking_allowed_desc">กฎการบล็อกของ Flow Message ไม่ใช้กับผู้ส่งเหล่านี้ แต่ Android อาจทิ้งข้อความจากหมายเลขที่ระบบบล็อกก่อนถึงแอป</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="other">ข้อยกเว้น %d รายการ</item>
+    </plurals>
+    <string name="blocking_alert_all">การแจ้งเตือนทั้งหมด</string>
+    <string name="blocking_alert_all_desc">แจ้งเตือนทุกข้อความ</string>
+    <string name="blocking_alert_badge">เฉพาะป้ายแจ้งเตือน</string>
+    <string name="blocking_alert_badge_desc">ไม่มีเสียงหรือการสั่น</string>
+    <string name="blocking_alert_silent">เงียบ</string>
+    <string name="blocking_alert_silent_desc">ซ่อนการแจ้งเตือนข้อความที่บล็อก</string>
+    <string name="blocking_contact_pick_error">เปิดหมายเลขของผู้ติดต่อไม่ได้ คุณป้อนหมายเลขเองได้</string>
+    <string name="blocking_exception_invalid">ป้อนหมายเลขหรือรหัสผู้ส่งที่ถูกต้อง</string>
+    <string name="blocking_exception_duplicate">มีข้อยกเว้นนี้แล้ว</string>
+    <string name="blocking_exception_added">เพิ่มข้อยกเว้นแล้ว</string>
+    <string name="blocking_exception_removed">นำข้อยกเว้นออกแล้ว</string>
+    <string name="blocking_search">ค้นหาชื่อหรือหมายเลข</string>
+    <string name="blocking_add">เพิ่มหมายเลข</string>
+    <string name="blocking_manual">ป้อนหมายเลขเอง</string>
+    <string name="blocking_contacts">เลือกจากรายชื่อติดต่อ</string>
+    <string name="blocking_conversations">เลือกจากการสนทนา</string>
+    <string name="blocking_participants">เลือกผู้เข้าร่วม</string>
+    <string name="blocking_group_hint">เลือกผู้เข้าร่วมแต่ละคนที่ต้องการบล็อก</string>
+    <string name="blocking_group_local">บล็อกข้อความในกลุ่มนี้</string>
+    <string name="blocking_group_local_desc">กรองการสนทนากลุ่มนี้ใน Flow Message</string>
+    <string name="blocking_group_unblock">เลิกบล็อกกลุ่มนี้</string>
+    <string name="blocking_contact_permission">อนุญาตให้เข้าถึงรายชื่อติดต่อเพื่อเลือกหมายเลขโทรศัพท์</string>
+    <string name="blocking_allow_contacts">อนุญาตให้เข้าถึงรายชื่อติดต่อ</string>
+    <string name="blocking_select_all">เลือกทั้งหมดที่แสดง</string>
+    <string name="blocking_deselect_all">ยกเลิกการเลือกทั้งหมด</string>
+    <string name="blocking_selected">เลือกแล้ว %1$d รายการ</string>
+    <string name="blocking_conversations_selected">เลือกแล้ว %1$d การสนทนา</string>
+    <string name="blocking_already_label">บล็อกไว้แล้ว</string>
+    <string name="blocking_input_label">หมายเลขหรือรหัสผู้ส่ง</string>
+    <string name="blocking_input_hint">แยกรายการด้วยการขึ้นบรรทัดใหม่ จุลภาค หรืออัฒภาค</string>
+    <string name="blocking_entry_count">ป้อนแล้ว %1$d · ใหม่ %2$d · บล็อกไว้แล้ว %3$d</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="other">ซ้ำ %d รายการ</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="other">ไม่ถูกต้อง %d รายการ</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="other">ไม่รองรับ %d รายการ</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">ตรวจสอบวิธีที่เลือก รายการที่มีหมายเลขของคุณเอง และข้อยกเว้นในแอป</string>
+    <string name="blocking_review_more">ตรวจสอบอีก %1$d รายการ</string>
+    <string name="blocking_limit">ป้อนได้ครั้งละไม่เกิน %1$d หมายเลข รวมไม่เกิน 100,000 อักขระ</string>
+    <string name="blocking_block">บล็อก</string>
+    <plurals name="blocking_apply">
+        <item quantity="other">บล็อก %d หมายเลข</item>
+    </plurals>
+    <string name="blocking_edit_title">บล็อกหรือเลิกบล็อก</string>
+    <string name="blocking_unblock_local">เลิกบล็อกข้อความ</string>
+    <string name="blocking_unblock_system">นำออกจากรายการบล็อกของระบบ</string>
+    <string name="blocking_unblock_both">เลิกบล็อกในทั้งสองรายการ</string>
+    <string name="blocking_unblock">เลิกบล็อก</string>
+    <string name="blocking_unblock_named">เลิกบล็อก %1$s</string>
+    <string name="blocking_unblock_prompt">นำรายการที่เลือก %1$d รายการออกจาก %2$s ไหม</string>
+    <string name="blocking_both_status">บล็อกไว้ในทั้งสองรายการ</string>
+    <string name="blocking_local_status">บล็อกใน Flow Message</string>
+    <string name="blocking_system_status">Android บล็อกไว้</string>
+    <string name="blocking_result">เปลี่ยนแล้ว %1$d · ใช้อยู่แล้ว %2$d · ไม่สำเร็จ %3$d</string>
+    <string name="blocking_role_unavailable">Android เปิดหน้าต่างขอตั้งแอป SMS เริ่มต้นไม่ได้</string>
+    <string name="blocking_busy">กำลังใช้การเปลี่ยนแปลง…</string>
+</resources>

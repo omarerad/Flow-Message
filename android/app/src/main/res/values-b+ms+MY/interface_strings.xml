@@ -623,4 +623,6 @@
     <string name="greeting_night">Selamat malam</string>
     <string name="widget_profile_default_name">Pengguna</string>
     <string name="widget_profile_set_up">Sediakan profil anda</string>
+    <string name="group_messages_by_date">Kumpulkan mesej mengikut tarikh</string>
+    <string name="group_messages_by_date_summary">Paparkan tarikh di atas setiap kumpulan dan masa sahaja pada setiap mesej.</string>
 </resources>

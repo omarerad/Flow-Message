@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">Stile</string>
+    <string name="onboarding_themes_short">Designs</string>
+    <string name="onboarding_theme_preview">Designvorschau %1$d von %2$d</string>
+    <string name="onboarding_plan_title">Plane im Voraus.</string>
+    <string name="onboarding_plan_description">Mach dir Notizen, richte Erinnerungen ein und plane Nachrichten für später.</string>
+    <string name="onboarding_note">Notiz</string>
+    <string name="onboarding_note_title">Wochenendpläne</string>
+    <string name="onboarding_note_body">Unterwegs Kaffeebohnen kaufen.</string>
+    <string name="onboarding_reminder">Nachrichtenerinnerung</string>
+    <string name="onboarding_reminder_body">Kannst du den Ersatzschlüssel mitbringen?</string>
+    <string name="onboarding_reminder_time">Morgen, 9:00 Uhr</string>
+    <string name="onboarding_schedules_status">Geplante Nachricht</string>
+    <string name="onboarding_schedules_body">Alles Gute zum Geburtstag! Hab einen schönen Tag.</string>
+    <string name="onboarding_schedules_time">Morgen, 8:30 Uhr</string>
+    <string name="onboarding_privacy_title">Schütze deine Privatsphäre.</string>
+    <string name="onboarding_privacy_description">Sperre die App oder einzelne Chats und bestimme, was in Benachrichtigungen sichtbar ist.</string>
+    <string name="onboarding_privacy_notifications">Benachrichtigungsinhalt</string>
+    <string name="onboarding_widgets_title">Auch außerhalb der App.</string>
+    <string name="onboarding_widgets_description">Deine Lieblingsunterhaltungen direkt auf dem Startbildschirm.</string>
+    <string name="onboarding_connected_title">Bleib in Kontakt.</string>
+    <string name="onboarding_connected_description">Erteile ein paar Berechtigungen, um Nachrichten bequemer zu nutzen.</string>
+    <string name="onboarding_read_sms">SMS lesen</string>
+    <string name="onboarding_read_sms_description">Vorhandene Nachrichten im Posteingang anzeigen</string>
+    <string name="home_allow_sms_access">SMS-Zugriff erlauben</string>
+    <string name="home_finish_permission_setup">Berechtigungen fertig einrichten</string>
+    <string name="home_allow_contacts">Kontaktzugriff erlauben</string>
+    <string name="home_allow_sim_access">SIM-Zugriff erlauben</string>
+    <string name="home_xiaomi_permission_title">Sperrbildschirm- und Pop-up-Hinweise in HyperOS</string>
+    <string name="home_xiaomi_permission_action">HyperOS-Berechtigungen öffnen</string>
+    <string name="onboarding_ready_title">Alles bereit.</string>
+    <string name="onboarding_ready_description">Bring deine Gespräche in Fluss.</string>
+</resources>

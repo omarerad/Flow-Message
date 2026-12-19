@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">System i środowisko uruchomieniowe</string>
+    <string name="advanced_restart">Uruchom aplikację ponownie</string>
+    <string name="advanced_restart_summary">Bezpiecznie uruchom aplikację ponownie i wczytaj usługi natywne.</string>
+    <string name="advanced_clear_temporary">Wyczyść dane tymczasowe</string>
+    <string name="advanced_clear_temporary_summary">Usuń tymczasowe pliki z pamięci podręcznej (%1$s), zachowując wiadomości i ustawienia.</string>
+    <string name="advanced_reset_settings">Resetuj ustawienia aplikacji</string>
+    <string name="advanced_reset_settings_summary">Przywróć wszystkie ustawienia domyślne bez usuwania danych.</string>
+    <string name="advanced_restart_title">Uruchomić ponownie Flow Message?</string>
+    <string name="advanced_restart_prompt">Uruchomić aplikację ponownie? Wiadomości, notatki i zaplanowane elementy zostaną zachowane.</string>
+    <string name="advanced_reset_title">Zresetować wszystkie ustawienia?</string>
+    <string name="advanced_reset_prompt">Przywrócić domyślne ustawienia wiadomości, wyglądu i dźwięku? Rozmowy, notatki i zaplanowane wiadomości zostaną zachowane.</string>
+    <string name="advanced_reset_defaults">Przywróć ustawienia domyślne</string>
+    <string name="advanced_clear_prompt">Usunąć tymczasowe pliki awatarów, podglądów linków i tapet (%1$s)? Wiadomości, załączniki, ustawienia, kopie zapasowe i zablokowane numery zostaną zachowane.</string>
+    <string name="common_clear">Wyczyść</string>
+    <string name="common_reset">Resetuj</string>
+</resources>

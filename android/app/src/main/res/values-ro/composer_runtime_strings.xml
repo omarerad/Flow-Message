@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Introdu numele sau numărul de telefon</string>
+    <string name="recipient_add_more">Adaugă alți destinatari…</string>
+    <string name="compose_sms_hint">Mesaj text (SMS)</string>
+    <string name="compose_mms_hint">Mesaj text (MMS)</string>
+    <string name="chat_reading_message">Se citește mesajul cu voce tare…</string>
+    <string name="chat_stop_reading">Oprește citirea</string>
+    <string name="chat_read_aloud_stop">Oprește</string>
+    <string name="chat_results_count">Rezultate: %1$d</string>
+    <string name="schedule_empty_description">Scrie un mesaj într-o conversație, apoi ține apăsat pe Trimite pentru a programa trimiterea.</string>
+    <string name="schedule_delete_multiple_title">Ștergi mesajele programate?</string>
+    <string name="schedule_delete_multiple_description">Ștergi mesajele selectate (%1$d)? Trimiterea lor va fi anulată.</string>
+    <string name="schedule_send_now_title">Trimiți mesajul acum?</string>
+    <string name="schedule_send_now_description">Trimiți acum mesajul programat către %1$s?</string>
+    <string name="schedule_cancel_title">Anulezi trimiterea programată?</string>
+    <string name="schedule_cancel_description">Anulezi trimiterea programată către %1$s? Mesajul nu va fi trimis automat.</string>
+    <string name="schedule_delete_title">Ștergi mesajul programat?</string>
+    <string name="schedule_delete_description">Înregistrarea acestui mesaj programat va fi ștearsă definitiv.</string>
+    <string name="schedule_scheduled_at">Programat: %1$s</string>
+    <string name="schedule_edit_message">Editează mesajul</string>
+</resources>

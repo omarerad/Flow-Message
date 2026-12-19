@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">stijlen</string>
+    <string name="onboarding_themes_short">thema’s</string>
+    <string name="onboarding_theme_preview">Themavoorbeeld %1$d van %2$d</string>
+    <string name="onboarding_plan_title">Plan vooruit.</string>
+    <string name="onboarding_plan_description">Maak notities, stel herinneringen in en plan berichten voor later.</string>
+    <string name="onboarding_note">Notitie</string>
+    <string name="onboarding_note_title">Weekendplannen</string>
+    <string name="onboarding_note_body">Onderweg koffiebonen halen.</string>
+    <string name="onboarding_reminder">Berichtherinnering</string>
+    <string name="onboarding_reminder_body">Kun je de reservesleutel meenemen?</string>
+    <string name="onboarding_reminder_time">Morgen, 09:00</string>
+    <string name="onboarding_schedules_status">Gepland bericht</string>
+    <string name="onboarding_schedules_body">Gefeliciteerd met je verjaardag! Maak er een mooie dag van.</string>
+    <string name="onboarding_schedules_time">Morgen, 08:30</string>
+    <string name="onboarding_privacy_title">Bescherm je privacy.</string>
+    <string name="onboarding_privacy_description">Vergrendel de app of afzonderlijke chats en kies wat er in meldingen staat.</string>
+    <string name="onboarding_privacy_notifications">Inhoud van meldingen</string>
+    <string name="onboarding_widgets_title">Ook buiten de app.</string>
+    <string name="onboarding_widgets_description">Je favoriete gesprekken direct op je startscherm.</string>
+    <string name="onboarding_connected_title">Blijf in contact.</string>
+    <string name="onboarding_connected_description">Geef enkele rechten om makkelijker berichten te sturen en te ontvangen.</string>
+    <string name="onboarding_read_sms">Sms’jes lezen</string>
+    <string name="onboarding_read_sms_description">Toon bestaande berichten in je postvak IN</string>
+    <string name="home_allow_sms_access">Toegang tot sms toestaan</string>
+    <string name="home_finish_permission_setup">Rechten instellen voltooien</string>
+    <string name="home_allow_contacts">Toegang tot contacten toestaan</string>
+    <string name="home_allow_sim_access">Toegang tot simkaart toestaan</string>
+    <string name="home_xiaomi_permission_title">Meldingen op het vergrendelscherm en pop-ups in HyperOS</string>
+    <string name="home_xiaomi_permission_action">HyperOS-rechten openen</string>
+    <string name="onboarding_ready_title">Je bent klaar.</string>
+    <string name="onboarding_ready_description">Laat elk gesprek soepel verlopen.</string>
+</resources>

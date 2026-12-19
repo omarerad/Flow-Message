@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">Đã xuất %1$s.</string>
+    <string name="theme_export_failed">Không xuất được giao diện.</string>
+    <string name="theme_draft_imported">Đã nhập giao diện dưới dạng bản nháp. Hãy lưu vào mục Giao diện của tôi.</string>
+    <string name="theme_file_unsupported">Tệp này không chứa giao diện được hỗ trợ.</string>
+    <string name="theme_file_read_failed">Không đọc được tệp giao diện.</string>
+    <string name="theme_applied_name">Đã áp dụng %1$s.</string>
+    <string name="theme_saved_name">Đã lưu %1$s.</string>
+    <string name="theme_save_failed">Không lưu được giao diện. Hãy thử lại.</string>
+    <string name="theme_draft_duplicated">Đã tạo bản nháp từ bản sao giao diện.</string>
+    <string name="theme_colors_interface">Màu giao diện</string>
+    <string name="theme_colors_typography">Màu chữ</string>
+    <string name="theme_colors_conversation">Màu cuộc trò chuyện</string>
+    <string name="theme_colors_expand">Hiện tùy chọn màu nâng cao</string>
+    <string name="theme_colors_collapse">Ẩn tùy chọn màu nâng cao</string>
+    <string name="theme_contrast_warning">Độ tương phản thấp: %1$s.</string>
+    <string name="theme_choose_color">Chọn màu cho bản nháp giao diện này.</string>
+    <string name="theme_use_automatic_color">Tự động chọn màu</string>
+    <string name="theme_apply_prompt">Áp dụng giao diện này?</string>
+    <string name="theme_apply_summary">Khi dùng giao diện này, Flow Message dùng màu đặc và giữ lại cài đặt chất liệu trước đó.</string>
+    <string name="theme_delete_prompt">Xóa giao diện này?</string>
+    <string name="theme_delete_summary">Nếu giao diện này đang được dùng, Flow Message sẽ khôi phục giao diện trước đó.</string>
+    <string name="theme_palette_reset_prompt">Đặt lại bảng màu?</string>
+    <string name="theme_palette_reset_summary">Khôi phục màu như lúc mở trình chỉnh sửa.</string>
+    <string name="theme_import_prompt">Mở tệp giao diện?</string>
+    <string name="theme_import_summary">Tệp sẽ thay thế bản nháp này và mở dưới dạng giao diện mới.</string>
+    <string name="theme_replace_prompt">Thay màu của bản nháp?</string>
+    <string name="theme_replace_summary">Bảng màu ban đầu sẽ thay thế các màu trong bản nháp này.</string>
+    <string name="theme_replace">Thay thế</string>
+    <string name="theme_discard_prompt">Bỏ các thay đổi chưa lưu?</string>
+    <string name="theme_discard_summary">Các thay đổi trong bản nháp này sẽ bị mất.</string>
+    <string name="theme_discard">Bỏ thay đổi</string>
+    <string name="theme_preview_controls">Nút điều khiển</string>
+    <string name="theme_preview_send">Gửi</string>
+    <string name="theme_preview_display_name">Tên hiển thị</string>
+</resources>

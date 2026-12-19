@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">Dimensioni testo nei fumetti</string>
+    <string name="bubble_text_size_summary">Messaggi inviati e ricevuti</string>
+</resources>

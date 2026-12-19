@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Ad veya telefon numarası girin</string>
+    <string name="recipient_add_more">Başka alıcı ekle…</string>
+    <string name="compose_sms_hint">Kısa mesaj (SMS)</string>
+    <string name="compose_mms_hint">Mesaj (MMS)</string>
+    <string name="chat_reading_message">Mesaj sesli okunuyor…</string>
+    <string name="chat_stop_reading">Okumayı durdur</string>
+    <string name="chat_read_aloud_stop">Durdur</string>
+    <string name="chat_results_count">Sonuçlar: %1$d</string>
+    <string name="schedule_empty_description">Bir sohbette mesaj yazın, ardından gönderimi planlamak için Gönder’e basılı tutun.</string>
+    <string name="schedule_delete_multiple_title">Planlanmış mesajlar silinsin mi?</string>
+    <string name="schedule_delete_multiple_description">Seçilen mesajlar (%1$d) silinsin mi? Bekleyen gönderimler iptal edilecek.</string>
+    <string name="schedule_send_now_title">Mesaj şimdi gönderilsin mi?</string>
+    <string name="schedule_send_now_description">Planlanmış mesaj %1$s alıcısına hemen gönderilsin mi?</string>
+    <string name="schedule_cancel_title">Planlanmış gönderim iptal edilsin mi?</string>
+    <string name="schedule_cancel_description">%1$s alıcısına planlanan gönderim iptal edilsin mi? Mesaj otomatik gönderilmeyecek.</string>
+    <string name="schedule_delete_title">Planlanmış mesaj silinsin mi?</string>
+    <string name="schedule_delete_description">Bu planlanmış mesajın kaydı kalıcı olarak silinecek.</string>
+    <string name="schedule_scheduled_at">Planlanan zaman: %1$s</string>
+    <string name="schedule_edit_message">Mesajı düzenle</string>
+</resources>

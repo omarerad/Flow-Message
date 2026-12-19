@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 import com.flowmessage.ui.screens.notes.NotesViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavBackStackEntry
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.LocalOwnersProvider
@@ -512,14 +513,18 @@ fun FlowNavGraph(
             modifier = Modifier.fillMaxSize(),
             enterTransition = {
                 if (chatGrant?.first == targetState) EnterTransition.None
-                else currentMotion.value.navigationEnter(navigationTravel.value)
+                else currentMotion.value.navigationEnter(navigationTravel.value, inboxChat = isInboxChat())
             },
             exitTransition = {
                 if (chatGrant?.first == targetState) ExitTransition.None
-                else currentMotion.value.navigationExit(navigationTravel.value)
+                else currentMotion.value.navigationExit(navigationTravel.value, inboxChat = isInboxChat())
             },
-            popEnterTransition = { currentMotion.value.navigationEnter(navigationTravel.value, forward = false) },
-            popExitTransition = { currentMotion.value.navigationExit(navigationTravel.value, forward = false) }
+            popEnterTransition = {
+                currentMotion.value.navigationEnter(navigationTravel.value, forward = false, inboxChat = isInboxChat())
+            },
+            popExitTransition = {
+                currentMotion.value.navigationExit(navigationTravel.value, forward = false, inboxChat = isInboxChat())
+            }
         ) {
             composable<Route.Home> { entry ->
                 if (paneMaster == entry) EmptyDetail(stringResource(R.string.adaptive_select_conversation)) else homeContent(entry)
@@ -529,7 +534,9 @@ fun FlowNavGraph(
                 val threadId = entry.toRoute<Route.Chat>().threadId
                 val privateChat = LocalPrivacyState.current.hasLockedChats
                 val lifecycle by entry.lifecycle.currentStateAsState()
-                val allowPreviewUpdates = transition.targetState == EnterExitState.Visible
+                // Keep cached previews visible, but defer new artwork until navigation settles.
+                val allowPreviewUpdates = lifecycle == Lifecycle.State.RESUMED &&
+                    transition.targetState == EnterExitState.Visible
                 ProtectedDestination(navController, entry, threadId = threadId,
                     initialGrant = chatGrant?.takeIf { it.first == entry }?.second ?: -1L) {
                     ChatScreen(
@@ -537,8 +544,17 @@ fun FlowNavGraph(
                         guideActive = currentEntry == entry && lifecycle == Lifecycle.State.RESUMED,
                         onGuideInbox = ::returnToGuideInbox,
                         onBack = {
-                            feedback?.feedback(HapticAction.RETURN_CONVERSATIONS)
-                            navController.popBackStack()
+                            if (navController.currentBackStackEntry == entry) {
+                                feedback?.feedback(HapticAction.RETURN_CONVERSATIONS)
+                                if (navController.previousBackStackEntry != null) {
+                                    navController.popBackStack()
+                                } else {
+                                    navController.navigate(Route.Home) {
+                                        popUpTo(entry.destination.id) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
                         },
                         onBackToHome = {
                             if (!currentDual || !navController.popBackStack<Route.Home>(inclusive = false)) {
@@ -947,4 +963,11 @@ private fun AdaptiveMasterOwner(
     entry.LocalOwnersProvider(states) {
         CompositionLocalProvider(LocalLifecycleOwner provides lifecycle, content = content)
     }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.isInboxChat(): Boolean {
+    val from = initialState.destination
+    val to = targetState.destination
+    return (from.hasRoute<Route.Home>() && to.hasRoute<Route.Chat>()) ||
+        (from.hasRoute<Route.Chat>() && to.hasRoute<Route.Home>())
 }

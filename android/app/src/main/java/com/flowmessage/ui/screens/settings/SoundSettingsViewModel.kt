@@ -30,6 +30,7 @@ class SoundSettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val smsRepository: SmsRepository,
     private val ttsController: TtsController,
+    val voices: com.flowmessage.voice.VoicePacks,
     private val hapticController: HapticController,
     private val systemNavigator: SystemNavigator
 ) : ViewModel() {
@@ -47,6 +48,7 @@ class SoundSettingsViewModel @Inject constructor(
     val diagnostics: StateFlow<NotificationDiagnostics?> = _diagnostics.asStateFlow()
 
     private var previewJob: Job? = null
+    private var previewId: String? = null
 
     private val _toastMessage = MutableStateFlow<String?>(null)
     val toastMessage: StateFlow<String?> = _toastMessage.asStateFlow()
@@ -119,15 +121,35 @@ class SoundSettingsViewModel @Inject constructor(
         }
     }
 
-    fun toggleVoicePreview(sample: String) {
+    fun selectVoice(id: String?) {
+        hapticController.click()
+        stopSpeech()
+        viewModelScope.launch { voices.select(id) }
+    }
+
+    fun wifiOnly(value: Boolean) {
+        viewModelScope.launch { settingsRepository.updateSettings { it.copy(voiceWifiOnly = value) } }
+    }
+
+
+    fun toggleVoicePreview(sample: String, preset: String? = settings.value.offlineVoice) {
         hapticController.click()
         if (isSpeaking.value || previewJob?.isActive == true) {
             stopSpeech()
             return
         }
         previewJob = viewModelScope.launch {
-            ttsController.speak(text = sample, rate = settingsRepository.getSettings().ttsRate)
+            ttsController.speak(text = voices.find(preset)?.let { it.sample(it.index(preset)) } ?: sample,
+                utteranceId = java.util.UUID.randomUUID().toString().also { previewId = it },
+                rate = settingsRepository.getSettings().ttsRate, previewPreset = preset)
         }
+    }
+
+    fun dismissPreview() {
+        previewJob?.cancel()
+        previewJob = null
+        previewId?.let(ttsController::stopIfCurrent)
+        previewId = null
     }
 
     fun stopSpeech() {
@@ -169,7 +191,7 @@ class SoundSettingsViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        ttsController.stop()
+        dismissPreview()
         super.onCleared()
     }
 }

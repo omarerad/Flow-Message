@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Mesajlaşmanın yeni hâli.</string>
+    <string name="onboarding_personalization_title">Kendinize göre ayarlayın.</string>
+    <string name="onboarding_personalization_description">Size uygun bir görünüm seçin.</string>
+    <string name="onboarding_messaging_title">Mesajlarınız\ntek yerde.</string>
+    <string name="onboarding_messaging_description">SMS ve MMS gönderip almak için Flow Message’ı varsayılan SMS uygulamanız yapın.</string>
+    <string name="onboarding_messaging_action">Varsayılan SMS uygulaması yap</string>
+    <string name="onboarding_notifications_action">Bildirimlere izin ver</string>
+    <string name="onboarding_contacts">Kişiler</string>
+    <string name="onboarding_contacts_description">Kişilerinizi bulun ve mesaj gönderin</string>
+    <string name="onboarding_background_description">Mesajların sorunsuz ulaşmasına yardımcı olur</string>
+    <string name="onboarding_background_action">Arka planda çalışmaya izin ver</string>
+    <string name="onboarding_get_started">Başlayın</string>
+    <string name="onboarding_next">İleri</string>
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_finish">Mesajlaşmaya başla</string>
+    <string name="onboarding_back">Geri</string>
+    <string name="onboarding_light_mode">Açık moda geç</string>
+    <string name="onboarding_dark_mode">Koyu moda geç</string>
+    <string name="onboarding_step">Adım %1$d/%2$d</string>
+</resources>

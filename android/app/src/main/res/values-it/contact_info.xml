@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_message">Invia messaggio</string>
+    <string name="info_add">Aggiungi contatto</string>
+    <string name="info_total">Totale</string>
+    <string name="info_received">Ricevuti</string>
+    <string name="info_first">Primo messaggio</string>
+    <string name="info_last">Ultimo messaggio</string>
+    <string name="info_activity">Attività della conversazione</string>
+    <string name="info_call">Chiama</string>
+    <string name="info_edit">Modifica</string>
+    <string name="info_sent">Inviati</string>
+</resources>

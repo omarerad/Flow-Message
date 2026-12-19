@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Salvataggio…</string>
+    <string name="notes_saved">Salvata</string>
+    <string name="notes_editor_title">Titolo</string>
+    <string name="notes_editor_placeholder">Inizia a scrivere la nota…</string>
+    <string name="media_close_viewer">Chiudi visualizzatore</string>
+    <string name="media_share">Condividi contenuti multimediali</string>
+    <string name="media_group_mms">MMS di gruppo · Destinatari: %1$d</string>
+    <string name="media_retry_download">Riprova a scaricare</string>
+    <string name="media_download_mms">Scarica MMS</string>
+    <string name="media_play_video">Riproduci video</string>
+    <string name="wallpaper_reset">Reimposta immagine</string>
+    <string name="wallpaper_use_system">Usa sfondo di sistema</string>
+    <string name="wallpaper_use_custom">Usa un’immagine personale</string>
+    <string name="profile_message_format">Formato messaggio</string>
+    <string name="profile_message_format_value">Formato messaggio · %1$s</string>
+    <string name="profile_share_basic">Condividi dati di base</string>
+    <string name="profile_share_selectable">Scegli i dati da condividere</string>
+    <string name="profile_share_selected">Condividi dati selezionati</string>
+    <string name="gesture_swipe_actions">Azioni di scorrimento</string>
+    <string name="gesture_swipe_right">Scorri a destra (azione a sinistra)</string>
+    <string name="gesture_swipe_left">Scorri a sinistra (azione a destra)</string>
+    <string name="gesture_choose_swipe">Scegli cosa succede quando scorri su una conversazione.</string>
+    <string name="haptic_choose_style">Scegli il tipo di vibrazione che preferisci.</string>
+    <string name="haptic_save_preferences">Salva preferenze</string>
+    <string name="haptic_test_vibration">Prova vibrazione</string>
+    <string name="haptic_pulse_pattern">Ritmo di vibrazione</string>
+    <string name="display_active_date_format">Formato data attuale</string>
+    <string name="display_avatar_existing">Stili esistenti</string>
+    <string name="display_avatar_additional">Altri stili di illustrazione</string>
+    <string name="home_tabs_choose">Scegli le schede aggiuntive da mostrare nella schermata iniziale.</string>
+    <string name="home_tabs_save_failed">Impossibile salvare le schede. Riprova.</string>
+    <string name="date_filter_start_only">Solo data di inizio</string>
+    <string name="date_filter_clear">Rimuovi filtro per data</string>
+</resources>

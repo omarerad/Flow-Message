@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Skróty aplikacji</string>
+    <string name="recent_conversation_shortcuts">Skróty do ostatnich rozmów</string>
+    <string name="recent_conversation_shortcuts_summary">Przytrzymaj ikonę Flow Message, aby zobaczyć do trzech rozmów.</string>
+    <string name="shortcut_conversation_selection">Wybór rozmów</string>
+    <string name="shortcut_conversation_selection_summary">Wybierz rozmowy widoczne w skrótach aplikacji.</string>
+    <string name="shortcut_recently_messaged">Ostatnie rozmowy</string>
+    <string name="shortcut_recently_messaged_summary">Pokaż rozmowy z najnowszymi wiadomościami.</string>
+    <string name="shortcut_frequently_messaged">Najczęstsze rozmowy</string>
+    <string name="shortcut_frequently_messaged_summary">Pokaż najczęstsze rozmowy z ostatnich 30 dni.</string>
+    <string name="shortcut_contact_photos">Zdjęcia kontaktów</string>
+    <string name="shortcut_contact_photos_summary">Używaj zdjęć w skrótach do rozmów.</string>
+    <string name="shortcut_conversation_unavailable">Rozmowa niedostępna</string>
+</resources>

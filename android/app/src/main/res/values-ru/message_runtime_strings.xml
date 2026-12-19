@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Сообщения не найдены</string>
+    <string name="chat_try_search">Попробуйте другой запрос.</string>
+    <string name="chat_start_message">Отправьте сообщение, чтобы начать общение.</string>
+    <string name="notes_title">Заметки</string>
+    <string name="notes_search">Поиск по заметкам…</string>
+    <string name="notes_no_matches">Заметки не найдены</string>
+    <string name="notes_empty">Заметок пока нет</string>
+    <string name="notes_no_matching_query">По запросу «%1$s» заметок нет.</string>
+    <string name="notes_empty_description">Записывайте мысли, черновики и напоминания. Всё сохранится автоматически.</string>
+    <string name="notes_create">Создать заметку</string>
+    <string name="notes_new">Новая заметка</string>
+    <string name="notes_delete">Удалить заметку</string>
+    <string name="notes_untitled">Заметка без названия</string>
+    <string name="notes_no_content">Нет содержимого</string>
+    <string name="notes_select_item">Выбрать элемент</string>
+    <string name="notes_send_as_message">Отправить как сообщение</string>
+    <string name="reminders_empty_description">Добавьте напоминание к любому сообщению, чтобы получить уведомление в нужное время.</string>
+    <string name="reminders_delete">Удалить напоминание</string>
+    <string name="reminders_active">Активные</string>
+    <string name="reminders_attention">Требуют внимания</string>
+    <string name="reminders_completed">Выполненные</string>
+</resources>

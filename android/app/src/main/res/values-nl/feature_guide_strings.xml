@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Maak je postvak IN persoonlijk.</string>
+    <string name="guide_tabs_description">Houd de tabbladbalk ingedrukt om eigen tabbladen toe te voegen en te beheren.</string>
+    <string name="guide_chat_title">Ontdek meer in een chat.</string>
+    <string name="guide_chat_description">Open een gesprek en ontdek meer manieren om je berichten te beheren.</string>
+    <string name="guide_chat_waiting">Open een gesprek zodra er een beschikbaar is. De rondleiding gaat daar verder.</string>
+    <string name="guide_quick_messages_title">Houd antwoorden bij de hand.</string>
+    <string name="guide_quick_messages_description">Tik op een opgeslagen antwoord in de balk Snelle berichten om het in je concept in te voegen.</string>
+    <string name="guide_quick_messages_options">Tik op de drie stippen om antwoorden toe te voegen, te bewerken of te kiezen voor de balk.</string>
+    <string name="guide_quick_messages_unavailable">Probeer de balk in een chat waarin je berichten kunt sturen of ga naar de volgende stap.</string>
+    <string name="guide_quick_messages_example">Klinkt goed!</string>
+    <string name="guide_schedule_title">Stuur het later.</string>
+    <string name="guide_schedule_description">Houd Verzenden ingedrukt om een bericht in te plannen.</string>
+    <string name="guide_schedule_type">Schrijf eerst een kort concept. Je kunt de planner sluiten zonder iets te verzenden.</string>
+    <string name="guide_schedule_unavailable">Probeer dit in een chat waarin je sms’jes kunt sturen of ga naar de volgende stap.</string>
+    <string name="guide_reminder_title">Vergeet niets meer.</string>
+    <string name="guide_reminder_description">Stel een herinnering in voor iets waar je later op terug wilt komen.</string>
+    <string name="guide_reminder_hold">Houd een bericht ingedrukt en kies Herinnering toevoegen.</string>
+    <string name="guide_reminder_choose">Kies Herinnering toevoegen om de kiezer te openen.</string>
+    <string name="guide_reminder_manage">Kies Herinnering beheren om de opties te bekijken.</string>
+    <string name="guide_reminder_unavailable">Probeer dit in een gesprek met een verzonden of ontvangen bericht of ga naar de volgende stap.</string>
+    <string name="guide_note_title">Houd belangrijke ideeën bij de hand.</string>
+    <string name="guide_note_description">Voeg snel een notitie toe zonder het gesprek te verlaten.</string>
+    <string name="guide_note_hold">Houd een bericht ingedrukt en kies Aan notitie toevoegen.</string>
+    <string name="guide_note_choose">Kies Aan notitie toevoegen om een concept te openen. Je kunt het sluiten zonder op te slaan.</string>
+    <string name="guide_note_unavailable">Probeer dit in een gesprek met een tekstbericht of ga naar de volgende stap.</string>
+    <string name="guide_note_draft">Concept</string>
+    <string name="guide_note_save_failed">Kan de notitie niet opslaan. Probeer het opnieuw.</string>
+    <string name="guide_complete_title">Alles is klaar.</string>
+    <string name="guide_complete_description">Ontdek hoe je op je eigen manier berichten stuurt.</string>
+    <string name="guide_next">Volgende</string>
+    <string name="guide_skip">Rondleiding overslaan</string>
+    <string name="guide_step_indicator">%1$d van %2$d</string>
+    <string name="guide_replay">Rondleiding opnieuw bekijken</string>
+    <string name="guide_translate_title">Vertaal een bericht.</string>
+    <string name="guide_translate_description">Tik boven het tekstvak op Vertalen om je concept in een andere taal te bekijken. Houd de knop ingedrukt voor de vertaalinstellingen.</string>
+    <string name="guide_translate_setup">Staat vertalen uit? Tik op de knop om het in de instellingen aan te zetten.</string>
+    <string name="guide_translate_attachment_title">Vertaal via het bijlagenmenu.</string>
+    <string name="guide_translate_attachment_description">Tik met vertalen aan op + en kies Vertalen om je concept te bekijken. Je kunt de tekst vervangen of het origineel behouden.</string>
+    <string name="guide_translate_received">Houd een ontvangen bericht ingedrukt en kies Vertalen om het te vertalen.</string>
+</resources>

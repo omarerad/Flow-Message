@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Alleen berichten</string>
+    <string name="blocking_system_tab">Door systeem geblokkeerd</string>
+    <string name="blocking_local_title">Alleen berichten blokkeren</string>
+    <string name="blocking_system_title">Oproepen en berichten blokkeren</string>
+    <string name="blocking_local_list_desc">Flow Message blokkeert berichten van deze afzenders. Oproepen komen gewoon door.</string>
+    <string name="blocking_system_list_desc">Android blokkeert oproepen en berichten van deze nummers.</string>
+    <string name="blocking_local_desc">Ontvang geen berichten meer van dit nummer in Flow Message. Oproepen komen nog wel door.</string>
+    <string name="blocking_system_desc">Voeg dit nummer toe aan de blokkeerlijst van Android. Oproepen en berichten worden op dit apparaat geblokkeerd.</string>
+    <string name="blocking_system_delivery">Android kan geblokkeerde berichten verwijderen voordat ze Flow Message bereiken.</string>
+    <string name="blocking_system_unavailable">Blokkeren via het systeem is niet beschikbaar op dit apparaat. Je kunt berichten wel blokkeren in Flow Message.</string>
+    <string name="blocking_sms_required">Stel Flow Message in als standaard sms-app om in Android geblokkeerde nummers te beheren.</string>
+    <string name="blocking_request_role">Instellen als standaard sms-app</string>
+    <string name="blocking_empty_local">Geen geblokkeerde afzenders</string>
+    <string name="blocking_empty_system">Geen geblokkeerde nummers</string>
+    <string name="blocking_no_matches">Geen resultaten</string>
+    <string name="blocking_system_count">Geblokkeerde nummers (%1$d)</string>
+    <string name="blocking_system_heading">Geblokkeerde nummers</string>
+    <string name="blocking_add_short">Toevoegen</string>
+    <string name="blocking_exceptions_heading">Uitzonderingen</string>
+    <string name="blocking_allowed_senders">Toegestane afzenders</string>
+    <string name="blocking_allowed_desc">De lokale blokkeerregels van Flow Message gelden niet voor deze afzenders. Android kan berichten van door het systeem geblokkeerde nummers verwijderen voordat ze de app bereiken.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d uitzondering</item>
+        <item quantity="other">%d uitzonderingen</item>
+    </plurals>
+    <string name="blocking_alert_all">Alle meldingen</string>
+    <string name="blocking_alert_all_desc">Melden bij elk bericht</string>
+    <string name="blocking_alert_badge">Alleen badge</string>
+    <string name="blocking_alert_badge_desc">Geen geluid of trilling</string>
+    <string name="blocking_alert_silent">Stil</string>
+    <string name="blocking_alert_silent_desc">Meldingen over geblokkeerde berichten verbergen</string>
+    <string name="blocking_contact_pick_error">Kan het nummer van de contactpersoon niet openen. Je kunt het handmatig invoeren.</string>
+    <string name="blocking_exception_invalid">Voer een geldig nummer of afzender-ID in</string>
+    <string name="blocking_exception_duplicate">Uitzondering bestaat al</string>
+    <string name="blocking_exception_added">Uitzondering toegevoegd</string>
+    <string name="blocking_exception_removed">Uitzondering verwijderd</string>
+    <string name="blocking_search">Zoeken op naam of nummer</string>
+    <string name="blocking_add">Nummer toevoegen</string>
+    <string name="blocking_manual">Nummers handmatig invoeren</string>
+    <string name="blocking_contacts">Kiezen uit contacten</string>
+    <string name="blocking_conversations">Kiezen uit gesprekken</string>
+    <string name="blocking_participants">Deelnemers selecteren</string>
+    <string name="blocking_group_hint">Selecteer alle deelnemers die je wilt blokkeren.</string>
+    <string name="blocking_group_local">Berichten in deze groep blokkeren</string>
+    <string name="blocking_group_local_desc">Filter dit groepsgesprek in Flow Message.</string>
+    <string name="blocking_group_unblock">Deze groep deblokkeren</string>
+    <string name="blocking_contact_permission">Geef toegang tot je contacten om daaruit telefoonnummers te kiezen.</string>
+    <string name="blocking_allow_contacts">Toegang tot contacten toestaan</string>
+    <string name="blocking_select_all">Alle getoonde items selecteren</string>
+    <string name="blocking_deselect_all">Alles deselecteren</string>
+    <string name="blocking_selected">%1$d geselecteerd</string>
+    <string name="blocking_conversations_selected">Geselecteerde gesprekken: %1$d</string>
+    <string name="blocking_already_label">Al geblokkeerd</string>
+    <string name="blocking_input_label">Nummers of afzender-ID’s</string>
+    <string name="blocking_input_hint">Scheid items met een nieuwe regel, komma of puntkomma.</string>
+    <string name="blocking_entry_count">%1$d ingevoerd · %2$d nieuw · %3$d al geblokkeerd</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d dubbel item</item>
+        <item quantity="other">%d dubbele items</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d ongeldig item</item>
+        <item quantity="other">%d ongeldige items</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d niet-ondersteund item</item>
+        <item quantity="other">%d niet-ondersteunde items</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Controleer de gekozen methode, items met je eigen nummer en lokale uitzonderingen.</string>
+    <string name="blocking_review_more">Meer bekijken (%1$d)</string>
+    <string name="blocking_limit">Voer per keer maximaal %1$d nummers in met in totaal hoogstens 100.000 tekens.</string>
+    <string name="blocking_block">Blokkeren</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">%d nummer blokkeren</item>
+        <item quantity="other">%d nummers blokkeren</item>
+    </plurals>
+    <string name="blocking_edit_title">Blokkeren of deblokkeren</string>
+    <string name="blocking_unblock_local">Berichten deblokkeren</string>
+    <string name="blocking_unblock_system">Van de systeemblokkeerlijst verwijderen</string>
+    <string name="blocking_unblock_both">Op beide lijsten deblokkeren</string>
+    <string name="blocking_unblock">Deblokkeren</string>
+    <string name="blocking_unblock_named">%1$s deblokkeren</string>
+    <string name="blocking_unblock_prompt">Geselecteerde items (%1$d) verwijderen uit %2$s?</string>
+    <string name="blocking_both_status">Op beide lijsten geblokkeerd</string>
+    <string name="blocking_local_status">Geblokkeerd in Flow Message</string>
+    <string name="blocking_system_status">Geblokkeerd door Android</string>
+    <string name="blocking_result">%1$d gewijzigd · %2$d al toegepast · %3$d mislukt</string>
+    <string name="blocking_role_unavailable">Android kan het verzoek voor de standaard sms-app niet openen.</string>
+    <string name="blocking_busy">Wijzigingen toepassen…</string>
+</resources>

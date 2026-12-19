@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Nhập tên hoặc số điện thoại</string>
+    <string name="recipient_add_more">Thêm người nhận…</string>
+    <string name="compose_sms_hint">Tin nhắn văn bản (SMS)</string>
+    <string name="compose_mms_hint">Tin nhắn văn bản (MMS)</string>
+    <string name="chat_reading_message">Đang đọc to tin nhắn…</string>
+    <string name="chat_stop_reading">Dừng đọc</string>
+    <string name="chat_read_aloud_stop">Dừng</string>
+    <string name="chat_results_count">Kết quả: %1$d</string>
+    <string name="schedule_empty_description">Nhập tin nhắn trong cuộc trò chuyện rồi nhấn giữ nút Gửi để lên lịch.</string>
+    <string name="schedule_delete_multiple_title">Xóa các tin nhắn đã lên lịch?</string>
+    <string name="schedule_delete_multiple_description">Xóa %1$d tin nhắn đã chọn? Lịch gửi các tin nhắn này sẽ bị hủy.</string>
+    <string name="schedule_send_now_title">Gửi tin nhắn ngay?</string>
+    <string name="schedule_send_now_description">Gửi ngay tin nhắn đã lên lịch cho %1$s?</string>
+    <string name="schedule_cancel_title">Hủy lịch gửi tin nhắn?</string>
+    <string name="schedule_cancel_description">Hủy lịch gửi cho %1$s? Tin nhắn sẽ không được gửi tự động.</string>
+    <string name="schedule_delete_title">Xóa tin nhắn đã lên lịch?</string>
+    <string name="schedule_delete_description">Bản ghi của tin nhắn đã lên lịch này sẽ bị xóa vĩnh viễn.</string>
+    <string name="schedule_scheduled_at">Đã lên lịch: %1$s</string>
+    <string name="schedule_edit_message">Chỉnh sửa tin nhắn</string>
+</resources>

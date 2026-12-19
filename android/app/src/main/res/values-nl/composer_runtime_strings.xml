@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Naam of telefoonnummer invoeren</string>
+    <string name="recipient_add_more">Meer toevoegen…</string>
+    <string name="compose_sms_hint">Tekstbericht (SMS)</string>
+    <string name="compose_mms_hint">Tekstbericht (MMS)</string>
+    <string name="chat_reading_message">Bericht wordt voorgelezen…</string>
+    <string name="chat_stop_reading">Voorlezen stoppen</string>
+    <string name="chat_read_aloud_stop">Stoppen</string>
+    <string name="chat_results_count">Resultaten: %1$d</string>
+    <string name="schedule_empty_description">Typ een bericht in een gesprek en houd Verzenden ingedrukt om het in te plannen.</string>
+    <string name="schedule_delete_multiple_title">Geplande berichten verwijderen?</string>
+    <string name="schedule_delete_multiple_description">Geselecteerde berichten (%1$d) verwijderen? De geplande verzending wordt geannuleerd.</string>
+    <string name="schedule_send_now_title">Bericht nu verzenden?</string>
+    <string name="schedule_send_now_description">Dit geplande bericht nu naar %1$s verzenden?</string>
+    <string name="schedule_cancel_title">Geplande verzending annuleren?</string>
+    <string name="schedule_cancel_description">Geplande verzending naar %1$s annuleren? Het bericht wordt niet automatisch verzonden.</string>
+    <string name="schedule_delete_title">Gepland bericht verwijderen?</string>
+    <string name="schedule_delete_description">De vermelding van dit geplande bericht wordt definitief verwijderd.</string>
+    <string name="schedule_scheduled_at">Gepland: %1$s</string>
+    <string name="schedule_edit_message">Bericht bewerken</string>
+</resources>

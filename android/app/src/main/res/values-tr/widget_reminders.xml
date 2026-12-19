@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Mesaj hatırlatıcısı</string>
+    <string name="widget_reminders_description">Mesaj hatırlatıcılarınızı görüntüleyin ve yönetin.</string>
+    <string name="widget_reminders_empty">Hatırlatıcı yok</string>
+    <string name="widget_reminders_caught_up">Hepsi tamamlandı.</string>
+    <string name="widget_reminders_manage">Hatırlatıcıları yönet</string>
+    <string name="widget_reminders_contact">Sohbeti aç</string>
+    <string name="widget_reminders_next">Sonraki hatırlatma</string>
+    <string name="widget_reminders_view">Mesajı göster</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Ertele</string>
+    <string name="widget_reminders_due">Hatırlatma zamanı</string>
+    <string name="widget_reminders_overdue">Süresi geçti</string>
+    <string name="widget_reminders_today">Bugün, %1$s</string>
+    <string name="widget_reminders_tomorrow">Yarın, %1$s</string>
+    <string name="widget_reminders_protected">Hatırlatıcıları görmek için Flow Message’ı açın</string>
+    <string name="widget_reminders_unavailable">Mesaj erişimine izin vermek için Flow Message’ı açın</string>
+    <string name="widget_reminders_attachment">Ek</string>
+</resources>

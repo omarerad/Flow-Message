@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">Dimensiunea textului din bule</string>
+    <string name="bubble_text_size_summary">Mesaje trimise și primite</string>
+</resources>

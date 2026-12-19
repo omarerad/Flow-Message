@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">System und Laufzeitumgebung</string>
+    <string name="advanced_restart">App neu starten</string>
+    <string name="advanced_restart_summary">App sicher neu starten und native Dienste neu laden.</string>
+    <string name="advanced_clear_temporary">Temporäre Daten löschen</string>
+    <string name="advanced_clear_temporary_summary">Temporäre Cache-Dateien (%1$s) löschen. Nachrichten und Einstellungen bleiben erhalten.</string>
+    <string name="advanced_reset_settings">App-Einstellungen zurücksetzen</string>
+    <string name="advanced_reset_settings_summary">Alle Einstellungen zurücksetzen, ohne Daten zu löschen.</string>
+    <string name="advanced_restart_title">Flow Message neu starten?</string>
+    <string name="advanced_restart_prompt">App neu starten? Nachrichten, Notizen und geplante Einträge bleiben erhalten.</string>
+    <string name="advanced_reset_title">Alle Einstellungen zurücksetzen?</string>
+    <string name="advanced_reset_prompt">Einstellungen für Nachrichten, Darstellung und Ton zurücksetzen? Unterhaltungen, Notizen und geplante Nachrichten bleiben erhalten.</string>
+    <string name="advanced_reset_defaults">Auf Standard zurücksetzen</string>
+    <string name="advanced_clear_prompt">Temporäre Dateien für Profilbilder, Linkvorschauen und Hintergründe löschen (%1$s)? Nachrichten, Anhänge, Einstellungen, Sicherungen und blockierte Nummern bleiben erhalten.</string>
+    <string name="common_clear">Leeren</string>
+    <string name="common_reset">Zurücksetzen</string>
+</resources>

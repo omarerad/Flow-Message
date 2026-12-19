@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Nachrichtenerinnerung</string>
+    <string name="widget_reminders_description">Erinnerungen zu Nachrichten anzeigen und verwalten.</string>
+    <string name="widget_reminders_empty">Keine Erinnerungen</string>
+    <string name="widget_reminders_caught_up">Alles erledigt.</string>
+    <string name="widget_reminders_manage">Erinnerungen verwalten</string>
+    <string name="widget_reminders_contact">Unterhaltung öffnen</string>
+    <string name="widget_reminders_next">Nächste Erinnerung</string>
+    <string name="widget_reminders_view">Nachricht anzeigen</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Zurückstellen</string>
+    <string name="widget_reminders_due">Erinnerung fällig</string>
+    <string name="widget_reminders_overdue">Überfällig</string>
+    <string name="widget_reminders_today">Heute, %1$s</string>
+    <string name="widget_reminders_tomorrow">Morgen, %1$s</string>
+    <string name="widget_reminders_protected">Öffne Flow Message, um Erinnerungen zu sehen</string>
+    <string name="widget_reminders_unavailable">Öffne Flow Message, um den Zugriff auf Nachrichten zu erlauben</string>
+    <string name="widget_reminders_attachment">Anhang</string>
+</resources>

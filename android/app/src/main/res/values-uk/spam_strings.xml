@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Захист від спаму</string>
+    <string name="spam_protection_switch">Автоматичний захист від спаму</string>
+    <string name="spam_protection_description">Перевіряти вхідні повідомлення офлайн і показувати попередження в розмовах.</string>
+    <string name="spam_sensitivity">Чутливість фільтра</string>
+    <string name="spam_conservative">Низька</string>
+    <string name="spam_balanced">Збалансована</string>
+    <string name="spam_aggressive">Висока</string>
+    <string name="spam_conservative_description">Попереджати, коли є кілька явних ознак шахрайства.</string>
+    <string name="spam_balanced_description">Попереджати також про деякі підозрілі посилання та прохання.</string>
+    <string name="spam_aggressive_description">Виявляти більше підозрілих ознак. Попередження можуть з’являтися і для звичайних повідомлень.</string>
+    <string name="spam_folder">Позначки спаму</string>
+    <string name="spam_folder_empty">Немає повідомлень, позначених як спам.</string>
+    <string name="spam_warning">Це повідомлення може бути спамом.</string>
+    <string name="spam_warning_link">У повідомленні є посилання, яке викликає підозру.</string>
+    <string name="spam_report">Позначити як спам</string>
+    <string name="spam_not_spam">Не спам</string>
+    <string name="spam_update_failed">Не вдалося оновити позначку спаму.</string>
+    <string name="spam_unknown_sender">Невідомий відправник</string>
+    <string name="spam_allowed_explanation">Для дозволених відправників автоматичні попередження про спам вимкнено. Ручні блокування залишаються чинними.</string>
+    <string name="spam_always_allow">Завжди дозволяти цього відправника</string>
+    <string name="spam_protection_summary">Виявлення й попередження офлайн</string>
+</resources>

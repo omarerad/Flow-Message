@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">การป้องกันสแปม</string>
+    <string name="spam_protection_switch">ป้องกันสแปมอัตโนมัติ</string>
+    <string name="spam_protection_description">วิเคราะห์ข้อความขาเข้าแบบออฟไลน์และแสดงคำเตือนในการสนทนา</string>
+    <string name="spam_sensitivity">ความไวในการตรวจจับ</string>
+    <string name="spam_conservative">ต่ำ</string>
+    <string name="spam_balanced">สมดุล</string>
+    <string name="spam_aggressive">สูง</string>
+    <string name="spam_conservative_description">เตือนเมื่อพบสัญญาณหลอกลวงที่ชัดเจนหลายอย่างพร้อมกัน</string>
+    <string name="spam_balanced_description">เตือนเมื่อพบลิงก์และคำขอบางอย่างที่น่าสงสัยด้วย</string>
+    <string name="spam_aggressive_description">เตือนเมื่อพบรูปแบบน่าสงสัยมากขึ้น ข้อความปกติบางรายการอาจแสดงคำเตือนด้วย</string>
+    <string name="spam_folder">รายงานสแปม</string>
+    <string name="spam_folder_empty">ไม่มีข้อความที่ทำเครื่องหมายว่าเป็นสแปม</string>
+    <string name="spam_warning">ข้อความนี้อาจเป็นสแปม</string>
+    <string name="spam_warning_link">ข้อความนี้มีลิงก์ที่อาจน่าสงสัย</string>
+    <string name="spam_report">ทำเครื่องหมายว่าเป็นสแปม</string>
+    <string name="spam_not_spam">ไม่ใช่สแปม</string>
+    <string name="spam_update_failed">อัปเดตรายงานสแปมไม่ได้</string>
+    <string name="spam_unknown_sender">ผู้ส่งที่ไม่รู้จัก</string>
+    <string name="spam_allowed_explanation">ระบบจะไม่เตือนสแปมโดยอัตโนมัติสำหรับผู้ส่งที่อนุญาต การบล็อกด้วยตนเองยังมีผลอยู่</string>
+    <string name="spam_always_allow">อนุญาตผู้ส่งนี้เสมอ</string>
+    <string name="spam_protection_summary">ตรวจจับและเตือนแบบออฟไลน์</string>
+</resources>

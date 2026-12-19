@@ -99,6 +99,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -1116,8 +1117,7 @@ private fun OverflowRow(
             color = labelColor,
             fontSize = scaledSp(14.5f),
             fontWeight = FontWeight.Medium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            softWrap = true
         )
     }
 }
@@ -1496,6 +1496,7 @@ fun SettingsRow(
                 trailingContent()
             } else when (type) {
                 SettingsRowType.TOGGLE -> {
+                    Spacer(Modifier.width(8.dp))
                     StyledSwitch(
                         checked = isEnabled,
                         enabled = enabled,
@@ -1699,7 +1700,7 @@ fun StyledSwitch(
             .size(width = 51.dp, height = 31.dp)
             .alpha(if (enabled) 1f else 0.5f)
             .clip(RoundedCornerShape(16.dp))
-            .background(trackColor)
+            .drawBehind { drawRect(trackColor) }
             .toggleable(
                 value = checked,
                 role = Role.Switch,
@@ -1724,7 +1725,7 @@ fun StyledSwitch(
                 }
                 .shadow(2.dp, RoundedCornerShape(13.5.dp), clip = false)
                 .clip(RoundedCornerShape(13.5.dp))
-                .background(thumbColor)
+                .drawBehind { drawRect(thumbColor) }
         )
     }
 }

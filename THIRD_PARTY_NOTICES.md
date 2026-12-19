@@ -6,6 +6,7 @@ Optional translation is powered by [Google Translate](https://cloud.google.com/t
 
 | Component | Notice |
 | --- | --- |
+| XZ for Java 1.10 | [Public domain](https://tukaani.org/xz/java.html) |
 | Google Sans | [SIL Open Font License](android/app/src/main/assets/fonts/GoogleSans-OFL.txt) |
 | JetBrains Mono | [SIL Open Font License](android/app/src/main/assets/fonts/JetBrainsMono-OFL.txt) |
 | Lexend | [SIL Open Font License](android/app/src/main/assets/fonts/Lexend-OFL.txt) |

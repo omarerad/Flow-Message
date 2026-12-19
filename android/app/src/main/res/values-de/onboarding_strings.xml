@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_welcome_description">Nachrichten neu gedacht.</string>
+    <string name="onboarding_personalization_title">Mach die App zu deiner.</string>
+    <string name="onboarding_personalization_description">Wähle einen Look, der zu dir passt.</string>
+    <string name="onboarding_messaging_title">Deine Nachrichten\nan einem Ort.</string>
+    <string name="onboarding_messaging_description">Lege Flow Message als Standard-SMS-App fest, um SMS und MMS zu senden und zu empfangen.</string>
+    <string name="onboarding_messaging_action">Als Standard-SMS-App festlegen</string>
+    <string name="onboarding_notifications_action">Benachrichtigungen zulassen</string>
+    <string name="onboarding_contacts">Kontakte</string>
+    <string name="onboarding_contacts_description">Kontakte finden und ihnen schreiben</string>
+    <string name="onboarding_background_description">Hilft beim zuverlässigen Empfang von Nachrichten</string>
+    <string name="onboarding_background_action">Hintergrundaktivität erlauben</string>
+    <string name="onboarding_get_started">Los geht’s</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_finish">Jetzt schreiben</string>
+    <string name="onboarding_back">Zurück</string>
+    <string name="onboarding_light_mode">Zum hellen Modus wechseln</string>
+    <string name="onboarding_dark_mode">Zum dunklen Modus wechseln</string>
+    <string name="onboarding_step">Schritt %1$d von %2$d</string>
+</resources>

@@ -650,6 +650,7 @@ fun SettingsSelectionModal(
     drawShadow: Boolean = true,
     bottomContent: (@Composable () -> Unit)? = null,
     onHidden: (() -> Unit)? = null,
+    respectStatusBar: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val theme = LocalFlowTheme.current
@@ -674,7 +675,9 @@ fun SettingsSelectionModal(
         overlayTransition.OverlayScrim(Color.Black.copy(alpha = scrimAlpha), onDismiss, sheet = true)
 
         overlayTransition.OverlaySheet(
-            modifier = if (avoidKeyboard) Modifier.imePadding() else Modifier
+            modifier = Modifier
+                .then(if (respectStatusBar) Modifier.padding(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()) else Modifier)
+                .then(if (avoidKeyboard) Modifier.imePadding() else Modifier)
         ) {
             var dragOffset by remember { mutableFloatStateOf(0f) }
             var settleDrag by remember { mutableStateOf<Job?>(null) }

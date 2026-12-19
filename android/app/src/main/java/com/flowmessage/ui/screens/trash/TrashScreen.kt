@@ -392,13 +392,14 @@ private fun TrashItemRow(
     val avatarSize = 48.dp
     val showAvatarBg = theme.style != SurfaceStyle.SOLID && theme.style != SurfaceStyle.RETRO
 
-    val initials = remember(item.title) {
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val initials = remember(item.title, locale) {
         val parts = item.title.trim().split(Regex("\\s+"))
         when {
             parts.size >= 2 && parts[0].firstOrNull()?.isLetter() == true && parts[1].firstOrNull()?.isLetter() == true ->
-                "${parts[0].first().uppercaseChar()}${parts[1].first().uppercaseChar()}"
+                "${parts[0].first()}${parts[1].first()}".uppercase(locale)
             parts.firstOrNull()?.firstOrNull()?.isLetter() == true ->
-                parts[0].take(2).uppercase()
+                parts[0].take(2).uppercase(locale)
             else -> ""
         }
     }

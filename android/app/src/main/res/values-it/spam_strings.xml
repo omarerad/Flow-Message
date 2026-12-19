@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Protezione antispam</string>
+    <string name="spam_protection_switch">Protezione antispam automatica</string>
+    <string name="spam_protection_description">Analizza offline i messaggi in arrivo e mostra avvisi nelle conversazioni.</string>
+    <string name="spam_sensitivity">Sensibilità del filtro</string>
+    <string name="spam_conservative">Bassa</string>
+    <string name="spam_balanced">Bilanciata</string>
+    <string name="spam_aggressive">Alta</string>
+    <string name="spam_conservative_description">Avvisa in presenza di più indizi evidenti di truffa.</string>
+    <string name="spam_balanced_description">Avvisa anche in caso di alcuni link e richieste sospetti.</string>
+    <string name="spam_aggressive_description">Rileva più segnali sospetti. Potresti vedere avvisi anche per messaggi legittimi.</string>
+    <string name="spam_folder">Segnalazioni di spam</string>
+    <string name="spam_folder_empty">Nessun messaggio contrassegnato come spam.</string>
+    <string name="spam_warning">Questo messaggio potrebbe essere spam.</string>
+    <string name="spam_warning_link">Questo messaggio contiene un link potenzialmente sospetto.</string>
+    <string name="spam_report">Segna come spam</string>
+    <string name="spam_not_spam">Non è spam</string>
+    <string name="spam_update_failed">Impossibile aggiornare la segnalazione di spam.</string>
+    <string name="spam_unknown_sender">Mittente sconosciuto</string>
+    <string name="spam_allowed_explanation">Nessun avviso automatico di spam per i mittenti consentiti. I blocchi manuali restano attivi.</string>
+    <string name="spam_always_allow">Consenti sempre il mittente</string>
+    <string name="spam_protection_summary">Rilevamento offline e avvisi</string>
+</resources>

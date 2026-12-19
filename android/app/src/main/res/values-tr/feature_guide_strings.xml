@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">Gelen kutunuzu kişiselleştirin.</string>
+    <string name="guide_tabs_description">Kendi sekmelerinizi eklemek ve yönetmek için sekme çubuğuna basılı tutun.</string>
+    <string name="guide_chat_title">Sohbette daha fazlasını keşfedin.</string>
+    <string name="guide_chat_description">Mesajlarınızı yönetmenin diğer yollarını görmek için bir sohbet açın.</string>
+    <string name="guide_chat_waiting">Bir sohbet oluştuğunda açın. Rehber oradan devam edecek.</string>
+    <string name="guide_quick_messages_title">Yanıtlarınız hazır olsun.</string>
+    <string name="guide_quick_messages_description">Taslağınıza eklemek için Hızlı mesajlar çubuğundaki kayıtlı bir yanıta dokunun.</string>
+    <string name="guide_quick_messages_options">Yanıt eklemek, düzenlemek veya çubukta hangilerinin görüneceğini seçmek için üç noktaya dokunun.</string>
+    <string name="guide_quick_messages_unavailable">Çubuğu denemek için mesaj gönderebildiğiniz bir sohbet açın veya sonraki adıma geçin.</string>
+    <string name="guide_quick_messages_example">Kulağa hoş geliyor!</string>
+    <string name="guide_schedule_title">Daha sonra gönderin.</string>
+    <string name="guide_schedule_description">Mesajı planlamak için Gönder düğmesine basılı tutun.</string>
+    <string name="guide_schedule_type">Önce kısa bir taslak yazın. Planlama ekranını mesajı göndermeden kapatabilirsiniz.</string>
+    <string name="guide_schedule_unavailable">SMS gönderebildiğiniz bir sohbette deneyin veya sonraki adıma geçin.</string>
+    <string name="guide_reminder_title">Hiçbir şeyi unutmayın.</string>
+    <string name="guide_reminder_description">Daha sonra dönmek istediğiniz bir konu için hatırlatıcı ayarlayın.</string>
+    <string name="guide_reminder_hold">Mesaja basılı tutup Hatırlatıcı ekle’yi seçin.</string>
+    <string name="guide_reminder_choose">Hatırlatıcı seçiciyi açmak için Hatırlatıcı ekle’yi seçin.</string>
+    <string name="guide_reminder_manage">Seçenekleri görmek için Hatırlatıcıyı yönet’i seçin.</string>
+    <string name="guide_reminder_unavailable">Gönderilmiş veya alınmış mesaj olan bir sohbette deneyin ya da sonraki adıma geçin.</string>
+    <string name="guide_note_title">Önemli fikirleriniz elinizin altında olsun.</string>
+    <string name="guide_note_description">Sohbetten çıkmadan hızlıca not ekleyin.</string>
+    <string name="guide_note_hold">Mesaja basılı tutup Nota ekle’yi seçin.</string>
+    <string name="guide_note_choose">Taslak açmak için Nota ekle’yi seçin. Kaydetmeden kapatabilirsiniz.</string>
+    <string name="guide_note_unavailable">Metin mesajı olan bir sohbette deneyin veya sonraki adıma geçin.</string>
+    <string name="guide_note_draft">Taslak</string>
+    <string name="guide_note_save_failed">Not kaydedilemedi. Tekrar deneyin.</string>
+    <string name="guide_complete_title">Her şey hazır.</string>
+    <string name="guide_complete_description">Mesajlaşmanın keyfini kendi tarzınızda çıkarın.</string>
+    <string name="guide_next">İleri</string>
+    <string name="guide_skip">Rehberi atla</string>
+    <string name="guide_step_indicator">%1$d / %2$d</string>
+    <string name="guide_replay">Özellik rehberini yeniden göster</string>
+    <string name="guide_translate_title">Mesaj çevirin.</string>
+    <string name="guide_translate_description">Taslağı başka bir dilde önizlemek için yazma alanının üstündeki Çevir’e dokunun. Çeviri ayarlarını açmak için basılı tutun.</string>
+    <string name="guide_translate_setup">Çeviri kapalıysa düğmeye dokunarak ayarları açıp çeviriyi etkinleştirebilirsiniz.</string>
+    <string name="guide_translate_attachment_title">Ekler menüsünden çevirin.</string>
+    <string name="guide_translate_attachment_description">Çeviri açıkken + düğmesine dokunup Çevir’i seçerek taslağı önizleyin. Metni değiştirebilir veya aslını koruyabilirsiniz.</string>
+    <string name="guide_translate_received">Gelen mesajı çevirmek için mesaja basılı tutup Çevir’i seçin.</string>
+</resources>

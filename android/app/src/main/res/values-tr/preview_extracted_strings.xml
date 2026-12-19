@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Dosyalar hazır.</string>
+    <string name="widget_sample_review">Buna bir bakabilir misin?</string>
+    <string name="widget_sample_meeting">Bugün öğleden sonra toplantı var.</string>
+    <string name="widget_sample_coffee">Kahve planımız hâlâ geçerli mi?</string>
+    <string name="widget_sample_see_you">Yakında görüşürüz!</string>
+    <string name="widget_sample_on_my_way">Yoldayım.</string>
+    <string name="widget_sample_reminder">Sunumu toplantıdan önce gönder.</string>
+    <string name="notification_importance_high">Yüksek öncelik</string>
+    <string name="notification_importance_default">Varsayılan öncelik</string>
+    <string name="notification_importance_low">Düşük öncelik</string>
+    <string name="notification_importance_min">En düşük öncelik</string>
+    <string name="notification_importance_none">Kapalı</string>
+    <string name="notification_importance_unknown">Öncelik bilinmiyor</string>
+    <string name="notification_channel_setup">Kanalın ses, titreşim ve açılır bildirimlerini ayarlayın.</string>
+    <string name="notes_just_now">Az önce</string>
+    <string name="notes_minutes_ago">%1$d dk. önce</string>
+    <string name="profile_share_basic_description">Adınızı, telefon numaranızı, e-posta adresinizi ve adresinizi paylaşın.</string>
+    <string name="profile_share_select_description">Paylaşmak istediğiniz kişisel bilgileri seçin.</string>
+    <string name="wallpaper_use_system_description">Mesajlar’da cihazınızın duvar kâğıdını kullanın.</string>
+    <string name="wallpaper_use_custom_description">Resim seçin veya sıfırlayın.</string>
+</resources>

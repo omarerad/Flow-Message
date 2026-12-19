@@ -1,0 +1,42 @@
+English|tr|ru|de|it|pl|vi|uk|th|nl|ro
+Inbox|Gelen kutusu|Входящие|Posteingang|Posta in arrivo|Odebrane|Hộp thư đến|Вхідні|กล่องจดหมาย|Postvak IN|Mesaje primite
+Conversation|Sohbet|Переписка|Unterhaltung|Conversazione|Rozmowa|Cuộc trò chuyện|Розмова|การสนทนา|Gesprek|Conversație
+Chat|Sohbet|Чат|Chat|Chat|Czat|Trò chuyện|Чат|แชท|Chat|Chat
+Message|Mesaj|Сообщение|Nachricht|Messaggio|Wiadomość|Tin nhắn|Повідомлення|ข้อความ|Bericht|Mesaj
+Draft|Taslak|Черновик|Entwurf|Bozza|Wersja robocza|Bản nháp|Чернетка|ฉบับร่าง|Concept|Ciornă
+Sent|Gönderildi|Отправлено|Gesendet|Inviato|Wysłano|Đã gửi|Надіслано|ส่งแล้ว|Verzonden|Trimis
+Delivered|Teslim edildi|Доставлено|Zugestellt|Consegnato|Dostarczono|Đã nhận|Доставлено|ส่งถึงแล้ว|Afgeleverd|Livrat
+Failed to send|Gönderilemedi|Не удалось отправить|Senden fehlgeschlagen|Invio non riuscito|Nie udało się wysłać|Không gửi được|Не вдалося надіслати|ส่งไม่สำเร็จ|Verzenden mislukt|Trimitere nereușită
+Pending|Bekliyor|В ожидании|Ausstehend|In attesa|Oczekuje|Đang chờ|В очікуванні|รอดำเนินการ|In behandeling|În așteptare
+Unread|Okunmadı|Не прочитано|Ungelesen|Non letto|Nieprzeczytane|Chưa đọc|Непрочитане|ยังไม่ได้อ่าน|Ongelezen|Necitit
+Read status|Okundu|Прочитано|Gelesen|Letto|Przeczytane|Đã đọc|Прочитано|อ่านแล้ว|Gelezen|Citit
+Archive destination|Arşiv|Архив|Archiv|Archivio|Archiwum|Kho lưu trữ|Архів|ที่เก็บถาวร|Archief|Arhivă
+Archive action|Arşivle|Архивировать|Archivieren|Archivia|Archiwizuj|Lưu trữ|Архівувати|เก็บถาวร|Archiveren|Arhivează
+Unarchive|Arşivden çıkar|Вернуть из архива|Aus Archiv holen|Rimuovi dall’archivio|Przywróć z archiwum|Bỏ lưu trữ|Повернути з архіву|นำออกจากที่เก็บถาวร|Uit archief halen|Dezarhivează
+Pin|Sabitle|Закрепить|Anpinnen|Fissa|Przypnij|Ghim|Закріпити|ปักหมุด|Vastzetten|Fixează
+Unpin|Sabitlemeyi kaldır|Открепить|Loslösen|Rimuovi dai fissati|Odepnij|Bỏ ghim|Відкріпити|เลิกปักหมุด|Losmaken|Anulează fixarea
+Mute|Sessize al|Отключить уведомления|Stummschalten|Silenzia|Wycisz|Tắt thông báo|Вимкнути сповіщення|ปิดเสียง|Dempen|Dezactivează sunetul
+Unmute|Sesi aç|Включить уведомления|Stummschaltung aufheben|Riattiva audio|Włącz dźwięk|Bật thông báo|Увімкнути сповіщення|เปิดเสียง|Dempen opheffen|Activează sunetul
+Block|Engelle|Заблокировать|Blockieren|Blocca|Zablokuj|Chặn|Заблокувати|บล็อก|Blokkeren|Blochează
+Unblock|Engeli kaldır|Разблокировать|Blockierung aufheben|Sblocca|Odblokuj|Bỏ chặn|Розблокувати|เลิกบล็อก|Deblokkeren|Deblochează
+Spam|Spam|Спам|Spam|Spam|Spam|Tin nhắn rác|Спам|สแปม|Spam|Spam
+Favorites|Favoriler|Избранное|Favoriten|Preferiti|Ulubione|Yêu thích|Обране|รายการโปรด|Favorieten|Favorite
+Notes|Notlar|Заметки|Notizen|Note|Notatki|Ghi chú|Нотатки|โน้ต|Notities|Notițe
+Reminders|Hatırlatıcılar|Напоминания|Erinnerungen|Promemoria|Przypomnienia|Lời nhắc|Нагадування|การช่วยเตือน|Herinneringen|Mementouri
+Scheduled messages|Planlanmış mesajlar|Запланированные сообщения|Geplante Nachrichten|Messaggi programmati|Zaplanowane wiadomości|Tin nhắn đã lên lịch|Заплановані повідомлення|ข้อความที่ตั้งเวลาส่ง|Geplande berichten|Mesaje programate
+Quick actions|Hızlı işlemler|Быстрые действия|Schnellaktionen|Azioni rapide|Szybkie działania|Thao tác nhanh|Швидкі дії|การทำงานด่วน|Snelle acties|Acțiuni rapide
+Attachments|Ekler|Вложения|Anhänge|Allegati|Załączniki|Tệp đính kèm|Вкладення|ไฟล์แนบ|Bijlagen|Atașamente
+Backup|Yedekleme|Резервное копирование|Sicherung|Backup|Kopia zapasowa|Sao lưu|Резервне копіювання|สำรองข้อมูล|Back-up|Copie de siguranță
+Restore|Geri yükle|Восстановить|Wiederherstellen|Ripristina|Przywróć|Khôi phục|Відновити|กู้คืน|Herstellen|Restabilește
+Privacy|Gizlilik|Конфиденциальность|Datenschutz|Privacy|Prywatność|Quyền riêng tư|Конфіденційність|ความเป็นส่วนตัว|Privacy|Confidențialitate
+Permissions|İzinler|Разрешения|Berechtigungen|Autorizzazioni|Uprawnienia|Quyền|Дозволи|สิทธิ์|Rechten|Permisiuni
+Notifications|Bildirimler|Уведомления|Benachrichtigungen|Notifiche|Powiadomienia|Thông báo|Сповіщення|การแจ้งเตือน|Meldingen|Notificări
+Haptic feedback|Dokunsal geri bildirim|Виброотклик|Haptisches Feedback|Feedback aptico|Wibracje przy dotyku|Phản hồi xúc giác|Вібровідгук|การสั่นตอบสนอง|Trilfeedback|Feedback haptic
+Speech speed|Konuşma hızı|Скорость речи|Sprechgeschwindigkeit|Velocità di lettura|Tempo mowy|Tốc độ đọc|Швидкість мовлення|ความเร็วในการอ่าน|Spreeksnelheid|Viteza de citire
+Voice packs|Ses paketleri|Голосовые пакеты|Stimmpakete|Pacchetti vocali|Pakiety głosów|Gói giọng đọc|Голосові пакети|แพ็กเสียง|Stempakketten|Pachete de voci
+Offline voice|Çevrimdışı ses|Офлайн-голос|Offlinestimme|Voce offline|Głos offline|Giọng đọc ngoại tuyến|Офлайн-голос|เสียงออฟไลน์|Offline stem|Voce offline
+System voice|Sistem sesi|Системный голос|Systemstimme|Voce di sistema|Głos systemowy|Giọng đọc hệ thống|Системний голос|เสียงของระบบ|Systeemstem|Voce de sistem
+Default messaging app|Varsayılan SMS uygulaması|Приложение для SMS по умолчанию|Standard-SMS-App|App SMS predefinita|Domyślna aplikacja do SMS-ów|Ứng dụng SMS mặc định|Додаток для SMS за умовчанням|แอป SMS เริ่มต้น|Standaard sms-app|Aplicația prestabilită pentru SMS
+Wallpaper|Duvar kâğıdı|Обои|Hintergrundbild|Sfondo|Tapeta|Hình nền|Шпалери|วอลเปเปอร์|Achtergrond|Imagine de fundal
+Theme|Tema|Тема|Design|Tema|Motyw|Giao diện|Тема|ธีม|Thema|Temă
+Widgets|Widget’lar|Виджеты|Widgets|Widget|Widżety|Tiện ích|Віджети|วิดเจ็ต|Widgets|Widgeturi

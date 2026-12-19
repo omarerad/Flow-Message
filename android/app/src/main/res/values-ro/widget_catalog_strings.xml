@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Card de profil</string>
+    <string name="catalog_widget_sliding">Glisează pentru a parcurge mesajele necitite</string>
+    <string name="catalog_widget_favorites">Contacte favorite</string>
+    <string name="catalog_widget_conversation">Conversație</string>
+    <string name="catalog_widget_inbox">Mesaje primite</string>
+    <string name="catalog_widget_actions">Acțiuni rapide</string>
+    <string name="catalog_widget_counter">Contor mesaje necitite</string>
+    <string name="catalog_widget_pinned">Mesaj fixat</string>
+    <string name="catalog_widget_contact">Comandă rapidă pentru contact</string>
+    <string name="catalog_widget_saved">Mesaje salvate</string>
+    <string name="catalog_widget_media">Fișiere media recente</string>
+    <string name="catalog_widget_drafts">Ciorne</string>
+    <string name="catalog_widget_scheduled">Mesaje programate</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Geen overeenkomende berichten</string>
+    <string name="chat_try_search">Probeer een andere zoekterm.</string>
+    <string name="chat_start_message">Stuur een bericht om dit gesprek te beginnen.</string>
+    <string name="notes_title">Notities</string>
+    <string name="notes_search">Notities doorzoeken…</string>
+    <string name="notes_no_matches">Geen overeenkomende notities</string>
+    <string name="notes_empty">Nog geen notities</string>
+    <string name="notes_no_matching_query">Geen notities gevonden voor ‘%1$s’.</string>
+    <string name="notes_empty_description">Leg ideeën, concepten en herinneringen vast. Alles wordt automatisch opgeslagen.</string>
+    <string name="notes_create">Notitie maken</string>
+    <string name="notes_new">Nieuwe notitie</string>
+    <string name="notes_delete">Notitie verwijderen</string>
+    <string name="notes_untitled">Naamloze notitie</string>
+    <string name="notes_no_content">Geen inhoud</string>
+    <string name="notes_select_item">Item selecteren</string>
+    <string name="notes_send_as_message">Als bericht versturen</string>
+    <string name="reminders_empty_description">Stel bij een bericht een herinnering in om op tijd een melding te krijgen.</string>
+    <string name="reminders_delete">Herinnering verwijderen</string>
+    <string name="reminders_active">Actief</string>
+    <string name="reminders_attention">Vraagt aandacht</string>
+    <string name="reminders_completed">Voltooid</string>
+</resources>

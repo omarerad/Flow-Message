@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Profil kartı</string>
+    <string name="catalog_widget_sliding">Okunmamış mesajlar arasında kaydırın</string>
+    <string name="catalog_widget_favorites">Favori kişiler</string>
+    <string name="catalog_widget_conversation">Sohbet</string>
+    <string name="catalog_widget_inbox">Gelen kutusu</string>
+    <string name="catalog_widget_actions">Hızlı işlemler</string>
+    <string name="catalog_widget_counter">Okunmamış mesaj sayacı</string>
+    <string name="catalog_widget_pinned">Sabitlenmiş mesaj</string>
+    <string name="catalog_widget_contact">Kişi kısayolu</string>
+    <string name="catalog_widget_saved">Kaydedilen mesajlar</string>
+    <string name="catalog_widget_media">Son medya dosyaları</string>
+    <string name="catalog_widget_drafts">Taslaklar</string>
+    <string name="catalog_widget_scheduled">Planlanmış mesajlar</string>
+</resources>

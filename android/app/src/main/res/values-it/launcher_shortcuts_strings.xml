@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_shortcuts">Scorciatoie app</string>
+    <string name="recent_conversation_shortcuts">Scorciatoie per le conversazioni recenti</string>
+    <string name="recent_conversation_shortcuts_summary">Tieni premuta l’icona di Flow Message per vedere fino a tre conversazioni.</string>
+    <string name="shortcut_conversation_selection">Selezione conversazioni</string>
+    <string name="shortcut_conversation_selection_summary">Scegli le conversazioni da mostrare nelle scorciatoie dell’app.</string>
+    <string name="shortcut_recently_messaged">Più recenti</string>
+    <string name="shortcut_recently_messaged_summary">Mostra le conversazioni con i messaggi più recenti.</string>
+    <string name="shortcut_frequently_messaged">Più frequenti</string>
+    <string name="shortcut_frequently_messaged_summary">Mostra le conversazioni più attive degli ultimi 30 giorni.</string>
+    <string name="shortcut_contact_photos">Foto dei contatti</string>
+    <string name="shortcut_contact_photos_summary">Usa le foto per le scorciatoie delle conversazioni.</string>
+    <string name="shortcut_conversation_unavailable">Conversazione non disponibile</string>
+</resources>

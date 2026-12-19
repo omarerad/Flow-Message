@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_open_settings">Einstellungen öffnen</string>
+    <string name="home_block_number_prompt">%1$s blockieren? Nachrichten dieser Nummer kommen in Quarantäne.</string>
+    <string name="home_delete_named_thread">Unterhaltung mit %1$s löschen? Sie wird mit allen Nachrichten in den Papierkorb verschoben.</string>
+    <string name="home_delete_selected_title">Unterhaltungen löschen</string>
+    <string name="home_delete_selected_threads">Ausgewählte Unterhaltungen (%1$d) samt Nachrichten in den Papierkorb verschieben?</string>
+    <string name="home_hide_otp">Bei Bestätigungscodes ausblenden</string>
+    <string name="home_hide_otp_prompt">Bei Bestätigungscodes ausblenden?</string>
+    <string name="home_hide_otp_hint">Die Nachricht bleibt in der ursprünglichen Unterhaltung sichtbar.</string>
+    <string name="common_hide">Ausblenden</string>
+    <string name="archive_unarchive_selected">Auswahl aus Archiv holen</string>
+    <string name="archive_search">Archivierte Unterhaltungen durchsuchen</string>
+</resources>

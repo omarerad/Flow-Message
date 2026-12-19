@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Wird gespeichert…</string>
+    <string name="notes_saved">Gespeichert</string>
+    <string name="notes_editor_title">Titel</string>
+    <string name="notes_editor_placeholder">Schreib deine Notiz…</string>
+    <string name="media_close_viewer">Ansicht schließen</string>
+    <string name="media_share">Medien teilen</string>
+    <string name="media_group_mms">Gruppen-MMS · Empfänger: %1$d</string>
+    <string name="media_retry_download">Download erneut versuchen</string>
+    <string name="media_download_mms">MMS herunterladen</string>
+    <string name="media_play_video">Video abspielen</string>
+    <string name="wallpaper_reset">Bild zurücksetzen</string>
+    <string name="wallpaper_use_system">Systemhintergrundbild verwenden</string>
+    <string name="wallpaper_use_custom">Eigenes Bild verwenden</string>
+    <string name="profile_message_format">Nachrichtenformat</string>
+    <string name="profile_message_format_value">Nachrichtenformat · %1$s</string>
+    <string name="profile_share_basic">Grunddaten teilen</string>
+    <string name="profile_share_selectable">Daten zum Teilen auswählen</string>
+    <string name="profile_share_selected">Ausgewählte Daten teilen</string>
+    <string name="gesture_swipe_actions">Wischaktionen</string>
+    <string name="gesture_swipe_right">Nach rechts wischen (linke Aktion)</string>
+    <string name="gesture_swipe_left">Nach links wischen (rechte Aktion)</string>
+    <string name="gesture_choose_swipe">Wähle aus, was beim Wischen über eine Unterhaltung passiert.</string>
+    <string name="haptic_choose_style">Wähle deine bevorzugte Vibrationsart.</string>
+    <string name="haptic_save_preferences">Einstellungen speichern</string>
+    <string name="haptic_test_vibration">Vibration testen</string>
+    <string name="haptic_pulse_pattern">Vibrationsmuster</string>
+    <string name="display_active_date_format">Aktuelles Datumsformat</string>
+    <string name="display_avatar_existing">Vorhandene Stile</string>
+    <string name="display_avatar_additional">Weitere Illustrationsstile</string>
+    <string name="home_tabs_choose">Wähle zusätzliche Tabs für den Startbildschirm aus.</string>
+    <string name="home_tabs_save_failed">Tabs konnten nicht gespeichert werden. Versuch es noch einmal.</string>
+    <string name="date_filter_start_only">Nur Startdatum</string>
+    <string name="date_filter_clear">Datumsfilter löschen</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Pakiety głosów</string>
+    <string name="voice_manage">Zarządzaj pakietami głosów</string>
+    <string name="voice_description">Pobieraj głosy offline i zarządzaj nimi.</string>
+    <string name="voice_source">Źródło głosu</string>
+    <string name="voice_system">Głos systemowy Androida</string>
+    <string name="voice_offline">Pobrany głos offline</string>
+    <string name="voice_search">Szukaj języka lub modelu</string>
+    <string name="voice_available">Dostępne głosy</string>
+    <string name="voice_installed">Pobrane</string>
+    <string name="voice_downloading">Pobieranie</string>
+    <string name="voice_queued">W kolejce</string>
+    <string name="voice_waiting">Oczekiwanie na sieć bez limitu danych</string>
+    <string name="voice_wifi">Używaj tylko sieci bez limitu danych</string>
+    <string name="voice_pause">Wstrzymaj</string>
+    <string name="voice_paused">Wstrzymano</string>
+    <string name="voice_resume">Wznów</string>
+    <string name="voice_cancel">Anuluj</string>
+    <string name="voice_retry">Spróbuj ponownie</string>
+    <string name="voice_download">Pobierz</string>
+    <string name="voice_verifying">Weryfikacja</string>
+    <string name="voice_extracting">Rozpakowywanie</string>
+    <string name="voice_installing">Testowanie głosu</string>
+    <string name="voice_download_failed">Pobieranie przerwane. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="voice_invalid">Nie udało się zweryfikować głosu. Pobierz pakiet ponownie.</string>
+    <string name="voice_storage">Za mało miejsca, aby zainstalować ten głos.</string>
+    <string name="voice_device">To urządzenie nie obsługuje tego głosu.</string>
+    <string name="voice_missing">Głos niedostępny. Wybrano głos systemowy Androida.</string>
+    <string name="voice_removed">Usunięto głos. Wybrano głos systemowy Androida.</string>
+    <string name="voice_failed">Nie udało się odtworzyć tego głosu.</string>
+    <string name="voice_language">Ten głos nie obsługuje języka wiadomości.</string>
+    <string name="voice_delete">Usuń głos</string>
+    <string name="voice_confirm">Usunąć głos „%1$s”? Wspólne pliki pozostaną do usunięcia ostatniego głosu. Usunięcie aktywnego głosu przywróci głos systemowy Androida.</string>
+    <string name="voice_info">Informacje o głosie</string>
+    <string name="voice_more">Więcej opcji</string>
+    <string name="voice_restore">Przywróć głosy</string>
+    <string name="voice_updates">Sprawdź aktualizacje</string>
+    <string name="voice_latest">Najnowsza wersja w aplikacji</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Wspólny model</string>
+    <string name="voice_preview">Odsłuchaj głos</string>
+    <string name="voice_stop">Zatrzymaj odsłuch</string>
+    <string name="voice_preparing_preview">Przygotowujemy ten głos do pierwszego użycia. Może to potrwać kilka sekund.</string>
+</resources>

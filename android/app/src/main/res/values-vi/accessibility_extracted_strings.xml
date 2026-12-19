@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Bản nháp được bảo vệ</string>
+    <string name="privacy_protected_scheduled">Tin nhắn đã lên lịch được bảo vệ</string>
+    <string name="privacy_protected_archive">Kho lưu trữ được bảo vệ</string>
+    <string name="privacy_protected_trash">Thùng rác được bảo vệ</string>
+    <string name="privacy_protected_note">Ghi chú được bảo vệ</string>
+    <string name="privacy_protected_storage">Bản sao lưu và bộ nhớ được bảo vệ</string>
+    <string name="conversation_pinned">Đã ghim</string>
+    <string name="conversation_muted">Đã tắt thông báo</string>
+    <string name="schedule_navigate_to_year">Chuyển đến năm %1$s</string>
+    <string name="appearance_use_material_you">Dùng giao diện Material You</string>
+    <string name="appearance_accent_color">Màu nhấn</string>
+    <string name="appearance_accent_summary">Tùy chỉnh nút, phần nổi bật và huy hiệu.</string>
+    <string name="quick_message_settings">Cài đặt tin nhắn nhanh</string>
+    <string name="appearance_glass_style">Kiểu Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Chọn giao diện cho các bề mặt kính mờ trong ứng dụng.</string>
+    <string name="accessibility_decrease_value">Giảm %1$s đi %2$s</string>
+    <string name="accessibility_increase_value">Tăng %1$s thêm %2$s</string>
+    <string name="sound_app_notifications">Thông báo ứng dụng</string>
+    <string name="sound_app_info_battery">Thông tin ứng dụng và pin</string>
+    <string name="backup_preview">Xem trước bản sao lưu</string>
+    <string name="backup_timeframe">Khoảng thời gian: %1$s</string>
+</resources>

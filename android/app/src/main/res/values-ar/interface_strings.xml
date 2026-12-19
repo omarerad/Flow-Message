@@ -620,4 +620,6 @@
     <string name="greeting_night">مساء الخير</string>
     <string name="widget_profile_default_name">المستخدم</string>
     <string name="widget_profile_set_up">إعداد ملفك الشخصي</string>
+    <string name="group_messages_by_date">تجميع الرسائل حسب التاريخ</string>
+    <string name="group_messages_by_date_summary">تظهر الرسائل تحت فواصل تحمل التاريخ، ويظهر الوقت فقط مع كل رسالة.</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">Các tệp đã sẵn sàng.</string>
+    <string name="widget_sample_review">Xem giúp mình nhé?</string>
+    <string name="widget_sample_meeting">Chiều nay có cuộc họp.</string>
+    <string name="widget_sample_coffee">Vẫn đi uống cà phê chứ?</string>
+    <string name="widget_sample_see_you">Hẹn sớm gặp lại!</string>
+    <string name="widget_sample_on_my_way">Đang trên đường đến.</string>
+    <string name="widget_sample_reminder">Gửi bản trình bày trước cuộc họp.</string>
+    <string name="notification_importance_high">Mức ưu tiên cao</string>
+    <string name="notification_importance_default">Mức ưu tiên mặc định</string>
+    <string name="notification_importance_low">Mức ưu tiên thấp</string>
+    <string name="notification_importance_min">Mức ưu tiên thấp nhất</string>
+    <string name="notification_importance_none">Tắt</string>
+    <string name="notification_importance_unknown">Chưa rõ mức ưu tiên</string>
+    <string name="notification_channel_setup">Thiết lập âm thanh, chế độ rung và thông báo nổi cho kênh.</string>
+    <string name="notes_just_now">Vừa xong</string>
+    <string name="notes_minutes_ago">%1$d phút trước</string>
+    <string name="profile_share_basic_description">Chia sẻ tên, số điện thoại, email và địa chỉ.</string>
+    <string name="profile_share_select_description">Chọn thông tin cá nhân muốn chia sẻ.</string>
+    <string name="wallpaper_use_system_description">Dùng hình nền của thiết bị trong ứng dụng Tin nhắn.</string>
+    <string name="wallpaper_use_custom_description">Chọn hoặc đặt lại ảnh.</string>
+</resources>

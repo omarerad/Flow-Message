@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_sample_files">ไฟล์พร้อมแล้ว</string>
+    <string name="widget_sample_review">ช่วยดูให้หน่อยได้ไหม</string>
+    <string name="widget_sample_meeting">บ่ายนี้มีประชุม</string>
+    <string name="widget_sample_coffee">ยังไปดื่มกาแฟกันอยู่ไหม</string>
+    <string name="widget_sample_see_you">แล้วเจอกันนะ</string>
+    <string name="widget_sample_on_my_way">กำลังไป</string>
+    <string name="widget_sample_reminder">ส่งงานนำเสนอก่อนประชุม</string>
+    <string name="notification_importance_high">ความสำคัญสูง</string>
+    <string name="notification_importance_default">ความสำคัญเริ่มต้น</string>
+    <string name="notification_importance_low">ความสำคัญต่ำ</string>
+    <string name="notification_importance_min">ความสำคัญต่ำสุด</string>
+    <string name="notification_importance_none">ปิด</string>
+    <string name="notification_importance_unknown">ไม่ทราบระดับความสำคัญ</string>
+    <string name="notification_channel_setup">ตั้งค่าเสียง การสั่น และการแจ้งเตือนแบบลอยของช่อง</string>
+    <string name="notes_just_now">เมื่อสักครู่</string>
+    <string name="notes_minutes_ago">%1$d นาทีที่แล้ว</string>
+    <string name="profile_share_basic_description">แชร์ชื่อ หมายเลขโทรศัพท์ อีเมล และที่อยู่</string>
+    <string name="profile_share_select_description">เลือกข้อมูลส่วนตัวที่ต้องการแชร์</string>
+    <string name="wallpaper_use_system_description">ใช้วอลเปเปอร์ของอุปกรณ์ในแอปข้อความ</string>
+    <string name="wallpaper_use_custom_description">เลือกหรือรีเซ็ตรูปภาพ</string>
+</resources>

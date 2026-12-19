@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">Chroniona wersja robocza</string>
+    <string name="privacy_protected_scheduled">Chronione zaplanowane wiadomości</string>
+    <string name="privacy_protected_archive">Chronione archiwum</string>
+    <string name="privacy_protected_trash">Chroniony kosz</string>
+    <string name="privacy_protected_note">Chroniona notatka</string>
+    <string name="privacy_protected_storage">Chronione kopie zapasowe i pamięć</string>
+    <string name="conversation_pinned">Przypięto</string>
+    <string name="conversation_muted">Wyciszono</string>
+    <string name="schedule_navigate_to_year">Przejdź do roku %1$s</string>
+    <string name="appearance_use_material_you">Użyj stylu Material You</string>
+    <string name="appearance_accent_color">Kolor akcentu</string>
+    <string name="appearance_accent_summary">Dostosuj przyciski, wyróżnienia i plakietki.</string>
+    <string name="quick_message_settings">Ustawienia szybkich wiadomości</string>
+    <string name="appearance_glass_style">Styl Liquid Glass</string>
+    <string name="appearance_glass_style_summary">Wybierz wygląd półprzezroczystych szklanych powierzchni w aplikacji.</string>
+    <string name="accessibility_decrease_value">Zmniejsz wartość „%1$s” o %2$s</string>
+    <string name="accessibility_increase_value">Zwiększ wartość „%1$s” o %2$s</string>
+    <string name="sound_app_notifications">Powiadomienia aplikacji</string>
+    <string name="sound_app_info_battery">Informacje o aplikacji i bateria</string>
+    <string name="backup_preview">Podgląd kopii zapasowej</string>
+    <string name="backup_timeframe">Okres: %1$s</string>
+</resources>

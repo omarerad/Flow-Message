@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_color_sent_background">Giden balon rengi</string>
+    <string name="bubble_color_sent_text">Giden metin rengi</string>
+    <string name="bubble_color_received_background">Gelen balon rengi</string>
+    <string name="bubble_color_received_text">Gelen metin rengi</string>
+    <string name="bubble_manual_colors_saved">Kişi resminin renklerini kullanırken elle seçtiğiniz renkler saklanır.</string>
+    <string name="bubble_contact_avatar">Kişi resmi</string>
+    <string name="bubble_low_contrast">Metin kontrastı düşük. Otomatik kontrast kullanılıyor.</string>
+    <string name="bubble_shape_title">Balon şekli</string>
+    <string name="bubble_capsule_radius">Kapsül uçlarını tam yuvarlamak için hazır yarıçapı kullanın.</string>
+    <string name="bubble_show_tails">Desteklenen şekillerde balon kuyruklarını gösterin.</string>
+    <string name="bubble_no_tails">%1$s kuyrukları desteklemiyor.</string>
+    <string name="bubble_shape_summary">Mesaj balonlarının görünümünü seçin.</string>
+    <string name="bubble_spacing_summary">Mesajlar arasındaki boşluğu seçin.</string>
+    <string name="bubble_spacing_compact">Dar</string>
+    <string name="bubble_spacing_spacious">Geniş</string>
+    <string name="bubble_spacing_compact_description">Mesajları birbirine yakın gösterin.</string>
+    <string name="bubble_spacing_default_description">Mesajlar arasında dengeli boşluk.</string>
+    <string name="bubble_spacing_spacious_description">Mesajlar arasında daha fazla boşluk.</string>
+    <string name="bubble_preview_coffee">Kahve planımız hâlâ geçerli mi?</string>
+    <string name="bubble_preview_park">Parkın yakınında bir yer buldum.</string>
+    <string name="bubble_preview_agree">Kulağa hoş geliyor!</string>
+    <string name="bubble_preview_ten">Onda görüşürüz.</string>
+    <string name="bubble_automatic_contrast">Otomatik kontrast</string>
+    <string name="bubble_theme_default">Tema varsayılanı</string>
+    <string name="bubble_collapse_preview">Canlı önizlemeyi daralt</string>
+    <string name="bubble_expand_preview">Canlı önizlemeyi genişlet</string>
+    <string name="bubble_shape_default_description">Flow Message’ın özgün balonları.</string>
+    <string name="bubble_shape_classic_description">Geleneksel mesaj balonları.</string>
+    <string name="bubble_shape_rounded_description">Eşit yuvarlatılmış köşeler.</string>
+    <string name="bubble_shape_soft_description">Daha yuvarlak köşeler.</string>
+    <string name="bubble_shape_capsule_description">Tam yuvarlatılmış uçlar.</string>
+    <string name="bubble_shape_minimal_description">Hafif yuvarlatılmış sade köşeler.</string>
+    <string name="bubble_shape_asymmetric_description">Alt köşelerden biri daha az yuvarlak.</string>
+    <string name="bubble_shape_classic">Klasik</string>
+    <string name="bubble_shape_rounded">Yuvarlak</string>
+    <string name="bubble_shape_soft">Yumuşak</string>
+    <string name="bubble_shape_capsule">Kapsül</string>
+    <string name="bubble_shape_minimal">Sade</string>
+    <string name="bubble_shape_asymmetric">Asimetrik</string>
+    <string name="widget_mark_read_failed">Mesaj okundu olarak işaretlenemedi</string>
+    <string name="widget_share_profile_title">Profili paylaş</string>
+    <string name="bubble_default_option">Varsayılan</string>
+</resources>

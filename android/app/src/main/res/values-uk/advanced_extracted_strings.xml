@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">Система й середовище виконання</string>
+    <string name="advanced_restart">Перезапустити застосунок</string>
+    <string name="advanced_restart_summary">Безпечно перезапустити застосунок і повторно завантажити вбудовані служби.</string>
+    <string name="advanced_clear_temporary">Очистити тимчасові дані</string>
+    <string name="advanced_clear_temporary_summary">Видалити тимчасові файли кешу (%1$s), зберігши повідомлення й налаштування.</string>
+    <string name="advanced_reset_settings">Скинути налаштування застосунку</string>
+    <string name="advanced_reset_settings_summary">Відновити всі типові налаштування без видалення даних.</string>
+    <string name="advanced_restart_title">Перезапустити Flow Message?</string>
+    <string name="advanced_restart_prompt">Перезапустити застосунок? Повідомлення, нотатки й заплановані дії збережуться.</string>
+    <string name="advanced_reset_title">Скинути всі налаштування?</string>
+    <string name="advanced_reset_prompt">Скинути налаштування повідомлень, вигляду та звуку? Розмови, нотатки й заплановані повідомлення збережуться.</string>
+    <string name="advanced_reset_defaults">Відновити типові налаштування</string>
+    <string name="advanced_clear_prompt">Видалити тимчасові файли аватарів, попереднього перегляду посилань і шпалер (%1$s)? Повідомлення, вкладення, налаштування, резервні копії та заблоковані номери збережуться.</string>
+    <string name="common_clear">Очистити</string>
+    <string name="common_reset">Скинути</string>
+</resources>

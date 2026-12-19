@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">สไตล์</string>
+    <string name="onboarding_themes_short">ธีม</string>
+    <string name="onboarding_theme_preview">ตัวอย่างธีมที่ %1$d จาก %2$d</string>
+    <string name="onboarding_plan_title">วางแผนล่วงหน้า</string>
+    <string name="onboarding_plan_description">จดโน้ต ตั้งการช่วยเตือน และตั้งเวลาส่งข้อความล่วงหน้า</string>
+    <string name="onboarding_note">โน้ต</string>
+    <string name="onboarding_note_title">แผนวันหยุดสุดสัปดาห์</string>
+    <string name="onboarding_note_body">แวะซื้อเมล็ดกาแฟระหว่างทาง</string>
+    <string name="onboarding_reminder">การช่วยเตือนเกี่ยวกับข้อความ</string>
+    <string name="onboarding_reminder_body">เอากุญแจสำรองมาด้วยได้ไหม</string>
+    <string name="onboarding_reminder_time">พรุ่งนี้ 9:00 น.</string>
+    <string name="onboarding_schedules_status">ข้อความที่ตั้งเวลาส่ง</string>
+    <string name="onboarding_schedules_body">สุขสันต์วันเกิดนะ ขอให้วันนี้เป็นวันที่ดี</string>
+    <string name="onboarding_schedules_time">พรุ่งนี้ 8:30 น.</string>
+    <string name="onboarding_privacy_title">รักษาความเป็นส่วนตัว</string>
+    <string name="onboarding_privacy_description">ล็อกแอปหรือเลือกล็อกเป็นรายแชท แล้วกำหนดสิ่งที่แสดงในการแจ้งเตือน</string>
+    <string name="onboarding_privacy_notifications">เนื้อหาการแจ้งเตือน</string>
+    <string name="onboarding_widgets_title">ใช้งานได้แม้อยู่นอกแอป</string>
+    <string name="onboarding_widgets_description">เข้าถึงการสนทนาโปรดจากหน้าจอหลักได้เลย</string>
+    <string name="onboarding_connected_title">ติดต่อกันได้เสมอ</string>
+    <string name="onboarding_connected_description">อนุญาตสิทธิ์บางอย่างเพื่อให้รับส่งข้อความได้สะดวกขึ้น</string>
+    <string name="onboarding_read_sms">อ่าน SMS</string>
+    <string name="onboarding_read_sms_description">แสดงข้อความที่มีอยู่ในกล่องจดหมาย</string>
+    <string name="home_allow_sms_access">อนุญาตให้เข้าถึง SMS</string>
+    <string name="home_finish_permission_setup">ตั้งค่าสิทธิ์ให้เสร็จ</string>
+    <string name="home_allow_contacts">อนุญาตให้เข้าถึงรายชื่อติดต่อ</string>
+    <string name="home_allow_sim_access">อนุญาตให้เข้าถึง SIM</string>
+    <string name="home_xiaomi_permission_title">การแจ้งเตือนบนหน้าจอล็อกและป๊อปอัปใน HyperOS</string>
+    <string name="home_xiaomi_permission_action">เปิดสิทธิ์ HyperOS</string>
+    <string name="onboarding_ready_title">พร้อมแล้ว</string>
+    <string name="onboarding_ready_description">ให้ทุกบทสนทนาลื่นไหล</string>
+</resources>

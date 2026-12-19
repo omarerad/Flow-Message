@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guide_tabs_title">ปรับกล่องจดหมายในแบบของคุณ</string>
+    <string name="guide_tabs_description">แตะแถบแท็บค้างไว้เพื่อเพิ่มและจัดการแท็บของคุณเอง</string>
+    <string name="guide_chat_title">สำรวจฟีเจอร์อื่นในแชท</string>
+    <string name="guide_chat_description">เปิดการสนทนาใดก็ได้เพื่อดูวิธีจัดการข้อความเพิ่มเติม</string>
+    <string name="guide_chat_waiting">เมื่อมีการสนทนา ให้เปิดเพื่อดูคำแนะนำต่อ</string>
+    <string name="guide_quick_messages_title">เตรียมคำตอบไว้ล่วงหน้า</string>
+    <string name="guide_quick_messages_description">แตะคำตอบที่บันทึกไว้ในแถบข้อความด่วนเพื่อแทรกในฉบับร่าง</string>
+    <string name="guide_quick_messages_options">แตะจุดสามจุดเพื่อเพิ่ม แก้ไข หรือเลือกคำตอบที่จะแสดงบนแถบ</string>
+    <string name="guide_quick_messages_unavailable">ลองใช้แถบนี้ในแชทที่ส่งข้อความได้ หรือไปขั้นตอนถัดไป</string>
+    <string name="guide_quick_messages_example">น่าสนใจนะ</string>
+    <string name="guide_schedule_title">ส่งภายหลัง</string>
+    <string name="guide_schedule_description">แตะปุ่มส่งค้างไว้เพื่อตั้งเวลาส่งข้อความ</string>
+    <string name="guide_schedule_type">พิมพ์ฉบับร่างสั้นๆ ก่อน แล้วปิดหน้าตั้งเวลาได้โดยไม่ต้องส่ง</string>
+    <string name="guide_schedule_unavailable">ลองในแชทที่ส่ง SMS ได้ หรือไปขั้นตอนถัดไป</string>
+    <string name="guide_reminder_title">ไม่พลาดเรื่องสำคัญ</string>
+    <string name="guide_reminder_description">ตั้งการช่วยเตือนสำหรับเรื่องที่ต้องการกลับมาดูภายหลัง</string>
+    <string name="guide_reminder_hold">แตะข้อความค้างไว้ แล้วเลือกเพิ่มการช่วยเตือน</string>
+    <string name="guide_reminder_choose">เลือกเพิ่มการช่วยเตือนเพื่อเปิดหน้าตัวเลือก</string>
+    <string name="guide_reminder_manage">เลือกจัดการการช่วยเตือนเพื่อดูตัวเลือก</string>
+    <string name="guide_reminder_unavailable">ลองในการสนทนาที่มีข้อความที่ส่งหรือได้รับแล้ว หรือไปขั้นตอนถัดไป</string>
+    <string name="guide_note_title">เก็บไอเดียสำคัญไว้ใกล้ตัว</string>
+    <string name="guide_note_description">เพิ่มโน้ตได้ทันทีโดยไม่ต้องออกจากการสนทนา</string>
+    <string name="guide_note_hold">แตะข้อความค้างไว้ แล้วเลือกเพิ่มในโน้ต</string>
+    <string name="guide_note_choose">เลือกเพิ่มในโน้ตเพื่อเปิดฉบับร่าง คุณปิดได้โดยไม่ต้องบันทึก</string>
+    <string name="guide_note_unavailable">ลองในการสนทนาที่มีข้อความตัวอักษร หรือไปขั้นตอนถัดไป</string>
+    <string name="guide_note_draft">ฉบับร่าง</string>
+    <string name="guide_note_save_failed">บันทึกโน้ตไม่ได้ ลองอีกครั้ง</string>
+    <string name="guide_complete_title">พร้อมแล้ว</string>
+    <string name="guide_complete_description">สนุกกับการส่งข้อความในแบบของคุณ</string>
+    <string name="guide_next">ถัดไป</string>
+    <string name="guide_skip">ข้ามคำแนะนำ</string>
+    <string name="guide_step_indicator">%1$d จาก %2$d</string>
+    <string name="guide_replay">ดูคำแนะนำฟีเจอร์อีกครั้ง</string>
+    <string name="guide_translate_title">แปลข้อความ</string>
+    <string name="guide_translate_description">แตะแปลเหนือช่องพิมพ์เพื่อดูตัวอย่างฉบับร่างในภาษาอื่น แตะค้างไว้เพื่อเปิดการตั้งค่าการแปล</string>
+    <string name="guide_translate_setup">หากปิดการแปลอยู่ การแตะปุ่มจะเปิดหน้าตั้งค่าให้คุณเปิดใช้การแปล</string>
+    <string name="guide_translate_attachment_title">แปลจากเมนูไฟล์แนบ</string>
+    <string name="guide_translate_attachment_description">เมื่อเปิดการแปลแล้ว ให้แตะ + แล้วเลือกแปลเพื่อดูตัวอย่างฉบับร่าง คุณจะแทนที่ข้อความหรือเก็บต้นฉบับไว้ก็ได้</string>
+    <string name="guide_translate_received">หากต้องการแปลข้อความที่ได้รับ ให้แตะข้อความค้างไว้แล้วเลือกแปล</string>
+</resources>

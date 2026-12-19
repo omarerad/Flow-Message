@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Нагадування про повідомлення</string>
+    <string name="widget_reminders_description">Переглядайте нагадування про повідомлення й керуйте ними.</string>
+    <string name="widget_reminders_empty">Немає нагадувань</string>
+    <string name="widget_reminders_caught_up">Усе виконано.</string>
+    <string name="widget_reminders_manage">Керування нагадуваннями</string>
+    <string name="widget_reminders_contact">Відкрити розмову</string>
+    <string name="widget_reminders_next">Наступне нагадування</string>
+    <string name="widget_reminders_view">Переглянути повідомлення</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Відкласти</string>
+    <string name="widget_reminders_due">Час нагадування</string>
+    <string name="widget_reminders_overdue">Прострочено</string>
+    <string name="widget_reminders_today">Сьогодні, %1$s</string>
+    <string name="widget_reminders_tomorrow">Завтра, %1$s</string>
+    <string name="widget_reminders_protected">Відкрийте Flow Message, щоб переглянути нагадування</string>
+    <string name="widget_reminders_unavailable">Відкрийте Flow Message, щоб дозволити доступ до повідомлень</string>
+    <string name="widget_reminders_attachment">Вкладення</string>
+</resources>

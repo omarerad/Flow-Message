@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_mark_read_short">Okundu olarak işaretle</string>
+    <string name="widget_unread_at_position">Okunmamış mesaj %1$d</string>
+    <string name="widget_unread_next">Sonraki okunmamış mesaj</string>
+    <string name="widget_open_from_sender">Mesajı aç · Gönderen: %1$s</string>
+    <string name="widget_open_named_conversation">%1$s ile sohbeti aç</string>
+    <string name="widget_preview_online">Çevrimiçi</string>
+    <string name="widget_call">Ara</string>
+    <string name="widget_reply_to">Yanıtla: %1$s</string>
+    <string name="widget_reminder_heading">Hatırlatıcı</string>
+    <string name="widget_reminder_upcoming">Yaklaşan</string>
+    <string name="widget_reminder_pending">Bekliyor</string>
+    <string name="widget_reminder_open">Hatırlatıcıyı aç</string>
+    <string name="widget_mark_done_short">Tamamla</string>
+    <string name="widget_open">Aç</string>
+    <string name="widget_unlock_counter">Görmek için uygulamayı açın</string>
+    <string name="widget_open_inbox">Gelen kutusunu aç</string>
+    <string name="widget_compose">Mesaj yaz</string>
+    <string name="widget_search">Ara</string>
+    <string name="widget_profile">Profil</string>
+    <string name="widget_nothing_to_show">Henüz gösterilecek bir şey yok</string>
+    <string name="widget_now">Şimdi</string>
+    <string name="widget_relative_minutes">%1$d dk.</string>
+    <string name="widget_relative_hours">%1$d sa.</string>
+    <string name="widget_relative_days">%1$d gün</string>
+    <string name="widget_profile_picture">Profil resmi</string>
+    <string name="widget_open_protected">Korumalı bilgileri görmek için Flow Message’ı açın.</string>
+    <string name="widget_choose_shortcuts">Kısayolları seç</string>
+    <string name="widget_no_unread_conversations">Okunmamış sohbet yok</string>
+    <string name="widget_add_favorites">Favori ekle</string>
+    <string name="widget_choose_contact">Kişi seç</string>
+    <string name="widget_no_messages_yet">Henüz mesaj yok</string>
+    <string name="widget_choose_message">Mesaj seç</string>
+    <string name="widget_message_unavailable">Bu mesaj kullanılamıyor</string>
+    <string name="widget_no_saved_messages">Kaydedilen mesaj yok</string>
+    <string name="widget_no_recent_attachments">Yakın zamanda ek yok</string>
+    <string name="widget_no_drafts">Taslak yok</string>
+    <string name="widget_no_scheduled_messages">Planlanmış mesaj yok</string>
+    <string name="widget_counter_label">Okunmamış mesajlar</string>
+</resources>

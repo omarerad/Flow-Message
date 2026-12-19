@@ -1217,7 +1217,16 @@ class ChatViewModel @Inject constructor(
         }
     }
 
+    private var chatSpeechId: String? = null
+
+    suspend fun prepareReadAloud() {
+        uiState.value.settings.offlineVoice?.let { ttsController.prepareReadAloud(it) }
+    }
+
+    val loadingVoice = ttsController.isLoadingVoice
+
     fun readMessageAloud(text: String) {
+        val pressedAt = android.os.SystemClock.elapsedRealtimeNanos()
         val clean = text.trim()
         if (clean.isEmpty()) {
             _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.feedback_message_no_readable_text), ChatToastKind.INFO))
@@ -1229,7 +1238,9 @@ class ChatViewModel @Inject constructor(
             runCatching {
                 ttsController.speak(
                     text = clean,
-                    rate = settings.ttsRate
+                    utteranceId = UUID.randomUUID().toString().also { chatSpeechId = it },
+                    rate = settings.ttsRate,
+                    pressedAt = pressedAt
                 )
             }.onFailure {
                 _events.tryEmit(ChatUiEvent.TtsSpeakFailed)
@@ -1278,7 +1289,7 @@ class ChatViewModel @Inject constructor(
     }
 
     override fun onCleared() {
-        ttsController.stop()
+        chatSpeechId?.let(ttsController::stopIfCurrent)
         super.onCleared()
     }
 }

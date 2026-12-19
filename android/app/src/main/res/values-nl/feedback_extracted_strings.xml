@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Voer minstens één ontvanger in of selecteer er een.</string>
+    <string name="compose_message_required">Typ eerst een bericht.</string>
+    <string name="compose_shorten_for_contact">Kort het concept in voordat je dit contact toevoegt.</string>
+    <string name="compose_shorten_for_location">Kort het concept in voordat je je locatie toevoegt.</string>
+    <string name="compose_schedule_sms_only">Je kunt alleen sms’jes inplannen.</string>
+    <string name="chat_wait_for_mms">Wacht tot de huidige mms is verwerkt.</string>
+    <string name="privacy_lock_chat_failed">Kan dit gesprek niet vergrendelen.</string>
+    <string name="privacy_chat_lock_removed">Chatvergrendeling verwijderd.</string>
+    <string name="media_saved_to_device">Op apparaat opgeslagen</string>
+    <string name="media_save_failed">Kan media niet opslaan</string>
+    <string name="media_attachment_share_failed">Kan bijlage niet delen</string>
+    <string name="media_share_failed">Kan media niet delen</string>
+    <string name="appearance_choose_font_file">Kies een TTF- of OTF-lettertypebestand.</string>
+    <string name="appearance_choose_blur">Kies Vervaging of Matglas.</string>
+    <string name="appearance_custom_theme_solid">Aangepaste thema’s gebruiken de stijl Ondoorzichtig.</string>
+    <string name="appearance_material_choose_another">Kies een ander thema om het materiaal te wijzigen.</string>
+    <string name="appearance_choose_solid_first">Kies eerst de stijl Ondoorzichtig.</string>
+    <string name="profile_details_copied">Profielgegevens gekopieerd.</string>
+    <string name="profile_qr_saved">QR-code als afbeelding opgeslagen.</string>
+    <string name="profile_image_destination_failed">Kan de locatiekiezer voor de afbeelding niet openen.</string>
+    <string name="profile_field_missing">Niet toegevoegd</string>
+    <string name="profile_format_summary">Kies hoe je gegevens in het bericht verschijnen.</string>
+    <string name="profile_save_format_failed">Kan berichtindeling niet opslaan.</string>
+    <string name="advanced_sms_active">Flow Message is je standaard sms-app.</string>
+    <string name="advanced_sms_set">Stel Flow Message in als standaard sms-app.</string>
+    <string name="advanced_sms_default_badge">Standaard</string>
+    <string name="advanced_sms_not_default_badge">Niet standaard</string>
+    <string name="advanced_sms_active_prompt">Flow Message is je standaard sms-app. Android-instellingen openen om dit te bekijken of te wijzigen?</string>
+    <string name="schedule_failed_missed">Mislukt of gemist</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_styles_short">stiluri</string>
+    <string name="onboarding_themes_short">de teme</string>
+    <string name="onboarding_theme_preview">Previzualizarea temei %1$d din %2$d</string>
+    <string name="onboarding_plan_title">Planifică din timp.</string>
+    <string name="onboarding_plan_description">Scrie notițe, setează mementouri și programează mesaje pentru mai târziu.</string>
+    <string name="onboarding_note">Notiță</string>
+    <string name="onboarding_note_title">Planuri de weekend</string>
+    <string name="onboarding_note_body">Să iau cafea boabe în drum spre casă.</string>
+    <string name="onboarding_reminder">Memento pentru mesaj</string>
+    <string name="onboarding_reminder_body">Poți să aduci cheia de rezervă?</string>
+    <string name="onboarding_reminder_time">Mâine, 09:00</string>
+    <string name="onboarding_schedules_status">Mesaj programat</string>
+    <string name="onboarding_schedules_body">La mulți ani! Să ai o zi minunată!</string>
+    <string name="onboarding_schedules_time">Mâine, 08:30</string>
+    <string name="onboarding_privacy_title">Protejează-ți confidențialitatea.</string>
+    <string name="onboarding_privacy_description">Blochează aplicația sau anumite chaturi și alege ce apare în notificări.</string>
+    <string name="onboarding_privacy_notifications">Conținutul notificărilor</string>
+    <string name="onboarding_widgets_title">Și în afara aplicației.</string>
+    <string name="onboarding_widgets_description">Conversațiile preferate, direct pe ecranul de pornire.</string>
+    <string name="onboarding_connected_title">Rămâi în legătură.</string>
+    <string name="onboarding_connected_description">Acordă câteva permisiuni pentru a folosi mai ușor mesageria.</string>
+    <string name="onboarding_read_sms">Citirea SMS-urilor</string>
+    <string name="onboarding_read_sms_description">Afișează mesajele existente în Mesaje primite</string>
+    <string name="home_allow_sms_access">Permite accesul la SMS-uri</string>
+    <string name="home_finish_permission_setup">Finalizează configurarea permisiunilor</string>
+    <string name="home_allow_contacts">Permite accesul la contacte</string>
+    <string name="home_allow_sim_access">Permite accesul la SIM</string>
+    <string name="home_xiaomi_permission_title">Alerte pe ecranul de blocare și alerte pop-up în HyperOS</string>
+    <string name="home_xiaomi_permission_action">Deschide permisiunile HyperOS</string>
+    <string name="onboarding_ready_title">Totul e gata.</string>
+    <string name="onboarding_ready_description">Lasă conversațiile să curgă firesc.</string>
+</resources>

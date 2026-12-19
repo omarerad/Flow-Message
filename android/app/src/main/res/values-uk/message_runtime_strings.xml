@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_no_matches">Повідомлень не знайдено</string>
+    <string name="chat_try_search">Спробуйте інший запит.</string>
+    <string name="chat_start_message">Надішліть повідомлення, щоб почати розмову.</string>
+    <string name="notes_title">Нотатки</string>
+    <string name="notes_search">Пошук у нотатках…</string>
+    <string name="notes_no_matches">Нотаток не знайдено</string>
+    <string name="notes_empty">Нотаток ще немає</string>
+    <string name="notes_no_matching_query">За запитом «%1$s» нотаток немає.</string>
+    <string name="notes_empty_description">Занотовуйте думки, чернетки й нагадування. Усе збережеться автоматично.</string>
+    <string name="notes_create">Створити нотатку</string>
+    <string name="notes_new">Нова нотатка</string>
+    <string name="notes_delete">Видалити нотатку</string>
+    <string name="notes_untitled">Нотатка без назви</string>
+    <string name="notes_no_content">Немає вмісту</string>
+    <string name="notes_select_item">Вибрати елемент</string>
+    <string name="notes_send_as_message">Надіслати як повідомлення</string>
+    <string name="reminders_empty_description">Додайте нагадування до будь-якого повідомлення, щоб вчасно отримати сповіщення.</string>
+    <string name="reminders_delete">Видалити нагадування</string>
+    <string name="reminders_active">Активні</string>
+    <string name="reminders_attention">Потребують уваги</string>
+    <string name="reminders_completed">Виконані</string>
+</resources>

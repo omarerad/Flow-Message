@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_recipient_required">Введите или выберите хотя бы одного получателя.</string>
+    <string name="compose_message_required">Сначала введите сообщение.</string>
+    <string name="compose_shorten_for_contact">Прежде чем добавить контакт, сократите черновик.</string>
+    <string name="compose_shorten_for_location">Прежде чем добавить местоположение, сократите черновик.</string>
+    <string name="compose_schedule_sms_only">Запланировать можно только отправку SMS.</string>
+    <string name="chat_wait_for_mms">Дождитесь завершения обработки текущего MMS.</string>
+    <string name="privacy_lock_chat_failed">Не удалось заблокировать доступ к переписке.</string>
+    <string name="privacy_chat_lock_removed">Защита чата снята.</string>
+    <string name="media_saved_to_device">Сохранено на устройстве</string>
+    <string name="media_save_failed">Не удалось сохранить медиафайлы</string>
+    <string name="media_attachment_share_failed">Не удалось поделиться вложением</string>
+    <string name="media_share_failed">Не удалось поделиться медиафайлами</string>
+    <string name="appearance_choose_font_file">Выберите файл шрифта TTF или OTF.</string>
+    <string name="appearance_choose_blur">Выберите «Размытие» или «Матовое стекло».</string>
+    <string name="appearance_custom_theme_solid">В пользовательских темах используется стиль «Сплошной цвет».</string>
+    <string name="appearance_material_choose_another">Чтобы сменить материал, выберите другую тему.</string>
+    <string name="appearance_choose_solid_first">Сначала выберите стиль «Сплошной цвет».</string>
+    <string name="profile_details_copied">Данные профиля скопированы.</string>
+    <string name="profile_qr_saved">Изображение QR-кода сохранено.</string>
+    <string name="profile_image_destination_failed">Не удалось открыть выбор места для сохранения изображения.</string>
+    <string name="profile_field_missing">Не добавлено</string>
+    <string name="profile_format_summary">Выберите, как ваши данные будут выглядеть в сообщении.</string>
+    <string name="profile_save_format_failed">Не удалось сохранить формат сообщения.</string>
+    <string name="advanced_sms_active">Flow Message — приложение для SMS по умолчанию.</string>
+    <string name="advanced_sms_set">Выберите Flow Message приложением для SMS по умолчанию.</string>
+    <string name="advanced_sms_default_badge">По умолчанию</string>
+    <string name="advanced_sms_not_default_badge">Не по умолчанию</string>
+    <string name="advanced_sms_active_prompt">Flow Message используется для SMS по умолчанию. Открыть настройки Android, чтобы проверить или изменить выбор?</string>
+    <string name="schedule_failed_missed">Ошибки и пропуски</string>
+</resources>

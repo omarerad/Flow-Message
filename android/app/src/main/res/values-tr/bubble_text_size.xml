@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bubble_text_size">Balon metin boyutu</string>
+    <string name="bubble_text_size_summary">Giden ve gelen mesajlar</string>
+</resources>

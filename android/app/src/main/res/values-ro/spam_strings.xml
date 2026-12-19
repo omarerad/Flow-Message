@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Protecție antispam</string>
+    <string name="spam_protection_switch">Protecție automată antispam</string>
+    <string name="spam_protection_description">Analizează offline mesajele primite și afișează avertismente în conversații.</string>
+    <string name="spam_sensitivity">Sensibilitatea filtrului</string>
+    <string name="spam_conservative">Redusă</string>
+    <string name="spam_balanced">Echilibrată</string>
+    <string name="spam_aggressive">Ridicată</string>
+    <string name="spam_conservative_description">Avertizează când apar mai multe semne clare de fraudă.</string>
+    <string name="spam_balanced_description">Avertizează și în cazul unor linkuri și solicitări suspecte.</string>
+    <string name="spam_aggressive_description">Avertizează la mai multe tipuri de activități suspecte. Pot apărea avertismente și pentru mesaje legitime.</string>
+    <string name="spam_folder">Raportări de spam</string>
+    <string name="spam_folder_empty">Niciun mesaj marcat ca spam.</string>
+    <string name="spam_warning">Acest mesaj ar putea fi spam.</string>
+    <string name="spam_warning_link">Mesajul conține un link care pare suspect.</string>
+    <string name="spam_report">Marchează ca spam</string>
+    <string name="spam_not_spam">Nu este spam</string>
+    <string name="spam_update_failed">Nu s-a putut actualiza raportarea de spam.</string>
+    <string name="spam_unknown_sender">Expeditor necunoscut</string>
+    <string name="spam_allowed_explanation">Nu primești avertismente automate de spam pentru expeditorii permiși. Blocările manuale rămân active.</string>
+    <string name="spam_always_allow">Permite mereu acest expeditor</string>
+    <string name="spam_protection_summary">Detectare și avertismente offline</string>
+</resources>

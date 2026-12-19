@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Wpisz nazwę lub numer telefonu</string>
+    <string name="recipient_add_more">Dodaj więcej…</string>
+    <string name="compose_sms_hint">Wiadomość tekstowa (SMS)</string>
+    <string name="compose_mms_hint">Wiadomość tekstowa (MMS)</string>
+    <string name="chat_reading_message">Czytanie wiadomości na głos…</string>
+    <string name="chat_stop_reading">Zatrzymaj czytanie</string>
+    <string name="chat_read_aloud_stop">Zatrzymaj</string>
+    <string name="chat_results_count">Wyniki: %1$d</string>
+    <string name="schedule_empty_description">Wpisz wiadomość w rozmowie, a następnie przytrzymaj przycisk Wyślij, aby zaplanować wysyłkę.</string>
+    <string name="schedule_delete_multiple_title">Usunąć zaplanowane wiadomości?</string>
+    <string name="schedule_delete_multiple_description">Usunąć wybrane wiadomości (%1$d)? Zaplanowana wysyłka zostanie anulowana.</string>
+    <string name="schedule_send_now_title">Wysłać wiadomość teraz?</string>
+    <string name="schedule_send_now_description">Wysłać zaplanowaną wiadomość do odbiorcy %1$s już teraz?</string>
+    <string name="schedule_cancel_title">Anulować zaplanowaną wysyłkę?</string>
+    <string name="schedule_cancel_description">Anulować zaplanowaną wysyłkę do odbiorcy %1$s? Wiadomość nie zostanie wysłana automatycznie.</string>
+    <string name="schedule_delete_title">Usunąć zaplanowaną wiadomość?</string>
+    <string name="schedule_delete_description">Wpis dotyczący tej zaplanowanej wiadomości zostanie trwale usunięty.</string>
+    <string name="schedule_scheduled_at">Zaplanowano: %1$s</string>
+    <string name="schedule_edit_message">Edytuj wiadomość</string>
+</resources>

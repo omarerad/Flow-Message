@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Digita nome o numero di telefono</string>
+    <string name="recipient_add_more">Aggiungi altri…</string>
+    <string name="compose_sms_hint">Messaggio di testo (SMS)</string>
+    <string name="compose_mms_hint">Messaggio di testo (MMS)</string>
+    <string name="chat_reading_message">Lettura del messaggio ad alta voce…</string>
+    <string name="chat_stop_reading">Interrompi lettura</string>
+    <string name="chat_read_aloud_stop">Interrompi</string>
+    <string name="chat_results_count">Risultati: %1$d</string>
+    <string name="schedule_empty_description">Scrivi un messaggio in una conversazione, poi tieni premuto Invia per programmarne l’invio.</string>
+    <string name="schedule_delete_multiple_title">Eliminare i messaggi programmati?</string>
+    <string name="schedule_delete_multiple_description">Eliminare i messaggi selezionati (%1$d)? L’invio programmato verrà annullato.</string>
+    <string name="schedule_send_now_title">Inviare subito il messaggio?</string>
+    <string name="schedule_send_now_description">Inviare subito il messaggio programmato a %1$s?</string>
+    <string name="schedule_cancel_title">Annullare l’invio programmato?</string>
+    <string name="schedule_cancel_description">Annullare l’invio programmato a %1$s? Il messaggio non verrà inviato automaticamente.</string>
+    <string name="schedule_delete_title">Eliminare il messaggio programmato?</string>
+    <string name="schedule_delete_description">La voce relativa a questo messaggio programmato verrà eliminata definitivamente.</string>
+    <string name="schedule_scheduled_at">Programmato: %1$s</string>
+    <string name="schedule_edit_message">Modifica messaggio</string>
+</resources>

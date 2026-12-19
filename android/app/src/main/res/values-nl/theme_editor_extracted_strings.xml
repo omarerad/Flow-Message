@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_exported">%1$s geëxporteerd.</string>
+    <string name="theme_export_failed">Kan het thema niet exporteren.</string>
+    <string name="theme_draft_imported">Thema geïmporteerd als concept. Sla het op onder Mijn thema’s.</string>
+    <string name="theme_file_unsupported">Dit bestand bevat geen ondersteund thema.</string>
+    <string name="theme_file_read_failed">Kan het themabestand niet lezen.</string>
+    <string name="theme_applied_name">%1$s toegepast.</string>
+    <string name="theme_saved_name">%1$s opgeslagen.</string>
+    <string name="theme_save_failed">Kan het thema niet opslaan. Probeer het opnieuw.</string>
+    <string name="theme_draft_duplicated">Thema als concept gekopieerd.</string>
+    <string name="theme_colors_interface">Interfacekleuren</string>
+    <string name="theme_colors_typography">Tekstkleuren</string>
+    <string name="theme_colors_conversation">Gesprekskleuren</string>
+    <string name="theme_colors_expand">Meer kleuren tonen</string>
+    <string name="theme_colors_collapse">Meer kleuren verbergen</string>
+    <string name="theme_contrast_warning">Laag contrast voor %1$s.</string>
+    <string name="theme_choose_color">Kies een kleur voor dit themaconcept.</string>
+    <string name="theme_use_automatic_color">Automatisch kleur kiezen</string>
+    <string name="theme_apply_prompt">Dit thema toepassen?</string>
+    <string name="theme_apply_summary">Met dit thema gebruikt Flow Message effen vlakken. Je eerdere materiaalinstellingen blijven bewaard.</string>
+    <string name="theme_delete_prompt">Dit thema verwijderen?</string>
+    <string name="theme_delete_summary">Als dit thema actief is, herstelt Flow Message de vorige weergave.</string>
+    <string name="theme_palette_reset_prompt">Palet resetten?</string>
+    <string name="theme_palette_reset_summary">Herstel de kleuren van toen je de editor opende.</string>
+    <string name="theme_import_prompt">Themabestand openen?</string>
+    <string name="theme_import_summary">Het bestand vervangt dit concept en wordt geopend als nieuw thema.</string>
+    <string name="theme_replace_prompt">Kleuren van het concept vervangen?</string>
+    <string name="theme_replace_summary">Het beginpalet vervangt de kleuren in dit concept.</string>
+    <string name="theme_replace">Vervangen</string>
+    <string name="theme_discard_prompt">Niet-opgeslagen wijzigingen weggooien?</string>
+    <string name="theme_discard_summary">De wijzigingen in dit concept gaan verloren.</string>
+    <string name="theme_discard">Weggooien</string>
+    <string name="theme_preview_controls">Bediening</string>
+    <string name="theme_preview_send">Verzenden</string>
+    <string name="theme_preview_display_name">Weergavenaam</string>
+</resources>

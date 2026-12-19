@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="advanced_system_runtime">ระบบและสภาพแวดล้อมรันไทม์</string>
+    <string name="advanced_restart">รีสตาร์ทแอป</string>
+    <string name="advanced_restart_summary">รีสตาร์ทแอปอย่างปลอดภัยและโหลดบริการในตัวอีกครั้ง</string>
+    <string name="advanced_clear_temporary">ล้างข้อมูลชั่วคราว</string>
+    <string name="advanced_clear_temporary_summary">ลบไฟล์แคชชั่วคราว (%1$s) โดยไม่ลบข้อความหรือการตั้งค่า</string>
+    <string name="advanced_reset_settings">รีเซ็ตการตั้งค่าแอป</string>
+    <string name="advanced_reset_settings_summary">คืนค่าการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นโดยไม่ลบข้อมูล</string>
+    <string name="advanced_restart_title">รีสตาร์ท Flow Message ไหม</string>
+    <string name="advanced_restart_prompt">รีสตาร์ทแอปไหม ข้อความ โน้ต และรายการที่ตั้งเวลาไว้จะยังคงอยู่</string>
+    <string name="advanced_reset_title">รีเซ็ตการตั้งค่าทั้งหมดไหม</string>
+    <string name="advanced_reset_prompt">คืนค่าการส่งข้อความ รูปลักษณ์ และเสียงเป็นค่าเริ่มต้นไหม การสนทนา โน้ต และข้อความที่ตั้งเวลาส่งจะยังคงอยู่</string>
+    <string name="advanced_reset_defaults">คืนค่าเริ่มต้น</string>
+    <string name="advanced_clear_prompt">ลบไฟล์ชั่วคราวของรูปโปรไฟล์ ตัวอย่างลิงก์ และวอลเปเปอร์ (%1$s) ไหม ข้อความ ไฟล์แนบ การตั้งค่า ข้อมูลสำรอง และหมายเลขที่บล็อกจะยังคงอยู่</string>
+    <string name="common_clear">ล้าง</string>
+    <string name="common_reset">รีเซ็ต</string>
+</resources>

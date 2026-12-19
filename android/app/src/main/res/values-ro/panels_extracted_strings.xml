@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_saving">Se salvează…</string>
+    <string name="notes_saved">Salvată</string>
+    <string name="notes_editor_title">Titlu</string>
+    <string name="notes_editor_placeholder">Începe să scrii notița…</string>
+    <string name="media_close_viewer">Închide vizualizatorul</string>
+    <string name="media_share">Distribuie conținutul media</string>
+    <string name="media_group_mms">MMS de grup · Destinatari: %1$d</string>
+    <string name="media_retry_download">Reîncearcă descărcarea</string>
+    <string name="media_download_mms">Descarcă MMS-ul</string>
+    <string name="media_play_video">Redă videoclipul</string>
+    <string name="wallpaper_reset">Resetează imaginea</string>
+    <string name="wallpaper_use_system">Folosește fundalul sistemului</string>
+    <string name="wallpaper_use_custom">Folosește o imagine proprie</string>
+    <string name="profile_message_format">Formatul mesajului</string>
+    <string name="profile_message_format_value">Formatul mesajului · %1$s</string>
+    <string name="profile_share_basic">Distribuie datele de bază</string>
+    <string name="profile_share_selectable">Alege datele de distribuit</string>
+    <string name="profile_share_selected">Distribuie datele selectate</string>
+    <string name="gesture_swipe_actions">Acțiuni la glisare</string>
+    <string name="gesture_swipe_right">Glisează spre dreapta (acțiunea din stânga)</string>
+    <string name="gesture_swipe_left">Glisează spre stânga (acțiunea din dreapta)</string>
+    <string name="gesture_choose_swipe">Alege ce se întâmplă când glisezi pe o conversație.</string>
+    <string name="haptic_choose_style">Alege tipul de vibrații preferat.</string>
+    <string name="haptic_save_preferences">Salvează preferințele</string>
+    <string name="haptic_test_vibration">Testează vibrațiile</string>
+    <string name="haptic_pulse_pattern">Ritm de vibrație</string>
+    <string name="display_active_date_format">Formatul de dată actual</string>
+    <string name="display_avatar_existing">Stiluri existente</string>
+    <string name="display_avatar_additional">Alte stiluri de ilustrații</string>
+    <string name="home_tabs_choose">Alege filele suplimentare afișate pe ecranul principal.</string>
+    <string name="home_tabs_save_failed">Nu s-au putut salva filele. Încearcă din nou.</string>
+    <string name="date_filter_start_only">Doar data de început</string>
+    <string name="date_filter_clear">Șterge filtrul de dată</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Голосові пакети</string>
+    <string name="voice_manage">Керування голосовими пакетами</string>
+    <string name="voice_description">Завантажуйте офлайн-голоси й керуйте ними.</string>
+    <string name="voice_source">Джерело голосу</string>
+    <string name="voice_system">Системний голос Android</string>
+    <string name="voice_offline">Завантажений офлайн-голос</string>
+    <string name="voice_search">Пошук за мовою чи моделлю</string>
+    <string name="voice_available">Доступні голоси</string>
+    <string name="voice_installed">Завантажені</string>
+    <string name="voice_downloading">Завантаження</string>
+    <string name="voice_queued">У черзі</string>
+    <string name="voice_waiting">Очікування мережі без обмеження трафіку</string>
+    <string name="voice_wifi">Використовувати лише мережі без обмеження трафіку</string>
+    <string name="voice_pause">Призупинити</string>
+    <string name="voice_paused">Призупинено</string>
+    <string name="voice_resume">Продовжити</string>
+    <string name="voice_cancel">Скасувати</string>
+    <string name="voice_retry">Спробувати ще раз</string>
+    <string name="voice_download">Завантажити</string>
+    <string name="voice_verifying">Перевірка</string>
+    <string name="voice_extracting">Розпакування</string>
+    <string name="voice_installing">Тестування голосу</string>
+    <string name="voice_download_failed">Завантаження перервано. Перевірте підключення до інтернету й спробуйте ще раз.</string>
+    <string name="voice_invalid">Голос не пройшов перевірку. Завантажте пакет ще раз.</string>
+    <string name="voice_storage">Недостатньо місця для встановлення цього голосу.</string>
+    <string name="voice_device">Цей пристрій не підтримує цей голос.</string>
+    <string name="voice_missing">Голос недоступний. Вибрано системний голос Android.</string>
+    <string name="voice_removed">Голос видалено. Вибрано системний голос Android.</string>
+    <string name="voice_failed">Не вдалося відтворити цей голос.</string>
+    <string name="voice_language">Цей голос не підтримує мову повідомлення.</string>
+    <string name="voice_delete">Видалити голос</string>
+    <string name="voice_confirm">Видалити голос «%1$s»? Спільні файли залишаться до видалення останнього голосу. Якщо видалити активний голос, буде вибрано системний голос Android.</string>
+    <string name="voice_info">Відомості про голос</string>
+    <string name="voice_more">Інші параметри</string>
+    <string name="voice_restore">Відновити голоси</string>
+    <string name="voice_updates">Перевірити оновлення</string>
+    <string name="voice_latest">Остання версія в застосунку</string>
+    <string name="voice_ok">ОК</string>
+    <string name="voice_shared">Спільна модель</string>
+    <string name="voice_preview">Прослухати голос</string>
+    <string name="voice_stop">Зупинити прослуховування</string>
+    <string name="voice_preparing_preview">Готуємо голос до першого використання. Це може зайняти кілька секунд.</string>
+</resources>

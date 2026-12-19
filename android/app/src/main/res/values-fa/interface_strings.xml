@@ -616,4 +616,6 @@
     <string name="greeting_night">شب بخیر</string>
     <string name="widget_profile_default_name">کاربر</string>
     <string name="widget_profile_set_up">تنظیم نمایهٔ شما</string>
+    <string name="group_messages_by_date">گروه‌بندی پیام‌ها بر اساس تاریخ</string>
+    <string name="group_messages_by_date_summary">تاریخ را بالای پیام‌های هر روز و فقط ساعت را کنار هر پیام نشان بده.</string>
 </resources>

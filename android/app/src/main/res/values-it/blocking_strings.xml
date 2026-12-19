@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blocking_local_tab">Solo messaggi</string>
+    <string name="blocking_system_tab">Bloccati dal sistema</string>
+    <string name="blocking_local_title">Blocca solo messaggi</string>
+    <string name="blocking_system_title">Blocca chiamate e messaggi</string>
+    <string name="blocking_local_list_desc">Flow Message blocca i messaggi di questi mittenti. Le chiamate non vengono bloccate.</string>
+    <string name="blocking_system_list_desc">Android blocca chiamate e messaggi da questi numeri.</string>
+    <string name="blocking_local_desc">Non ricevere più messaggi da questo numero in Flow Message. Continuerai a ricevere le chiamate.</string>
+    <string name="blocking_system_desc">Aggiungi il numero all’elenco dei numeri bloccati di Android. Chiamate e messaggi verranno bloccati su questo dispositivo.</string>
+    <string name="blocking_system_delivery">Android può scartare i messaggi bloccati prima che arrivino a Flow Message.</string>
+    <string name="blocking_system_unavailable">Blocco di sistema non disponibile su questo dispositivo. Puoi comunque bloccare i messaggi in Flow Message.</string>
+    <string name="blocking_sms_required">Imposta Flow Message come app SMS predefinita per gestire i numeri bloccati da Android.</string>
+    <string name="blocking_request_role">Imposta come app SMS predefinita</string>
+    <string name="blocking_empty_local">Nessun mittente bloccato</string>
+    <string name="blocking_empty_system">Nessun numero bloccato</string>
+    <string name="blocking_no_matches">Nessun risultato</string>
+    <string name="blocking_system_count">Numeri bloccati (%1$d)</string>
+    <string name="blocking_system_heading">Numeri bloccati</string>
+    <string name="blocking_add_short">Aggiungi</string>
+    <string name="blocking_exceptions_heading">Eccezioni</string>
+    <string name="blocking_allowed_senders">Mittenti consentiti</string>
+    <string name="blocking_allowed_desc">Le regole di blocco locali di Flow Message non si applicano a questi mittenti. Android può scartare i messaggi dei numeri bloccati dal sistema prima che arrivino all’app.</string>
+    <plurals name="blocking_exception_count">
+        <item quantity="one">%d eccezione</item>
+        <item quantity="many">%d eccezioni</item>
+        <item quantity="other">%d eccezioni</item>
+    </plurals>
+    <string name="blocking_alert_all">Tutte le notifiche</string>
+    <string name="blocking_alert_all_desc">Avvisa per ogni messaggio</string>
+    <string name="blocking_alert_badge">Solo badge</string>
+    <string name="blocking_alert_badge_desc">Senza suono né vibrazione</string>
+    <string name="blocking_alert_silent">Silenzioso</string>
+    <string name="blocking_alert_silent_desc">Nascondi avvisi dei messaggi bloccati</string>
+    <string name="blocking_contact_pick_error">Impossibile aprire il numero del contatto. Puoi inserirlo manualmente.</string>
+    <string name="blocking_exception_invalid">Inserisci un numero o un ID mittente valido</string>
+    <string name="blocking_exception_duplicate">Eccezione già presente</string>
+    <string name="blocking_exception_added">Eccezione aggiunta</string>
+    <string name="blocking_exception_removed">Eccezione rimossa</string>
+    <string name="blocking_search">Cerca nomi o numeri</string>
+    <string name="blocking_add">Aggiungi numero</string>
+    <string name="blocking_manual">Inserisci numeri manualmente</string>
+    <string name="blocking_contacts">Scegli dai contatti</string>
+    <string name="blocking_conversations">Scegli dalle conversazioni</string>
+    <string name="blocking_participants">Seleziona partecipanti</string>
+    <string name="blocking_group_hint">Seleziona ogni partecipante da bloccare.</string>
+    <string name="blocking_group_local">Blocca messaggi in questo gruppo</string>
+    <string name="blocking_group_local_desc">Filtra questa conversazione di gruppo in Flow Message.</string>
+    <string name="blocking_group_unblock">Sblocca questo gruppo</string>
+    <string name="blocking_contact_permission">Consenti l’accesso ai contatti per scegliere i numeri dalla rubrica.</string>
+    <string name="blocking_allow_contacts">Consenti accesso ai contatti</string>
+    <string name="blocking_select_all">Seleziona tutti quelli visibili</string>
+    <string name="blocking_deselect_all">Deseleziona tutto</string>
+    <string name="blocking_selected">Selezione: %1$d</string>
+    <string name="blocking_conversations_selected">Conversazioni selezionate: %1$d</string>
+    <string name="blocking_already_label">Già bloccato</string>
+    <string name="blocking_input_label">Numeri o ID mittente</string>
+    <string name="blocking_input_hint">Separa le voci con un ritorno a capo, una virgola o un punto e virgola.</string>
+    <string name="blocking_entry_count">Inseriti: %1$d · Nuovi: %2$d · Già bloccati: %3$d</string>
+    <plurals name="blocking_duplicate_count">
+        <item quantity="one">%d voce duplicata</item>
+        <item quantity="many">%d voci duplicate</item>
+        <item quantity="other">%d voci duplicate</item>
+    </plurals>
+    <plurals name="blocking_invalid_count">
+        <item quantity="one">%d voce non valida</item>
+        <item quantity="many">%d voci non valide</item>
+        <item quantity="other">%d voci non valide</item>
+    </plurals>
+    <plurals name="blocking_unsupported_count">
+        <item quantity="one">%d voce non supportata</item>
+        <item quantity="many">%d voci non supportate</item>
+        <item quantity="other">%d voci non supportate</item>
+    </plurals>
+    <string name="blocking_unsupported_hint">Controlla il metodo scelto, le voci con il tuo numero e le eccezioni locali.</string>
+    <string name="blocking_review_more">Controlla altre voci (%1$d)</string>
+    <string name="blocking_limit">Inserisci al massimo %1$d numeri alla volta, per un totale di 100.000 caratteri al massimo.</string>
+    <string name="blocking_block">Blocca</string>
+    <plurals name="blocking_apply">
+        <item quantity="one">Blocca %d numero</item>
+        <item quantity="many">Blocca %d numeri</item>
+        <item quantity="other">Blocca %d numeri</item>
+    </plurals>
+    <string name="blocking_edit_title">Blocca o sblocca</string>
+    <string name="blocking_unblock_local">Sblocca messaggi</string>
+    <string name="blocking_unblock_system">Rimuovi dai numeri bloccati dal sistema</string>
+    <string name="blocking_unblock_both">Sblocca in entrambi gli elenchi</string>
+    <string name="blocking_unblock">Sblocca</string>
+    <string name="blocking_unblock_named">Sblocca %1$s</string>
+    <string name="blocking_unblock_prompt">Rimuovere le voci selezionate (%1$d) da %2$s?</string>
+    <string name="blocking_both_status">Bloccato in entrambi gli elenchi</string>
+    <string name="blocking_local_status">Bloccato in Flow Message</string>
+    <string name="blocking_system_status">Bloccato da Android</string>
+    <string name="blocking_result">Modificati: %1$d · Già applicati: %2$d · Errori: %3$d</string>
+    <string name="blocking_role_unavailable">Android non ha potuto aprire la richiesta per l’app SMS predefinita.</string>
+    <string name="blocking_busy">Applicazione modifiche…</string>
+</resources>

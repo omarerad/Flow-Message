@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spam_protection_heading">Защита от спама</string>
+    <string name="spam_protection_switch">Автоматическая защита от спама</string>
+    <string name="spam_protection_description">Проверять входящие сообщения без интернета и показывать предупреждения в переписке.</string>
+    <string name="spam_sensitivity">Чувствительность фильтра</string>
+    <string name="spam_conservative">Низкая</string>
+    <string name="spam_balanced">Сбалансированная</string>
+    <string name="spam_aggressive">Высокая</string>
+    <string name="spam_conservative_description">Предупреждать при сочетании нескольких явных признаков мошенничества.</string>
+    <string name="spam_balanced_description">Предупреждать также о некоторых подозрительных ссылках и просьбах.</string>
+    <string name="spam_aggressive_description">Выявлять больше признаков спама. Предупреждения могут появиться и у обычных сообщений.</string>
+    <string name="spam_folder">Отметки о спаме</string>
+    <string name="spam_folder_empty">Нет сообщений, отмеченных как спам.</string>
+    <string name="spam_warning">Возможно, это спам.</string>
+    <string name="spam_warning_link">В сообщении есть ссылка, которая вызывает подозрения.</string>
+    <string name="spam_report">Отметить как спам</string>
+    <string name="spam_not_spam">Не спам</string>
+    <string name="spam_update_failed">Не удалось обновить отметку о спаме.</string>
+    <string name="spam_unknown_sender">Неизвестный отправитель</string>
+    <string name="spam_allowed_explanation">Для разрешённых отправителей автоматические предупреждения о спаме отключены. Блокировка вручную остаётся в силе.</string>
+    <string name="spam_always_allow">Всегда разрешать отправителя</string>
+    <string name="spam_protection_summary">Проверка и предупреждения без интернета</string>
+</resources>

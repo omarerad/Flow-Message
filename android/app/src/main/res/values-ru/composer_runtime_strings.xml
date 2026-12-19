@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recipient_input_hint">Введите имя или номер телефона</string>
+    <string name="recipient_add_more">Добавить ещё…</string>
+    <string name="compose_sms_hint">Текст сообщения (SMS)</string>
+    <string name="compose_mms_hint">Текст сообщения (MMS)</string>
+    <string name="chat_reading_message">Читаем сообщение вслух…</string>
+    <string name="chat_stop_reading">Остановить чтение</string>
+    <string name="chat_read_aloud_stop">Остановить</string>
+    <string name="chat_results_count">Результатов: %1$d</string>
+    <string name="schedule_empty_description">Напишите сообщение в переписке, затем нажмите и удерживайте «Отправить», чтобы запланировать отправку.</string>
+    <string name="schedule_delete_multiple_title">Удалить запланированные сообщения?</string>
+    <string name="schedule_delete_multiple_description">Удалить выбранные сообщения (%1$d)? Их отправка будет отменена.</string>
+    <string name="schedule_send_now_title">Отправить сообщение сейчас?</string>
+    <string name="schedule_send_now_description">Отправить запланированное сообщение сейчас? Получатель: %1$s.</string>
+    <string name="schedule_cancel_title">Отменить отправку по расписанию?</string>
+    <string name="schedule_cancel_description">Отменить отправку по расписанию для %1$s? Сообщение не будет отправлено автоматически.</string>
+    <string name="schedule_delete_title">Удалить запланированное сообщение?</string>
+    <string name="schedule_delete_description">Запись об этом запланированном сообщении будет удалена навсегда.</string>
+    <string name="schedule_scheduled_at">Запланировано: %1$s</string>
+    <string name="schedule_edit_message">Изменить сообщение</string>
+</resources>

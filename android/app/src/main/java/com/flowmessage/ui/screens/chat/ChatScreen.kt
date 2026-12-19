@@ -385,6 +385,16 @@ fun ChatScreen(
     var rescheduleTarget by remember { mutableStateOf<Message?>(null) }
     var contextAnchor by remember { mutableStateOf<Rect?>(null) }
     var contextMsg by remember { mutableStateOf<Message?>(null) }
+    LaunchedEffect(uiState.settings.offlineVoice, uiState.invertedMessages.isNotEmpty()) {
+        if (uiState.settings.offlineVoice != null && uiState.invertedMessages.isNotEmpty()) {
+            // Skip transient visits and keep model I/O off the opening animation.
+            kotlinx.coroutines.delay(350)
+            viewModel.prepareReadAloud()
+        }
+    }
+    LaunchedEffect(contextMsg?.id) {
+        if (contextMsg?.text?.isNotBlank() == true) viewModel.prepareReadAloud()
+    }
     var detailsMsg by remember { mutableStateOf<Message?>(null) }
     var showBlocking by rememberSaveable { mutableStateOf(false) }
     var confirmDialog by remember { mutableStateOf<ChatConfirmDialogState?>(null) }
@@ -736,6 +746,9 @@ fun ChatScreen(
         ) {
 
             val visibleMessages = uiState.invertedMessages
+            val calendar = if (uiState.settings.groupMessagesByDate) {
+                rememberChatCalendar(uiState.settings.use24HourTime)
+            } else null
             val latestVisibleMessages by rememberUpdatedState(visibleMessages)
             val searching by rememberUpdatedState(uiState.isSearchActive)
 
@@ -823,6 +836,7 @@ fun ChatScreen(
                     key = { _, item -> item.localSendId ?: item.id },
                     contentType = { _, _ -> "message" }
                 ) { index, msg ->
+                    val millis = if (calendar != null) messageMillis(msg) else 0L
                     val isSameSenderAsPrev = index < visibleMessages.lastIndex &&
                         visibleMessages[index + 1].sender == msg.sender
                     val sendFlight = if (animateSends && msg.sender == MessageSender.ME) {
@@ -856,8 +870,8 @@ fun ChatScreen(
                     var linkPreview by remember(previewUrl) {
                         mutableStateOf(previewUrl?.let(viewModel::cachedMessageLinkPreview))
                     }
-                    LaunchedEffect(previewUrl, allowPreviewUpdates) {
-                        if (allowPreviewUpdates && previewUrl != null && linkPreview == null) {
+                    if (allowPreviewUpdates && previewUrl != null && linkPreview == null) {
+                        LaunchedEffect(previewUrl) {
                             linkPreview = viewModel.loadMessageLinkPreview(previewUrl)
                         }
                     }
@@ -875,6 +889,9 @@ fun ChatScreen(
                     }
                     MessageBubble(
                             message = msg,
+                            timeOnly = if (calendar == null) null else remember(calendar, millis) {
+                                calendar.time(millis)
+                            },
                             translation = translation,
                             sendFlight = sendFlight,
                             hasPendingLinkPreview = previewUrl != null,
@@ -902,7 +919,7 @@ fun ChatScreen(
                             emailLinksEnabled = !uiState.isSelectionMode,
                             linkPreviewClicksEnabled = !uiState.isSelectionMode,
                             linkPreview = linkPreview,
-                            allowLinkPreviewUpdates = allowPreviewUpdates,
+                            allowLinkPreviewUpdates = linkPreview != null && allowPreviewUpdates,
                             onOpenReminder = openReminder.takeUnless { uiState.isSelectionMode },
                             onClick = {
                                 if (uiState.isSelectionMode) {
@@ -932,6 +949,17 @@ fun ChatScreen(
                                 onShowToast(err, ToastType.ERROR)
                             }
                     )
+                    // reverseLayout also places children within a row bottom to top.
+                    // Keep the date keyed inside its message to preserve every scroll index.
+                    if (calendar != null) {
+                        val older = visibleMessages.getOrNull(index + 1)
+                        val day = calendar.day(millis)
+                        if (older == null || calendar.day(messageMillis(older)) != day) {
+                            androidx.compose.runtime.key("date", day) {
+                                ChatDateSeparator(calendar, day, millis)
+                            }
+                        }
+                    }
                 }
             }
             AnimatedVisibility(
@@ -1074,7 +1102,10 @@ fun ChatScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(
+                            val loading by viewModel.loadingVoice.collectAsStateWithLifecycle()
+                            if (loading) androidx.compose.material3.CircularProgressIndicator(
+                                modifier = Modifier.size(16.dp), color = theme.accent, strokeWidth = 2.dp
+                            ) else Icon(
                                 imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
                                 contentDescription = null,
                                 tint = theme.accent,
@@ -3193,7 +3224,7 @@ private fun DetailRow(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(
-            text = label.uppercase(),
+            text = label.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
             color = labelColor,
             fontSize = scaledSp(11.5f),
             fontWeight = FontWeight.SemiBold,

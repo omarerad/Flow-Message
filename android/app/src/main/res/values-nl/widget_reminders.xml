@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_reminders_title">Berichtherinnering</string>
+    <string name="widget_reminders_description">Bekijk en beheer herinneringen voor je berichten.</string>
+    <string name="widget_reminders_empty">Geen herinneringen</string>
+    <string name="widget_reminders_caught_up">Alles is afgerond.</string>
+    <string name="widget_reminders_manage">Herinneringen beheren</string>
+    <string name="widget_reminders_contact">Gesprek openen</string>
+    <string name="widget_reminders_next">Volgende herinnering</string>
+    <string name="widget_reminders_view">Bericht bekijken</string>
+    <string name="widget_reminders_done">@string/notification_reminder_done</string>
+    <string name="widget_reminders_snooze">Uitstellen</string>
+    <string name="widget_reminders_due">Tijd voor de herinnering</string>
+    <string name="widget_reminders_overdue">Te laat</string>
+    <string name="widget_reminders_today">Vandaag, %1$s</string>
+    <string name="widget_reminders_tomorrow">Morgen, %1$s</string>
+    <string name="widget_reminders_protected">Open Flow Message om herinneringen te bekijken</string>
+    <string name="widget_reminders_unavailable">Open Flow Message om toegang tot berichten toe te staan</string>
+    <string name="widget_reminders_attachment">Bijlage</string>
+</resources>

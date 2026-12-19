@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_packs">Gói giọng đọc</string>
+    <string name="voice_manage">Quản lý gói giọng đọc</string>
+    <string name="voice_description">Tải xuống và quản lý giọng đọc ngoại tuyến.</string>
+    <string name="voice_source">Nguồn giọng đọc</string>
+    <string name="voice_system">Giọng đọc hệ thống Android</string>
+    <string name="voice_offline">Giọng đọc ngoại tuyến đã tải</string>
+    <string name="voice_search">Tìm ngôn ngữ hoặc mô hình</string>
+    <string name="voice_available">Giọng đọc có sẵn</string>
+    <string name="voice_installed">Đã tải xuống</string>
+    <string name="voice_downloading">Đang tải xuống</string>
+    <string name="voice_queued">Đang xếp hàng</string>
+    <string name="voice_waiting">Đang chờ mạng không giới hạn lưu lượng</string>
+    <string name="voice_wifi">Chỉ dùng mạng không giới hạn lưu lượng</string>
+    <string name="voice_pause">Tạm dừng</string>
+    <string name="voice_paused">Đã tạm dừng</string>
+    <string name="voice_resume">Tiếp tục</string>
+    <string name="voice_cancel">Hủy</string>
+    <string name="voice_retry">Thử lại</string>
+    <string name="voice_download">Tải xuống</string>
+    <string name="voice_verifying">Đang xác minh</string>
+    <string name="voice_extracting">Đang giải nén</string>
+    <string name="voice_installing">Đang kiểm tra giọng đọc</string>
+    <string name="voice_download_failed">Quá trình tải bị gián đoạn. Kiểm tra kết nối Internet rồi thử lại.</string>
+    <string name="voice_invalid">Không xác minh được giọng đọc. Hãy tải lại gói.</string>
+    <string name="voice_storage">Không đủ dung lượng để cài giọng đọc này.</string>
+    <string name="voice_device">Thiết bị này không hỗ trợ giọng đọc này.</string>
+    <string name="voice_missing">Giọng đọc không khả dụng. Đã chuyển sang giọng đọc hệ thống Android.</string>
+    <string name="voice_removed">Đã xóa giọng đọc và chọn giọng đọc hệ thống Android.</string>
+    <string name="voice_failed">Không phát được giọng đọc này.</string>
+    <string name="voice_language">Giọng đọc này không hỗ trợ ngôn ngữ của tin nhắn.</string>
+    <string name="voice_delete">Xóa giọng đọc</string>
+    <string name="voice_confirm">Xóa giọng đọc %1$s? Các tệp dùng chung sẽ được giữ lại cho đến khi xóa giọng cuối cùng. Nếu xóa giọng đang dùng, ứng dụng sẽ chuyển về giọng đọc hệ thống Android.</string>
+    <string name="voice_info">Thông tin giọng đọc</string>
+    <string name="voice_more">Tùy chọn khác</string>
+    <string name="voice_restore">Khôi phục giọng đọc</string>
+    <string name="voice_updates">Kiểm tra bản cập nhật</string>
+    <string name="voice_latest">Phiên bản mới nhất trong ứng dụng</string>
+    <string name="voice_ok">OK</string>
+    <string name="voice_shared">Mô hình dùng chung</string>
+    <string name="voice_preview">Nghe thử giọng đọc</string>
+    <string name="voice_stop">Dừng nghe thử</string>
+    <string name="voice_preparing_preview">Đang chuẩn bị giọng đọc này cho lần sử dụng đầu tiên. Có thể mất vài giây.</string>
+</resources>

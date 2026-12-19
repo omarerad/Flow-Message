@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_widget_profile">Karta profilu</string>
+    <string name="catalog_widget_sliding">Przesuwaj, aby przeglądać nieprzeczytane wiadomości</string>
+    <string name="catalog_widget_favorites">Ulubione kontakty</string>
+    <string name="catalog_widget_conversation">Rozmowa</string>
+    <string name="catalog_widget_inbox">Odebrane</string>
+    <string name="catalog_widget_actions">Szybkie działania</string>
+    <string name="catalog_widget_counter">Licznik nieprzeczytanych wiadomości</string>
+    <string name="catalog_widget_pinned">Przypięta wiadomość</string>
+    <string name="catalog_widget_contact">Skrót do kontaktu</string>
+    <string name="catalog_widget_saved">Zapisane wiadomości</string>
+    <string name="catalog_widget_media">Ostatnie multimedia</string>
+    <string name="catalog_widget_drafts">Wersje robocze</string>
+    <string name="catalog_widget_scheduled">Zaplanowane wiadomości</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_protected_draft">ฉบับร่างที่มีการป้องกัน</string>
+    <string name="privacy_protected_scheduled">ข้อความที่ตั้งเวลาส่งและมีการป้องกัน</string>
+    <string name="privacy_protected_archive">ที่เก็บถาวรที่มีการป้องกัน</string>
+    <string name="privacy_protected_trash">ถังขยะที่มีการป้องกัน</string>
+    <string name="privacy_protected_note">โน้ตที่มีการป้องกัน</string>
+    <string name="privacy_protected_storage">การสำรองข้อมูลและพื้นที่เก็บข้อมูลที่มีการป้องกัน</string>
+    <string name="conversation_pinned">ปักหมุดแล้ว</string>
+    <string name="conversation_muted">ปิดเสียงแล้ว</string>
+    <string name="schedule_navigate_to_year">ไปยังปี %1$s</string>
+    <string name="appearance_use_material_you">ใช้ดีไซน์ Material You</string>
+    <string name="appearance_accent_color">สีเน้น</string>
+    <string name="appearance_accent_summary">ปรับแต่งปุ่ม ไฮไลต์ และป้ายสถานะ</string>
+    <string name="quick_message_settings">การตั้งค่าข้อความด่วน</string>
+    <string name="appearance_glass_style">สไตล์ Liquid Glass</string>
+    <string name="appearance_glass_style_summary">เลือกวิธีแสดงพื้นผิวกระจกโปร่งแสงทั่วทั้งแอป</string>
+    <string name="accessibility_decrease_value">ลด%1$sลง %2$s</string>
+    <string name="accessibility_increase_value">เพิ่ม%1$sขึ้น %2$s</string>
+    <string name="sound_app_notifications">การแจ้งเตือนของแอป</string>
+    <string name="sound_app_info_battery">ข้อมูลแอปและแบตเตอรี่</string>
+    <string name="backup_preview">ตัวอย่างข้อมูลสำรอง</string>
+    <string name="backup_timeframe">ช่วงเวลา: %1$s</string>
+</resources>
