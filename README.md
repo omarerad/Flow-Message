@@ -3,14 +3,10 @@
   <img alt="Flow Message, an Android SMS and MMS app, shown with its inbox and a conversation" src="docs/assets/branding/hero-light.webp" width="100%">
 </picture>
 
-# Flow Message
-
-Optional on-device message translation is powered by [Google Translate](https://cloud.google.com/translate). Enable **Settings → Translate**, select a target, and approve the required language packs. Long-press a message to translate it or choose Translate in the attachment picker to preview a draft. Automatic language detection requires Google Play services and a first-use model download. You can select the source language manually while the detector is unavailable. Machine translations may contain errors. [Privacy details](PRIVACY.md).
-
-<p align="center"><strong>Make your inbox yours.</strong></p>
+<h1 align="center">Flow Message</h1>
 
 <p align="center">
-  SMS and MMS for Android, with a customizable inbox, saved replies, and local SMS backups.
+  SMS and MMS for Android. Organize your inbox, translate messages, and listen to texts offline.
 </p>
 
 <p align="center">
@@ -18,19 +14,27 @@ Optional on-device message translation is powered by [Google Translate](https://
 </p>
 
 <p align="center">
-  <a href="#screenshots">Screenshots</a>
+  <a href="#whats-new-in-140">What’s new</a>
+  · <a href="#screenshots">Screenshots</a>
   · <a href="#features">Features</a>
   · <a href="#privacy-and-permissions">Privacy</a>
   · <a href="#build-from-source">Build from source</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/omarerad/Flow-Message/releases/tag/v1.0.0"><img alt="Stable release 1.0.0" src="https://img.shields.io/badge/stable-1.0.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/omarerad/Flow-Message/releases/latest"><img alt="Latest stable release" src="https://img.shields.io/github/v/release/omarerad/Flow-Message?label=stable&amp;color=2563eb&amp;style=flat-square"></a>
   <a href="#download-and-install"><img alt="Android 8.0 and later" src="https://img.shields.io/badge/Android-8.0%2B-2563eb?style=flat-square"></a>
   <a href="#tech-stack"><img alt="Kotlin and Jetpack Compose" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-2563eb?style=flat-square"></a>
 </p>
 
-Flow Message brings everyday carrier messaging into an inbox you can arrange around the conversations you care about. It appears as **Messaging** by default on your device. Set it as your default SMS app to use your existing message history and start messaging with your device’s SIM and carrier.
+## What's new in 1.4.0
+
+- **Find messages by day.** Chats now show a heading for each date and the time on each bubble. Turn off date grouping in **Settings → General** to restore full timestamps.
+- **Listen offline.** [Read Aloud](#read-aloud) adds 41 voice presets across 16 downloadable packs in eight languages, including Persian and Russian.
+- **Use ten more interface languages.** Choose Turkish, Russian, German, Italian, Polish, Vietnamese, Ukrainian, Thai, Dutch, or Romanian. [See all 24 language options](#languages).
+- **Restored fonts and smoother animations.** Choose SF Pro, MiSans, or DotMatrix in the GitHub APKs. A smoother transition connects the inbox and each conversation.
+
+[Download and install](#download-and-install) · [Full changelog](CHANGELOG.md)
 
 ## Screenshots
 
@@ -237,15 +241,31 @@ Check message storage, choose an SMS backup format (XML, CSV, XLSX, or JSON), an
 
 ## Features
 
+### Translate messages and drafts
+
+Open **Settings → Translate**, choose a target language, and approve the language pack downloads. Long-press a received message to translate it. To check a draft before sending, open the attachment picker and choose **Translate**.
+
+Translations run on your device using [Google Translate](https://cloud.google.com/translate). Automatic language detection requires Google Play services and a model download on first use. You can choose the source language manually if detection is unavailable. Machine translations can contain errors. [Privacy details](PRIVACY.md)
+
+### Read Aloud
+
+In **Settings → Sound & vibration → Voice source**, keep the Android system voice or choose **Downloaded offline voice**. Open **Manage voice packs** to preview a voice and download its pack. Adjust **Speech speed** and choose when to read incoming messages aloud.
+
+Third-party packs cover Persian, Russian, German, Spanish, Brazilian Portuguese, English, Mandarin Chinese, and Arabic. Voice models download separately from the APK. Once installed, they work offline. [Voice packs and model details](android/VOICES.md)
+
 ### Keep the important threads close
 
 Search the inbox or an individual conversation, pin frequent contacts, and archive threads you want to keep out of the main list.
+
+On-device spam detection flags potentially unwanted messages. You can also import blocked numbers from Android’s system block list.
 
 ![The inbox and a conversation in Flow Message](docs/assets/features/messaging.webp)
 
 ### Choose how messaging feels
 
 Start with Light, Dark, Pure black, or your system setting. Change the palette, wallpaper, type, and chat bubbles, or build a theme in the theme editor. Choose **Blur** for translucent surfaces or **Frosted glass** for a softer finish. Live blur and some glass effects depend on Android version, hardware acceleration, and device blur support.
+
+Under **Settings → Appearance → Typography**, preview bubble text from 10 to 25 sp or reset it to the default of 15 sp.
 
 ![Flow Message’s dark inbox next to its Appearance settings](docs/assets/features/appearance.webp)
 
@@ -319,7 +339,7 @@ In **Settings → Storage & Restore**, save or share an SMS backup, choose a des
 
 - Choose Solid, Blur, Frosted glass, Monochrome, or Retro surfaces. Import or export custom theme palettes.
 - Use Material You wallpaper colors where supported. Change launcher icons and the launcher label.
-- Adjust chat bubble shapes, colors, and spacing, and choose fonts or import a local font. Some presets use fallback fonts when their optional font files are absent from the checkout.
+- Adjust chat bubble shapes, colors, and spacing. Choose a bundled font or import a local font.
 - Choose date and time formats, contact photos or generated avatars, and display sizing. Reduce or remove animations and use a static banner.
 - Use adaptive panes for messaging, settings, and notes on sufficiently wide windows, including tablets and foldables.
 
@@ -348,15 +368,21 @@ In **Settings → Storage & Restore**, save or share an SMS backup, choose a des
 
 ## Download and install
 
-**Android 8.0 or later (API 26).** Get the signed APK from [GitHub Releases](https://github.com/omarerad/Flow-Message/releases/latest). The current stable release is [v1.0.0](https://github.com/omarerad/Flow-Message/releases/tag/v1.0.0), version code `6`.
+**Android 8.0 or later (API 26).** Get the [latest signed APK](https://github.com/omarerad/Flow-Message/releases/latest) or choose a [version 1.4.0](https://github.com/omarerad/Flow-Message/releases/tag/v1.4.0) download below.
 
-1. Download the **ARM64** APK for most current phones, **ARMv7** for compatible older 32-bit devices, or **universal** if you are unsure or using an x86 emulator.
+| APK | Choose this for | Download size |
+| --- | --- | ---: |
+| [ARM64](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-arm64-v8a.apk) | Most current Android phones | 28.44 MB |
+| [ARMv7](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-armeabi-v7a.apk) | Older 32-bit ARM devices | 27.13 MB |
+| [Universal](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-universal.apk) | x86 devices and emulators, or if you’re unsure | 77.11 MB |
+
+1. Download one APK. All three include the same features, fonts, and interface languages.
 2. Open the APK on Android. If prompted, allow your browser or file manager to install it.
 3. Open **Messaging**, choose it as your default SMS app, and grant the permissions for the features you want to use.
 
 SMS and MMS depend on the device, SIM, carrier, and settings. Standard carrier charges can apply. Android’s notification, exact-alarm, and battery controls can affect alerts and scheduled work.
 
-Install v1.0.0 directly from GitHub Releases. In-app checks under **Settings → About → Check for updates** require release metadata that v1.0.0 is currently missing. An in-place update requires compatible signing certificates. Debug builds use a development signing key. [Changelog](CHANGELOG.md) · [Release guide](docs/RELEASING.md)
+For future updates, open **Settings → About → Check for updates**. The GitHub build selects a compatible APK and shows its filename and size before you confirm. In-place updates require a compatible signing certificate. Debug builds use a separate development key.
 
 ## Privacy and permissions
 
@@ -371,7 +397,7 @@ Flow Message uses Android’s telephony provider for SMS and MMS. Preferences, n
 | Approximate or precise location | Share your location when you request it in the composer. |
 | Biometrics | Unlock protected areas on compatible devices when enabled. |
 | Storage and the Android file picker | Save, share, or restore files you choose. Legacy storage access applies through Android 9. |
-| Internet and APK installation | Fetch optional link previews and GitHub release metadata. The GitHub build can open the Android installer when you choose to install an update. MMS may use carrier data. |
+| Internet and APK installation | Fetch optional link previews, translation models, voice packs, and GitHub updates. The GitHub build can open the Android installer when you choose to install an update. MMS may use carrier data. |
 
 Link preview requests reach external sites and can load remote media. Update checks reach GitHub. SMS and MMS lack end-to-end encryption, and locks protect access within Flow Message. SMS exports contain readable message data. Your chosen backup destination can be a local folder or a document provider. [Privacy policy](PRIVACY.md) · [Security reporting](SECURITY.md)
 
@@ -379,9 +405,9 @@ Link preview requests reach external sites and can load remote media. Update che
 
 Choose your language under **Settings → General → App language**, or follow the device language.
 
-- English (US), English (UK)
-- Español, Français, Português (Brasil)
-- 简体中文, 繁體中文, 日本語, 한국어
+- English (US), English (UK), Deutsch, Español, Français, Italiano, Nederlands, Português (Brasil)
+- Polski, Română, Русский, Українська, Türkçe, العربية, فارسی
+- Bahasa Indonesia, Bahasa Melayu, Filipino, Tiếng Việt, ไทย, 简体中文, 繁體中文, 日本語, 한국어
 
 English (UK) uses regional overrides. Other translations can fall back to English for untranslated strings.
 
@@ -393,6 +419,7 @@ English (UK) uses regional overrides. Other translations can fall back to Englis
 | Structure | Compose screens and ViewModels, repository interfaces, Dagger Hilt, coroutines and Flow |
 | Storage | Android telephony provider, Room, Preferences DataStore, app-local files |
 | Background work | WorkManager for automatic backups and OTP cleanup, AlarmManager and broadcast receivers for scheduled SMS and reminders |
+| Translation and speech | Google ML Kit, Android text-to-speech, Sherpa-ONNX, ONNX Runtime |
 | Media and effects | Coil, OkHttp, jsoup, Haze, Kyant Backdrop and Shapes, Swipe, ZXing, Hugeicons |
 | Build | Gradle 9.4.1, Android Gradle Plugin 9.0.1, KSP, R8 for release optimization |
 
@@ -410,7 +437,7 @@ cd Flow-Message/android
 
 On Windows, run `.\gradlew.bat testDebugUnitTest lintDebug assembleDebug` from `Flow-Message/android`. The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. With an emulator or test device connected, run `./gradlew installDebug` or `.\gradlew.bat installDebug`. For an x86-64 emulator, you can pass `-PtargetAbi=x86_64` to Gradle.
 
-Run `assembleRelease` for an optimized release build. The default release is unsigned unless signing is configured locally. See the [signing instructions](CONTRIBUTING.md#build-and-test) and the [release guide](docs/RELEASING.md).
+Run `assembleRelease` for an optimized release build. The default release is unsigned unless signing is configured locally. SF Pro, MiSans, and DotMatrix are excluded from Git. Source builds use fallback fonts when those files are absent. See the [signing instructions](CONTRIBUTING.md#build-and-test) and the [optimized APK build guide](docs/OPTIMIZED_RELEASE.md).
 
 ## Contributing
 
