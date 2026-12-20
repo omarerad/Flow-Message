@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Akıllı</string>
+    <string name="tab_date">Tarih</string>
+    <string name="tab_personal">Kişisel</string>
+    <string name="tab_transactions">İşlemler</string>
+    <string name="tab_promotions">Kampanyalar</string>
+    <string name="tab_orders">Siparişler</string>
+    <string name="tab_bills">Faturalar</string>
+    <string name="tab_travel">Seyahat</string>
+    <string name="tab_telecom">Telekom</string>
+    <string name="tab_security">Güvenlik</string>
+    <string name="tab_appointments">Randevular</string>
+    <string name="tab_updates">Güncellemeler</string>
+    <string name="tab_favourites">Favoriler</string>
+    <string name="tab_unknown">Bilinmeyen</string>
+    <string name="tab_groups">Gruplar</string>
+    <string name="tab_unanswered">Yanıtsız</string>
+    <string name="tab_failed">Başarısız</string>
+    <string name="tab_week">Son 7 gün</string>
+    <string name="tab_month">Geçen ay</string>
+    <string name="tab_year">Geçen yıl</string>
+    <string name="tab_range">Özel tarih aralığı</string>
+    <string name="tab_create">Özel sekme oluştur</string>
+    <string name="check_options">Seçenekleri gör</string>
+    <string name="resend">Yeniden gönder</string>
+</resources>

@@ -120,6 +120,13 @@ object AppModule {
         }
     }
 
+    internal val MIGRATION_7_8 = object : Migration(7, 8) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS inbox_index (id TEXT NOT NULL PRIMARY KEY, time INTEGER NOT NULL, signature INTEGER NOT NULL, category TEXT NOT NULL, version INTEGER NOT NULL)")
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_inbox_index_category_time ON inbox_index(category, time)")
+        }
+    }
+
     internal val MIGRATION_6_7 = object : Migration(6, 7) {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("""
@@ -144,7 +151,7 @@ object AppModule {
             AppDatabase::class.java,
             "flow_message.db"
         )
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
             .build()
 
     @Provides

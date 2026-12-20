@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Total expenses</string>
+    <string name="inbox_average">Daily average</string>
+    <string name="inbox_net">Net cash flow</string>
+    <string name="inbox_highest">Highest expense</string>
+    <string name="inbox_summary">Show expense summary</string>
+    <string name="inbox_estimate">Estimated expenses and income from financial messages</string>
+    <string name="inbox_include">Include keywords</string>
+    <string name="inbox_exclude">Exclude keywords</string>
+    <string name="inbox_commas">Separate entries with commas</string>
+    <string name="inbox_all">Match all</string>
+    <string name="inbox_any">Match any</string>
+    <string name="inbox_empty">No messages in this category yet</string>
+    <string name="inbox_loading">Organising your messages…</string>
+    <string name="inbox_category">Change category</string>
+    <string name="inbox_uncategorized">Uncategorised</string>
+    <string name="inbox_ignore">Exclude from totals</string>
+    <string name="inbox_expenses">Estimated expenses</string>
+    <string name="inbox_income">Income</string>
+    <string name="inbox_out">Money out</string>
+    <string name="inbox_previous">Previous period</string>
+    <string name="inbox_incomplete">Some transactions could not be identified</string>
+    <string name="inbox_none">No expenses detected for this period</string>
+    <string name="inbox_currency">Currency</string>
+    <string name="inbox_error">Could not load this tab</string>
+    <string name="inbox_incoming">Money in</string>
+    <string name="inbox_fees">Fees</string>
+    <string name="inbox_refunds">Refunds</string>
+    <string name="inbox_transfers">Transfers</string>
+    <string name="inbox_withdrawals">Withdrawals</string>
+    <string name="inbox_reveal">Show amounts</string>
+    <string name="inbox_amount">Amount</string>
+    <string name="inbox_internal">Internal transfer</string>
+    <string name="inbox_separate">Count separately</string>
+</resources>

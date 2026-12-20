@@ -103,8 +103,8 @@ android {
         providers.gradleProperty("targetAbi").orNull?.let { ndk.abiFilters.add(it) }
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.4.0"
+        versionCode = 13
+        versionName = "1.4.1"
         buildConfigField("boolean", "INTERNAL_VOICES", internalVoices.toString())
         buildConfigField("String", "DISTRIBUTION", "\"$distribution\"")
         buildConfigField("String", "BUILD_COMMIT", "\"$buildCommit\"")

@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Tổng chi tiêu</string>
+    <string name="inbox_average">Trung bình mỗi ngày</string>
+    <string name="inbox_net">Dòng tiền ròng</string>
+    <string name="inbox_highest">Khoản chi lớn nhất</string>
+    <string name="inbox_summary">Hiện tóm tắt chi tiêu</string>
+    <string name="inbox_estimate">Ước tính chi tiêu và thu nhập từ tin nhắn tài chính</string>
+    <string name="inbox_include">Bao gồm từ khóa</string>
+    <string name="inbox_exclude">Loại trừ từ khóa</string>
+    <string name="inbox_commas">Phân cách bằng dấu phẩy</string>
+    <string name="inbox_all">Khớp tất cả</string>
+    <string name="inbox_any">Khớp bất kỳ</string>
+    <string name="inbox_empty">Chưa có tin nhắn trong danh mục này</string>
+    <string name="inbox_loading">Đang sắp xếp tin nhắn…</string>
+    <string name="inbox_category">Đổi danh mục</string>
+    <string name="inbox_uncategorized">Chưa phân loại</string>
+    <string name="inbox_ignore">Loại khỏi tổng</string>
+    <string name="inbox_expenses">Chi tiêu ước tính</string>
+    <string name="inbox_income">Thu nhập</string>
+    <string name="inbox_out">Tiền ra</string>
+    <string name="inbox_previous">Kỳ trước</string>
+    <string name="inbox_incomplete">Không nhận diện được một số giao dịch</string>
+    <string name="inbox_none">Không phát hiện chi tiêu trong kỳ này</string>
+    <string name="inbox_currency">Tiền tệ</string>
+    <string name="inbox_error">Không tải được thẻ</string>
+    <string name="inbox_incoming">Tiền vào</string>
+    <string name="inbox_fees">Phí</string>
+    <string name="inbox_refunds">Hoàn tiền</string>
+    <string name="inbox_transfers">Chuyển khoản</string>
+    <string name="inbox_withdrawals">Rút tiền</string>
+    <string name="inbox_reveal">Hiện số tiền</string>
+    <string name="inbox_amount">Số tiền</string>
+    <string name="inbox_internal">Chuyển khoản nội bộ</string>
+    <string name="inbox_separate">Tính riêng</string>
+</resources>

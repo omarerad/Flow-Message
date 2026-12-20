@@ -9,12 +9,9 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import com.flowmessage.data.model.AppSettings
 import com.flowmessage.data.model.Message
-import com.flowmessage.data.model.MessageStatus
 import com.flowmessage.data.model.MmsAttachment
 import com.flowmessage.data.model.MmsRetrievalStatus
 import com.flowmessage.data.model.PendingAttachment
-import com.flowmessage.data.repository.SmsEvent
-import com.flowmessage.data.repository.SmsEventBus
 import com.flowmessage.data.repository.impl.MmsProviderRepository
 import com.flowmessage.system.pdu.PduHeaders
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -29,7 +26,7 @@ class MmsSender @Inject constructor(
     private val capabilityChecker: MmsCapabilityChecker,
     private val mmsPduCodec: MmsPduCodec,
     private val mmsProviderRepository: MmsProviderRepository,
-    private val smsEventBus: SmsEventBus
+    private val transport: MmsTransport
 ) {
     companion object {
         private const val TAG = "MmsSender"
@@ -43,7 +40,8 @@ class MmsSender @Inject constructor(
         simSlot: Int = 1,
         requestedSubId: Int = -1,
         threadId: String? = null,
-        settings: AppSettings
+        settings: AppSettings,
+        retry: Message? = null
     ): Result<Message> = runCatching {
         val cleanRecipients = recipients.map { PduHeaders.normalizeAddress(it) }.filter { it.isNotBlank() }.distinct()
         require(cleanRecipients.isNotEmpty()) { "At least one recipient is required for MMS" }
@@ -60,15 +58,16 @@ class MmsSender @Inject constructor(
             error("Airplane mode is active. Turn off airplane mode to send MMS.")
         }
 
-        val subId = capabilityChecker.resolveActiveSubId(requestedSubId)
-        val caps = capabilityChecker.check(subId)
+        val subId = capabilityChecker.resolveActiveSubId(requestedSubId, simSlot)
+        require(subId > 0) { "Select an active MMS SIM." }
+        val caps = transport.capabilities(capabilityChecker, subId)
         if (!caps.isSupported) {
             error(caps.reasonIfUnsupported ?: "MMS is not supported on this SIM/device.")
         }
         if (cleanRecipients.size > caps.recipientLimit) {
             error("Recipient limit exceeded (max ${caps.recipientLimit}).")
         }
-        if (cleanRecipients.size > 1 && !caps.groupMmsEnabled && !settings.mmsGroupMessaging) {
+        if (cleanRecipients.size > 1 && (!caps.groupMmsEnabled || !settings.mmsGroupMessaging)) {
             error("Group MMS is disabled by carrier or settings.")
         }
 
@@ -87,9 +86,11 @@ class MmsSender @Inject constructor(
         attachments.forEachIndexed { idx, att ->
             outgoingParts.add(
                 OutgoingMmsPart(
-                    contentType = att.mimeType,
+                    contentType = att.mimeType.substringBefore(";").trim().lowercase().also {
+                        require(it.matches(Regex("[a-z0-9.+_-]+/[a-z0-9.+_-]+")))
+                    },
                     contentId = "<part_$idx>",
-                    fileName = att.displayName.ifBlank { "attachment_$idx" },
+                    fileName = "part_${idx}_" + att.displayName.replace(Regex("[^a-zA-Z0-9._-]"), "_").takeLast(100),
                     stagedUri = att.stagedUri,
                     sizeBytes = att.sizeBytes
                 )
@@ -108,7 +109,7 @@ class MmsSender @Inject constructor(
         )
 
         val pduFile = File(mmsProviderRepository.getTransferDir(), "send_${UUID.randomUUID()}.pdu")
-        val pduSize = mmsPduCodec.composeSendRequest(outgoing, context.contentResolver, pduFile).getOrThrow()
+        val pduSize = mmsPduCodec.composeSendRequest(outgoing, context.contentResolver, pduFile).onFailure { pduFile.delete() }.getOrThrow()
 
         val effectiveLimit = if (settings.mmsMaxSizeKb > 0) {
             minOf(settings.mmsMaxSizeKb * 1024, caps.maxMessageSizeBytes)
@@ -121,70 +122,74 @@ class MmsSender @Inject constructor(
             error("MMS size (${pduSize / 1024} KB) exceeds limit (${limitKb} KB).")
         }
 
-        val message = mmsProviderRepository.insertOutgoingMms(
-            recipients = cleanRecipients,
-            body = body,
-            attachments = attachments,
-            subject = subject,
-            transactionId = txId,
-            subId = subId,
-            simSlot = simSlot,
-            totalSizeBytes = pduSize,
-            explicitThreadId = threadId,
-            settings = settings
-        )
-        val mmsId = message.mmsId ?: message.id.removePrefix("mms_")
-        val resolvedThreadId = threadId?.takeIf { it.isNotBlank() }
-            ?: mmsProviderRepository.getOrCreateThreadId(cleanRecipients)
-
-        val contentUri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            pduFile
-        )
-        runCatching {
-            context.grantUriPermission(
-                "com.android.mms.service",
-                contentUri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION
+        val message = try {
+            if (retry != null) mmsProviderRepository.retryOutgoing(retry, txId, subId)
+            else mmsProviderRepository.insertOutgoingMms(
+                recipients = cleanRecipients,
+                body = body,
+                attachments = attachments,
+                subject = subject,
+                transactionId = txId,
+                subId = subId,
+                simSlot = simSlot,
+                totalSizeBytes = pduSize,
+                explicitThreadId = threadId,
+                settings = settings
             )
-        }
-
-        val pFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
-
-        val sentIntent = Intent(context, MmsTransferReceiver::class.java).apply {
-            action = MmsTransferReceiver.ACTION_MMS_SENT
-            putExtra(MmsTransferReceiver.EXTRA_MMS_ID, mmsId)
-            putExtra(MmsTransferReceiver.EXTRA_THREAD_ID, resolvedThreadId)
-            putExtra(MmsTransferReceiver.EXTRA_SUB_ID, subId)
-            putExtra(MmsTransferReceiver.EXTRA_PDU_PATH, pduFile.absolutePath)
-        }
-        val sentPendingIntent = PendingIntent.getBroadcast(
-            context,
-            ("mms_sent_$mmsId").hashCode(),
-            sentIntent,
-            pFlags
-        )
-
-        val smsManager = capabilityChecker.resolveSmsManager(subId)
-        try {
-            smsManager.sendMultimediaMessage(
-                context,
-                contentUri,
-                null,
-                null,
-                sentPendingIntent
-            )
-            Log.i(TAG, "Dispatched native sendMultimediaMessage mmsId=$mmsId, subId=$subId, size=$pduSize")
         } catch (e: Exception) {
             pduFile.delete()
-            mmsProviderRepository.markOutgoingFailed(mmsId, e.message ?: "Failed to dispatch MMS")
             throw e
         }
-
-        smsEventBus.tryEmit(SmsEvent.MessageStatusChanged(message.id, MessageStatus.SENDING))
+        val mmsId = message.mmsId ?: message.id.removePrefix("mms_")
+        try {
+            dispatch(mmsId, subId, pduFile, null, txId)
+        } catch (e: Exception) {
+            pduFile.delete()
+            mmsProviderRepository.markOutgoingFailed(mmsId, "Failed to dispatch MMS")
+            throw com.flowmessage.data.model.StoredSendFailure("mms_$mmsId", body, e)
+        }
         message
+    }
+
+    // Only retry an explicit platform retry request. Reuse the same transaction and row.
+    internal fun retrySend(id: String, sub: Int, file: File, tx: String): Boolean {
+        if (!NotificationHelper.isDefaultSmsApp(context) || !file.isFile) return false
+        val retry = File(file.parent, "retry_${UUID.randomUUID()}.pdu")
+        return runCatching {
+            file.copyTo(retry)
+            dispatch(id, sub, retry, null, tx, retrying = true)
+        }.onFailure { retry.delete() }.isSuccess
+    }
+
+    private fun dispatch(
+        id: String, sub: Int, file: File, location: String?, tx: String?, retrying: Boolean = false
+    ) {
+        require(sub > 0) { "Select an active MMS SIM." }
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        val download = location != null
+        // Android's MMS broker grants the service/carrier app access to this URI.
+        val callback = Intent(context, MmsTransferReceiver::class.java).apply {
+            action = if (download) MmsTransferReceiver.ACTION_MMS_DOWNLOADED else MmsTransferReceiver.ACTION_MMS_SENT
+            data = uri
+            putExtra(MmsTransferReceiver.EXTRA_MMS_ID, id)
+            putExtra(MmsTransferReceiver.EXTRA_SUB_ID, sub)
+            putExtra(MmsTransferReceiver.EXTRA_PDU_PATH, file.absolutePath)
+            putExtra(MmsTransferReceiver.EXTRA_TX, tx)
+            putExtra(MmsTransferReceiver.EXTRA_RETRY, retrying)
+        }
+        val flags = PendingIntent.FLAG_ONE_SHOT or
+            (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
+        val pending = PendingIntent.getBroadcast(context, 0, callback, flags)
+        try {
+            MmsDeadline.arm(context, callback, transport.deadlineSeconds)
+            Log.d(TAG, "Dispatch download=$download retry=$retrying sub=$sub bytes=${file.length()}")
+            transport.dispatch(context, capabilityChecker.resolveSmsManager(sub), uri, location, pending)
+        } catch (e: Exception) {
+            pending.cancel()
+            MmsDeadline.disarm(context, id, file.absolutePath)
+            Log.w(TAG, "Dispatch failed: ${e.javaClass.simpleName}")
+            throw e
+        }
     }
 
     fun startDownload(
@@ -196,36 +201,7 @@ class MmsSender @Inject constructor(
         require(contentLocation.isNotBlank()) { "MMS content location URL is missing" }
         val subId = capabilityChecker.resolveActiveSubId(requestedSubId)
 
-        val dlFile = File(mmsProviderRepository.getTransferDir(), "dl_${mmsId}_${System.currentTimeMillis()}.pdu")
-        val dlUri = FileProvider.getUriForFile(
-            context,
-            "${context.packageName}.fileprovider",
-            dlFile
-        )
-        runCatching {
-            context.grantUriPermission(
-                "com.android.mms.service",
-                dlUri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-        }
-
-        val pFlags = PendingIntent.FLAG_UPDATE_CURRENT or
-            (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
-
-        val downloadedIntent = Intent(context, MmsTransferReceiver::class.java).apply {
-            action = MmsTransferReceiver.ACTION_MMS_DOWNLOADED
-            putExtra(MmsTransferReceiver.EXTRA_MMS_ID, mmsId)
-            putExtra(MmsTransferReceiver.EXTRA_SUB_ID, subId)
-            putExtra(MmsTransferReceiver.EXTRA_PDU_PATH, dlFile.absolutePath)
-        }
-        val downloadedPendingIntent = PendingIntent.getBroadcast(
-            context,
-            ("mms_dl_$mmsId").hashCode(),
-            downloadedIntent,
-            pFlags
-        )
-
+        val dlFile = File(mmsProviderRepository.getTransferDir(), "dl_${UUID.randomUUID()}.pdu")
         val localState = mmsProviderRepository.getLocalState(mmsId)
         mmsProviderRepository.setLocalState(
             mmsId = mmsId,
@@ -236,22 +212,14 @@ class MmsSender @Inject constructor(
             threadId = localState.threadId
         )
 
-        val smsManager = capabilityChecker.resolveSmsManager(subId)
         try {
-            smsManager.downloadMultimediaMessage(
-                context,
-                contentLocation,
-                dlUri,
-                null,
-                downloadedPendingIntent
-            )
-            Log.i(TAG, "Dispatched native downloadMultimediaMessage mmsId=$mmsId, subId=$subId")
+            dispatch(mmsId, subId, dlFile, contentLocation, null)
         } catch (e: Exception) {
             dlFile.delete()
             mmsProviderRepository.setLocalState(
                 mmsId = mmsId,
                 status = MmsRetrievalStatus.FAILED,
-                errorReason = e.message ?: "Failed starting MMS download",
+                errorReason = "Failed starting MMS download",
                 contentLocation = contentLocation,
                 subId = subId,
                 threadId = localState.threadId

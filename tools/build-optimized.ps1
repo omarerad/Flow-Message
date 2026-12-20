@@ -25,6 +25,11 @@ if (!(Test-Path "$cache/deps/zopfli-0.4.3.dist-info")) {
 Copy-Item "$root/CHANGELOG.md","$root/PRIVACY.md","$root/THIRD_PARTY_NOTICES.md" $stage
 robocopy "$root/android" $project /E /XD .gradle .kotlin build graphify-out /XF *.keystore *.p12 *.jks /NFL /NDL /NJH /NJS | Out-Null
 if ($LASTEXITCODE -ge 8) { throw 'Staging failed' }
+# Use the same debug certificate as the workspace builds on the QA emulators.
+$debugStore = "$root/android/app/debug.keystore"
+if (Test-Path -LiteralPath $debugStore) {
+    Copy-Item -LiteralPath $debugStore -Destination "$project/app/debug.keystore"
+}
 foreach ($font in 'SF-Pro-Regular.otf','SF-Pro-Bold.otf','MiSans-Regular.ttf','MiSans-Bold.ttf','MiSans-Semibold.ttf','DotMatrix-Regular.ttf') {
     if (!(Test-Path "$project/app/src/main/assets/fonts/$font")) { throw "Restore local font $font before building" }
 }

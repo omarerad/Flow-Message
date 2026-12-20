@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Smart</string>
+    <string name="tab_date">Dată</string>
+    <string name="tab_personal">Personal</string>
+    <string name="tab_transactions">Tranzacții</string>
+    <string name="tab_promotions">Promoții</string>
+    <string name="tab_orders">Comenzi</string>
+    <string name="tab_bills">Facturi</string>
+    <string name="tab_travel">Călătorii</string>
+    <string name="tab_telecom">Telecom</string>
+    <string name="tab_security">Securitate</string>
+    <string name="tab_appointments">Programări</string>
+    <string name="tab_updates">Actualizări</string>
+    <string name="tab_favourites">Favorite</string>
+    <string name="tab_unknown">Necunoscuți</string>
+    <string name="tab_groups">Grupuri</string>
+    <string name="tab_unanswered">Fără răspuns</string>
+    <string name="tab_failed">Eșuate</string>
+    <string name="tab_week">Ultimele 7 zile</string>
+    <string name="tab_month">Luna trecută</string>
+    <string name="tab_year">Anul trecut</string>
+    <string name="tab_range">Interval personalizat</string>
+    <string name="tab_create">Creează o filă personalizată</string>
+    <string name="check_options">Vezi opțiunile</string>
+    <string name="resend">Retrimite</string>
+</resources>

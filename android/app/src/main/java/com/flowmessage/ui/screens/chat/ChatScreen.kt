@@ -109,6 +109,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.StarBorder
@@ -398,6 +399,24 @@ fun ChatScreen(
     var detailsMsg by remember { mutableStateOf<Message?>(null) }
     var showBlocking by rememberSaveable { mutableStateOf(false) }
     var confirmDialog by remember { mutableStateOf<ChatConfirmDialogState?>(null) }
+    var failedOptions by remember(uiState.threadId, uiState.isSelectionMode) { mutableStateOf<Pair<String, Rect?>?>(null) }
+    fun requestDelete(active: Message) {
+        if (uiState.settings.confirmBeforeDeleting) {
+            confirmDialog = ChatConfirmDialogState(
+                title = resources.getString(R.string.chat_delete_message),
+                description = resources.getString(R.string.chat_delete_message_prompt),
+                confirmLabel = resources.getString(R.string.delete),
+                icon = ConfirmIconType.TRASH,
+                isDestructive = true,
+                onConfirm = {
+                    confirmDialog = null
+                    viewModel.deleteMessage(active)
+                }
+            )
+        } else {
+            viewModel.deleteMessage(active)
+        }
+    }
     var showAttachmentPicker by remember { mutableStateOf(false) }
     var openAttachmentsAfterIme by remember { mutableStateOf(false) }
     val imeInsets = WindowInsets.ime
@@ -942,6 +961,9 @@ fun ChatScreen(
                                 mediaViewerState = attachments to idx
                             },
                             onRetryMmsDownload = viewModel::retryMmsDownload,
+                            onFailedOptions = if (msg.status == MessageStatus.FAILED && !uiState.isSelectionMode) {
+                                { anchor -> failedOptions = msg.id to anchor }
+                            } else null,
                             onUseFailedContactText = if (msg.localContactText != null) {
                                 { viewModel.addFailedContactAsText(msg) }
                             } else null,
@@ -1218,7 +1240,7 @@ fun ChatScreen(
                 mmsUnsupportedReason = uiState.mmsCapabilities.reasonIfUnsupported,
                 subjectText = uiState.subjectText,
                 isSubjectExpanded = uiState.isSubjectExpanded,
-                showSubjectToggle = !uiState.settings.mmsShowSubjectField,
+                showSubjectToggle = !uiState.settings.mmsShowSubjectField || !uiState.isSubjectExpanded,
                 onSubjectChange = viewModel::onSubjectTextChange,
                 onToggleSubject = viewModel::toggleSubjectExpanded,
                 onRemoveAttachment = viewModel::removeAttachment,
@@ -1314,7 +1336,7 @@ fun ChatScreen(
                     val payload = KeepNotePayload(title = safeTitle, body = uiState.inputText)
                     GoogleKeepHelper.openInGoogleKeepOrShare(context, payload) { onShowToast(it, ToastType.ERROR) }
                 },
-                onSubject = if (uiState.settings.mmsShowSubjectField) null else {
+                onSubject = if (uiState.settings.mmsShowSubjectField && uiState.isSubjectExpanded) null else {
                     {
                         showAttachmentPicker = false
                         viewModel.toggleSubjectExpanded()
@@ -1485,6 +1507,16 @@ fun ChatScreen(
     }
     val spamUpdateFailed = stringResource(R.string.spam_update_failed)
     val senderAllowed = stringResource(R.string.blocking_exception_added)
+    val failed = failedOptions?.let { (id, _) ->
+        uiState.invertedMessages.firstOrNull { it.id == id && it.status == MessageStatus.FAILED }
+    }
+    FailedOptionsMenu(
+        visible = failed != null, bounds = failedOptions?.second,
+        dismiss = { failedOptions = null },
+        resend = { failed?.let { viewModel.resendFailed(it.id) } },
+        delete = { failed?.let { requestDelete(it) } }
+    )
+
     MessageContextPopup(
         anchorRect = contextAnchor,
         visible = contextMsg != null,
@@ -1647,21 +1679,7 @@ fun ChatScreen(
         onDelete = {
             val active = contextMsg ?: return@MessageContextPopup
             contextMsg = null
-            if (uiState.settings.confirmBeforeDeleting) {
-                confirmDialog = ChatConfirmDialogState(
-                    title = resources.getString(R.string.chat_delete_message),
-                    description = resources.getString(R.string.chat_delete_message_prompt),
-                    confirmLabel = resources.getString(R.string.delete),
-                    icon = ConfirmIconType.TRASH,
-                    isDestructive = true,
-                    onConfirm = {
-                        confirmDialog = null
-                        viewModel.deleteMessage(active)
-                    }
-                )
-            } else {
-                viewModel.deleteMessage(active)
-            }
+            requestDelete(active)
         }
     )
 
@@ -1672,6 +1690,8 @@ fun ChatScreen(
         contactTitle = safeTitle,
         contactSubtitle = conversation?.subtitle,
         defaultSim = uiState.activeSim,
+        inboxSettings = uiState.settings,
+        correct = viewModel::correctInbox,
         onDismiss = { detailsMsg = null }
     )
 
@@ -2299,6 +2319,7 @@ private fun ChatInputBar(
             SubjectComposerField(
                 subjectText = subjectText,
                 onSubjectChange = onSubjectChange,
+                onClose = onToggleSubject,
                 containerBg = if (hasActiveBlur) capsuleBg else capsuleFallbackBg,
                 textColor = textColor,
                 placeholderColor = placeholderColor
@@ -2474,6 +2495,88 @@ private fun ChatInputBar(
                         tint = sendIconTint,
                         modifier = Modifier.size(18.dp)
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun FailedOptionsMenu(
+    visible: Boolean, bounds: Rect?, dismiss: () -> Unit, resend: () -> Unit, delete: () -> Unit
+) {
+    // The caller clears bounds on dismiss. Keep the menu anchored during its exit.
+    var displayedBounds by remember { mutableStateOf(bounds) }
+    if (visible) displayedBounds = bounds
+
+    val state = remember { MutableTransitionState(false) }
+    state.targetState = visible
+    val transition = rememberTransition(state)
+    if (state.isIdle && !visible) return
+
+    val theme = LocalFlowTheme.current
+    val pane = LocalAdaptivePaneBounds.current
+    val density = LocalDensity.current
+    val anchor = pane.localAnchor(displayedBounds)?.takeIf { it.width > 0f && it.height > 0f }
+    val imeBottom = WindowInsets.ime.getBottom(density)
+    val windowHeight = LocalWindowInfo.current.containerSize.height
+    val deleteColor = if (theme.isDark) Color(0xFFF87171) else Color(0xFFDC2626)
+
+    BackHandler(enabled = visible) { dismiss() }
+    BoxWithConstraints(Modifier.fillMaxSize().zIndex(85f)) {
+        val viewportHeight = with(density) { maxHeight.toPx() }
+        val viewportWidth = with(density) { maxWidth.toPx() }
+        val width = minOf(178.dp, (maxWidth - 32.dp).coerceAtLeast(1.dp))
+        val visibleBottom = if (imeBottom > 0 && windowHeight > 0) {
+            minOf(viewportHeight, (windowHeight - imeBottom - (pane?.top ?: 0)).toFloat())
+        } else {
+            viewportHeight
+        }
+        val margin = with(density) { 16.dp.toPx() }
+        val top = with(density) { 48.dp.toPx() }
+        val bottomMargin = with(density) { (if (imeBottom > 0) 8.dp else 32.dp).toPx() }
+        val bottom = (visibleBottom - bottomMargin).coerceAtLeast(top + 1f)
+        val widthPx = with(density) { width.toPx() }
+        val maxX = (viewportWidth - widthPx - margin).coerceAtLeast(margin)
+        val x = (anchor?.right?.minus(widthPx) ?: maxX).coerceIn(margin, maxX).roundToInt()
+
+        transition.OverlayMenu(onDismiss = dismiss) {
+            AnchoredMenuSurface(
+                shape = RoundedCornerShape(24.dp),
+                modifier = contextMenuPlacement(
+                    anchor = anchor,
+                    x = x,
+                    top = top,
+                    bottom = bottom,
+                    overlap = with(density) { 14.dp.toPx() },
+                    fallbackTop = visibleBottom * 0.30f
+                )
+                    .width(width)
+                    .heightIn(max = with(density) { (bottom - top).toDp() })
+            ) {
+                Column(
+                    Modifier
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                        .verticalScroll(rememberScrollState())
+                        .padding(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    ChatMenuItemRow(Icons.Outlined.Refresh, theme.textPrimary, stringResource(R.string.resend), theme.textPrimary) {
+                        if (visible) {
+                            dismiss()
+                            resend()
+                        }
+                    }
+                    ChatMenuItemRow(Icons.Outlined.DeleteOutline, deleteColor, stringResource(R.string.delete), deleteColor) {
+                        if (visible) {
+                            dismiss()
+                            delete()
+                        }
+                    }
                 }
             }
         }
@@ -3038,6 +3141,8 @@ private fun MessageDetailsDialog(
     contactTitle: String,
     contactSubtitle: String?,
     defaultSim: Int,
+    inboxSettings: com.flowmessage.data.model.AppSettings,
+    correct: (Message, String?, Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
     var cachedMessage by remember { mutableStateOf(message) }
@@ -3112,6 +3217,9 @@ private fun MessageDetailsDialog(
 
                         Spacer(modifier = Modifier.height(16.dp))
 
+                        if (!activeMessage.isScheduled) {
+                            CategoryCorrection(activeMessage, inboxSettings, correct)
+                        }
                         DetailRow(
                             label = stringResource(R.string.chat_message_from),
                             value = if (activeMessage.sender == MessageSender.ME) {

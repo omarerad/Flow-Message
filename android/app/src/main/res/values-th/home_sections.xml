@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">อัจฉริยะ</string>
+    <string name="tab_date">วันที่</string>
+    <string name="tab_personal">ส่วนตัว</string>
+    <string name="tab_transactions">ธุรกรรม</string>
+    <string name="tab_promotions">โปรโมชัน</string>
+    <string name="tab_orders">คำสั่งซื้อ</string>
+    <string name="tab_bills">ใบแจ้งหนี้</string>
+    <string name="tab_travel">การเดินทาง</string>
+    <string name="tab_telecom">โทรคมนาคม</string>
+    <string name="tab_security">ความปลอดภัย</string>
+    <string name="tab_appointments">นัดหมาย</string>
+    <string name="tab_updates">อัปเดต</string>
+    <string name="tab_favourites">รายการโปรด</string>
+    <string name="tab_unknown">ไม่รู้จัก</string>
+    <string name="tab_groups">กลุ่ม</string>
+    <string name="tab_unanswered">ยังไม่ตอบ</string>
+    <string name="tab_failed">ส่งไม่สำเร็จ</string>
+    <string name="tab_week">7 วันที่ผ่านมา</string>
+    <string name="tab_month">เดือนที่แล้ว</string>
+    <string name="tab_year">ปีที่แล้ว</string>
+    <string name="tab_range">ช่วงวันที่กำหนดเอง</string>
+    <string name="tab_create">สร้างแท็บกำหนดเอง</string>
+    <string name="check_options">ดูตัวเลือก</string>
+    <string name="resend">ส่งอีกครั้ง</string>
+</resources>

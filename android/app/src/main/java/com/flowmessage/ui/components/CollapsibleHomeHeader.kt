@@ -479,15 +479,13 @@ fun CollapsibleHomeHeader(
                     for ((index, tab) in tabs.withIndex()) {
                         key(tab) {
                             FilterPill(
-                                label = stringResource(tab.labelRes),
+                                label = tab.title ?: stringResource(tab.labelRes),
                                 index = index,
                                 selected = activeFilter == tab,
                                 badgeCount = unreadCount.takeIf { tab == HomeMessageFilter.UNREAD && it > 0 },
                                 onClick = { if (activeFilter != tab) onSelectFilter(tab) },
                                 modifier = manageTabsTarget(tab),
-                                onManageTabs = onManageTabs.takeIf {
-                                    tab == HomeMessageFilter.ALL || tab == HomeMessageFilter.UNREAD
-                                }
+                                onManageTabs = onManageTabs
                             )
                         }
                     }
@@ -507,7 +505,7 @@ private fun FilterPill(
     selected: Boolean,
     badgeCount: Int?,
     onClick: () -> Unit,
-    onManageTabs: (() -> Unit)?,
+    onManageTabs: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val motion = LocalMotionConfig.current
@@ -542,7 +540,7 @@ private fun FilterPill(
     val manageTabsGesture = Modifier
         .semantics {
             customActions = listOf(CustomAccessibilityAction("Manage home tabs") {
-                manageTabs?.invoke()
+                manageTabs()
                 true
             })
         }
@@ -567,7 +565,7 @@ private fun FilterPill(
                     true
                 }
                 if (ended == null) {
-                    manageTabs?.invoke()
+                    manageTabs()
                     do {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         event.changes.forEach { it.consume() }
@@ -594,7 +592,7 @@ private fun FilterPill(
             .background(bgColor)
             .bringIntoViewRequester(bringIntoView)
             .onPlaced { placed = true }
-            .then(if (onManageTabs != null) manageTabsGesture else Modifier)
+            .then(manageTabsGesture)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,

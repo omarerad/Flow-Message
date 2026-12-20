@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">智能</string>
+    <string name="tab_date">日期</string>
+    <string name="tab_personal">个人</string>
+    <string name="tab_transactions">交易</string>
+    <string name="tab_promotions">促销</string>
+    <string name="tab_orders">订单</string>
+    <string name="tab_bills">账单</string>
+    <string name="tab_travel">出行</string>
+    <string name="tab_telecom">通信</string>
+    <string name="tab_security">安全</string>
+    <string name="tab_appointments">预约</string>
+    <string name="tab_updates">更新</string>
+    <string name="tab_favourites">收藏</string>
+    <string name="tab_unknown">陌生人</string>
+    <string name="tab_groups">群组</string>
+    <string name="tab_unanswered">未回复</string>
+    <string name="tab_failed">发送失败</string>
+    <string name="tab_week">近7天</string>
+    <string name="tab_month">上个月</string>
+    <string name="tab_year">去年</string>
+    <string name="tab_range">自定义日期范围</string>
+    <string name="tab_create">创建自定义标签页</string>
+    <string name="check_options">查看选项</string>
+    <string name="resend">重新发送</string>
+</resources>

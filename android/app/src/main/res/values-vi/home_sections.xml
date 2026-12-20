@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Thông minh</string>
+    <string name="tab_date">Ngày</string>
+    <string name="tab_personal">Cá nhân</string>
+    <string name="tab_transactions">Giao dịch</string>
+    <string name="tab_promotions">Khuyến mãi</string>
+    <string name="tab_orders">Đơn hàng</string>
+    <string name="tab_bills">Hóa đơn</string>
+    <string name="tab_travel">Du lịch</string>
+    <string name="tab_telecom">Viễn thông</string>
+    <string name="tab_security">Bảo mật</string>
+    <string name="tab_appointments">Lịch hẹn</string>
+    <string name="tab_updates">Cập nhật</string>
+    <string name="tab_favourites">Yêu thích</string>
+    <string name="tab_unknown">Không rõ</string>
+    <string name="tab_groups">Nhóm</string>
+    <string name="tab_unanswered">Chưa trả lời</string>
+    <string name="tab_failed">Thất bại</string>
+    <string name="tab_week">7 ngày qua</string>
+    <string name="tab_month">Tháng trước</string>
+    <string name="tab_year">Năm trước</string>
+    <string name="tab_range">Khoảng ngày tùy chỉnh</string>
+    <string name="tab_create">Tạo thẻ tùy chỉnh</string>
+    <string name="check_options">Xem tùy chọn</string>
+    <string name="resend">Gửi lại</string>
+</resources>

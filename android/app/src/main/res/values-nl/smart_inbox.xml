@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Totale uitgaven</string>
+    <string name="inbox_average">Dagelijks gemiddelde</string>
+    <string name="inbox_net">Netto kasstroom</string>
+    <string name="inbox_highest">Hoogste uitgave</string>
+    <string name="inbox_summary">Uitgavenoverzicht tonen</string>
+    <string name="inbox_estimate">Geschatte uitgaven en inkomsten uit financiële berichten</string>
+    <string name="inbox_include">Trefwoorden opnemen</string>
+    <string name="inbox_exclude">Trefwoorden uitsluiten</string>
+    <string name="inbox_commas">Scheid items met komma’s</string>
+    <string name="inbox_all">Alle voorwaarden</string>
+    <string name="inbox_any">Een van de voorwaarden</string>
+    <string name="inbox_empty">Nog geen berichten in deze categorie</string>
+    <string name="inbox_loading">Berichten ordenen…</string>
+    <string name="inbox_category">Categorie wijzigen</string>
+    <string name="inbox_uncategorized">Geen categorie</string>
+    <string name="inbox_ignore">Niet meetellen</string>
+    <string name="inbox_expenses">Geschatte uitgaven</string>
+    <string name="inbox_income">Inkomsten</string>
+    <string name="inbox_out">Uitgaand</string>
+    <string name="inbox_previous">Vorige periode</string>
+    <string name="inbox_incomplete">Sommige transacties zijn niet herkend</string>
+    <string name="inbox_none">Geen uitgaven gevonden in deze periode</string>
+    <string name="inbox_currency">Valuta</string>
+    <string name="inbox_error">Tabblad laden mislukt</string>
+    <string name="inbox_incoming">Inkomend</string>
+    <string name="inbox_fees">Kosten</string>
+    <string name="inbox_refunds">Terugbetalingen</string>
+    <string name="inbox_transfers">Overboekingen</string>
+    <string name="inbox_withdrawals">Opnames</string>
+    <string name="inbox_reveal">Bedragen tonen</string>
+    <string name="inbox_amount">Bedrag</string>
+    <string name="inbox_internal">Interne overboeking</string>
+    <string name="inbox_separate">Afzonderlijk tellen</string>
+</resources>

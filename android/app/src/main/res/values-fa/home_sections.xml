@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">هوشمند</string>
+    <string name="tab_date">تاریخ</string>
+    <string name="tab_personal">شخصی</string>
+    <string name="tab_transactions">تراکنش‌ها</string>
+    <string name="tab_promotions">تبلیغات</string>
+    <string name="tab_orders">سفارش‌ها</string>
+    <string name="tab_bills">قبض‌ها</string>
+    <string name="tab_travel">سفر</string>
+    <string name="tab_telecom">مخابرات</string>
+    <string name="tab_security">امنیت</string>
+    <string name="tab_appointments">قرارها</string>
+    <string name="tab_updates">به‌روزرسانی‌ها</string>
+    <string name="tab_favourites">علاقه‌مندی‌ها</string>
+    <string name="tab_unknown">ناشناس</string>
+    <string name="tab_groups">گروه‌ها</string>
+    <string name="tab_unanswered">بی‌پاسخ</string>
+    <string name="tab_failed">ناموفق</string>
+    <string name="tab_week">۷ روز گذشته</string>
+    <string name="tab_month">ماه گذشته</string>
+    <string name="tab_year">سال گذشته</string>
+    <string name="tab_range">بازه زمانی دلخواه</string>
+    <string name="tab_create">ایجاد برگه سفارشی</string>
+    <string name="check_options">مشاهده گزینه‌ها</string>
+    <string name="resend">ارسال دوباره</string>
+</resources>

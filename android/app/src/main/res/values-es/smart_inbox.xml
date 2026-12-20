@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Gastos totales</string>
+    <string name="inbox_average">Promedio diario</string>
+    <string name="inbox_net">Flujo neto de efectivo</string>
+    <string name="inbox_highest">Mayor gasto</string>
+    <string name="inbox_summary">Mostrar resumen de gastos</string>
+    <string name="inbox_estimate">Gastos e ingresos estimados a partir de mensajes financieros</string>
+    <string name="inbox_include">Incluir palabras clave</string>
+    <string name="inbox_exclude">Excluir palabras clave</string>
+    <string name="inbox_commas">Separa las entradas con comas</string>
+    <string name="inbox_all">Todas las condiciones</string>
+    <string name="inbox_any">Cualquier condición</string>
+    <string name="inbox_empty">Aún no hay mensajes en esta categoría</string>
+    <string name="inbox_loading">Organizando mensajes…</string>
+    <string name="inbox_category">Cambiar categoría</string>
+    <string name="inbox_uncategorized">Sin categoría</string>
+    <string name="inbox_ignore">Excluir de los totales</string>
+    <string name="inbox_expenses">Gastos estimados</string>
+    <string name="inbox_income">Ingresos</string>
+    <string name="inbox_out">Salidas</string>
+    <string name="inbox_previous">Periodo anterior</string>
+    <string name="inbox_incomplete">No se identificaron algunas transacciones</string>
+    <string name="inbox_none">No se detectaron gastos en este periodo</string>
+    <string name="inbox_currency">Moneda</string>
+    <string name="inbox_error">No se pudo cargar la pestaña</string>
+    <string name="inbox_incoming">Entradas</string>
+    <string name="inbox_fees">Comisiones</string>
+    <string name="inbox_refunds">Reembolsos</string>
+    <string name="inbox_transfers">Transferencias</string>
+    <string name="inbox_withdrawals">Retiros</string>
+    <string name="inbox_reveal">Mostrar importes</string>
+    <string name="inbox_amount">Importe</string>
+    <string name="inbox_internal">Transferencia interna</string>
+    <string name="inbox_separate">Contar por separado</string>
+</resources>

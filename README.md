@@ -27,12 +27,11 @@
   <a href="#tech-stack"><img alt="Kotlin and Jetpack Compose" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-2563eb?style=flat-square"></a>
 </p>
 
-## What's new in 1.4.0
+## What's new in 1.4.1
 
-- **Find messages by day.** Chats now show a heading for each date and the time on each bubble. Turn off date grouping in **Settings → General** to restore full timestamps.
-- **Listen offline.** [Read Aloud](#read-aloud) adds 41 voice presets across 16 downloadable packs in eight languages, including Persian and Russian.
-- **Use ten more interface languages.** Choose Turkish, Russian, German, Italian, Polish, Vietnamese, Ukrainian, Thai, Dutch, or Romanian. [See all 24 language options](#languages).
-- **Restored fonts and smoother animations.** Choose SF Pro, MiSans, or DotMatrix in the GitHub APKs. A smoother transition connects the inbox and each conversation.
+- Added more inbox tabs and an expense tracker with an inbox spending summary.
+- Improved MMS handling and added options to resend or delete failed messages.
+- Fixed Back navigation to the inbox after restarting from Appearance.
 
 [Download and install](#download-and-install) · [Full changelog](CHANGELOG.md)
 
@@ -368,13 +367,13 @@ In **Settings → Storage & Restore**, save or share an SMS backup, choose a des
 
 ## Download and install
 
-**Android 8.0 or later (API 26).** Get the [latest signed APK](https://github.com/omarerad/Flow-Message/releases/latest) or choose a [version 1.4.0](https://github.com/omarerad/Flow-Message/releases/tag/v1.4.0) download below.
+**Android 8.0 or later (API 26).** Get the [latest signed APK](https://github.com/omarerad/Flow-Message/releases/latest) or choose a [version 1.4.1](https://github.com/omarerad/Flow-Message/releases/tag/v1.4.1) download below.
 
 | APK | Choose this for | Download size |
 | --- | --- | ---: |
-| [ARM64](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-arm64-v8a.apk) | Most current Android phones | 28.44 MB |
-| [ARMv7](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-armeabi-v7a.apk) | Older 32-bit ARM devices | 27.13 MB |
-| [Universal](https://github.com/omarerad/Flow-Message/releases/download/v1.4.0/Flow-Message-v1.4.0-universal.apk) | x86 devices and emulators, or if you’re unsure | 77.11 MB |
+| [ARM64](https://github.com/omarerad/Flow-Message/releases/download/v1.4.1/Flow-Message-v1.4.1-arm64-v8a.apk) | Most current Android phones | 28.58 MB |
+| [ARMv7](https://github.com/omarerad/Flow-Message/releases/download/v1.4.1/Flow-Message-v1.4.1-armeabi-v7a.apk) | Older 32-bit ARM devices | 27.27 MB |
+| [Universal](https://github.com/omarerad/Flow-Message/releases/download/v1.4.1/Flow-Message-v1.4.1-universal.apk) | x86 devices and emulators, or if you’re unsure | 77.25 MB |
 
 1. Download one APK. All three include the same features, fonts, and interface languages.
 2. Open the APK on Android. If prompted, allow your browser or file manager to install it.

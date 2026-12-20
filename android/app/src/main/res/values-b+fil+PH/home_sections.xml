@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Smart</string>
+    <string name="tab_date">Petsa</string>
+    <string name="tab_personal">Personal</string>
+    <string name="tab_transactions">Mga transaksyon</string>
+    <string name="tab_promotions">Mga promo</string>
+    <string name="tab_orders">Mga order</string>
+    <string name="tab_bills">Mga bayarin</string>
+    <string name="tab_travel">Biyahe</string>
+    <string name="tab_telecom">Telekomunikasyon</string>
+    <string name="tab_security">Seguridad</string>
+    <string name="tab_appointments">Mga appointment</string>
+    <string name="tab_updates">Mga update</string>
+    <string name="tab_favourites">Mga paborito</string>
+    <string name="tab_unknown">Hindi kilala</string>
+    <string name="tab_groups">Mga grupo</string>
+    <string name="tab_unanswered">Walang sagot</string>
+    <string name="tab_failed">Nabigo</string>
+    <string name="tab_week">Nakaraang 7 araw</string>
+    <string name="tab_month">Nakaraang buwan</string>
+    <string name="tab_year">Nakaraang taon</string>
+    <string name="tab_range">Sariling saklaw ng petsa</string>
+    <string name="tab_create">Gumawa ng custom na tab</string>
+    <string name="check_options">Tingnan ang mga opsyon</string>
+    <string name="resend">Ipadala muli</string>
+</resources>

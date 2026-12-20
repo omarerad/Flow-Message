@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Загальні витрати</string>
+    <string name="inbox_average">У середньому за день</string>
+    <string name="inbox_net">Чистий грошовий потік</string>
+    <string name="inbox_highest">Найбільша витрата</string>
+    <string name="inbox_summary">Показати огляд витрат</string>
+    <string name="inbox_estimate">Оцінка витрат і доходів за фінансовими повідомленнями</string>
+    <string name="inbox_include">Включити ключові слова</string>
+    <string name="inbox_exclude">Виключити ключові слова</string>
+    <string name="inbox_commas">Відокремлюйте записи комами</string>
+    <string name="inbox_all">Усі умови</string>
+    <string name="inbox_any">Будь-яка умова</string>
+    <string name="inbox_empty">У цій категорії ще немає повідомлень</string>
+    <string name="inbox_loading">Упорядкування повідомлень…</string>
+    <string name="inbox_category">Змінити категорію</string>
+    <string name="inbox_uncategorized">Без категорії</string>
+    <string name="inbox_ignore">Не враховувати в підсумках</string>
+    <string name="inbox_expenses">Оцінка витрат</string>
+    <string name="inbox_income">Дохід</string>
+    <string name="inbox_out">Відтік коштів</string>
+    <string name="inbox_previous">Попередній період</string>
+    <string name="inbox_incomplete">Деякі операції не розпізнано</string>
+    <string name="inbox_none">За цей період витрат не виявлено</string>
+    <string name="inbox_currency">Валюта</string>
+    <string name="inbox_error">Не вдалося завантажити вкладку</string>
+    <string name="inbox_incoming">Надходження</string>
+    <string name="inbox_fees">Комісії</string>
+    <string name="inbox_refunds">Повернення</string>
+    <string name="inbox_transfers">Перекази</string>
+    <string name="inbox_withdrawals">Зняття готівки</string>
+    <string name="inbox_reveal">Показати суми</string>
+    <string name="inbox_amount">Сума</string>
+    <string name="inbox_internal">Внутрішній переказ</string>
+    <string name="inbox_separate">Враховувати окремо</string>
+</resources>

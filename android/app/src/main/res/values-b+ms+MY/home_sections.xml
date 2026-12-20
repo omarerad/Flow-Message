@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Pintar</string>
+    <string name="tab_date">Tarikh</string>
+    <string name="tab_personal">Peribadi</string>
+    <string name="tab_transactions">Transaksi</string>
+    <string name="tab_promotions">Promosi</string>
+    <string name="tab_orders">Pesanan</string>
+    <string name="tab_bills">Bil</string>
+    <string name="tab_travel">Perjalanan</string>
+    <string name="tab_telecom">Telekom</string>
+    <string name="tab_security">Keselamatan</string>
+    <string name="tab_appointments">Janji temu</string>
+    <string name="tab_updates">Kemas kini</string>
+    <string name="tab_favourites">Kegemaran</string>
+    <string name="tab_unknown">Tidak dikenali</string>
+    <string name="tab_groups">Kumpulan</string>
+    <string name="tab_unanswered">Belum dijawab</string>
+    <string name="tab_failed">Gagal</string>
+    <string name="tab_week">7 hari lalu</string>
+    <string name="tab_month">Bulan lalu</string>
+    <string name="tab_year">Tahun lalu</string>
+    <string name="tab_range">Julat tarikh tersuai</string>
+    <string name="tab_create">Buat tab tersuai</string>
+    <string name="check_options">Lihat pilihan</string>
+    <string name="resend">Hantar semula</string>
+</resources>

@@ -134,7 +134,7 @@ private data class ComposeInputs(
     val typingLinkPreview: LinkPreviewData?,
     val pendingAttachments: List<PendingAttachment>,
     val subjectText: String,
-    val isSubjectExpanded: Boolean,
+    val isSubjectExpanded: Boolean?,
     val isStagingMedia: Boolean,
     val mmsCapabilities: MmsCapabilities
 )
@@ -166,7 +166,7 @@ class ComposeViewModel @Inject constructor(
     private val typingLinkPreview = MutableStateFlow<LinkPreviewData?>(null)
     private val pendingAttachments = MutableStateFlow<List<PendingAttachment>>(emptyList())
     private val subjectText = MutableStateFlow("")
-    private val isSubjectExpanded = MutableStateFlow(false)
+    private val isSubjectExpanded = MutableStateFlow<Boolean?>(null)
     private val isStagingMedia = MutableStateFlow(false)
     private val mmsCapabilities = MutableStateFlow(MmsCapabilities(isSupported = true))
 
@@ -184,7 +184,7 @@ class ComposeViewModel @Inject constructor(
         arrayOf<Any?>(
             values[0] as List<PendingAttachment>,
             values[1] as String,
-            values[2] as Boolean,
+            values[2] as Boolean?,
             values[3] as Boolean,
             values[4] as MmsCapabilities
         )
@@ -211,7 +211,7 @@ class ComposeViewModel @Inject constructor(
             typingLinkPreview = right[2] as LinkPreviewData?,
             pendingAttachments = mms[0] as List<PendingAttachment>,
             subjectText = mms[1] as String,
-            isSubjectExpanded = mms[2] as Boolean,
+            isSubjectExpanded = mms[2] as Boolean?,
             isStagingMedia = mms[3] as Boolean,
             mmsCapabilities = mms[4] as MmsCapabilities
         )
@@ -239,8 +239,8 @@ class ComposeViewModel @Inject constructor(
             isSending = inputs.isSending,
             settings = settings,
             pendingAttachments = inputs.pendingAttachments,
-            subjectText = inputs.subjectText,
-            isSubjectExpanded = inputs.isSubjectExpanded || settings.mmsShowSubjectField,
+            subjectText = if (inputs.isSubjectExpanded == false) "" else inputs.subjectText,
+            isSubjectExpanded = inputs.isSubjectExpanded ?: settings.mmsShowSubjectField,
             isStagingMedia = inputs.isStagingMedia,
             mmsCapabilities = inputs.mmsCapabilities
         )
@@ -552,9 +552,7 @@ class ComposeViewModel @Inject constructor(
 
     fun toggleSubjectExpanded() {
         hapticController.tick()
-        val next = !isSubjectExpanded.value
-        isSubjectExpanded.value = next
-        if (!next) subjectText.value = ""
+        isSubjectExpanded.value = !uiState.value.isSubjectExpanded
     }
 
     private fun collectTargetRecipients(): List<RecipientItem> {
@@ -580,7 +578,7 @@ class ComposeViewModel @Inject constructor(
         val targets = collectTargetRecipients()
         val body = inputText.value.trim()
         val attachments = pendingAttachments.value
-        val subject = subjectText.value.trim()
+        val subject = subjectText.value.takeUnless { isSubjectExpanded.value == false }.orEmpty().trim()
         val settings = uiState.value.settings
         val useGroupMms = targets.size > 1 && settings.mmsGroupMessaging
         val shouldSendMms = attachments.isNotEmpty() || subject.isNotEmpty() || useGroupMms

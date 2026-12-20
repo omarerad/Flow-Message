@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Gesamtausgaben</string>
+    <string name="inbox_average">Tagesdurchschnitt</string>
+    <string name="inbox_net">Netto-Cashflow</string>
+    <string name="inbox_highest">Höchste Ausgabe</string>
+    <string name="inbox_summary">Ausgabenübersicht anzeigen</string>
+    <string name="inbox_estimate">Geschätzte Ausgaben und Einnahmen aus Finanznachrichten</string>
+    <string name="inbox_include">Schlüsselwörter einschließen</string>
+    <string name="inbox_exclude">Schlüsselwörter ausschließen</string>
+    <string name="inbox_commas">Einträge durch Kommas trennen</string>
+    <string name="inbox_all">Alle Bedingungen</string>
+    <string name="inbox_any">Beliebige Bedingung</string>
+    <string name="inbox_empty">Noch keine Nachrichten in dieser Kategorie</string>
+    <string name="inbox_loading">Nachrichten werden sortiert…</string>
+    <string name="inbox_category">Kategorie ändern</string>
+    <string name="inbox_uncategorized">Ohne Kategorie</string>
+    <string name="inbox_ignore">Von Summen ausschließen</string>
+    <string name="inbox_expenses">Geschätzte Ausgaben</string>
+    <string name="inbox_income">Einnahmen</string>
+    <string name="inbox_out">Abgänge</string>
+    <string name="inbox_previous">Vorheriger Zeitraum</string>
+    <string name="inbox_incomplete">Einige Transaktionen wurden nicht erkannt</string>
+    <string name="inbox_none">Keine Ausgaben in diesem Zeitraum erkannt</string>
+    <string name="inbox_currency">Währung</string>
+    <string name="inbox_error">Tab konnte nicht geladen werden</string>
+    <string name="inbox_incoming">Eingänge</string>
+    <string name="inbox_fees">Gebühren</string>
+    <string name="inbox_refunds">Erstattungen</string>
+    <string name="inbox_transfers">Überweisungen</string>
+    <string name="inbox_withdrawals">Abhebungen</string>
+    <string name="inbox_reveal">Beträge anzeigen</string>
+    <string name="inbox_amount">Betrag</string>
+    <string name="inbox_internal">Interne Überweisung</string>
+    <string name="inbox_separate">Separat zählen</string>
+</resources>

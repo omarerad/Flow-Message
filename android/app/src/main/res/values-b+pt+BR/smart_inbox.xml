@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Gastos totais</string>
+    <string name="inbox_average">Média diária</string>
+    <string name="inbox_net">Fluxo de caixa líquido</string>
+    <string name="inbox_highest">Maior gasto</string>
+    <string name="inbox_summary">Mostrar resumo de gastos</string>
+    <string name="inbox_estimate">Gastos e renda estimados pelas mensagens financeiras</string>
+    <string name="inbox_include">Incluir palavras-chave</string>
+    <string name="inbox_exclude">Excluir palavras-chave</string>
+    <string name="inbox_commas">Separe as entradas com vírgulas</string>
+    <string name="inbox_all">Todas as condições</string>
+    <string name="inbox_any">Qualquer condição</string>
+    <string name="inbox_empty">Nenhuma mensagem nesta categoria</string>
+    <string name="inbox_loading">Organizando mensagens…</string>
+    <string name="inbox_category">Alterar categoria</string>
+    <string name="inbox_uncategorized">Sem categoria</string>
+    <string name="inbox_ignore">Excluir dos totais</string>
+    <string name="inbox_expenses">Gastos estimados</string>
+    <string name="inbox_income">Renda</string>
+    <string name="inbox_out">Saídas</string>
+    <string name="inbox_previous">Período anterior</string>
+    <string name="inbox_incomplete">Algumas transações não foram identificadas</string>
+    <string name="inbox_none">Nenhum gasto identificado neste período</string>
+    <string name="inbox_currency">Moeda</string>
+    <string name="inbox_error">Não foi possível carregar a guia</string>
+    <string name="inbox_incoming">Entradas</string>
+    <string name="inbox_fees">Taxas</string>
+    <string name="inbox_refunds">Reembolsos</string>
+    <string name="inbox_transfers">Transferências</string>
+    <string name="inbox_withdrawals">Saques</string>
+    <string name="inbox_reveal">Mostrar valores</string>
+    <string name="inbox_amount">Valor</string>
+    <string name="inbox_internal">Transferência interna</string>
+    <string name="inbox_separate">Contar separadamente</string>
+</resources>

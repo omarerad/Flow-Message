@@ -63,7 +63,8 @@ interface SmsRepository {
         simSlot: Int = 1,
         subId: Int = -1,
         threadId: String? = null,
-        feedbackBatch: SmsFeedbackBatch? = null
+        feedbackBatch: SmsFeedbackBatch? = null,
+        retry: Message? = null
     ): Result<Message>
     suspend fun getMmsCapabilities(subId: Int = -1): MmsCapabilities
     suspend fun sendMms(
@@ -73,7 +74,8 @@ interface SmsRepository {
         subject: String? = null,
         simSlot: Int = 1,
         subId: Int = -1,
-        threadId: String? = null
+        threadId: String? = null,
+        retry: Message? = null
     ): Result<Message>
     suspend fun retrieveMms(mmsId: String, subId: Int = -1): Result<List<MmsAttachment>>
     suspend fun getMmsAttachmentUri(mmsId: String, partId: String): Uri?

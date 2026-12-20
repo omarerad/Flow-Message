@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Slim</string>
+    <string name="tab_date">Datum</string>
+    <string name="tab_personal">Persoonlijk</string>
+    <string name="tab_transactions">Transacties</string>
+    <string name="tab_promotions">Aanbiedingen</string>
+    <string name="tab_orders">Bestellingen</string>
+    <string name="tab_bills">Rekeningen</string>
+    <string name="tab_travel">Reizen</string>
+    <string name="tab_telecom">Telecom</string>
+    <string name="tab_security">Beveiliging</string>
+    <string name="tab_appointments">Afspraken</string>
+    <string name="tab_updates">Updates</string>
+    <string name="tab_favourites">Favorieten</string>
+    <string name="tab_unknown">Onbekend</string>
+    <string name="tab_groups">Groepen</string>
+    <string name="tab_unanswered">Onbeantwoord</string>
+    <string name="tab_failed">Mislukt</string>
+    <string name="tab_week">Afgelopen 7 dagen</string>
+    <string name="tab_month">Vorige maand</string>
+    <string name="tab_year">Vorig jaar</string>
+    <string name="tab_range">Eigen periode</string>
+    <string name="tab_create">Eigen tabblad maken</string>
+    <string name="check_options">Opties bekijken</string>
+    <string name="resend">Opnieuw sturen</string>
+</resources>

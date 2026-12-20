@@ -497,6 +497,9 @@ data class MmsAttachment(
     val durationMs: Long? = null
 )
 
+internal class StoredSendFailure(val storedId: String, val storedBody: String?, cause: Throwable) :
+    Exception(cause.message, cause)
+
 data class PendingAttachment(
     val id: String,
     val stagedUri: Uri,
@@ -536,6 +539,7 @@ data class Message(
     val mmsSize: Long? = null,
     val mmsRetrievalStatus: MmsRetrievalStatus? = null,
     val mmsErrorReason: String? = null,
+    @kotlinx.serialization.Transient val outgoingRecipients: List<String> = emptyList(),
     @kotlinx.serialization.Transient val localSendId: String? = null,
     @kotlinx.serialization.Transient val localContactText: String? = null,
     @kotlinx.serialization.Transient val senderAddress: String? = null
@@ -766,6 +770,15 @@ data class AppSettings(
     val smsSignature: String = "",
     val swipeBetweenHomeTabs: Boolean = false,
     val enabledHomeDateTabs: Set<String> = emptySet(),
+    val inboxRules: List<InboxRule> = emptyList(),
+    val expenseSummary: Boolean = false,
+    val hideAmounts: Boolean = true,
+    val inboxStart: Long? = null,
+    val inboxEnd: Long? = null,
+    val inboxOverrides: Map<String, String> = emptyMap(),
+    val expenseExclusions: Set<String> = emptySet(),
+    val expenseEdits: Map<String, ExpenseEdit> = emptyMap(),
+
     val useUnreadDot: Boolean = false,
     val textShortcutsEnabled: Boolean = true,
     val quickMessageBarEnabled: Boolean = true,

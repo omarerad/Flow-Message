@@ -14,9 +14,10 @@ import androidx.room.RoomDatabase
         SmsReplyEvidence::class,
         SmsReplyOverride::class,
         MessageReminder::class,
-        SpamMetadata::class
+        SpamMetadata::class,
+        InboxIndex::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -29,4 +30,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun trashedItemDao(): TrashedItemDao
     abstract fun smsReplyEvidenceDao(): SmsReplyEvidenceDao
     abstract fun spamMetadataDao(): SpamMetadataDao
+    abstract fun inboxIndexDao(): InboxIndexDao
 }

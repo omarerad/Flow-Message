@@ -140,7 +140,7 @@ fun GeneralScreen(
                     SettingsRow(
                         hugeIcon = R.drawable.hi_home01,
                         title = stringResource(R.string.default_home_tab),
-                        subtitle = stringResource(settings.resolvedDefaultHomeTab.labelRes),
+                        subtitle = settings.resolvedDefaultHomeTab.title ?: stringResource(settings.resolvedDefaultHomeTab.labelRes),
                         icon = Icons.Outlined.Home,
                         iconColor = Color(0xFF0EA5E9),
                         type = SettingsRowType.LINK,
@@ -406,7 +406,7 @@ fun GeneralScreen(
             ) {
                 items(settings.homeTabs, key = { it.id }) { tab ->
                     SettingsSelectionCard(
-                        title = stringResource(tab.labelRes),
+                        title = tab.title ?: stringResource(tab.labelRes),
                         description = "",
                         isSelected = settings.resolvedDefaultHomeTab == tab,
                         onClick = {
@@ -431,6 +431,11 @@ fun GeneralScreen(
         HomeTabsModal(
             visible = showManageTabs,
             enabledTabs = settings.homeTabs,
+            loadSims = viewModel::homeTabSimCards,
+            swipeBetweenTabs = settings.swipeBetweenHomeTabs,
+            onSwipeBetweenTabsChange = viewModel::setSwipeBetweenHomeTabs,
+            settings = settings,
+            loadContacts = viewModel::inboxContacts,
             onSave = viewModel::saveHomeTabs,
             onDismiss = { showManageTabs = false }
         )

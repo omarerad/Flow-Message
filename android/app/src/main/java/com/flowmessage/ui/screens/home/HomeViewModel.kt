@@ -13,9 +13,19 @@ import com.flowmessage.data.model.Conversation
 import com.flowmessage.data.model.InboxMessageSearch
 import com.flowmessage.data.model.SimCardInfo
 import com.flowmessage.data.model.HomeMessageFilter
+import com.flowmessage.data.repository.impl.inboxSenders
+import com.flowmessage.data.repository.impl.InboxReader
+import com.flowmessage.data.repository.impl.InboxPage
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.onStart
+
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.filter
 import com.flowmessage.data.model.homeTabs
 import com.flowmessage.data.model.resolvedDefaultHomeTab
-import com.flowmessage.data.model.withOptionalHomeTabs
+
 import com.flowmessage.data.model.OtpMessage
 import com.flowmessage.data.model.MessageDateRange
 import com.flowmessage.data.repository.HapticController
@@ -67,6 +77,7 @@ sealed interface HomeUiEvent {
 }
 
 data class HomeUiState(
+    val inbox: InboxPage? = null,
     val conversations: List<Conversation> = emptyList(),
     val totalConversationCount: Int = 0,
     val unreadConversationCount: Int = 0,
@@ -89,7 +100,6 @@ data class HomeUiState(
 data class HomeOtpItem(val message: OtpMessage, val conversation: Conversation)
 
 private data class HomeFilterInputs(
-    val activeFilter: HomeMessageFilter,
     val previewFilter: HomeMessageFilter?,
     val selectedIds: Set<String>,
     val isReady: Boolean,
@@ -101,7 +111,7 @@ private data class HomeFilterInputs(
 
 private const val DATE_FILTER_STATE_KEY = "home_date_filter"
 
-private data class HomeCalendar(val today: LocalDate, val zone: ZoneId, val locale: Locale) {
+internal data class HomeCalendar(val today: LocalDate, val zone: ZoneId, val locale: Locale) {
     companion object {
         fun current(locale: Locale): HomeCalendar {
             val zone = ZoneId.systemDefault()
@@ -124,7 +134,7 @@ private data class HomeConversationList(
 )
 
 /** In-memory views of the same conversation list, evaluated only for pages the UI needs. */
-private class HomeTabResults(
+internal class HomeTabResults(
     val source: List<Conversation>,
     val calendar: HomeCalendar
 ) {
@@ -135,13 +145,7 @@ private class HomeTabResults(
             HomeMessageFilter.ALL -> source
             HomeMessageFilter.OTP -> emptyList()
             HomeMessageFilter.UNREAD -> source.filter { it.unreadCount > 0 }
-            else -> {
-                val bounds = requireNotNull(tab.bounds(calendar.today, calendar.zone, calendar.locale))
-                source.filter {
-                    val timestamp = it.latestValidMessageTimestamp
-                    timestamp != null && timestamp >= bounds.startMillis && timestamp < bounds.endExclusiveMillis
-                }
-            }
+            else -> emptyList()
         }
     }
 }
@@ -154,7 +158,8 @@ class HomeViewModel @Inject constructor(
     private val hapticController: HapticController,
     private val systemNavigator: SystemNavigator,
     private val savedStateHandle: SavedStateHandle,
-    privacyController: PrivacyController? = null
+    privacyController: PrivacyController? = null,
+    private val inboxReader: InboxReader? = null
 ) : ViewModel() {
 
     private val dateRange = MutableStateFlow(
@@ -191,7 +196,6 @@ class HomeViewModel @Inject constructor(
     private val privacyState = privacyController?.state ?: flowOf(PrivacyState(ready = true))
 
     private val filterInputs = combine(
-        activeFilter,
         previewFilter,
         selectedIds,
         isReady,
@@ -202,14 +206,13 @@ class HomeViewModel @Inject constructor(
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         HomeFilterInputs(
-            activeFilter = values[0] as HomeMessageFilter,
-            previewFilter = values[1] as HomeMessageFilter?,
-            selectedIds = values[2] as Set<String>,
-            isReady = values[3] as Boolean,
-            isRefreshing = values[4] as Boolean,
-            isDefaultSms = values[5] as Boolean,
-            bannerDismissed = values[6] as Boolean,
-            privacy = values[7] as PrivacyState
+            previewFilter = values[0] as HomeMessageFilter?,
+            selectedIds = values[1] as Set<String>,
+            isReady = values[2] as Boolean,
+            isRefreshing = values[3] as Boolean,
+            isDefaultSms = values[4] as Boolean,
+            bannerDismissed = values[5] as Boolean,
+            privacy = values[6] as PrivacyState
         )
     }
 
@@ -236,10 +239,13 @@ class HomeViewModel @Inject constructor(
         }
 
     private val homeSettings = settingsRepository.settings.onEach { settings ->
-        activeFilter.update { filter -> filter.takeIf { it in settings.homeTabs } ?: HomeMessageFilter.ALL }
+        activeFilter.update { filter -> settings.homeTabs.firstOrNull { it.id == filter.id } ?: HomeMessageFilter.ALL }
     }
 
-    private val homeConversationList = combine(dateResults, homeSettings) { results, settings ->
+    private val homeConversationList = combine(dateResults, homeSettings.map {
+        // Masking amounts is presentation-only and must not restart a provider scan.
+        it.copy(hideAmounts = true)
+    }.distinctUntilChanged()) { results, settings ->
         val nonArchived = inboxConversations(results.conversations, settings).filter { conv ->
             results.matchingThreadIds?.contains(conv.id) != false
         }
@@ -268,18 +274,67 @@ class HomeViewModel @Inject constructor(
 
     private var tabResults: HomeTabResults? = null
 
+    private data class Request(
+        val list: HomeConversationList, val tab: HomeMessageFilter,
+        val privacy: PrivacyState, val calendar: HomeCalendar
+    )
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val pages = combine(homeConversationList, privacyState, homeCalendar) { list, privacy, calendar ->
+        Triple(list, privacy, calendar)
+    }.flatMapLatest { (list, privacy, calendar) ->
+        // The prepared page belongs to this exact source and privacy snapshot. A change
+        // cancels both the provider scan and its replay before a new snapshot is used.
+        channelFlow<Pair<Request, InboxPage?>> {
+            val reader = inboxReader
+            val enabled = list.settings.homeTabs
+            val transactions = HomeMessageFilter.TRANSACTIONS
+            fun load(tab: HomeMessageFilter) = requireNotNull(reader).read(
+                tab, list.conversations, list.settings, privacy, calendar.today, calendar.zone,
+                calendar.locale, list.dateFilter
+            ).catch { emit(InboxPage(tab, failed = true)) }
+
+            val prepared = if (reader != null && transactions in enabled && list.conversations.isNotEmpty()) {
+                // History can change without changing a thread's most recent message.
+                reader.exclusionChanges().combine(smsRepository.observeConversationChanges()) { _, _ -> Unit }
+                    .flatMapLatest { load(transactions).filter { !it.loading } }
+                    .stateIn(this, SharingStarted.Eagerly, InboxPage(transactions, loading = true))
+            } else null
+
+            var warmed = false
+            activeFilter.flatMapLatest { tab ->
+                val request = Request(list, tab, privacy, calendar)
+                val fixed = tab == HomeMessageFilter.ALL || tab == HomeMessageFilter.UNREAD || tab == HomeMessageFilter.OTP
+                when {
+                    reader == null || tab !in enabled -> flowOf(request to null)
+                    tab == transactions && prepared != null -> prepared.map { request to it }
+                    fixed -> flow<Pair<Request, InboxPage?>> {
+                        emit(request to null)
+                        if (warmed) return@flow
+                        val warm = enabled.firstOrNull {
+                            it != HomeMessageFilter.OTP && it != transactions && it in HomeMessageFilter.smart
+                        } ?: return@flow
+                        delay(600)
+                        load(warm).collect { if (!it.loading && !it.failed) warmed = true }
+                    }
+                    else -> load(tab).onStart { emit(InboxPage(tab, loading = true)) }.map { request to it }
+                }
+            }.collect { send(it) }
+        }
+    }
+
     val uiState: StateFlow<HomeUiState> = combine(
-        homeConversationList,
-        filterInputs,
-        homeCalendar,
-        otpMatches
-    ) { list, inputs, calendar, otpMessages ->
+        pages, filterInputs, otpMatches, settingsRepository.settings.map { it.hideAmounts }.distinctUntilChanged()
+    ) { (request, page), inputs, otpMessages, hideAmounts ->
+        val (list, _, _, calendar) = request
+        // Switch the tab and its rows together, without an intermediate empty frame.
+        val inbox = page?.takeIf { it.tab == request.tab && request.privacy == inputs.privacy }
         val tabs = list.settings.homeTabs
-        val activeTab = inputs.activeFilter.takeIf { it in tabs } ?: HomeMessageFilter.ALL
+        val activeTab = request.tab.takeIf { it in tabs } ?: HomeMessageFilter.ALL
         val results = tabResults?.takeIf {
             it.source === list.conversations && it.calendar == calendar
         } ?: HomeTabResults(list.conversations, calendar).also { tabResults = it }
-        val searched = results.forTab(activeTab)
+        val searched = inbox?.rows ?: results.forTab(activeTab)
         val adjacentConversations = if (list.settings.swipeBetweenHomeTabs) {
             val index = tabs.indexOf(activeTab)
             setOfNotNull(
@@ -303,7 +358,8 @@ class HomeViewModel @Inject constructor(
             otpMessages.mapNotNull { message ->
                 val thread = visibleThreads[message.threadId] ?: return@mapNotNull null
                 if (inputs.privacy.isChatLocked(thread.id, thread.phoneNumber)) return@mapNotNull null
-                if (message.correctionKey in list.settings.hiddenOtpMessages) return@mapNotNull null
+                if (thread.isBlocked || message.correctionKey in list.settings.hiddenOtpMessages) return@mapNotNull null
+                if (list.settings.inboxOverrides[message.correctionKey]?.let { it != "otp" } == true) return@mapNotNull null
                 if (range != null && (message.timestamp < range.startMillis || message.timestamp >= range.endExclusiveMillis)) {
                     return@mapNotNull null
                 }
@@ -315,6 +371,7 @@ class HomeViewModel @Inject constructor(
 
         HomeUiState(
             conversations = searched,
+            inbox = inbox,
             totalConversationCount = list.conversations.size,
             unreadConversationCount = list.unreadCount,
             isReady = inputs.isReady,
@@ -325,7 +382,7 @@ class HomeViewModel @Inject constructor(
             tabs = tabs,
             adjacentConversations = adjacentConversations,
             selectedIds = activeSelection,
-            settings = list.settings,
+            settings = list.settings.copy(hideAmounts = hideAmounts),
             dateFilter = list.dateFilter,
             otpItems = otpItems,
             otpReady = otpMessages != null
@@ -465,8 +522,30 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    suspend fun saveHomeTabs(tabs: Set<HomeMessageFilter>) {
-        settingsRepository.updateSettings { it.withOptionalHomeTabs(tabs) }
+    internal suspend fun inboxContacts() = smsRepository.inboxSenders(privacyState.first())
+
+    suspend fun saveHomeTabs(selection: com.flowmessage.data.model.InboxSelection) {
+        settingsRepository.updateSettings { selection.applyTo(it) }
+    }
+
+    fun editExpense(
+        record: com.flowmessage.data.repository.impl.DatedMovement,
+        edit: com.flowmessage.data.model.ExpenseEdit?, exclude: Boolean
+    ) {
+        viewModelScope.launch {
+            settingsRepository.updateSettings { settings ->
+                settings.copy(
+                    expenseEdits = if (edit == null) settings.expenseEdits - record.editKey
+                        else settings.expenseEdits + (record.editKey to edit),
+                    expenseExclusions = if (exclude) settings.expenseExclusions + record.key
+                        else settings.expenseExclusions - record.key
+                )
+            }
+        }
+    }
+
+    fun hideAmounts(hidden: Boolean) {
+        viewModelScope.launch { settingsRepository.updateSettings { it.copy(hideAmounts = hidden) } }
     }
 
     fun dismissDefaultBanner() {

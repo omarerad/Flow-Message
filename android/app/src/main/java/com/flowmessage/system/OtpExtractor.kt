@@ -42,7 +42,9 @@ object OtpExtractor {
         RegexOption.IGNORE_CASE
     )
     private val instruction = Regex("""(?i)\b(?:use|enter)\s+$""")
-    private val purpose = Regex("""(?i)^\s+to (?:sign in|log in|verify|authenticate)\b""")
+    private val purpose = Regex(
+        """(?i)^\s+(?:to (?:sign in|log in|verify|authenticate)|as (?:your |the )?(?:login )?otp)\b"""
+    )
     private val origin = Regex("""(?m)^@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,} #([A-Za-z0-9]{4,8})(?: @[a-zA-Z0-9.-]+)?\s*\z""")
     private val alternative = Regex("""(?i)\s*(?:or|/|,|and|বা|या)\s*""")
     private val date = Regex("""(?:\d{4}-\d{2}-\d{2}|\d{2}-\d{2}-\d{4})""")

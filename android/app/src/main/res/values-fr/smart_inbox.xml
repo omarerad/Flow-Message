@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Dépenses totales</string>
+    <string name="inbox_average">Moyenne quotidienne</string>
+    <string name="inbox_net">Flux de trésorerie net</string>
+    <string name="inbox_highest">Dépense la plus élevée</string>
+    <string name="inbox_summary">Afficher le bilan des dépenses</string>
+    <string name="inbox_estimate">Dépenses et revenus estimés à partir des messages financiers</string>
+    <string name="inbox_include">Inclure des mots-clés</string>
+    <string name="inbox_exclude">Exclure des mots-clés</string>
+    <string name="inbox_commas">Séparez les entrées par des virgules</string>
+    <string name="inbox_all">Toutes les conditions</string>
+    <string name="inbox_any">Au moins une condition</string>
+    <string name="inbox_empty">Aucun message dans cette catégorie</string>
+    <string name="inbox_loading">Organisation des messages…</string>
+    <string name="inbox_category">Changer de catégorie</string>
+    <string name="inbox_uncategorized">Sans catégorie</string>
+    <string name="inbox_ignore">Exclure des totaux</string>
+    <string name="inbox_expenses">Dépenses estimées</string>
+    <string name="inbox_income">Revenus</string>
+    <string name="inbox_out">Sorties</string>
+    <string name="inbox_previous">Période précédente</string>
+    <string name="inbox_incomplete">Certaines transactions sont inconnues</string>
+    <string name="inbox_none">Aucune dépense détectée sur cette période</string>
+    <string name="inbox_currency">Devise</string>
+    <string name="inbox_error">Chargement de l’onglet impossible</string>
+    <string name="inbox_incoming">Entrées</string>
+    <string name="inbox_fees">Frais</string>
+    <string name="inbox_refunds">Remboursements</string>
+    <string name="inbox_transfers">Virements</string>
+    <string name="inbox_withdrawals">Retraits</string>
+    <string name="inbox_reveal">Afficher les montants</string>
+    <string name="inbox_amount">Montant</string>
+    <string name="inbox_internal">Virement interne</string>
+    <string name="inbox_separate">Compter séparément</string>
+</resources>

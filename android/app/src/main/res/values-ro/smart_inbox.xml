@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Cheltuieli totale</string>
+    <string name="inbox_average">Media zilnică</string>
+    <string name="inbox_net">Flux net de numerar</string>
+    <string name="inbox_highest">Cea mai mare cheltuială</string>
+    <string name="inbox_summary">Arată rezumatul cheltuielilor</string>
+    <string name="inbox_estimate">Cheltuieli și venituri estimate din mesajele financiare</string>
+    <string name="inbox_include">Include cuvinte cheie</string>
+    <string name="inbox_exclude">Exclude cuvinte cheie</string>
+    <string name="inbox_commas">Separă intrările prin virgule</string>
+    <string name="inbox_all">Toate condițiile</string>
+    <string name="inbox_any">Orice condiție</string>
+    <string name="inbox_empty">Nu există mesaje în această categorie</string>
+    <string name="inbox_loading">Se organizează mesajele…</string>
+    <string name="inbox_category">Schimbă categoria</string>
+    <string name="inbox_uncategorized">Fără categorie</string>
+    <string name="inbox_ignore">Exclude din totaluri</string>
+    <string name="inbox_expenses">Cheltuieli estimate</string>
+    <string name="inbox_income">Venit</string>
+    <string name="inbox_out">Ieșiri</string>
+    <string name="inbox_previous">Perioada anterioară</string>
+    <string name="inbox_incomplete">Unele tranzacții nu au fost identificate</string>
+    <string name="inbox_none">Nu s-au detectat cheltuieli în această perioadă</string>
+    <string name="inbox_currency">Monedă</string>
+    <string name="inbox_error">Fila nu a putut fi încărcată</string>
+    <string name="inbox_incoming">Intrări</string>
+    <string name="inbox_fees">Comisioane</string>
+    <string name="inbox_refunds">Rambursări</string>
+    <string name="inbox_transfers">Transferuri</string>
+    <string name="inbox_withdrawals">Retrageri</string>
+    <string name="inbox_reveal">Arată sumele</string>
+    <string name="inbox_amount">Sumă</string>
+    <string name="inbox_internal">Transfer intern</string>
+    <string name="inbox_separate">Numără separat</string>
+</resources>

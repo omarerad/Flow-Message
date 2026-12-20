@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Kabuuang gastos</string>
+    <string name="inbox_average">Average bawat araw</string>
+    <string name="inbox_net">Netong daloy ng pera</string>
+    <string name="inbox_highest">Pinakamalaking gastos</string>
+    <string name="inbox_summary">Ipakita ang buod ng gastos</string>
+    <string name="inbox_estimate">Tinatayang gastos at kita mula sa mga mensaheng pinansyal</string>
+    <string name="inbox_include">Isamang mga salita</string>
+    <string name="inbox_exclude">Ibukod na mga salita</string>
+    <string name="inbox_commas">Paghiwalayin gamit ang kuwit</string>
+    <string name="inbox_all">Lahat ng kondisyon</string>
+    <string name="inbox_any">Kahit isang kondisyon</string>
+    <string name="inbox_empty">Wala pang mensahe sa kategoryang ito</string>
+    <string name="inbox_loading">Inaayos ang mga mensahe…</string>
+    <string name="inbox_category">Baguhin ang kategorya</string>
+    <string name="inbox_uncategorized">Walang kategorya</string>
+    <string name="inbox_ignore">Ibukod sa kabuuan</string>
+    <string name="inbox_expenses">Tinatayang gastos</string>
+    <string name="inbox_income">Kita</string>
+    <string name="inbox_out">Pera palabas</string>
+    <string name="inbox_previous">Nakaraang panahon</string>
+    <string name="inbox_incomplete">May mga transaksyong hindi natukoy</string>
+    <string name="inbox_none">Walang nakitang gastos sa panahong ito</string>
+    <string name="inbox_currency">Pera</string>
+    <string name="inbox_error">Hindi ma-load ang tab</string>
+    <string name="inbox_incoming">Pera papasok</string>
+    <string name="inbox_fees">Mga bayarin</string>
+    <string name="inbox_refunds">Mga refund</string>
+    <string name="inbox_transfers">Mga paglilipat</string>
+    <string name="inbox_withdrawals">Mga withdrawal</string>
+    <string name="inbox_reveal">Ipakita ang halaga</string>
+    <string name="inbox_amount">Halaga</string>
+    <string name="inbox_internal">Panloob na paglipat</string>
+    <string name="inbox_separate">Bilangin nang hiwalay</string>
+</resources>

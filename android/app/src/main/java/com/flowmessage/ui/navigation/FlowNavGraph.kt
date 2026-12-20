@@ -135,7 +135,8 @@ fun FlowNavGraph(
     LaunchedEffect(startDestination, currentEntry != null) {
         if (startDestination == Route.SettingsAppearance && currentEntry != null && !appearanceRestored) {
             appearanceRestored = true
-            if (navController.currentDestination?.hasRoute<Route.SettingsHome>() == true) {
+            if (navController.currentDestination?.hasRoute<Route.Home>() == true) {
+                navController.navigate(Route.SettingsHome)
                 navController.navigate(Route.SettingsAppearance)
             }
         }
@@ -509,7 +510,7 @@ fun FlowNavGraph(
     }) {
         NavHost(
             navController = navController,
-            startDestination = if (startDestination == Route.SettingsAppearance) Route.SettingsHome else startDestination,
+            startDestination = if (startDestination == Route.SettingsAppearance) Route.Home else startDestination,
             modifier = Modifier.fillMaxSize(),
             enterTransition = {
                 if (chatGrant?.first == targetState) EnterTransition.None

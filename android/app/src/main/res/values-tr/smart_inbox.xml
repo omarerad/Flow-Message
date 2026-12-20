@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Toplam gider</string>
+    <string name="inbox_average">Günlük ortalama</string>
+    <string name="inbox_net">Net nakit akışı</string>
+    <string name="inbox_highest">En yüksek gider</string>
+    <string name="inbox_summary">Harcama özetini göster</string>
+    <string name="inbox_estimate">Finansal mesajlardan tahmini gider ve gelir</string>
+    <string name="inbox_include">Anahtar kelimeleri dahil et</string>
+    <string name="inbox_exclude">Anahtar kelimeleri hariç tut</string>
+    <string name="inbox_commas">Girdileri virgülle ayırın</string>
+    <string name="inbox_all">Tüm koşullar</string>
+    <string name="inbox_any">Herhangi bir koşul</string>
+    <string name="inbox_empty">Bu kategoride henüz mesaj yok</string>
+    <string name="inbox_loading">Mesajlar düzenleniyor…</string>
+    <string name="inbox_category">Kategoriyi değiştir</string>
+    <string name="inbox_uncategorized">Kategorisiz</string>
+    <string name="inbox_ignore">Toplamlara dahil etme</string>
+    <string name="inbox_expenses">Tahmini gider</string>
+    <string name="inbox_income">Gelir</string>
+    <string name="inbox_out">Çıkan para</string>
+    <string name="inbox_previous">Önceki dönem</string>
+    <string name="inbox_incomplete">Bazı işlemler tanımlanamadı</string>
+    <string name="inbox_none">Bu dönemde gider algılanmadı</string>
+    <string name="inbox_currency">Para birimi</string>
+    <string name="inbox_error">Sekme yüklenemedi</string>
+    <string name="inbox_incoming">Giren para</string>
+    <string name="inbox_fees">Ücretler</string>
+    <string name="inbox_refunds">İadeler</string>
+    <string name="inbox_transfers">Transferler</string>
+    <string name="inbox_withdrawals">Para çekme</string>
+    <string name="inbox_reveal">Tutarları göster</string>
+    <string name="inbox_amount">Tutar</string>
+    <string name="inbox_internal">Dahili transfer</string>
+    <string name="inbox_separate">Ayrı say</string>
+</resources>

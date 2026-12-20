@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">총 지출</string>
+    <string name="inbox_average">일평균</string>
+    <string name="inbox_net">순현금 흐름</string>
+    <string name="inbox_highest">최고 지출액</string>
+    <string name="inbox_summary">지출 요약 표시</string>
+    <string name="inbox_estimate">금융 메시지 기반 예상 지출 및 소득</string>
+    <string name="inbox_include">포함할 키워드</string>
+    <string name="inbox_exclude">제외할 키워드</string>
+    <string name="inbox_commas">쉼표로 구분하세요</string>
+    <string name="inbox_all">모든 조건 충족</string>
+    <string name="inbox_any">한 가지 이상 충족</string>
+    <string name="inbox_empty">이 카테고리에 메시지가 없습니다</string>
+    <string name="inbox_loading">메시지 정리 중…</string>
+    <string name="inbox_category">카테고리 변경</string>
+    <string name="inbox_uncategorized">미분류</string>
+    <string name="inbox_ignore">합계에서 제외</string>
+    <string name="inbox_expenses">예상 지출</string>
+    <string name="inbox_income">소득</string>
+    <string name="inbox_out">출금액</string>
+    <string name="inbox_previous">이전 기간</string>
+    <string name="inbox_incomplete">일부 거래를 확인하지 못했습니다</string>
+    <string name="inbox_none">이 기간에 감지된 지출이 없습니다</string>
+    <string name="inbox_currency">통화</string>
+    <string name="inbox_error">탭을 불러올 수 없습니다</string>
+    <string name="inbox_incoming">입금액</string>
+    <string name="inbox_fees">수수료</string>
+    <string name="inbox_refunds">환불</string>
+    <string name="inbox_transfers">이체</string>
+    <string name="inbox_withdrawals">인출</string>
+    <string name="inbox_reveal">금액 표시</string>
+    <string name="inbox_amount">금액</string>
+    <string name="inbox_internal">내부 이체</string>
+    <string name="inbox_separate">별도 집계</string>
+</resources>

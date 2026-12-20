@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">总支出</string>
+    <string name="inbox_average">日均支出</string>
+    <string name="inbox_net">净现金流</string>
+    <string name="inbox_highest">最大单笔支出</string>
+    <string name="inbox_summary">显示支出摘要</string>
+    <string name="inbox_estimate">根据金融短信估算的支出和收入</string>
+    <string name="inbox_include">包含关键词</string>
+    <string name="inbox_exclude">排除关键词</string>
+    <string name="inbox_commas">用英文逗号分隔多个条目</string>
+    <string name="inbox_all">满足全部条件</string>
+    <string name="inbox_any">满足任一条件</string>
+    <string name="inbox_empty">此类别暂无消息</string>
+    <string name="inbox_loading">正在整理消息…</string>
+    <string name="inbox_category">更改类别</string>
+    <string name="inbox_uncategorized">未分类</string>
+    <string name="inbox_ignore">不计入总额</string>
+    <string name="inbox_expenses">估算支出</string>
+    <string name="inbox_income">收入</string>
+    <string name="inbox_out">流出</string>
+    <string name="inbox_previous">上一时段</string>
+    <string name="inbox_incomplete">部分交易无法识别</string>
+    <string name="inbox_none">此期间未检测到支出</string>
+    <string name="inbox_currency">货币</string>
+    <string name="inbox_error">无法加载标签页</string>
+    <string name="inbox_incoming">流入</string>
+    <string name="inbox_fees">手续费</string>
+    <string name="inbox_refunds">退款</string>
+    <string name="inbox_transfers">转账</string>
+    <string name="inbox_withdrawals">取款</string>
+    <string name="inbox_reveal">显示金额</string>
+    <string name="inbox_amount">金额</string>
+    <string name="inbox_internal">内部转账</string>
+    <string name="inbox_separate">单独计算</string>
+</resources>

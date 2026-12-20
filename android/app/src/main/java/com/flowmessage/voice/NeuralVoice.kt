@@ -271,8 +271,9 @@ class NeuralVoice(private val scope: CoroutineScope, private val root: File, pri
                         } else check(delivered == audio.samples.size)
                     }
                     trace.mark("generated")
-                    if (android.util.Log.isLoggable("FlowSpeech", android.util.Log.DEBUG))
-                        android.util.Log.d("FlowSpeech","compute=$compute rtf=${compute*sampleRate/1000f/frames} generated=${SystemClock.elapsedRealtime()-requested}")
+                    val tag = "FlowSpeech"
+                    if (android.util.Log.isLoggable(tag, android.util.Log.DEBUG))
+                        android.util.Log.d(tag,"compute=$compute rtf=${compute*sampleRate/1000f/frames} generated=${SystemClock.elapsedRealtime()-requested}")
                 } finally {
                     queue.close()
                 }

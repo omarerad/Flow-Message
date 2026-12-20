@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">รายจ่ายทั้งหมด</string>
+    <string name="inbox_average">ค่าเฉลี่ยต่อวัน</string>
+    <string name="inbox_net">กระแสเงินสดสุทธิ</string>
+    <string name="inbox_highest">รายจ่ายสูงสุด</string>
+    <string name="inbox_summary">แสดงสรุปค่าใช้จ่าย</string>
+    <string name="inbox_estimate">ประมาณรายจ่ายและรายได้จากข้อความการเงิน</string>
+    <string name="inbox_include">รวมคำสำคัญ</string>
+    <string name="inbox_exclude">ยกเว้นคำสำคัญ</string>
+    <string name="inbox_commas">คั่นรายการด้วยจุลภาค</string>
+    <string name="inbox_all">ตรงทุกเงื่อนไข</string>
+    <string name="inbox_any">ตรงบางเงื่อนไข</string>
+    <string name="inbox_empty">ยังไม่มีข้อความในหมวดนี้</string>
+    <string name="inbox_loading">กำลังจัดข้อความ…</string>
+    <string name="inbox_category">เปลี่ยนหมวดหมู่</string>
+    <string name="inbox_uncategorized">ไม่มีหมวดหมู่</string>
+    <string name="inbox_ignore">ไม่นับในยอดรวม</string>
+    <string name="inbox_expenses">รายจ่ายโดยประมาณ</string>
+    <string name="inbox_income">รายได้</string>
+    <string name="inbox_out">เงินออก</string>
+    <string name="inbox_previous">ช่วงก่อนหน้า</string>
+    <string name="inbox_incomplete">ระบุบางธุรกรรมไม่ได้</string>
+    <string name="inbox_none">ไม่พบรายจ่ายในช่วงนี้</string>
+    <string name="inbox_currency">สกุลเงิน</string>
+    <string name="inbox_error">โหลดแท็บไม่ได้</string>
+    <string name="inbox_incoming">เงินเข้า</string>
+    <string name="inbox_fees">ค่าธรรมเนียม</string>
+    <string name="inbox_refunds">เงินคืน</string>
+    <string name="inbox_transfers">โอนเงิน</string>
+    <string name="inbox_withdrawals">ถอนเงิน</string>
+    <string name="inbox_reveal">แสดงจำนวนเงิน</string>
+    <string name="inbox_amount">จำนวนเงิน</string>
+    <string name="inbox_internal">โอนภายใน</string>
+    <string name="inbox_separate">นับแยก</string>
+</resources>

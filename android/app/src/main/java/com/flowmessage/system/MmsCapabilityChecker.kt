@@ -130,20 +130,15 @@ class MmsCapabilityChecker @Inject constructor(
         )
     }
 
-    fun resolveActiveSubId(requestedSubId: Int): Int {
-        if (requestedSubId > 0) return requestedSubId
-        val defaultSmsSub = SubscriptionManager.getDefaultSmsSubscriptionId()
-        if (defaultSmsSub > 0) return defaultSmsSub
-        if (ContextCompat.checkSelfPermission(
-                context,
-                android.Manifest.permission.READ_PHONE_STATE
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            val subManager = context.getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE) as? SubscriptionManager
-            val firstActive = runCatching { subManager?.activeSubscriptionInfoList?.firstOrNull()?.subscriptionId }.getOrNull()
-            if (firstActive != null && firstActive > 0) return firstActive
-        }
-        return SubscriptionManager.INVALID_SUBSCRIPTION_ID
+    fun resolveActiveSubId(requestedSubId: Int, simSlot: Int? = null): Int {
+        val canRead = ContextCompat.checkSelfPermission(
+            context, android.Manifest.permission.READ_PHONE_STATE
+        ) == PackageManager.PERMISSION_GRANTED
+        val slots = if (canRead) runCatching {
+            context.getSystemService(SubscriptionManager::class.java).activeSubscriptionInfoList
+                ?.associate { it.simSlotIndex + 1 to it.subscriptionId }
+        }.getOrNull() else null
+        return selectMmsSubscription(requestedSubId, simSlot, SubscriptionManager.getDefaultSmsSubscriptionId(), slots)
     }
 
     fun resolveSmsManager(subId: Int): SmsManager {
@@ -157,4 +152,14 @@ class MmsCapabilityChecker @Inject constructor(
             SmsManager.getDefault()
         }
     }
+}
+
+// Slot numbers in the composer are one-based. Never silently move a send to another SIM.
+internal fun selectMmsSubscription(requested: Int, slot: Int?, default: Int, active: Map<Int, Int>?): Int {
+    val invalid = SubscriptionManager.INVALID_SUBSCRIPTION_ID
+    if (requested > 0) return if (active == null || requested in active.values) requested else invalid
+    if (slot != null && slot > 0 && active != null) return active[slot] ?: invalid
+    if (slot != null && slot > 1 && active == null) return invalid
+    if (default > 0 && (active == null || default in active.values)) return default
+    return active?.values?.singleOrNull() ?: invalid
 }

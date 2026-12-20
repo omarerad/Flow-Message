@@ -33,7 +33,7 @@ class SpamProtectionTest {
     fun migrationAndFeedbackSurviveReopening(): Unit = runBlocking {
         val name = "spam-fixture-${UUID.randomUUID()}.db"
         val builder = { Room.databaseBuilder(context, AppDatabase::class.java, name)
-            .addMigrations(AppModule.MIGRATION_6_7).build() }
+            .addMigrations(AppModule.MIGRATION_6_7, AppModule.MIGRATION_7_8).build() }
         suspend fun withDatabase(action: suspend (AppDatabase) -> Unit) {
             val database = builder()
             try {
@@ -46,6 +46,7 @@ class SpamProtectionTest {
             withDatabase { it.openHelper.writableDatabase }
             // Reconstruct the v6 layout with a pre-upgrade row using a disposable database.
             SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READWRITE).use {
+                it.execSQL("DROP TABLE inbox_index")
                 it.execSQL("DROP TABLE spam_metadata")
                 it.execSQL("CREATE TABLE IF NOT EXISTS migration_fixture (id INTEGER PRIMARY KEY)")
                 it.execSQL("INSERT INTO migration_fixture VALUES (42)")

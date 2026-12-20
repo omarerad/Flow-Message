@@ -1,0 +1,40 @@
+filter,expected,actual,missing,extra,duplicates
+all,520,520,0,0,0
+unread,40,40,0,0,0
+personal,40,40,0,0,0
+transactions,40,40,0,0,0
+otp,40,40,0,0,0
+promotions,40,40,0,0,0
+orders,40,40,0,0,0
+bills,40,40,0,0,0
+travel,40,40,0,0,0
+telecom,40,40,0,0,0
+security,40,40,0,0,0
+appointments,40,40,0,0,0
+updates,40,40,0,0,0
+otp-inbox,40,40,0,0,0
+favourites,40,40,0,0,0
+contacts,40,40,0,0,0
+unknown,480,480,0,0,0
+groups,40,40,0,0,0
+drafts,40,40,0,0,0
+unanswered,40,40,0,0,0
+failed,40,40,0,0,0
+pinned,40,40,0,0,0
+today,40,40,0,0,0
+yesterday,40,40,0,0,0
+this_week,120,120,0,0,0
+week,160,160,0,0,0
+last_15_days,200,200,0,0,0
+this_month,240,240,0,0,0
+month,40,40,0,0,0
+last_3_months,360,360,0,0,0
+last_6_months,400,400,0,0,0
+this_year,320,320,0,0,0
+year,120,120,0,0,0
+range,80,80,0,0,0
+SIM 1,40,40,0,0,0
+SIM 2,40,40,0,0,0
+Custom keywords,40,40,0,0,0
+Custom sender,40,40,0,0,0
+Custom match all,40,40,0,0,0

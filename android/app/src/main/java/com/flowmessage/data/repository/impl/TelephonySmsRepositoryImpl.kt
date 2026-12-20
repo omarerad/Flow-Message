@@ -409,9 +409,13 @@ class TelephonySmsRepositoryImpl @Inject constructor(
     @OptIn(FlowPreview::class)
     private val observedOtpMessages = flow {
         var index = emptyMap<String, Pair<String, OtpDetectionResult>>()
-        combine(telephonyChanges, deletedTombstoneDao.observeAll().distinctUntilChanged()) { _, tombstones ->
-            tombstones
-        }.debounce(90).collect { tombstones ->
+        val manual = settingsDataStore.settingsFlow.map { settings ->
+            settings.inboxOverrides.filterValues { it == HomeMessageFilter.OTP.id }.keys
+        }.distinctUntilChanged()
+        combine(telephonyChanges, deletedTombstoneDao.observeAll().distinctUntilChanged(), manual) { _, tombstones, keys ->
+            tombstones to keys
+        }.debounce(90).collect { (tombstones, keys) ->
+            val ids = keys.mapTo(hashSetOf()) { it.substringBefore(':') }
             val removedMessages = tombstones
                 .filter { it.type == DeletedTombstoneEntity.TYPE_MESSAGE }
                 .mapTo(HashSet()) { it.targetId }
@@ -420,9 +424,9 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                 .mapTo(HashSet()) { it.targetId }
             val candidates = try {
                 if (hasReadSmsPermission()) {
-                    val sms = queryOtpSmsCandidates()
+                    val sms = queryOtpSmsCandidates(manualIds = ids)
                     val mms = try {
-                        mmsProviderRepository.queryOtpMmsCandidates()
+                        mmsProviderRepository.queryOtpMmsCandidates(ids)
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Exception) {
@@ -443,17 +447,22 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                 val previouslyClassified = index[candidate.id]?.takeIf { it.first == candidate.text }
                 val entry = previouslyClassified ?: (candidate.text to OtpExtractor.classifyForCategory(candidate.text))
                 nextIndex[candidate.id] = entry
-                candidate.copy(code = entry.second.otpCode).takeIf { entry.second.isOtp }
+                val paymentCode = com.flowmessage.data.model.SmartInbox.paymentOtp(candidate.text)
+                candidate.copy(code = entry.second.otpCode ?: paymentCode).takeIf {
+                    entry.second.isOtp || paymentCode != null || candidate.correctionKey in keys
+                }
             }
             index = nextIndex
             emit(matches.sortedByDescending(OtpMessage::timestamp))
         }
     }.distinctUntilChanged().shareIn(observationScope, SharingStarted.Lazily, replay = 1)
 
-    private suspend fun queryOtpSmsCandidates(before: Long? = null): List<OtpMessage> {
+    private suspend fun queryOtpSmsCandidates(before: Long? = null, manualIds: Set<String> = emptySet()): List<OtpMessage> {
         val coroutine = currentCoroutineContext()
         val hints = OtpExtractor.categoryHints
-        val keywords = hints.joinToString(" OR ") { "body LIKE ?" }
+        val ids = manualIds.mapNotNull { it.removePrefix("msg_").toLongOrNull() }
+        val keywords = hints.joinToString(" OR ") { "body LIKE ?" } +
+            if (ids.isEmpty()) "" else " OR _id IN (${ids.joinToString()})"
         val age = if (before != null) " AND date < ?" else ""
         val args = arrayOf(Telephony.Sms.MESSAGE_TYPE_INBOX.toString()) + hints.map { "%$it%" } + listOfNotNull(before?.toString())
         return buildList {
@@ -1194,6 +1203,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                             otpCode = otp.otpCode,
                             otpWarning = otp.otpWarning,
                             status = status,
+                            outgoingRecipients = if (isMe && senderAddressIdx >= 0) listOfNotNull(c.getString(senderAddressIdx)) else emptyList(),
                             senderAddress = if (senderAddressIdx >= 0 && !isMe) c.getString(senderAddressIdx) else null
                         )
                     )
@@ -1230,8 +1240,10 @@ class TelephonySmsRepositoryImpl @Inject constructor(
         simSlot: Int,
         subId: Int,
         threadId: String?,
-        feedbackBatch: SmsFeedbackBatch?
+        feedbackBatch: SmsFeedbackBatch?,
+        retry: Message?
     ): Result<Message> = withContext(Dispatchers.IO) {
+        var storedBody: String? = null
         var outboxUri: Uri? = null
         runCatching {
             check(isDefaultSmsAppSync()) { "Default SMS role required" }
@@ -1248,8 +1260,10 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             val now = System.currentTimeMillis()
             val msgId = "msg_$now"
             val settings = runCatching { settingsDataStore.getSettings() }.getOrDefault(AppSettings())
-            val cleanBody = settings.withSmsSignature(body)
+            val existing = retry?.takeUnless { it.id.startsWith("pending-") }
+            val cleanBody = if (existing == null) settings.withSmsSignature(body) else existing.text
 
+            storedBody = cleanBody
             val isAirplaneMode = Settings.Global.getInt(
                 context.contentResolver,
                 Settings.Global.AIRPLANE_MODE_ON,
@@ -1257,7 +1271,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             ) != 0
 
             if (isAirplaneMode) {
-                runCatching {
+                if (retry == null) runCatching {
                     val failValues = ContentValues().apply {
                         put("address", cleanDest)
                         put("body", cleanBody)
@@ -1266,7 +1280,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                         put("type", 5)
                         put("status", 64)
                     }
-                    context.contentResolver.insert(Uri.parse("content://sms/failed"), failValues)
+                    outboxUri = context.contentResolver.insert(Uri.parse("content://sms/failed"), failValues)
                 }
                 val errMsg = "Airplane mode is active. Turn off airplane mode to send SMS."
                 smsEventBus.tryEmit(SmsEvent.MessageStatusChanged(msgId, MessageStatus.FAILED, errMsg))
@@ -1287,7 +1301,9 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             }
 
             var resolvedThreadId = threadId?.takeIf { it.isNotBlank() } ?: ""
-            val uri = checkNotNull(context.contentResolver.insert(Telephony.Sms.Outbox.CONTENT_URI, initialValues)) {
+            val uri = if (existing != null) {
+                context.contentResolver.retryFailedSms(existing, cleanDest, resolvedSubId)
+            } else checkNotNull(context.contentResolver.insert(Telephony.Sms.Outbox.CONTENT_URI, initialValues)) {
                 "Unable to save outgoing SMS"
             }
             outboxUri = uri
@@ -1311,7 +1327,9 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                 deletedTombstoneDao.deleteByTarget(resolvedThreadId, DeletedTombstoneEntity.TYPE_CONVERSATION)
             }
 
+            val attempt = if (existing == null) insertedId else "$insertedId-$now"
             val sentIntent = Intent(context, ScheduledSmsReceiver::class.java).apply {
+                putExtra(ScheduledSmsReceiver.EXTRA_SEND_ATTEMPT, attempt)
                 action = ScheduledSmsReceiver.ACTION_SMS_SENT
                 putExtra(ScheduledSmsReceiver.EXTRA_NORMAL_MSG_ID, insertedId)
                 putExtra(ScheduledSmsReceiver.EXTRA_SMS_ROW_ID, rowId)
@@ -1322,13 +1340,13 @@ class TelephonySmsRepositoryImpl @Inject constructor(
                 }
             }
             val parts = smsManager.divideMessage(cleanBody)
-            val sentIntents = ScheduledSmsReceiver.partCallbacks(context, sentIntent, insertedId, parts.size)
+            val sentIntents = ScheduledSmsReceiver.partCallbacks(context, sentIntent, attempt, parts.size)
 
             val deliveryIntents = if (settings.deliveryReportsEnabled) {
                 val deliveryIntent = Intent(sentIntent).apply {
                     action = ScheduledSmsReceiver.ACTION_SMS_DELIVERED
                 }
-                ScheduledSmsReceiver.partCallbacks(context, deliveryIntent, insertedId, parts.size)
+                ScheduledSmsReceiver.partCallbacks(context, deliveryIntent, attempt, parts.size)
             } else {
                 null
             }
@@ -1337,6 +1355,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             val timeStr = formatTimeOnly(now, settings.use24HourTime)
             val sentMessage = Message(
                 id = insertedId,
+                outgoingRecipients = listOf(recipientAddress),
                 sender = MessageSender.ME,
                 text = cleanBody,
                 timestamp = timeStr,
@@ -1348,7 +1367,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             suppressObserverClearUntilMs = System.currentTimeMillis() + 1500L
             if (resolvedThreadIdFinal.isNotEmpty()) {
                 messagesCache.get(resolvedThreadIdFinal)?.let { existing ->
-                    messagesCache.put(resolvedThreadIdFinal, existing + sentMessage)
+                    messagesCache.put(resolvedThreadIdFinal, existing.filterNot { it.id == insertedId } + sentMessage)
                 }
             }
             invalidateConversations()
@@ -1373,6 +1392,9 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             if (feedbackBatch != null) ScheduledSmsReceiver.playSendResult(
                 context, feedbackBatch, SmsManager.RESULT_ERROR_GENERIC_FAILURE
             )
+        }.recoverCatching { error ->
+            val id = outboxUri?.lastPathSegment ?: throw error
+            throw com.flowmessage.data.model.StoredSendFailure("msg_$id", storedBody, error)
         }
     }
 
@@ -1388,10 +1410,12 @@ class TelephonySmsRepositoryImpl @Inject constructor(
         subject: String?,
         simSlot: Int,
         subId: Int,
-        threadId: String?
+        threadId: String?,
+        retry: Message?
     ): Result<Message> = withContext(Dispatchers.IO) {
         val settings = runCatching { settingsDataStore.getSettings() }.getOrDefault(AppSettings())
-        val resolvedSubId = resolveSubId(simSlot, subId)
+        val resolvedSubId = mmsCapabilityChecker.resolveActiveSubId(subId, simSlot)
+        if (resolvedSubId <= 0) return@withContext Result.failure(IllegalStateException("Select an active MMS SIM."))
         val result = mmsSender.sendMms(
             recipients = recipients,
             body = body,
@@ -1399,6 +1423,7 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             subject = subject,
             simSlot = simSlot,
             requestedSubId = resolvedSubId,
+            retry = retry?.takeUnless { it.id.startsWith("pending-") },
             threadId = threadId,
             settings = settings
         )
@@ -1410,9 +1435,8 @@ class TelephonySmsRepositoryImpl @Inject constructor(
             }
             suppressObserverClearUntilMs = System.currentTimeMillis() + 1500L
             if (resolvedThreadId.isNotEmpty()) {
-                messagesCache.get(resolvedThreadId)?.let { existing ->
-                    messagesCache.put(resolvedThreadId, existing + sentMessage)
-                }
+                // A fast callback may already have committed a terminal state.
+                invalidateThreadMessages(resolvedThreadId)
             }
             invalidateConversations()
         }
@@ -2411,4 +2435,23 @@ class TelephonySmsRepositoryImpl @Inject constructor(
         }
         return getCachedFormatter(pattern).format(Date(millis))
     }
+}
+
+internal fun android.content.ContentResolver.retryFailedSms(
+    existing: Message, cleanDest: String, resolvedSubId: Int
+): Uri {
+    val cleanBody = existing.text
+    require(existing.id.startsWith("msg_") && existing.status == MessageStatus.FAILED)
+    val id = existing.id.removePrefix("msg_").toLong()
+    val values = ContentValues().apply {
+        put("type", Telephony.Sms.MESSAGE_TYPE_OUTBOX)
+        put("status", Telephony.Sms.STATUS_NONE)
+        put("error_code", 0)
+        if (resolvedSubId > 0) put("sub_id", resolvedSubId)
+    }
+    val updated = update(Telephony.Sms.CONTENT_URI, values,
+        "_id = ? AND address = ? AND body = ? AND (type = 5 OR (type = 2 AND status = 64))",
+        arrayOf(id.toString(), cleanDest, cleanBody))
+    check(updated == 1) { "Message is no longer available for retry" }
+    return ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI, id)
 }

@@ -27,11 +27,11 @@ class MmsReceiver : BroadcastReceiver() {
         val action = intent.action ?: return
         val type = intent.type?.lowercase()
         if (action != Telephony.Sms.Intents.WAP_PUSH_DELIVER_ACTION) {
-            Log.d(TAG, "Ignoring non-WAP_PUSH_DELIVER action=$action")
+            Log.d(TAG, "Ignoring non-WAP_PUSH_DELIVER action")
             return
         }
         if (type != MIME_MMS) {
-            Log.d(TAG, "Ignoring non-MMS WAP push type=$type")
+            Log.d(TAG, "Ignoring non-MMS WAP push type")
             return
         }
 
@@ -51,7 +51,7 @@ class MmsReceiver : BroadcastReceiver() {
         }
     }
 
-    private suspend fun handleIncomingMmsNotification(
+    internal suspend fun handleIncomingMmsNotification(
         context: Context,
         pduData: ByteArray,
         subId: Int
@@ -70,6 +70,7 @@ class MmsReceiver : BroadcastReceiver() {
             return
         }
 
+        Log.d(TAG, "Parsed MMS notification bytes=${pduData.size} sub=$subId")
         val settings = runCatching { settingsDataStore.getSettings() }.getOrDefault(AppSettings())
         val isRoaming = isDeviceRoaming(context, subId)
         val shouldAutoRetrieve = settings.mmsAutoRetrieve && (!isRoaming || settings.mmsAutoRetrieveRoaming)

@@ -62,6 +62,7 @@ class PduReader(private val input: InputStream) {
     }
 
     fun readBytes(length: Int): ByteArray {
+        require(length in 0..(8 * 1024 * 1024))
         val out = ByteArray(length)
         var offset = 0
         if (pushedBack != -1 && length > 0) {
@@ -120,10 +121,10 @@ class PduReader(private val input: InputStream) {
         var count = 0
         while (true) {
             val b = requireOctet()
+            require(count < 5 && result <= (Int.MAX_VALUE ushr 7))
             result = (result shl 7) or (b and 0x7F)
             count++
             if ((b and 0x80) == 0) return result
-            if (count > 5) throw IOException("Malformed uintvar in MMS PDU")
         }
     }
 
@@ -172,6 +173,7 @@ class PduReader(private val input: InputStream) {
         }
         var current = first
         while (current != 0) {
+            require(out.size() < 65536)
             out.write(current)
             current = requireOctet()
         }
@@ -201,7 +203,8 @@ class PduReader(private val input: InputStream) {
             rawBytes
         }
         val cs = PduHeaders.charsetForMib(charset)
-        return EncodedStringValue(charset, String(trimmed, cs))
+        val offset = if (trimmed.firstOrNull()?.toInt() == 0x7f) 1 else 0
+        return EncodedStringValue(charset, String(trimmed, offset, trimmed.size - offset, cs))
     }
 
     fun readContentType(): ContentTypeInfo {
@@ -238,8 +241,7 @@ class PduReader(private val input: InputStream) {
         var relatedType: String? = null
 
         while (bytesRead - startBytes < length) {
-            val paramTag = readOctet()
-            if (paramTag == -1) break
+            val paramTag = requireOctet()
             when (paramTag) {
                 PduHeaders.PARAM_CHARSET -> {
                     val p = peekOctet()
@@ -287,9 +289,7 @@ class PduReader(private val input: InputStream) {
         }
 
         val over = (bytesRead - startBytes) - length
-        if (over < 0) {
-            skipBytes(-over)
-        }
+        require(over == 0L) { "Invalid Content-Type length" }
 
         return ContentTypeInfo(
             mimeType = mimeType,

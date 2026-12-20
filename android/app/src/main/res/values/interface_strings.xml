@@ -46,6 +46,7 @@
     <string name="unread_dot">Unread dot</string>
     <string name="unread_dot_description">Show a dot by the contact photo instead of a count.</string>
     <string name="add_home_tab">Add home tab</string>
+    <string name="manage_home_tabs">Manage tabs</string>
     <string name="launcher_app_name">Home screen app name</string>
     <string name="sms_signature">SMS signature</string>
     <string name="sms_signature_description">Add a signature to outgoing SMS.</string>

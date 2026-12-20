@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Total pengeluaran</string>
+    <string name="inbox_average">Rata-rata harian</string>
+    <string name="inbox_net">Arus kas bersih</string>
+    <string name="inbox_highest">Pengeluaran terbesar</string>
+    <string name="inbox_summary">Tampilkan ringkasan pengeluaran</string>
+    <string name="inbox_estimate">Perkiraan pengeluaran dan pendapatan dari pesan keuangan</string>
+    <string name="inbox_include">Sertakan kata kunci</string>
+    <string name="inbox_exclude">Kecualikan kata kunci</string>
+    <string name="inbox_commas">Pisahkan dengan koma</string>
+    <string name="inbox_all">Semua kondisi</string>
+    <string name="inbox_any">Salah satu kondisi</string>
+    <string name="inbox_empty">Belum ada pesan dalam kategori ini</string>
+    <string name="inbox_loading">Mengatur pesan…</string>
+    <string name="inbox_category">Ubah kategori</string>
+    <string name="inbox_uncategorized">Tanpa kategori</string>
+    <string name="inbox_ignore">Kecualikan dari total</string>
+    <string name="inbox_expenses">Perkiraan pengeluaran</string>
+    <string name="inbox_income">Pendapatan</string>
+    <string name="inbox_out">Uang keluar</string>
+    <string name="inbox_previous">Periode sebelumnya</string>
+    <string name="inbox_incomplete">Beberapa transaksi tidak dikenali</string>
+    <string name="inbox_none">Tidak ada pengeluaran terdeteksi pada periode ini</string>
+    <string name="inbox_currency">Mata uang</string>
+    <string name="inbox_error">Tab tidak dapat dimuat</string>
+    <string name="inbox_incoming">Uang masuk</string>
+    <string name="inbox_fees">Biaya</string>
+    <string name="inbox_refunds">Pengembalian dana</string>
+    <string name="inbox_transfers">Transfer</string>
+    <string name="inbox_withdrawals">Penarikan</string>
+    <string name="inbox_reveal">Tampilkan jumlah</string>
+    <string name="inbox_amount">Jumlah</string>
+    <string name="inbox_internal">Transfer internal</string>
+    <string name="inbox_separate">Hitung terpisah</string>
+</resources>

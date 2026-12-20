@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.4.1
+
+- Added more inbox tabs.
+- Improved MMS handling.
+- Added an expense tracker with an inbox spending summary.
+- Added options to resend or delete failed messages.
 
 ## 1.4.0
 
@@ -57,42 +62,29 @@
 - Settings now automatically fills in profile details from your own contact card when available.
 - Minor fixes and improvements.
 
-## 1.0.0
-
-- First public production release of Flow Message.
-- Includes SMS and MMS, searchable conversations, scheduled SMS, notes and reminders, and home-screen widgets.
-- Includes custom themes and wallpapers, privacy controls, local backup and restore, and verified GitHub updates.
-- Provides ARMv7, ARM64, and universal APKs signed with the same production certificate.
-
 ## 1.0.4
 
-- Add a minimal AXEON profile card below the Flow Message logo and version on the About page.
-- Show the @omarerad GitHub avatar and link to the public profile.
+- You can now open the developer’s GitHub profile from About.
 
 ## 1.0.3
 
-- Show update details in the existing modal with a scrollable changelog and fixed Download update and Cancel buttons.
-- Keep Continue visible while scrolling the changelog after an update.
-- Use the collection theme's modal color for sheet and menu backgrounds.
+- Scroll through release notes while keeping the update buttons in view.
+- Menus and sheets now match your collection theme.
 
 ## 1.0.2
 
-- Keep the update card visible in the inbox while the feature guide is in progress.
-- Show update details, release notes, and the download action directly on the update page.
+- The inbox update card stays visible during the feature guide.
+- You can read release notes and download updates from the same screen.
 
 ## 1.0.1
 
-- Added About in Settings with version diagnostics, release notes, privacy information, credits, and project links.
-- Added GitHub update checks, verified APK downloads, and local release preparation.
-- Added an inbox update card with access to release details and per-version dismissal.
-- Moved Replay feature guide to Advanced options.
+- Find version details, release notes, privacy information and credits in Settings → About.
+- Check for updates in the app or dismiss an update reminder for a specific version.
+- Replay the feature guide from Advanced options.
 
-## Initial development baseline
+## 1.0.0
 
-Version name in the Android project, with version code 1.
-
-- Prepared the repository, contributor documentation, and Android build verification for public review.
-- SMS and MMS, searchable conversations, favorites, archives, and scheduled texts.
-- Notes, message reminders, launcher shortcuts, widgets, and notification actions.
-- Light and dark appearance, custom themes and wallpapers, and large-screen layouts.
-- Private pages, conversation locks, notification privacy, and local backup and restore.
+- First stable release of Flow Message.
+- Send SMS and MMS, search conversations, schedule texts and add reminders.
+- Personalize your inbox with themes, wallpapers and widgets.
+- Protect private conversations and back up messages locally.

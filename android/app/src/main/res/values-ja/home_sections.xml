@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">スマート</string>
+    <string name="tab_date">日付</string>
+    <string name="tab_personal">個人</string>
+    <string name="tab_transactions">取引</string>
+    <string name="tab_promotions">プロモーション</string>
+    <string name="tab_orders">注文</string>
+    <string name="tab_bills">請求</string>
+    <string name="tab_travel">旅行</string>
+    <string name="tab_telecom">通信</string>
+    <string name="tab_security">セキュリティ</string>
+    <string name="tab_appointments">予約</string>
+    <string name="tab_updates">更新</string>
+    <string name="tab_favourites">お気に入り</string>
+    <string name="tab_unknown">不明</string>
+    <string name="tab_groups">グループ</string>
+    <string name="tab_unanswered">未返信</string>
+    <string name="tab_failed">送信失敗</string>
+    <string name="tab_week">過去7日間</string>
+    <string name="tab_month">先月</string>
+    <string name="tab_year">昨年</string>
+    <string name="tab_range">期間を指定</string>
+    <string name="tab_create">カスタムタブを作成</string>
+    <string name="check_options">オプションを表示</string>
+    <string name="resend">再送信</string>
+</resources>

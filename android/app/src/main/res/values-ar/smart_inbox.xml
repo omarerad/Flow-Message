@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">إجمالي النفقات</string>
+    <string name="inbox_average">المتوسط اليومي</string>
+    <string name="inbox_net">صافي التدفق النقدي</string>
+    <string name="inbox_highest">أعلى نفقة</string>
+    <string name="inbox_summary">إظهار ملخص النفقات</string>
+    <string name="inbox_estimate">نفقات ودخل مقدّران من الرسائل المالية</string>
+    <string name="inbox_include">تضمين كلمات</string>
+    <string name="inbox_exclude">استبعاد كلمات</string>
+    <string name="inbox_commas">افصل العناصر بفواصل</string>
+    <string name="inbox_all">مطابقة الكل</string>
+    <string name="inbox_any">مطابقة أي شرط</string>
+    <string name="inbox_empty">لا رسائل في هذه الفئة بعد</string>
+    <string name="inbox_loading">جارٍ تنظيم الرسائل…</string>
+    <string name="inbox_category">تغيير الفئة</string>
+    <string name="inbox_uncategorized">بلا فئة</string>
+    <string name="inbox_ignore">استبعاد من الإجمالي</string>
+    <string name="inbox_expenses">النفقات المقدرة</string>
+    <string name="inbox_income">الدخل</string>
+    <string name="inbox_out">الأموال الصادرة</string>
+    <string name="inbox_previous">الفترة السابقة</string>
+    <string name="inbox_incomplete">تعذّر تحديد بعض المعاملات</string>
+    <string name="inbox_none">لم تُرصد نفقات لهذه الفترة</string>
+    <string name="inbox_currency">العملة</string>
+    <string name="inbox_error">تعذّر تحميل علامة التبويب</string>
+    <string name="inbox_incoming">الأموال الواردة</string>
+    <string name="inbox_fees">الرسوم</string>
+    <string name="inbox_refunds">المبالغ المستردة</string>
+    <string name="inbox_transfers">التحويلات</string>
+    <string name="inbox_withdrawals">السحوبات</string>
+    <string name="inbox_reveal">إظهار المبالغ</string>
+    <string name="inbox_amount">المبلغ</string>
+    <string name="inbox_internal">تحويل داخلي</string>
+    <string name="inbox_separate">احتساب منفصل</string>
+</resources>

@@ -46,6 +46,9 @@ import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Schedule
@@ -146,6 +149,7 @@ internal fun MessageBubble(
     onOpenUrl: ((String) -> Unit)? = null,
     onOpenMediaViewer: (List<MmsAttachment>, Int) -> Unit = { _, _ -> },
     onRetryMmsDownload: (String) -> Unit = {},
+    onFailedOptions: ((Rect?) -> Unit)? = null,
     onUseFailedContactText: (() -> Unit)? = null,
     onShowError: (String) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -529,8 +533,12 @@ internal fun MessageBubble(
                 horizontal = 16.dp,
                 vertical = ((if (compactPreview) 8 else 11) + spacing).dp
             )
+            val options = onFailedOptions.takeIf {
+                interactive && isMe && !compactPreview && !isBatchSelected &&
+                    !message.isScheduled && message.status == MessageStatus.FAILED
+            }
             val openMessage = {
-                onClick(bubbleCoordsHolder.coords?.takeIf { it.isAttached }?.boundsInWindow())
+                (options ?: onClick)(bubbleCoordsHolder.coords?.takeIf { it.isAttached }?.boundsInWindow())
             }
             val longPressMessage = {
                 interactionFeedback?.feedback(HapticAction.LONG_PRESS_MESSAGE)
@@ -735,20 +743,27 @@ internal fun MessageBubble(
                         }
                     }
 
-                    if (attachedPreview == null) {
-                        messageBody()
-                    } else {
-                        Column(modifier = bodyPadding, content = { messageBody() })
-                        MessageLinkPreview(
-                            preview = attachedPreview,
-                            bubbleColor = colors.background,
-                            allowArtworkUpdates = allowLinkPreviewUpdates,
-                            selectionTint = colors.text.copy(alpha = if (isBatchSelected) 0.20f else 0f),
-                            interactionSource = interactionSource,
-                            onOpenUrl = onOpenUrl,
-                            onLongPress = longPressMessage.takeIf { interactive },
-                            onSelect = openMessage.takeUnless { linkPreviewClicksEnabled }
-                        )
+                    val content: @Composable () -> Unit = {
+                        if (attachedPreview == null) {
+                            messageBody()
+                        } else {
+                            Column(modifier = bodyPadding, content = { messageBody() })
+                            MessageLinkPreview(
+                                preview = attachedPreview,
+                                bubbleColor = colors.background,
+                                allowArtworkUpdates = allowLinkPreviewUpdates,
+                                selectionTint = colors.text.copy(alpha = if (isBatchSelected) 0.20f else 0f),
+                                interactionSource = interactionSource,
+                                onOpenUrl = onOpenUrl,
+                                onLongPress = longPressMessage.takeIf { interactive },
+                                onSelect = openMessage.takeUnless { linkPreviewClicksEnabled }
+                            )
+                        }
+                    }
+                    if (options == null) content() else Box {
+                        Column { content() }
+                        // Keep nested links and attachments from intercepting the bubble gestures.
+                        Box(Modifier.matchParentSize().pointerInput(Unit) {})
                     }
                 }
 
@@ -756,6 +771,7 @@ internal fun MessageBubble(
                 if (isMe && !compactPreview) {
                     Column(modifier = sendMetadata, horizontalAlignment = Alignment.End) {
                         MessageDeliveryFooter(
+                            onCheckOptions = openMessage.takeIf { options != null },
                             message = message,
                             use24HourTime = use24HourTime,
                             deliveryReportsEnabled = deliveryReportsEnabled
@@ -772,6 +788,7 @@ internal fun MessageBubble(
 
 @Composable
 private fun MessageDeliveryFooter(
+    onCheckOptions: (() -> Unit)?,
     message: Message,
     use24HourTime: Boolean,
     deliveryReportsEnabled: Boolean
@@ -799,7 +816,19 @@ private fun MessageDeliveryFooter(
         message.status == MessageStatus.FAILED || message.status == MessageStatus.MISSED -> {
             val color = if (theme.isMonochrome || theme.usesDerivedPaletteContrast) theme.dangerColor else Color(0xFFEF4444)
             val label = if (message.status == MessageStatus.MISSED) stringResource(R.string.chat_message_missed) else stringResource(R.string.chat_message_failed)
-            StatusRow(icon = Icons.Outlined.ErrorOutline, label = label, color = color)
+            if (message.status == MessageStatus.FAILED && onCheckOptions != null) {
+                Row(
+                    Modifier.clip(CircleShape)
+                        .clickable(role = Role.Button, onClickLabel = stringResource(R.string.check_options), onClick = onCheckOptions)
+                        .padding(horizontal = 5.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Icon(Icons.Outlined.MoreHoriz, contentDescription = null, tint = color,
+                        modifier = Modifier.size(20.dp).background(color.copy(alpha = 0.12f), CircleShape).padding(3.dp))
+                    Text(stringResource(R.string.check_options), color = color, fontSize = scaledSp(11f), fontWeight = FontWeight.SemiBold)
+                }
+            } else StatusRow(icon = Icons.Outlined.ErrorOutline, label = label, color = color)
         }
         deliveryReportsEnabled && message.status != null -> {
             when (message.status) {

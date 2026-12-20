@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">کل هزینه‌ها</string>
+    <string name="inbox_average">میانگین روزانه</string>
+    <string name="inbox_net">خالص جریان نقدی</string>
+    <string name="inbox_highest">بیشترین هزینه</string>
+    <string name="inbox_summary">نمایش خلاصه هزینه‌ها</string>
+    <string name="inbox_estimate">هزینه و درآمد تخمینی از پیام‌های مالی</string>
+    <string name="inbox_include">شامل کلیدواژه‌ها</string>
+    <string name="inbox_exclude">حذف کلیدواژه‌ها</string>
+    <string name="inbox_commas">موارد را با ویرگول جدا کنید</string>
+    <string name="inbox_all">همه شرایط</string>
+    <string name="inbox_any">هر یک از شرایط</string>
+    <string name="inbox_empty">هنوز پیامی در این دسته نیست</string>
+    <string name="inbox_loading">در حال مرتب‌سازی پیام‌ها…</string>
+    <string name="inbox_category">تغییر دسته</string>
+    <string name="inbox_uncategorized">بدون دسته</string>
+    <string name="inbox_ignore">حذف از مجموع</string>
+    <string name="inbox_expenses">هزینه تخمینی</string>
+    <string name="inbox_income">درآمد</string>
+    <string name="inbox_out">خروجی</string>
+    <string name="inbox_previous">دوره قبل</string>
+    <string name="inbox_incomplete">برخی تراکنش‌ها شناسایی نشدند</string>
+    <string name="inbox_none">در این دوره هزینه‌ای یافت نشد</string>
+    <string name="inbox_currency">ارز</string>
+    <string name="inbox_error">برگه بارگیری نشد</string>
+    <string name="inbox_incoming">ورودی</string>
+    <string name="inbox_fees">کارمزدها</string>
+    <string name="inbox_refunds">بازپرداخت‌ها</string>
+    <string name="inbox_transfers">انتقال‌ها</string>
+    <string name="inbox_withdrawals">برداشت‌ها</string>
+    <string name="inbox_reveal">نمایش مبالغ</string>
+    <string name="inbox_amount">مبلغ</string>
+    <string name="inbox_internal">انتقال داخلی</string>
+    <string name="inbox_separate">شمارش جداگانه</string>
+</resources>

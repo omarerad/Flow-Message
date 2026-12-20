@@ -15,6 +15,8 @@ class OtpCategoryTest {
             "482910 is your Example verification code." to "482910",
             "Your authentication code: AB7C3D" to "AB7C3D",
             "Use this code to sign in: AX91PW" to "AX91PW",
+            "Use 731202 as your login OTP." to "731202",
+            "Enter 012345 as your OTP" to "012345",
             "Use 401212 to sign in." to "401212"
         )
         cases.forEach { (body, code) ->
@@ -41,6 +43,8 @@ class OtpCategoryTest {
     @Test
     fun excludesUnrelatedNumbersEvenWhenSecurityWordsArePresent() {
         listOf(
+            "Use 731202 as your order reference. Never share your OTP.",
+            "Use 731202 as your login ID.",
             "Use discount code 123456 at checkout.",
             "Your tracking code is 889012.",
             "Account balance: ৳9876.00. Never share your verification code.",

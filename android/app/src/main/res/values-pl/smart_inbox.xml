@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Łączne wydatki</string>
+    <string name="inbox_average">Średnia dzienna</string>
+    <string name="inbox_net">Przepływ netto</string>
+    <string name="inbox_highest">Największy wydatek</string>
+    <string name="inbox_summary">Pokaż podsumowanie wydatków</string>
+    <string name="inbox_estimate">Szacowane wydatki i dochody z wiadomości finansowych</string>
+    <string name="inbox_include">Uwzględnij słowa kluczowe</string>
+    <string name="inbox_exclude">Wyklucz słowa kluczowe</string>
+    <string name="inbox_commas">Oddziel wpisy przecinkami</string>
+    <string name="inbox_all">Wszystkie warunki</string>
+    <string name="inbox_any">Dowolny warunek</string>
+    <string name="inbox_empty">Brak wiadomości w tej kategorii</string>
+    <string name="inbox_loading">Porządkowanie wiadomości…</string>
+    <string name="inbox_category">Zmień kategorię</string>
+    <string name="inbox_uncategorized">Bez kategorii</string>
+    <string name="inbox_ignore">Pomiń w sumie</string>
+    <string name="inbox_expenses">Szacowane wydatki</string>
+    <string name="inbox_income">Dochód</string>
+    <string name="inbox_out">Wydane środki</string>
+    <string name="inbox_previous">Poprzedni okres</string>
+    <string name="inbox_incomplete">Nie rozpoznano niektórych transakcji</string>
+    <string name="inbox_none">Nie wykryto wydatków w tym okresie</string>
+    <string name="inbox_currency">Waluta</string>
+    <string name="inbox_error">Nie udało się wczytać karty</string>
+    <string name="inbox_incoming">Wpływy</string>
+    <string name="inbox_fees">Opłaty</string>
+    <string name="inbox_refunds">Zwroty</string>
+    <string name="inbox_transfers">Przelewy</string>
+    <string name="inbox_withdrawals">Wypłaty</string>
+    <string name="inbox_reveal">Pokaż kwoty</string>
+    <string name="inbox_amount">Kwota</string>
+    <string name="inbox_internal">Przelew wewnętrzny</string>
+    <string name="inbox_separate">Licz osobno</string>
+</resources>

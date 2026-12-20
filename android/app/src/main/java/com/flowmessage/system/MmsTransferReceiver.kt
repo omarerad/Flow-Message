@@ -27,12 +27,23 @@ class MmsTransferReceiver : BroadcastReceiver() {
         const val ACTION_MMS_DOWNLOADED = "com.flowmessage.ACTION_MMS_DOWNLOADED"
 
         const val EXTRA_MMS_ID = "extra_mms_id"
-        const val EXTRA_THREAD_ID = "extra_thread_id"
+        const val EXTRA_RETRY = "mms_retry"
+        const val EXTRA_TX = "mms_transaction"
         const val EXTRA_SUB_ID = "extra_sub_id"
         const val EXTRA_PDU_PATH = "extra_pdu_path"
 
 
+        // Named in newer platform documentation, absent from compileSdk 36.
+        private val passiveDeviceError by lazy {
+            runCatching { SmsManager::class.java.getField("MMS_ERROR_MULTI_DEVICE_PASSIVE").getInt(null) }.getOrNull()
+        }
+
         fun mapMmsError(resultCode: Int, httpStatus: Int = 0): String = when (resultCode) {
+            MmsDeadline.TIMEOUT -> "MMS timed out. Check status before retrying."
+            Activity.RESULT_CANCELED -> "MMS transfer canceled."
+            SmsManager.MMS_ERROR_UNSPECIFIED -> "Unspecified MMS transfer error."
+            SmsManager.MMS_ERROR_INVALID_SUBSCRIPTION_ID -> "Invalid SIM subscription."
+            passiveDeviceError -> "MMS unavailable on a passive device."
             SmsManager.MMS_ERROR_UNABLE_CONNECT_MMS ->
                 "Unable to connect to MMS network. Check mobile data and APN settings."
             SmsManager.MMS_ERROR_HTTP_FAILURE -> when (httpStatus) {
@@ -70,10 +81,16 @@ class MmsTransferReceiver : BroadcastReceiver() {
         val capturedResultCode = resultCode
         val appContext = context.applicationContext
         receiveAsync {
-            if (!NotificationHelper.isDefaultSmsApp(appContext)) return@receiveAsync
-            when (action) {
-                ACTION_MMS_SENT -> handleMmsSent(appContext, intent, capturedResultCode)
-                ACTION_MMS_DOWNLOADED -> handleMmsDownloaded(appContext, intent, capturedResultCode)
+            complete(appContext, intent, capturedResultCode)
+        }
+    }
+
+    internal suspend fun complete(context: Context, intent: Intent, code: Int) {
+        MmsDeadline.finish(context, intent) {
+            Log.d(TAG, "Callback action=${intent.action} result=$code http=${intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)}")
+            when (intent.action) {
+                ACTION_MMS_SENT -> handleMmsSent(context, intent, code)
+                ACTION_MMS_DOWNLOADED -> handleMmsDownloaded(context, intent, code)
             }
         }
     }
@@ -84,17 +101,23 @@ class MmsTransferReceiver : BroadcastReceiver() {
         val httpStatus = intent.getIntExtra(SmsManager.EXTRA_MMS_HTTP_STATUS, 0)
         val mmsData = intent.getByteArrayExtra(SmsManager.EXTRA_MMS_DATA)
 
-        if (!pduPath.isNullOrBlank()) {
-            runCatching { File(pduPath).delete() }
-        }
-
         val entryPoint = EntryPointAccessors.fromApplication(context, SystemEntryPoint::class.java)
+        val tx = intent.getStringExtra(EXTRA_TX)
+        if (resultCode == SmsManager.MMS_ERROR_RETRY && !intent.getBooleanExtra(EXTRA_RETRY, false) &&
+            tx != null && pduPath != null && entryPoint.mmsSender().retrySend(
+                mmsId, intent.getIntExtra(EXTRA_SUB_ID, -1), File(pduPath), tx
+            )
+        ) return
         val codec = entryPoint.mmsPduCodec()
         val providerRepo = entryPoint.mmsProviderRepository()
         val eventBus = entryPoint.smsEventBus()
 
         val sendConf = mmsData?.let { codec.parseSendConf(it).getOrNull() }
-        val responseOk = sendConf == null || sendConf.responseStatus == com.flowmessage.system.pdu.PduHeaders.RESPONSE_STATUS_OK
+        // Some carrier services return only RESULT_OK. Supplied bytes must validate.
+        val responseOk = mmsData == null || (sendConf != null &&
+            sendConf.transactionId == intent.getStringExtra(EXTRA_TX) &&
+            sendConf.responseStatus == com.flowmessage.system.pdu.PduHeaders.RESPONSE_STATUS_OK &&
+            !sendConf.messageId.isNullOrBlank())
 
         if (resultCode == Activity.RESULT_OK && responseOk) {
             providerRepo.markOutgoingSent(mmsId, sendConf?.messageId)
@@ -107,11 +130,11 @@ class MmsTransferReceiver : BroadcastReceiver() {
             entryPoint.hapticController().feedback(HapticAction.MESSAGE_SENT)
             Log.i(TAG, "MMS sent successfully")
         } else {
-            val reason = if (!responseOk && sendConf != null) {
-                sendConf.responseText?.takeIf { it.isNotBlank() }
-                    ?: "Carrier rejected MMS (status 0x${sendConf.responseStatus.toString(16)})"
-            } else {
-                mapMmsError(resultCode, httpStatus)
+            val reason = when {
+                resultCode != Activity.RESULT_OK -> mapMmsError(resultCode, httpStatus)
+                sendConf == null || sendConf.transactionId != intent.getStringExtra(EXTRA_TX) ||
+                    sendConf.responseStatus == 0x80 -> "Invalid MMS confirmation."
+                else -> "Carrier rejected MMS (status 0x${sendConf.responseStatus.toString(16)})"
             }
             providerRepo.markOutgoingFailed(mmsId, reason)
             eventBus.tryEmit(
@@ -147,7 +170,7 @@ class MmsTransferReceiver : BroadcastReceiver() {
 
         if (resultCode != Activity.RESULT_OK || pduFile == null || !pduFile.exists() || pduFile.length() == 0L) {
             runCatching { pduFile?.delete() }
-            val reason = mapMmsError(resultCode, httpStatus)
+            val reason = if (resultCode == Activity.RESULT_OK) "Missing MMS download data." else mapMmsError(resultCode, httpStatus)
             providerRepo.setLocalState(
                 mmsId = mmsId,
                 status = MmsRetrievalStatus.FAILED,
@@ -169,38 +192,40 @@ class MmsTransferReceiver : BroadcastReceiver() {
             return
         }
 
-        val mediaDir = providerRepo.getMediaDir(mmsId)
-        val parsedResult = pduFile.inputStream().use { input ->
-            codec.parseMessage(input, mediaDir)
-        }
-        runCatching { pduFile.delete() }
-
-        val parsed = parsedResult.getOrElse { err ->
-            val reason = "Unable to decode downloaded MMS (${err.message ?: "malformed PDU"})."
-            providerRepo.setLocalState(
-                mmsId = mmsId,
-                status = MmsRetrievalStatus.FAILED,
-                errorReason = reason,
-                contentLocation = localState.contentLocation,
-                subId = subId,
-                threadId = fallbackThreadId
-            )
-            eventBus.tryEmit(
-                SmsEvent.IncomingMms(
-                    threadId = fallbackThreadId,
-                    mmsId = mmsId,
-                    from = "",
-                    retrievalStatus = MmsRetrievalStatus.FAILED,
-                    errorReason = reason
-                )
-            )
-            NotificationHelper.updateFailedMms(context, mmsId)
-            return
+        val staging = File(providerRepo.getTransferDir(), pduFile.name + ".parts")
+        val parsedResult = runCatching {
+            val parsed = pduFile.inputStream().use { codec.parseMessage(it, staging).getOrThrow() }
+            require(parsed.messageType == com.flowmessage.system.pdu.PduHeaders.MESSAGE_TYPE_RETRIEVE_CONF)
+            parsed
         }
 
         val settings = runCatching { settingsDataStore.getSettings() }.getOrDefault(AppSettings())
         val ownNumbers = readOwnPhoneNumbers(context)
-        val threadId = providerRepo.persistDownloadedMms(mmsId, parsed, settings, ownNumbers)
+        val (parsed, threadId) = parsedResult.mapCatching {
+            it to providerRepo.persistDownloadedMms(mmsId, it, settings, ownNumbers)
+        }.also { staging.deleteRecursively() }.getOrElse {
+            val reason = "Unable to decode or save downloaded MMS."
+            providerRepo.setLocalState(
+                mmsId = mmsId,
+                status = MmsRetrievalStatus.FAILED,
+                errorReason = reason,
+                contentLocation = localState.contentLocation,
+                subId = subId,
+                threadId = fallbackThreadId
+            )
+            eventBus.tryEmit(
+                SmsEvent.IncomingMms(
+                    threadId = fallbackThreadId,
+                    mmsId = mmsId,
+                    from = "",
+                    retrievalStatus = MmsRetrievalStatus.FAILED,
+                    errorReason = reason
+                )
+            )
+            NotificationHelper.updateFailedMms(context, mmsId)
+            return
+        }
+
         runCatching {
             deletedTombstoneDao.deleteByTarget(threadId, DeletedTombstoneEntity.TYPE_CONVERSATION)
         }
@@ -259,7 +284,8 @@ class MmsTransferReceiver : BroadcastReceiver() {
             subject = message?.subject,
             attachments = message?.attachments.orEmpty(),
             retrievalStatus = MmsRetrievalStatus.SUCCESS,
-            timestamp = message?.dateTimestamp ?: System.currentTimeMillis(),
+            // NotificationManager can discard updates with old carrier timestamps.
+            timestamp = System.currentTimeMillis(),
             silent = silent,
             lockScreenPublic = settings.lockScreenNotifications,
             group = message?.groupRecipients?.isNotEmpty() == true

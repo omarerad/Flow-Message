@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Jumlah perbelanjaan</string>
+    <string name="inbox_average">Purata harian</string>
+    <string name="inbox_net">Aliran tunai bersih</string>
+    <string name="inbox_highest">Perbelanjaan tertinggi</string>
+    <string name="inbox_summary">Tunjukkan ringkasan perbelanjaan</string>
+    <string name="inbox_estimate">Anggaran perbelanjaan dan pendapatan daripada mesej kewangan</string>
+    <string name="inbox_include">Sertakan kata kunci</string>
+    <string name="inbox_exclude">Kecualikan kata kunci</string>
+    <string name="inbox_commas">Pisahkan dengan koma</string>
+    <string name="inbox_all">Semua syarat</string>
+    <string name="inbox_any">Mana-mana syarat</string>
+    <string name="inbox_empty">Belum ada mesej dalam kategori ini</string>
+    <string name="inbox_loading">Menyusun mesej…</string>
+    <string name="inbox_category">Tukar kategori</string>
+    <string name="inbox_uncategorized">Tiada kategori</string>
+    <string name="inbox_ignore">Kecualikan daripada jumlah</string>
+    <string name="inbox_expenses">Anggaran perbelanjaan</string>
+    <string name="inbox_income">Pendapatan</string>
+    <string name="inbox_out">Wang keluar</string>
+    <string name="inbox_previous">Tempoh sebelumnya</string>
+    <string name="inbox_incomplete">Sesetengah transaksi tidak dikenal pasti</string>
+    <string name="inbox_none">Tiada perbelanjaan dikesan untuk tempoh ini</string>
+    <string name="inbox_currency">Mata wang</string>
+    <string name="inbox_error">Tab tidak dapat dimuatkan</string>
+    <string name="inbox_incoming">Wang masuk</string>
+    <string name="inbox_fees">Fi</string>
+    <string name="inbox_refunds">Bayaran balik</string>
+    <string name="inbox_transfers">Pindahan</string>
+    <string name="inbox_withdrawals">Pengeluaran</string>
+    <string name="inbox_reveal">Tunjukkan amaun</string>
+    <string name="inbox_amount">Amaun</string>
+    <string name="inbox_internal">Pindahan dalaman</string>
+    <string name="inbox_separate">Kira berasingan</string>
+</resources>

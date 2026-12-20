@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">ذكي</string>
+    <string name="tab_date">التاريخ</string>
+    <string name="tab_personal">شخصي</string>
+    <string name="tab_transactions">المعاملات</string>
+    <string name="tab_promotions">العروض</string>
+    <string name="tab_orders">الطلبات</string>
+    <string name="tab_bills">الفواتير</string>
+    <string name="tab_travel">السفر</string>
+    <string name="tab_telecom">الاتصالات</string>
+    <string name="tab_security">الأمان</string>
+    <string name="tab_appointments">المواعيد</string>
+    <string name="tab_updates">التحديثات</string>
+    <string name="tab_favourites">المفضلة</string>
+    <string name="tab_unknown">مجهول</string>
+    <string name="tab_groups">المجموعات</string>
+    <string name="tab_unanswered">بلا رد</string>
+    <string name="tab_failed">فشل الإرسال</string>
+    <string name="tab_week">آخر ٧ أيام</string>
+    <string name="tab_month">الشهر الماضي</string>
+    <string name="tab_year">العام الماضي</string>
+    <string name="tab_range">نطاق زمني مخصص</string>
+    <string name="tab_create">إنشاء علامة تبويب مخصصة</string>
+    <string name="check_options">عرض الخيارات</string>
+    <string name="resend">إعادة الإرسال</string>
+</resources>

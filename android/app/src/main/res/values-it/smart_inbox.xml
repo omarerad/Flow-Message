@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Spese totali</string>
+    <string name="inbox_average">Media giornaliera</string>
+    <string name="inbox_net">Flusso di cassa netto</string>
+    <string name="inbox_highest">Spesa più alta</string>
+    <string name="inbox_summary">Mostra riepilogo spese</string>
+    <string name="inbox_estimate">Spese ed entrate stimate dai messaggi finanziari</string>
+    <string name="inbox_include">Includi parole chiave</string>
+    <string name="inbox_exclude">Escludi parole chiave</string>
+    <string name="inbox_commas">Separa le voci con virgole</string>
+    <string name="inbox_all">Tutte le condizioni</string>
+    <string name="inbox_any">Qualsiasi condizione</string>
+    <string name="inbox_empty">Nessun messaggio in questa categoria</string>
+    <string name="inbox_loading">Organizzazione messaggi…</string>
+    <string name="inbox_category">Cambia categoria</string>
+    <string name="inbox_uncategorized">Senza categoria</string>
+    <string name="inbox_ignore">Escludi dai totali</string>
+    <string name="inbox_expenses">Spese stimate</string>
+    <string name="inbox_income">Reddito</string>
+    <string name="inbox_out">Uscite</string>
+    <string name="inbox_previous">Periodo precedente</string>
+    <string name="inbox_incomplete">Alcune transazioni non sono state identificate</string>
+    <string name="inbox_none">Nessuna spesa rilevata in questo periodo</string>
+    <string name="inbox_currency">Valuta</string>
+    <string name="inbox_error">Impossibile caricare la scheda</string>
+    <string name="inbox_incoming">Entrate</string>
+    <string name="inbox_fees">Commissioni</string>
+    <string name="inbox_refunds">Rimborsi</string>
+    <string name="inbox_transfers">Trasferimenti</string>
+    <string name="inbox_withdrawals">Prelievi</string>
+    <string name="inbox_reveal">Mostra importi</string>
+    <string name="inbox_amount">Importo</string>
+    <string name="inbox_internal">Trasferimento interno</string>
+    <string name="inbox_separate">Conta separatamente</string>
+</resources>

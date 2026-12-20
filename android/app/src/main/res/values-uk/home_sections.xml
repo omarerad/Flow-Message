@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Розумні</string>
+    <string name="tab_date">Дата</string>
+    <string name="tab_personal">Особисті</string>
+    <string name="tab_transactions">Операції</string>
+    <string name="tab_promotions">Акції</string>
+    <string name="tab_orders">Замовлення</string>
+    <string name="tab_bills">Рахунки</string>
+    <string name="tab_travel">Подорожі</string>
+    <string name="tab_telecom">Зв’язок</string>
+    <string name="tab_security">Безпека</string>
+    <string name="tab_appointments">Зустрічі</string>
+    <string name="tab_updates">Оновлення</string>
+    <string name="tab_favourites">Обране</string>
+    <string name="tab_unknown">Невідомі</string>
+    <string name="tab_groups">Групи</string>
+    <string name="tab_unanswered">Без відповіді</string>
+    <string name="tab_failed">Не надіслано</string>
+    <string name="tab_week">Останні 7 днів</string>
+    <string name="tab_month">Минулий місяць</string>
+    <string name="tab_year">Минулий рік</string>
+    <string name="tab_range">Власний період</string>
+    <string name="tab_create">Створити вкладку</string>
+    <string name="check_options">Переглянути варіанти</string>
+    <string name="resend">Надіслати знову</string>
+</resources>

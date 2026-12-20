@@ -630,7 +630,7 @@ fun ComposeScreen(
                 totalBytes = uiState.totalPendingMmsBytes,
                 limitBytes = uiState.effectiveMmsSizeLimitBytes,
                 isStaging = uiState.isStagingMedia,
-                showSubjectToggle = !uiState.settings.mmsShowSubjectField,
+                showSubjectToggle = !uiState.settings.mmsShowSubjectField || !uiState.isSubjectExpanded,
                 isSubjectExpanded = uiState.isSubjectExpanded,
                 onToggleSubject = viewModel::toggleSubjectExpanded,
                 onRemoveAttachment = viewModel::removeAttachment
@@ -646,6 +646,7 @@ fun ComposeScreen(
                 SubjectComposerField(
                     subjectText = uiState.subjectText,
                     onSubjectChange = viewModel::onSubjectTextChange,
+                    onClose = viewModel::toggleSubjectExpanded,
                     containerBg = boxBg,
                     textColor = textColor,
                     placeholderColor = placeholderColor
@@ -810,7 +811,7 @@ fun ComposeScreen(
                 val payload = KeepNotePayload(title = composeTitle, body = uiState.inputText)
                 GoogleKeepHelper.openInGoogleKeepOrShare(context, payload) { onShowToast(it, ToastType.ERROR) }
             },
-            onSubject = if (uiState.settings.mmsShowSubjectField) null else {
+            onSubject = if (uiState.settings.mmsShowSubjectField && uiState.isSubjectExpanded) null else {
                 {
                     showAttachmentPicker = false
                     viewModel.toggleSubjectExpanded()

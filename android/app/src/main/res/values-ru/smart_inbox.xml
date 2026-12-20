@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">Всего расходов</string>
+    <string name="inbox_average">В среднем за день</string>
+    <string name="inbox_net">Чистый денежный поток</string>
+    <string name="inbox_highest">Крупнейший расход</string>
+    <string name="inbox_summary">Показывать сводку расходов</string>
+    <string name="inbox_estimate">Оценка расходов и доходов по финансовым сообщениям</string>
+    <string name="inbox_include">Включить ключевые слова</string>
+    <string name="inbox_exclude">Исключить ключевые слова</string>
+    <string name="inbox_commas">Разделяйте записи запятыми</string>
+    <string name="inbox_all">Все условия</string>
+    <string name="inbox_any">Любое условие</string>
+    <string name="inbox_empty">В этой категории пока нет сообщений</string>
+    <string name="inbox_loading">Сортировка сообщений…</string>
+    <string name="inbox_category">Изменить категорию</string>
+    <string name="inbox_uncategorized">Без категории</string>
+    <string name="inbox_ignore">Не учитывать в итогах</string>
+    <string name="inbox_expenses">Оценка расходов</string>
+    <string name="inbox_income">Доход</string>
+    <string name="inbox_out">Списания</string>
+    <string name="inbox_previous">Предыдущий период</string>
+    <string name="inbox_incomplete">Часть операций не распознана</string>
+    <string name="inbox_none">За этот период расходы не обнаружены</string>
+    <string name="inbox_currency">Валюта</string>
+    <string name="inbox_error">Не удалось загрузить вкладку</string>
+    <string name="inbox_incoming">Поступления</string>
+    <string name="inbox_fees">Комиссии</string>
+    <string name="inbox_refunds">Возвраты</string>
+    <string name="inbox_transfers">Переводы</string>
+    <string name="inbox_withdrawals">Снятие наличных</string>
+    <string name="inbox_reveal">Показать суммы</string>
+    <string name="inbox_amount">Сумма</string>
+    <string name="inbox_internal">Внутренний перевод</string>
+    <string name="inbox_separate">Учитывать отдельно</string>
+</resources>

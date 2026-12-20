@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Smart</string>
+    <string name="tab_date">Datum</string>
+    <string name="tab_personal">Persönlich</string>
+    <string name="tab_transactions">Transaktionen</string>
+    <string name="tab_promotions">Angebote</string>
+    <string name="tab_orders">Bestellungen</string>
+    <string name="tab_bills">Rechnungen</string>
+    <string name="tab_travel">Reisen</string>
+    <string name="tab_telecom">Mobilfunk</string>
+    <string name="tab_security">Sicherheit</string>
+    <string name="tab_appointments">Termine</string>
+    <string name="tab_updates">Updates</string>
+    <string name="tab_favourites">Favoriten</string>
+    <string name="tab_unknown">Unbekannt</string>
+    <string name="tab_groups">Gruppen</string>
+    <string name="tab_unanswered">Unbeantwortet</string>
+    <string name="tab_failed">Fehlgeschlagen</string>
+    <string name="tab_week">Letzte 7 Tage</string>
+    <string name="tab_month">Letzter Monat</string>
+    <string name="tab_year">Letztes Jahr</string>
+    <string name="tab_range">Eigener Zeitraum</string>
+    <string name="tab_create">Eigenen Tab erstellen</string>
+    <string name="check_options">Optionen anzeigen</string>
+    <string name="resend">Erneut senden</string>
+</resources>

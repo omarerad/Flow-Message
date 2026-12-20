@@ -69,6 +69,7 @@ class ScheduledSmsReceiver : BroadcastReceiver() {
         const val EXTRA_FEEDBACK_BATCH_ID = "feedback_batch_id"
         const val EXTRA_FEEDBACK_BATCH_INDEX = "feedback_batch_index"
         const val EXTRA_FEEDBACK_BATCH_SIZE = "feedback_batch_size"
+        const val EXTRA_SEND_ATTEMPT = "sms_send_attempt"
         private val multipartResults = SmsSendResults()
         private val deliveryResults = SmsSendResults()
         private val earlyScheduledDelivery = android.util.LruCache<String, Boolean>(128)
@@ -292,7 +293,7 @@ class ScheduledSmsReceiver : BroadcastReceiver() {
         val normalMsgId = intent.getStringExtra(EXTRA_NORMAL_MSG_ID)
         if (!normalMsgId.isNullOrBlank()) {
             val result = multipartResults.record(
-                normalMsgId, intent.getIntExtra(EXTRA_NORMAL_PART, 0),
+                intent.getStringExtra(EXTRA_SEND_ATTEMPT) ?: normalMsgId, intent.getIntExtra(EXTRA_NORMAL_PART, 0),
                 intent.getIntExtra(EXTRA_NORMAL_PART_COUNT, 1), resultCode
             ) ?: return
             handleNormalSmsSent(context, intent, normalMsgId, result, eventBus)
@@ -461,7 +462,7 @@ class ScheduledSmsReceiver : BroadcastReceiver() {
         val reportCount = if (format == "3gpp2") 1 else count
         val normalMsgId = intent.getStringExtra(EXTRA_NORMAL_MSG_ID)
         if (!normalMsgId.isNullOrBlank()) {
-            val result = deliveryResults.record(normalMsgId, reportPart, reportCount, reportResult) ?: return
+            val result = deliveryResults.record(intent.getStringExtra(EXTRA_SEND_ATTEMPT) ?: normalMsgId, reportPart, reportCount, reportResult) ?: return
             handleNormalSmsDelivered(context, intent, normalMsgId, result, eventBus)
             return
         }
@@ -507,7 +508,7 @@ class ScheduledSmsReceiver : BroadcastReceiver() {
             msgId, if (sent) MessageStatus.SENT else MessageStatus.FAILED,
             if (sent) null else mapCarrierError(resultCode)
         ))
-        val earlyResult = earlySmsDelivery.remove(msgId)
+        val earlyResult = earlySmsDelivery.remove(intent.getStringExtra(EXTRA_SEND_ATTEMPT) ?: msgId)
         if (sent && earlyResult != null) handleNormalSmsDelivered(context, intent, msgId, earlyResult, eventBus)
     }
 
@@ -523,7 +524,7 @@ class ScheduledSmsReceiver : BroadcastReceiver() {
             put("status", if (delivered) Telephony.Sms.STATUS_COMPLETE else Telephony.Sms.STATUS_FAILED)
         }
         if (!updateNormalSms(context, intent, msgId, values, "type = 2")) {
-            earlySmsDelivery.put(msgId, resultCode)
+            earlySmsDelivery.put(intent.getStringExtra(EXTRA_SEND_ATTEMPT) ?: msgId, resultCode)
             return
         }
         eventBus.tryEmit(SmsEvent.MessageStatusChanged(

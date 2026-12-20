@@ -105,6 +105,7 @@ fun ThemedMaterial(
     glassSheet: Boolean = false,
     glassPressed: Boolean = false,
     drawShadow: Boolean = true,
+    wallpaperBlur: Dp? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     val theme = LocalFlowTheme.current
@@ -356,7 +357,7 @@ fun ThemedMaterial(
                     style = HazeStyle(
                         backgroundColor = backingBg,
                         tint = HazeTint(spec.overlayColor),
-                        blurRadius = spec.blurRadius,
+                        blurRadius = wallpaperBlur ?: spec.blurRadius,
                         noiseFactor = spec.noiseFactor
                     )
                 ) {

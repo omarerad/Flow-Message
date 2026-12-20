@@ -22,6 +22,7 @@ import com.flowmessage.data.model.DateFormatOption
 import com.flowmessage.data.model.FontSizeOption
 import com.flowmessage.data.model.HomeHeaderLayout
 import com.flowmessage.data.model.HomeMessageFilter
+import com.flowmessage.data.repository.impl.inboxSenders
 import com.flowmessage.data.model.homeTabs
 import com.flowmessage.data.model.withOptionalHomeTabs
 import com.flowmessage.data.model.ImportedFont
@@ -60,8 +61,8 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val settingsRepository: SettingsRepository,
-    smsRepository: dagger.Lazy<SmsRepository>,
-    privacyController: PrivacyController,
+    private val smsRepository: dagger.Lazy<SmsRepository>,
+    private val privacyController: PrivacyController,
     private val wallpaperRepository: WallpaperRepository,
     private val hapticController: HapticController,
     private val systemNavigator: SystemNavigator
@@ -486,6 +487,9 @@ class SettingsViewModel @Inject constructor(
         AppLocales.select(context, language)
     }
 
+    internal suspend fun homeTabSimCards() =
+        smsRepository.get().getSimCards().filter { it.subId >= 0 }
+
     fun setSwipeBetweenHomeTabs(enabled: Boolean) {
         updateSettings { it.copy(swipeBetweenHomeTabs = enabled) }
     }
@@ -495,8 +499,10 @@ class SettingsViewModel @Inject constructor(
         updateSettings { if (tab in it.homeTabs) it.copy(defaultHomeTab = tab) else it }
     }
 
-    suspend fun saveHomeTabs(tabs: Set<HomeMessageFilter>) {
-        settingsRepository.updateSettings { it.withOptionalHomeTabs(tabs) }
+    internal suspend fun inboxContacts() = smsRepository.get().inboxSenders(privacyController.state.value)
+
+    suspend fun saveHomeTabs(selection: com.flowmessage.data.model.InboxSelection) {
+        settingsRepository.updateSettings { selection.applyTo(it) }
     }
 
     fun setConfirmBeforeDeleting(enabled: Boolean) {

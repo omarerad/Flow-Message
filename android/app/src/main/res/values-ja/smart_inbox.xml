@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">支出合計</string>
+    <string name="inbox_average">1日あたりの平均</string>
+    <string name="inbox_net">純キャッシュフロー</string>
+    <string name="inbox_highest">最高支出額</string>
+    <string name="inbox_summary">支出の概要を表示</string>
+    <string name="inbox_estimate">金融メッセージに基づく推定支出と収入</string>
+    <string name="inbox_include">含めるキーワード</string>
+    <string name="inbox_exclude">除外するキーワード</string>
+    <string name="inbox_commas">カンマで区切ってください</string>
+    <string name="inbox_all">すべてに一致</string>
+    <string name="inbox_any">いずれかに一致</string>
+    <string name="inbox_empty">このカテゴリにはまだメッセージがありません</string>
+    <string name="inbox_loading">メッセージを整理中…</string>
+    <string name="inbox_category">カテゴリを変更</string>
+    <string name="inbox_uncategorized">未分類</string>
+    <string name="inbox_ignore">合計から除外</string>
+    <string name="inbox_expenses">推定支出</string>
+    <string name="inbox_income">収入</string>
+    <string name="inbox_out">出金額</string>
+    <string name="inbox_previous">前の期間</string>
+    <string name="inbox_incomplete">一部の取引を識別できませんでした</string>
+    <string name="inbox_none">この期間の支出は検出されませんでした</string>
+    <string name="inbox_currency">通貨</string>
+    <string name="inbox_error">タブを読み込めません</string>
+    <string name="inbox_incoming">入金額</string>
+    <string name="inbox_fees">手数料</string>
+    <string name="inbox_refunds">返金</string>
+    <string name="inbox_transfers">振替</string>
+    <string name="inbox_withdrawals">引き出し</string>
+    <string name="inbox_reveal">金額を表示</string>
+    <string name="inbox_amount">金額</string>
+    <string name="inbox_internal">口座振替</string>
+    <string name="inbox_separate">別々に集計</string>
+</resources>

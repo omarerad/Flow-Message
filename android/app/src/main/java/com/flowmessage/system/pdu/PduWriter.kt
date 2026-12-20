@@ -84,6 +84,8 @@ class PduWriter(private val out: OutputStream) {
         } else {
             innerWriter.writeLongInteger(charsetMib.toLong())
         }
+        require(0.toByte() !in textBytes)
+        if (textBytes.firstOrNull()?.toInt()?.let { it < 0 } == true) innerWriter.writeOctet(0x7f)
         innerWriter.writeBytes(textBytes)
         innerWriter.writeOctet(0x00)
         val encoded = inner.toByteArray()

@@ -258,6 +258,7 @@ fun PendingAttachmentsStrip(
 fun SubjectComposerField(
     subjectText: String,
     onSubjectChange: (String) -> Unit,
+    onClose: () -> Unit,
     containerBg: Color,
     textColor: Color,
     placeholderColor: Color,
@@ -270,7 +271,7 @@ fun SubjectComposerField(
             .padding(bottom = 6.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(containerBg)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .padding(start = 14.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -280,7 +281,7 @@ fun SubjectComposerField(
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(end = 8.dp)
         )
-        Box(modifier = Modifier.weight(1f)) {
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
             if (subjectText.isEmpty()) {
                 Text(
                     text = stringResource(R.string.mms_subject),
@@ -298,8 +299,18 @@ fun SubjectComposerField(
                     fontWeight = FontWeight.Medium
                 ),
                 cursorBrush = SolidColor(theme.accent),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp)
             )
         }
+        Icon(
+            imageVector = Icons.Outlined.Close,
+            contentDescription = stringResource(R.string.close),
+            tint = theme.textSecondary,
+            modifier = Modifier
+                .clip(CircleShape)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClose)
+                .padding(11.dp)
+                .size(15.dp)
+        )
     }
 }

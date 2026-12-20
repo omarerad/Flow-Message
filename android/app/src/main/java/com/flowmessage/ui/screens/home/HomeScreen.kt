@@ -466,6 +466,10 @@ fun HomeScreen(
     }
 
     val dateEditor = rememberHomeDateFilterEditor()
+    val expenseState = remember { ExpenseState() }
+    val expensePage = uiState.inbox?.takeIf {
+        it.tab == HomeMessageFilter.TRANSACTIONS && uiState.settings.expenseSummary && !it.failed && !it.loading
+    }
     val oldestMessageYear by viewModel.oldestMessageYear.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -722,7 +726,7 @@ fun HomeScreen(
                 val showEmptyState = uiState.isReady && if (otpTab) {
                     otpReady && otpItems.isEmpty()
                 } else {
-                    pageConversations?.isEmpty() == true
+                    pageConversations?.isEmpty() == true && uiState.inbox?.loading != true && uiState.inbox?.failed != true
                 }
                 val showActiveDateFilter = !uiState.isSelectionMode && !dateEditor.visible
                 val firstConversationIndex = if (showActiveDateFilter && uiState.dateFilter != null) 6 else 5
@@ -847,6 +851,17 @@ fun HomeScreen(
                         }
                     }
 
+                    if (activePage && expensePage != null) {
+                        item(key = "expenses") {
+                            ExpenseSummary(expensePage, expenseState, uiState.settings.hideAmounts, viewModel::hideAmounts)
+                        }
+                    }
+                    if (activePage && (uiState.inbox?.loading == true || uiState.inbox?.failed == true)) {
+                        item(key = "organizing") {
+                            Text(stringResource(if (uiState.inbox?.failed == true) R.string.inbox_error else R.string.inbox_loading),
+                                Modifier.padding(16.dp), color = theme.textSecondary)
+                        }
+                    }
                     when {
                         otpTab && !otpReady -> {
                             items(3, key = { idx -> "otp_skeleton_$idx" }) { idx ->
@@ -899,7 +914,10 @@ fun HomeScreen(
                                 val locked = privacy.isChatLocked(conv.id, conv.phoneNumber)
                                 val onRowClick = {
                                     if (!locked) viewModel.openConversation(conv.id)
-                                    onOpenChat(conv.id)
+                                    val match = uiState.inbox?.targets?.get(conv.id)
+                                    if (!locked && match != null && onOpenSearchMessage != null) {
+                                        onOpenSearchMessage(conv.id, InboxMessageMatch(match, conv.lastMessage, conv.lastMessageTimestamp))
+                                    } else onOpenChat(conv.id)
                                 }
                                 val onRowToggleSelect = remember(conv.id) {
                                     { viewModel.toggleSelect(conv.id) }
@@ -1084,7 +1102,7 @@ fun HomeScreen(
         )
 
         AnimatedVisibility(
-            visible = !uiState.isSelectionMode,
+            visible = !uiState.isSelectionMode && !showTabsModal,
             enter = motion.contentEnter(scale = 0.97f),
             exit = motion.contentExit(scale = 0.97f),
             modifier = Modifier
@@ -1333,11 +1351,21 @@ fun HomeScreen(
             onDismiss = { confirmState = null }
         )
 
+        if (expensePage != null && (expenseState.expanded || expenseState.choosingPeriod || expenseState.editor.visible)) {
+            ExpenseSummary(expensePage, expenseState, uiState.settings.hideAmounts, viewModel::hideAmounts, true, viewModel::editExpense) {
+                viewModel.openConversation(it.thread)
+                if (onOpenSearchMessage != null) onOpenSearchMessage(it.thread, InboxMessageMatch(it.message, "", it.time))
+                else onOpenChat(it.thread)
+            }
+        }
         HomeTabsModal(
             visible = showTabsModal,
             enabledTabs = tabs,
+            loadSims = viewModel::searchSimCards,
             swipeBetweenTabs = uiState.settings.swipeBetweenHomeTabs,
             onSwipeBetweenTabsChange = viewModel::setSwipeBetweenHomeTabs,
+            settings = uiState.settings,
+            loadContacts = viewModel::inboxContacts,
             onSave = viewModel::saveHomeTabs,
             onDismiss = { showTabsModal = false },
             onHidden = { exploringTabs = false }
@@ -1716,6 +1744,7 @@ private fun HomeEmptyState(
                 dateTabMessage != null -> dateTabMessage
                 activeTab == HomeMessageFilter.OTP -> stringResource(R.string.home_empty_verification)
                 activeTab == HomeMessageFilter.UNREAD -> stringResource(R.string.home_empty_unread)
+                activeTab != HomeMessageFilter.ALL -> stringResource(R.string.inbox_empty)
                 else -> stringResource(R.string.home_empty_conversations)
             },
             color = theme.textPrimary,
@@ -1727,6 +1756,7 @@ private fun HomeEmptyState(
             dateTabMessage != null -> null
             activeTab == HomeMessageFilter.OTP -> null
             activeTab == HomeMessageFilter.UNREAD -> stringResource(R.string.home_empty_caught_up)
+            activeTab != HomeMessageFilter.ALL -> null
             else -> stringResource(R.string.home_empty_start_conversation)
         }
         if (hint != null) {

@@ -103,7 +103,7 @@ class MmsProviderRepository @Inject constructor(
         return try {
             Telephony.Threads.getOrCreateThreadId(context, clean).toString()
         } catch (e: Exception) {
-            Log.w(TAG, "Could not resolve MMS thread ID", e)
+            Log.w(TAG, "Could not resolve MMS thread ID")
             clean.first()
         }
     }
@@ -139,6 +139,7 @@ class MmsProviderRepository @Inject constructor(
 
     fun clearLocalState(mmsId: String) {
         statePrefs.edit()
+            .remove("box_$mmsId")
             .remove("status_$mmsId")
             .remove("err_$mmsId")
             .remove("ctl_$mmsId")
@@ -184,11 +185,12 @@ class MmsProviderRepository @Inject constructor(
         val insertedUri = runCatching {
             context.contentResolver.insert(MMS_INBOX_URI, values)
         }.onFailure {
-            Log.e(TAG, "Failed inserting pending MMS into content://mms/inbox: ${it.message}", it)
+            Log.e(TAG, "Failed inserting pending MMS")
         }.getOrNull() ?: return null
 
         val mmsId = insertedUri.lastPathSegment ?: return null
-        insertAddress(mmsId, sender, PduHeaders.ADDR_TYPE_FROM)
+        runCatching { insertAddress(mmsId, sender, PduHeaders.ADDR_TYPE_FROM) }
+            .onFailure { Log.w(TAG, "Pending MMS address unavailable") }
 
         val finalThreadId = readThreadIdForMms(mmsId) ?: threadId
         setLocalState(
@@ -244,31 +246,18 @@ class MmsProviderRepository @Inject constructor(
                 put("sub", parsed.subject)
                 put("sub_cs", PduHeaders.CHARSET_UTF_8)
             }
-            put("resp_st", parsed.retrieveStatus)
+            put("retr_st", parsed.retrieveStatus)
             if (numericThread != null && numericThread > 0L) put("thread_id", numericThread)
         }
-        runCatching {
-            context.contentResolver.update(mmsUri, updateValues, null, null)
-        }.onFailure {
-            Log.w(TAG, "Failed updating MMS header for $mmsId: ${it.message}")
-        }
 
-        // Update addresses if needed
-        runCatching {
-            context.contentResolver.delete(Uri.parse("content://mms/$mmsId/addr"), null, null)
-            insertAddress(mmsId, sender, PduHeaders.ADDR_TYPE_FROM)
-            parsed.to.distinct().forEach { toAddr ->
-                insertAddress(mmsId, toAddr, PduHeaders.ADDR_TYPE_TO)
-            }
-            parsed.cc.distinct().forEach { ccAddr ->
-                insertAddress(mmsId, ccAddr, PduHeaders.ADDR_TYPE_CC)
-            }
-        }
+        // Update addresses before marking the notification as retrieved.
+        context.contentResolver.delete(Uri.parse("content://mms/$mmsId/addr"), null, null)
+        insertAddress(mmsId, sender, PduHeaders.ADDR_TYPE_FROM)
+        parsed.to.distinct().forEach { insertAddress(mmsId, it, PduHeaders.ADDR_TYPE_TO) }
+        parsed.cc.distinct().forEach { insertAddress(mmsId, it, PduHeaders.ADDR_TYPE_CC) }
 
         // Clear existing parts and persist decoded parts
-        runCatching {
-            context.contentResolver.delete(Uri.parse("content://mms/$mmsId/part"), null, null)
-        }
+        context.contentResolver.delete(Uri.parse("content://mms/$mmsId/part"), null, null)
         val mediaDir = getMediaDir(mmsId)
         val partUriBase = Uri.parse("content://mms/$mmsId/part")
 
@@ -284,7 +273,7 @@ class MmsProviderRepository @Inject constructor(
                     if (!part.contentLocation.isNullOrBlank()) put("cl", part.contentLocation)
                     put("text", part.text.orEmpty())
                 }
-                runCatching { context.contentResolver.insert(partUriBase, partValues) }
+                checkNotNull(context.contentResolver.insert(partUriBase, partValues))
             } else {
                 val partValues = ContentValues().apply {
                     put("seq", idx)
@@ -293,33 +282,19 @@ class MmsProviderRepository @Inject constructor(
                     if (!part.contentId.isNullOrBlank()) put("cid", part.contentId)
                     put("cl", part.contentLocation ?: part.name ?: "attachment_$idx")
                 }
-                val insertedPartUri = runCatching {
-                    context.contentResolver.insert(partUriBase, partValues)
-                }.getOrNull()
-
-                val sourceFile = part.file
-                if (sourceFile != null && sourceFile.exists()) {
-                    if (insertedPartUri != null) {
-                        runCatching {
-                            context.contentResolver.openOutputStream(insertedPartUri)?.use { out ->
-                                sourceFile.inputStream().use { input -> input.copyTo(out) }
-                            }
-                        }.onFailure {
-                            Log.w(TAG, "Failed writing binary part to provider $insertedPartUri: ${it.message}")
-                        }
-                    }
-                    val partId = insertedPartUri?.lastPathSegment ?: idx.toString()
-                    val destCache = File(mediaDir, "${partId}_${sourceFile.name}")
-                    if (sourceFile.absolutePath != destCache.absolutePath) {
-                        runCatching { sourceFile.copyTo(destCache, overwrite = true) }
-                        if (sourceFile.parentFile?.absolutePath == mediaDir.absolutePath) {
-                            runCatching { sourceFile.delete() }
-                        }
-                    }
+                val insertedPartUri = checkNotNull(context.contentResolver.insert(partUriBase, partValues))
+                val sourceFile = checkNotNull(part.file)
+                checkNotNull(context.contentResolver.openOutputStream(insertedPartUri)).use { out ->
+                    sourceFile.inputStream().use { input -> input.copyTo(out) }
                 }
+                val partId = checkNotNull(insertedPartUri.lastPathSegment)
+                val destCache = File(mediaDir, "${partId}_${sourceFile.name}")
+                runCatching { sourceFile.copyTo(destCache, overwrite = true) }
+                    .onFailure { destCache.delete() }
             }
         }
 
+        check(context.contentResolver.update(mmsUri, updateValues, null, null) == 1)
         val finalThread = readThreadIdForMms(mmsId) ?: resolvedThreadId
         setLocalState(
             mmsId = mmsId,
@@ -369,41 +344,35 @@ class MmsProviderRepository @Inject constructor(
         val insertedUri = runCatching {
             context.contentResolver.insert(MMS_OUTBOX_URI, values)
         }.onFailure {
-            Log.e(TAG, "Failed inserting outgoing MMS into content://mms/outbox: ${it.message}", it)
+            Log.e(TAG, "Failed inserting outgoing MMS")
         }.getOrNull()
 
-        val mmsId = insertedUri?.lastPathSegment ?: "local_${nowMillis}"
-        if (insertedUri != null) {
+        val mmsId = checkNotNull(insertedUri?.lastPathSegment) { "Unable to save MMS outbox row" }
+        statePrefs.edit().remove("box_$mmsId").apply()
+        try {
             insertAddress(mmsId, "insert-address-token", PduHeaders.ADDR_TYPE_FROM)
-            cleanRecipients.forEach { addr ->
-                insertAddress(mmsId, addr, PduHeaders.ADDR_TYPE_TO)
+            cleanRecipients.forEach { addr -> insertAddress(mmsId, addr, PduHeaders.ADDR_TYPE_TO) }
+
+            val mediaDir = getMediaDir(mmsId)
+            val partUriBase = Uri.parse("content://mms/$mmsId/part")
+            val domainAttachments = mutableListOf<MmsAttachment>()
+            var seq = 0
+
+            if (!body.isNullOrBlank()) {
+                val textPart = ContentValues().apply {
+                    put("seq", seq++)
+                    put("ct", "text/plain")
+                    put("chset", PduHeaders.CHARSET_UTF_8)
+                    put("name", "body.txt")
+                    put("cid", "<text_0>")
+                    put("cl", "body.txt")
+                    put("text", body.trim())
+                }
+                checkNotNull(context.contentResolver.insert(partUriBase, textPart))
             }
-        }
 
-        val mediaDir = getMediaDir(mmsId)
-        val partUriBase = Uri.parse("content://mms/$mmsId/part")
-        val domainAttachments = mutableListOf<MmsAttachment>()
-        var seq = 0
-
-        if (!body.isNullOrBlank() && insertedUri != null) {
-            val textPart = ContentValues().apply {
-                put("seq", seq++)
-                put("ct", "text/plain")
-                put("chset", PduHeaders.CHARSET_UTF_8)
-                put("name", "body.txt")
-                put("cid", "<text_0>")
-                put("cl", "body.txt")
-                put("text", body.trim())
-            }
-            runCatching { context.contentResolver.insert(partUriBase, textPart) }
-        }
-
-        attachments.forEachIndexed { idx, pending ->
-            val currentSeq = seq++
-            var providerPartId = "local_$idx"
-            var providerPartUri: Uri? = null
-
-            if (insertedUri != null) {
+            attachments.forEachIndexed { idx, pending ->
+                val currentSeq = seq++
                 val partValues = ContentValues().apply {
                     put("seq", currentSeq)
                     put("ct", pending.mimeType)
@@ -411,79 +380,88 @@ class MmsProviderRepository @Inject constructor(
                     put("cid", "<part_$idx>")
                     put("cl", pending.displayName)
                 }
-                providerPartUri = runCatching {
-                    context.contentResolver.insert(partUriBase, partValues)
-                }.getOrNull()
-                providerPartUri?.lastPathSegment?.let { providerPartId = it }
+                val providerPartUri = checkNotNull(context.contentResolver.insert(partUriBase, partValues))
+                val providerPartId = checkNotNull(providerPartUri.lastPathSegment)
+                checkNotNull(context.contentResolver.openOutputStream(providerPartUri)).use { out ->
+                    checkNotNull(openInputStreamForUri(pending.stagedUri)).use { input -> input.copyTo(out) }
+                }
 
-                if (providerPartUri != null) {
-                    runCatching {
-                        context.contentResolver.openOutputStream(providerPartUri)?.use { out ->
-                            openInputStreamForUri(pending.stagedUri)?.use { input ->
-                                input.copyTo(out)
-                            }
-                        }
-                    }.onFailure {
-                        Log.w(TAG, "Failed writing outgoing part to provider: ${it.message}")
+                // Copy to persistent mms_media dir so bubble displays immediately & offline
+                val safeName = pending.displayName.replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "media_$idx" }
+                val cachedFile = File(mediaDir, "${providerPartId}_$safeName")
+                runCatching {
+                    openInputStreamForUri(pending.stagedUri)?.use { input ->
+                        FileOutputStream(cachedFile).use { out -> input.copyTo(out) }
                     }
                 }
-            }
 
-            // Copy to persistent mms_media dir so bubble displays immediately & offline
-            val safeName = pending.displayName.replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "media_$idx" }
-            val cachedFile = File(mediaDir, "${providerPartId}_$safeName")
-            runCatching {
-                openInputStreamForUri(pending.stagedUri)?.use { input ->
-                    FileOutputStream(cachedFile).use { out -> input.copyTo(out) }
+                val displayUri = when {
+                    cachedFile.exists() -> Uri.fromFile(cachedFile).toString()
+                    else -> providerPartUri.toString()
                 }
-            }
 
-            val displayUri = when {
-                cachedFile.exists() -> Uri.fromFile(cachedFile).toString()
-                providerPartUri != null -> providerPartUri.toString()
-                else -> pending.stagedUri.toString()
-            }
-
-            domainAttachments.add(
-                MmsAttachment(
-                    id = providerPartId,
-                    mimeType = pending.mimeType,
-                    uri = displayUri,
-                    fileName = pending.displayName,
-                    sizeBytes = pending.sizeBytes,
-                    width = pending.width,
-                    height = pending.height,
-                    durationMs = pending.durationMs
+                domainAttachments.add(
+                    MmsAttachment(
+                        id = providerPartId,
+                        mimeType = pending.mimeType,
+                        uri = displayUri,
+                        fileName = pending.displayName,
+                        sizeBytes = pending.sizeBytes,
+                        width = pending.width,
+                        height = pending.height,
+                        durationMs = pending.durationMs
+                    )
                 )
+            }
+
+            setLocalState(
+                mmsId = mmsId,
+                status = MmsRetrievalStatus.SUCCESS,
+                errorReason = null,
+                subId = subId,
+                threadId = resolvedThreadId
             )
+
+            val timeStr = formatTimeOnly(nowMillis, settings.use24HourTime)
+            return Message(
+                id = "mms_$mmsId",
+                sender = MessageSender.ME,
+                text = body?.trim().orEmpty(),
+                timestamp = timeStr,
+                dateTimestamp = nowMillis,
+                dateLabel = "TODAY, $timeStr",
+                simSlot = simSlot,
+                status = MessageStatus.SENDING,
+                isMms = true,
+                mmsId = mmsId,
+                attachments = domainAttachments,
+                subject = subject?.trim()?.takeIf { it.isNotBlank() },
+                outgoingRecipients = cleanRecipients.toList(),
+                groupRecipients = if (cleanRecipients.size > 1) cleanRecipients else emptyList(),
+                mmsSize = totalSizeBytes,
+                mmsRetrievalStatus = MmsRetrievalStatus.SUCCESS
+            )
+        } catch (e: Exception) {
+            deleteMmsMessage(mmsId)
+            throw e
         }
+    }
 
-        setLocalState(
-            mmsId = mmsId,
-            status = MmsRetrievalStatus.SUCCESS,
-            errorReason = null,
-            subId = subId,
-            threadId = resolvedThreadId
-        )
-
-        val timeStr = formatTimeOnly(nowMillis, settings.use24HourTime)
-        return Message(
-            id = "mms_$mmsId",
-            sender = MessageSender.ME,
-            text = body?.trim().orEmpty(),
-            timestamp = timeStr,
-            dateTimestamp = nowMillis,
-            dateLabel = "TODAY, $timeStr",
-            simSlot = simSlot,
-            status = MessageStatus.SENDING,
-            isMms = true,
-            mmsId = mmsId,
-            attachments = domainAttachments,
-            subject = subject?.trim()?.takeIf { it.isNotBlank() },
-            groupRecipients = if (cleanRecipients.size > 1) cleanRecipients else emptyList(),
-            mmsSize = totalSizeBytes,
-            mmsRetrievalStatus = MmsRetrievalStatus.SUCCESS
-        )
+    internal fun retryOutgoing(message: Message, transactionId: String, subId: Int): Message {
+        require(message.status == MessageStatus.FAILED && message.isMms)
+        val id = requireNotNull(message.mmsId).toLong()
+        val values = ContentValues().apply {
+            put("msg_box", MESSAGE_BOX_OUTBOX)
+            put("date", System.currentTimeMillis() / 1000)
+            put("tr_id", transactionId)
+            put("sub_id", subId)
+        }
+        val updated = context.contentResolver.update(MMS_CONTENT_URI, values,
+            "_id = ? AND (msg_box = 5 OR (msg_box = 4 AND date = ?))",
+            arrayOf(id.toString(), (message.dateTimestamp / 1000).toString()))
+        check(updated == 1) { "Message is no longer available for retry" }
+        statePrefs.edit().remove("box_$id").apply()
+        return message.copy(status = MessageStatus.SENDING, mmsErrorReason = null, lastError = null)
     }
 
     fun markOutgoingSent(mmsId: String, messageId: String?) {
@@ -494,7 +472,11 @@ class MmsProviderRepository @Inject constructor(
             if (!messageId.isNullOrBlank()) put("m_id", messageId)
             put("resp_st", PduHeaders.RESPONSE_STATUS_OK)
         }
-        runCatching { context.contentResolver.update(mmsUri, values, null, null) }
+        val updated = runCatching { context.contentResolver.update(mmsUri, values, null, null) }.getOrNull()
+        if (updated != 1) {
+            Log.w(TAG, "MMS status update failed")
+            statePrefs.edit().putInt("box_$mmsId", values.getAsInteger("msg_box")).apply()
+        }
         val prev = getLocalState(mmsId)
         setLocalState(mmsId = mmsId, status = MmsRetrievalStatus.SUCCESS, errorReason = null, subId = prev.subId, threadId = prev.threadId)
     }
@@ -505,7 +487,11 @@ class MmsProviderRepository @Inject constructor(
         val values = ContentValues().apply {
             put("msg_box", MESSAGE_BOX_FAILED)
         }
-        runCatching { context.contentResolver.update(mmsUri, values, null, null) }
+        val updated = runCatching { context.contentResolver.update(mmsUri, values, null, null) }.getOrNull()
+        if (updated != 1) {
+            Log.w(TAG, "MMS status update failed")
+            statePrefs.edit().putInt("box_$mmsId", values.getAsInteger("msg_box")).apply()
+        }
         val prev = getLocalState(mmsId)
         setLocalState(mmsId = mmsId, status = MmsRetrievalStatus.FAILED, errorReason = errorReason, subId = prev.subId, threadId = prev.threadId)
     }
@@ -564,7 +550,7 @@ class MmsProviderRepository @Inject constructor(
                 }
             }
         }.onFailure {
-            Log.w(TAG, "queryMmsMessagesForThread($threadId) failed: ${it.message}")
+            Log.w(TAG, "MMS thread query failed")
         }
         return result
     }
@@ -754,7 +740,7 @@ class MmsProviderRepository @Inject constructor(
         }
     }
 
-    internal suspend fun queryOtpMmsCandidates(): List<OtpMessage> {
+    internal suspend fun queryOtpMmsCandidates(manualIds: Set<String> = emptySet()): List<OtpMessage> {
         val coroutine = currentCoroutineContext()
         val resolver = context.contentResolver
         val textByMessage = HashMap<String, MutableList<String>>()
@@ -790,7 +776,7 @@ class MmsProviderRepository @Inject constructor(
                     val id = cursor.getString(0) ?: continue
                     val thread = cursor.getString(1) ?: continue
                     val text = (listOfNotNull(cursor.getString(2)) + textByMessage[id].orEmpty()).joinToString("\n")
-                    if (OtpExtractor.categoryHints.none { text.contains(it, ignoreCase = true) }) continue
+                    if ("mms_$id" !in manualIds && OtpExtractor.categoryHints.none { text.contains(it, ignoreCase = true) }) continue
                     add(OtpMessage("mms_$id", thread, null, text, normalizeMmsDateMillis(cursor.getLong(3))))
                 }
             }
@@ -860,7 +846,7 @@ class MmsProviderRepository @Inject constructor(
                 }
             }
         }.onFailure {
-            Log.w(TAG, "queryMmsThreadSummaries failed: ${it.message}")
+            Log.w(TAG, "queryMmsThreadSummaries failed")
         }
         return list
     }
@@ -952,7 +938,10 @@ class MmsProviderRepository @Inject constructor(
         subToSlotMap: Map<Int, Int>
     ): Message? {
         val mmsId = c.getString(0) ?: return null
-        val msgBox = c.getInt(2)
+        val msgBox = when (val box = c.getInt(2)) {
+            MESSAGE_BOX_OUTBOX -> statePrefs.getInt("box_$mmsId", box)
+            else -> box
+        }
         if (msgBox == MESSAGE_BOX_DRAFTS) return null
         val rawDate = c.getLong(3)
         val dateMillis = normalizeMmsDateMillis(rawDate)
@@ -966,6 +955,8 @@ class MmsProviderRepository @Inject constructor(
         val sender = if (isMe) MessageSender.ME else MessageSender.THEM
         val status = when {
             msgBox == MESSAGE_BOX_FAILED -> MessageStatus.FAILED
+            msgBox == MESSAGE_BOX_OUTBOX && statePrefs.contains("status_$mmsId") &&
+                System.currentTimeMillis() - dateMillis > 600_000L -> MessageStatus.FAILED
             msgBox == MESSAGE_BOX_OUTBOX -> MessageStatus.SENDING
             msgBox == MESSAGE_BOX_SENT -> MessageStatus.SENT
             read -> MessageStatus.READ
@@ -982,8 +973,8 @@ class MmsProviderRepository @Inject constructor(
         val localState = getLocalState(mmsId)
         val retrievalStatus = when {
             isMe -> MmsRetrievalStatus.SUCCESS
-            attachments.isNotEmpty() || textBody.isNotBlank() -> MmsRetrievalStatus.SUCCESS
             localState.status != null -> localState.status
+            attachments.isNotEmpty() || textBody.isNotBlank() -> MmsRetrievalStatus.SUCCESS
             mType == PduHeaders.MESSAGE_TYPE_NOTIFICATION_IND -> MmsRetrievalStatus.PENDING
             else -> MmsRetrievalStatus.SUCCESS
         }
@@ -1009,12 +1000,42 @@ class MmsProviderRepository @Inject constructor(
             mmsId = mmsId,
             attachments = attachments,
             subject = subject,
+            outgoingRecipients = if (isMe) groupRecipients else emptyList(),
             groupRecipients = if (groupRecipients.size > 1) groupRecipients else emptyList(),
             mmsSize = mSize ?: attachments.sumOf { it.sizeBytes }.takeIf { it > 0L },
             mmsRetrievalStatus = retrievalStatus,
             mmsErrorReason = localState.errorReason,
             senderAddress = addrs.firstOrNull { it.first == PduHeaders.ADDR_TYPE_FROM }?.second
         )
+    }
+
+    // Read only text and MIME metadata. Indexing must never extract media to disk.
+    internal suspend fun inboxParts(ids: List<String>): Map<String, Pair<String, List<MmsAttachment>>> {
+        val texts = mutableMapOf<String, MutableList<String>>()
+        val files = mutableMapOf<String, MutableList<MmsAttachment>>()
+        val args = ids.toTypedArray()
+        val job = currentCoroutineContext()
+        context.contentResolver.query(
+            MMS_PART_URI, arrayOf("mid", "_id", "ct", "text"),
+            "mid IN (${ids.joinToString { "?" }})", args, "seq ASC"
+        )?.use { cursor ->
+            while (cursor.moveToNext()) {
+                job.ensureActive()
+                val mid = cursor.getString(0)
+                val part = cursor.getString(1)
+                val mime = cursor.getString(2)?.lowercase() ?: continue
+                when (mime) {
+                    "application/smil" -> Unit
+                    "text/plain", "text/html" -> {
+                        val text = cursor.getString(3)?.takeIf { it.isNotBlank() } ?: readTextPartStream(part) ?: continue
+                        texts.getOrPut(mid) { mutableListOf() }.add(if (mime == "text/html")
+                            android.text.Html.fromHtml(text, android.text.Html.FROM_HTML_MODE_LEGACY).toString() else text)
+                    }
+                    else -> files.getOrPut(mid) { mutableListOf() }.add(MmsAttachment(part, mime))
+                }
+            }
+        }
+        return ids.associateWith { texts[it].orEmpty().joinToString(" ") to files[it].orEmpty() }
     }
 
     private fun queryParts(mmsId: String, includeDimensions: Boolean): Pair<String, List<MmsAttachment>> {
@@ -1124,9 +1145,7 @@ class MmsProviderRepository @Inject constructor(
             put("type", type)
             put("charset", PduHeaders.CHARSET_UTF_8)
         }
-        runCatching {
-            context.contentResolver.insert(Uri.parse("content://mms/$mmsId/addr"), values)
-        }
+        checkNotNull(context.contentResolver.insert(Uri.parse("content://mms/$mmsId/addr"), values))
     }
 
     private fun findExistingByTxOrLocation(txId: String, location: String, subId: Int): PendingMmsInsertResult? {

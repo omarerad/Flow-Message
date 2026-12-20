@@ -165,7 +165,7 @@ private data class ChatInputs(
     val isLoaded: Boolean,
     val pendingAttachments: List<PendingAttachment>,
     val subjectText: String,
-    val isSubjectExpanded: Boolean,
+    val isSubjectExpanded: Boolean?,
     val isSendingMms: Boolean,
     val isStagingMedia: Boolean,
     val mmsCapabilities: MmsCapabilities
@@ -276,7 +276,7 @@ class ChatViewModel @Inject constructor(
         arrayOf<Any?>(
             values[0] as List<PendingAttachment>,
             values[1] as String,
-            values[2] as Boolean,
+            values[2] as Boolean?,
             values[3] as Boolean,
             values[4] as Boolean,
             values[5] as MmsCapabilities
@@ -306,7 +306,7 @@ class ChatViewModel @Inject constructor(
             isLoaded = right[4] as Boolean,
             pendingAttachments = mms[0] as List<PendingAttachment>,
             subjectText = mms[1] as String,
-            isSubjectExpanded = mms[2] as Boolean,
+            isSubjectExpanded = mms[2] as Boolean?,
             isSendingMms = mms[3] as Boolean,
             isStagingMedia = mms[4] as Boolean,
             mmsCapabilities = mms[5] as MmsCapabilities
@@ -409,8 +409,8 @@ class ChatViewModel @Inject constructor(
             settings = settings,
             isLoaded = inputs.isLoaded,
             pendingAttachments = inputs.pendingAttachments,
-            subjectText = inputs.subjectText,
-            isSubjectExpanded = inputs.isSubjectExpanded || settings.mmsShowSubjectField,
+            subjectText = if (inputs.isSubjectExpanded == false) "" else inputs.subjectText,
+            isSubjectExpanded = inputs.isSubjectExpanded ?: settings.mmsShowSubjectField,
             isSendingMms = inputs.isSendingMms,
             isStagingMedia = inputs.isStagingMedia,
             mmsCapabilities = inputs.mmsCapabilities,
@@ -797,9 +797,7 @@ class ChatViewModel @Inject constructor(
 
     fun toggleSubjectExpanded() {
         hapticController.tick()
-        val next = !isSubjectExpanded.value
-        isSubjectExpanded.value = next
-        if (!next) subjectText.value = ""
+        isSubjectExpanded.value = !uiState.value.isSubjectExpanded
     }
 
     fun retryMmsDownload(mmsId: String) {
@@ -819,30 +817,58 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    fun sendMessage(sharedText: String? = null): String? {
+    private val retries = mutableSetOf<String>()
+
+    fun resendFailed(id: String) {
+        if (isSelectionMode.value || id in retries) return
+        val failed = regularMessages.value.firstOrNull { it.id == id } ?: return
+        if (failed.sender != MessageSender.ME || failed.status != MessageStatus.FAILED || failed.isScheduled) return
+        if (failed.outgoingRecipients.isEmpty() || failed.outgoingRecipients.any { it.isBlank() } ||
+            failed.attachments.any { it.uri.isNullOrBlank() }) {
+            _events.tryEmit(ChatUiEvent.ShowToast(localizedString(R.string.chat_message_failed), ChatToastKind.ERROR))
+            return
+        }
+        retries.add(id)
+        if (sendOutgoing(null, failed) == null) retries.remove(id)
+    }
+
+    private fun releaseRetry(retry: Message?) {
+        if (retry == null) return
+        viewModelScope.launch {
+            kotlinx.coroutines.delay(600)
+            retries.remove(retry.id)
+        }
+    }
+
+    fun sendMessage(sharedText: String? = null): String? = sendOutgoing(sharedText, null)
+
+    private fun sendOutgoing(sharedText: String?, retry: Message?): String? {
         if (replyComposer.value.disabled) return null
-        val composerSend = sharedText == null
+        val composerSend = sharedText == null && retry == null
         if (composerSend && isStagingMedia.value) return null
-        val body = (sharedText ?: inputText.value.text).trim()
-        val attachments = if (composerSend) pendingAttachments.value else emptyList()
-        val subject = if (composerSend) subjectText.value.trim() else ""
-        val groupRecips = regularMessages.value
+        val body = retry?.text ?: (sharedText ?: inputText.value.text).trim()
+        val attachments = retry?.attachments?.map {
+            PendingAttachment(it.id, Uri.parse(requireNotNull(it.uri)), it.mimeType,
+                it.fileName ?: it.id, it.sizeBytes, it.width, it.height, it.durationMs)
+        } ?: if (composerSend) pendingAttachments.value else emptyList()
+        val subject = retry?.subject ?: if (composerSend) subjectText.value.takeUnless { isSubjectExpanded.value == false }.orEmpty().trim() else ""
+        val groupRecips = retry?.outgoingRecipients ?: regularMessages.value
             .lastOrNull { it.isMms && it.groupRecipients.size > 1 }
             ?.groupRecipients
             .orEmpty()
 
-        val shouldSendAsMms = attachments.isNotEmpty() || subject.isNotEmpty() ||
-            (groupRecips.size > 1 && uiState.value.settings.mmsGroupMessaging)
+        val shouldSendAsMms = retry?.isMms ?: (attachments.isNotEmpty() || subject.isNotEmpty() ||
+            (groupRecips.size > 1 && uiState.value.settings.mmsGroupMessaging))
 
         if (body.isEmpty() && !shouldSendAsMms) return null
         if (shouldSendAsMms && body.isEmpty() && attachments.isEmpty() && subject.isEmpty()) return null
 
         val conv = uiState.value.conversation
-        val recipient = conv?.phoneNumber ?: conv?.subtitle ?: conv?.title ?: initialThreadId
-        val slot = selectedSimOverride.value ?: uiState.value.activeSim
+        val recipient = retry?.outgoingRecipients?.first() ?: conv?.phoneNumber ?: conv?.subtitle ?: conv?.title ?: initialThreadId
+        val slot = retry?.simSlot ?: selectedSimOverride.value ?: uiState.value.activeSim
         val subId = uiState.value.simCards.firstOrNull { (it.slotIndex + 1) == slot }?.subId ?: -1
         val now = System.currentTimeMillis()
-        val tempId = "pending-${UUID.randomUUID()}"
+        val tempId = retry?.id ?: "pending-${UUID.randomUUID()}"
         val timeStr = DateFormatter.formatTime(now, uiState.value.settings.use24HourTime)
         val optimisticMessage = Message(
             id = tempId,
@@ -853,6 +879,7 @@ class ChatViewModel @Inject constructor(
             dateLabel = "TODAY, $timeStr",
             simSlot = slot,
             status = MessageStatus.SENDING,
+            outgoingRecipients = listOf(recipient),
             localSendId = tempId,
             localContactText = attachments.mapNotNull { it.contactText }.joinToString("\n\n")
                 .takeIf(String::isNotEmpty)
@@ -876,16 +903,18 @@ class ChatViewModel @Inject constructor(
             }
             isSendingMms.value = true
 
-            val recipients = if (groupRecips.size > 1 && uiState.value.settings.mmsGroupMessaging) {
+            val recipients = retry?.outgoingRecipients ?: if (groupRecips.size > 1 && uiState.value.settings.mmsGroupMessaging) {
                 groupRecips
             } else {
                 listOf(recipient)
             }
 
             regularMessages.update { list ->
-                list + optimisticMessage.copy(
+                if (retry != null) list.map { if (it.id == tempId) it.copy(status = MessageStatus.SENDING) else it }
+                else list + optimisticMessage.copy(
                     isMms = true,
                     subject = subject.ifBlank { null },
+                    outgoingRecipients = recipients,
                     groupRecipients = recipients,
                     attachments = attachments.map {
                         MmsAttachment(
@@ -896,7 +925,7 @@ class ChatViewModel @Inject constructor(
                     }
                 )
             }
-            _events.tryEmit(ChatUiEvent.ScrollToBottom(tempId))
+            if (retry == null) _events.tryEmit(ChatUiEvent.ScrollToBottom(tempId))
             viewModelScope.launch {
                 val res = smsRepository.sendMms(
                     recipients = recipients,
@@ -905,16 +934,16 @@ class ChatViewModel @Inject constructor(
                     subject = subject.ifEmpty { null },
                     simSlot = slot,
                     subId = subId,
+                    retry = retry,
                     threadId = uiState.value.threadId
                 )
                 isSendingMms.value = false
+                releaseRetry(retry)
                 res.onSuccess { sent ->
                     reconcileOutgoing(tempId, sent)
                 }.onFailure { err ->
                     hapticController.feedback(HapticAction.MESSAGE_SEND_FAILED)
-                    regularMessages.update { list ->
-                        list.map { if (it.id == tempId) it.copy(status = MessageStatus.FAILED) else it }
-                    }
+                    markFailed(tempId, err)
                     val canRestoreContact = attachments.any { it.contactText != null } &&
                         inputText.value.text.isBlank() && subjectText.value.isBlank() && pendingAttachments.value.isEmpty()
                     if (canRestoreContact) {
@@ -935,10 +964,14 @@ class ChatViewModel @Inject constructor(
         hapticController.feedback(HapticAction.SEND_PRESS)
         if (composerSend) {
             onInputTextChange("")
+            subjectText.value = ""
             typingLinkPreview.value = null
         }
-        regularMessages.update { it + optimisticMessage }
-        _events.tryEmit(ChatUiEvent.ScrollToBottom(tempId))
+        regularMessages.update { list ->
+            if (retry == null) list + optimisticMessage
+            else list.map { if (it.id == tempId) it.copy(status = MessageStatus.SENDING) else it }
+        }
+        if (retry == null) _events.tryEmit(ChatUiEvent.ScrollToBottom(tempId))
 
         viewModelScope.launch {
             val result = smsRepository.sendSms(
@@ -946,15 +979,15 @@ class ChatViewModel @Inject constructor(
                 body = body,
                 simSlot = slot,
                 subId = subId,
+                retry = retry,
                 threadId = uiState.value.threadId
             )
+            releaseRetry(retry)
             result.onSuccess { sent ->
                 reconcileOutgoing(tempId, sent)
             }.onFailure { err ->
                 hapticController.feedback(HapticAction.MESSAGE_SEND_FAILED)
-                regularMessages.update { list ->
-                    list.map { if (it.id == tempId) it.copy(status = MessageStatus.FAILED) else it }
-                }
+                markFailed(tempId, err)
                 _events.tryEmit(
                     ChatUiEvent.ShowToast(err.message ?: localizedString(R.string.feedback_sms_send_failed), ChatToastKind.ERROR)
                 )
@@ -963,7 +996,24 @@ class ChatViewModel @Inject constructor(
         return tempId
     }
 
+    private fun markFailed(tempId: String, error: Throwable) {
+        val failure = error as? com.flowmessage.data.model.StoredSendFailure
+        val stored = failure?.storedId
+        regularMessages.update { list ->
+            if (stored == null || stored == tempId) {
+                list.map { if (it.id == tempId) it.copy(status = MessageStatus.FAILED) else it }
+            } else {
+                list.filterNot { it.id == stored }.map {
+                    if (it.id != tempId) it else it.copy(id = stored, status = MessageStatus.FAILED,
+                        mmsId = if (it.isMms) stored.removePrefix("mms_") else null,
+                        text = failure?.storedBody ?: it.text)
+                }
+            }
+        }
+    }
+
     private fun reconcileOutgoing(localSendId: String, sent: Message) {
+        if (localSendId == sent.id) return // In-place retry already tracks provider status callbacks.
         regularMessages.update { list ->
             val providerMessage = list.firstOrNull { it.id == sent.id }
             val local = list.firstOrNull { it.id == localSendId }
@@ -1087,6 +1137,11 @@ class ChatViewModel @Inject constructor(
     }
 
     fun deleteMessage(message: Message) {
+        if (message.status == MessageStatus.FAILED && message.id.startsWith("pending-")) {
+            regularMessages.update { messages -> messages.filterNot { it.id == message.id } }
+            hapticController.feedback(HapticAction.MESSAGE_DELETED)
+            return
+        }
         viewModelScope.launch {
             if (message.isScheduled) {
                 val schedId = message.scheduledId ?: message.id
@@ -1254,6 +1309,19 @@ class ChatViewModel @Inject constructor(
     }
 
     fun openTtsSettings(): Boolean = systemNavigator.openTtsSettings()
+
+    fun correctInbox(message: Message, category: String?, exclude: Boolean) {
+        val key = "${message.id}:${message.dateTimestamp}"
+        viewModelScope.launch {
+            settingsRepository.updateSettings { settings ->
+                settings.copy(
+                    inboxOverrides = if (category == null) settings.inboxOverrides - key
+                        else settings.inboxOverrides + (key to category),
+                    expenseExclusions = if (exclude) settings.expenseExclusions + key else settings.expenseExclusions - key
+                )
+            }
+        }
+    }
 
     fun saveMessageToNote(message: Message) {
         val note = messageNoteDraft(message) ?: return

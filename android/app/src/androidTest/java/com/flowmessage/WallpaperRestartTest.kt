@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
+import android.os.ParcelFileDescriptor.AutoCloseInputStream
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -58,7 +59,19 @@ class WallpaperRestartTest {
             waitFor("Appearance before enabling wallpaper") {
                 findWallpaperSwitch(automation, wallpaperLabel, checked = false)
             }
-            val withoutWallpaper = backgroundSamples(automation)
+            // Accessibility can expose Appearance before the Android 11 launch transition
+            // stops blending the activity with the launcher. Wait for a stable baseline.
+            var previousSamples: List<Int>? = null
+            var stableSince = SystemClock.uptimeMillis()
+            val withoutWallpaper = waitFor("A settled Appearance background with wallpaper off") {
+                val samples = backgroundSamples(automation)
+                val now = SystemClock.uptimeMillis()
+                if (samples != previousSamples) {
+                    previousSamples = samples
+                    stableSince = now
+                }
+                samples.takeIf { now - stableSince >= 500 }
+            }
 
             for (enabled in listOf(true, false)) {
                 val direction = if (enabled) "on" else "off"
@@ -91,13 +104,17 @@ class WallpaperRestartTest {
                         }
                     }
                 }
-                waitFor("Wallpaper visibility after restarting with wallpaper $direction") {
-                    var showsWallpaper = false
+                var showsWallpaper = false
+                var changed = 0
+                waitFor({
+                    "Wallpaper visibility after restarting with wallpaper $direction " +
+                        "(window flag: $showsWallpaper, changed samples: $changed)"
+                }) {
                     instrumentation.runOnMainSync {
                         showsWallpaper = restarted.window.attributes.flags and
                             WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER != 0
                     }
-                    val changed = backgroundSamples(automation).zip(withoutWallpaper).count { (current, before) ->
+                    changed = backgroundSamples(automation).zip(withoutWallpaper).count { (current, before) ->
                         colorDistance(current, before) >= 36
                     }
                     Unit.takeIf { showsWallpaper == enabled && (changed >= 12) == enabled }
@@ -107,14 +124,19 @@ class WallpaperRestartTest {
                     restarted.intent.removeExtra(SystemNavigator.EXTRA_SMOOTH_RESTART)
                 }
             }
+            pressBack(automation)
+            waitFor("Settings after pressing Back from Appearance") {
+                visibleLabel(automation, app.getString(R.string.general_settings))
+            }
+            pressBack(automation)
+            waitForInboxOverflow(automation, app)
+
             if (android.os.Build.VERSION.SDK_INT in 30..32) {
                 runBlocking { repository.updateSettings { it.copy(wallpaperBackground = true) } }
                 val openInbox = Intent(app, MainActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 activity = instrumentation.startActivitySync(openInbox) as MainActivity
-                val overflow = waitFor("Inbox overflow button") {
-                    visibleLabel(automation, app.getString(R.string.more_options))
-                }
+                val overflow = waitForInboxOverflow(automation, app)
                 waitFor("Fine dithering in the rendered wallpaper") {
                     withScreenPixels(automation) { pixels ->
                         val x = pixels.width * 2 / 100
@@ -177,6 +199,23 @@ class WallpaperRestartTest {
         accessibilityNodes(automation).firstOrNull {
             it.isVisibleToUser && (it.text?.toString() == label || it.contentDescription?.toString() == label)
         }
+
+    private fun waitForInboxOverflow(automation: UiAutomation, app: FlowMessageApp): AccessibilityNodeInfo {
+        val upgradeTitle = app.getString(R.string.about_upgraded)
+        val continueLabel = app.getString(R.string.about_continue)
+        return waitFor("Inbox overflow button") {
+            if (visibleLabel(automation, upgradeTitle) != null) {
+                visibleLabel(automation, continueLabel)?.let { clickSwitch(automation, it) }
+                null
+            } else {
+                visibleLabel(automation, app.getString(R.string.more_options))
+            }
+        }
+    }
+
+    private fun pressBack(automation: UiAutomation) {
+        AutoCloseInputStream(automation.executeShellCommand("input keyevent KEYCODE_BACK")).use { it.readBytes() }
+    }
 
     private fun colorDistance(current: Int, before: Int) =
         abs(Color.red(current) - Color.red(before)) +
@@ -259,12 +298,14 @@ class WallpaperRestartTest {
         }
     }
 
-    private fun <T : Any> waitFor(description: String, read: () -> T?): T {
+    private fun <T : Any> waitFor(description: String, read: () -> T?): T = waitFor({ description }, read)
+
+    private fun <T : Any> waitFor(description: () -> String, read: () -> T?): T {
         val deadline = SystemClock.uptimeMillis() + 12_000
         do {
             read()?.let { return it }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < deadline)
-        throw AssertionError("Timed out waiting for $description")
+        throw AssertionError("Timed out waiting for ${description()}")
     }
 }

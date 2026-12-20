@@ -1,0 +1,26 @@
+<resources>
+    <string name="tab_smart">Умные</string>
+    <string name="tab_date">Дата</string>
+    <string name="tab_personal">Личные</string>
+    <string name="tab_transactions">Операции</string>
+    <string name="tab_promotions">Акции</string>
+    <string name="tab_orders">Заказы</string>
+    <string name="tab_bills">Счета</string>
+    <string name="tab_travel">Поездки</string>
+    <string name="tab_telecom">Связь</string>
+    <string name="tab_security">Безопасность</string>
+    <string name="tab_appointments">Записи</string>
+    <string name="tab_updates">Обновления</string>
+    <string name="tab_favourites">Избранное</string>
+    <string name="tab_unknown">Неизвестные</string>
+    <string name="tab_groups">Группы</string>
+    <string name="tab_unanswered">Без ответа</string>
+    <string name="tab_failed">Не отправлены</string>
+    <string name="tab_week">Последние 7 дней</string>
+    <string name="tab_month">Прошлый месяц</string>
+    <string name="tab_year">Прошлый год</string>
+    <string name="tab_range">Свой период</string>
+    <string name="tab_create">Создать вкладку</string>
+    <string name="check_options">Посмотреть варианты</string>
+    <string name="resend">Отправить снова</string>
+</resources>

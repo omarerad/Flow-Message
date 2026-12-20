@@ -144,7 +144,8 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
         var messageType = -1
         var transactionId: String? = null
         var messageId: String? = null
-        var responseStatus = PduHeaders.RESPONSE_STATUS_OK
+        var version = -1
+        var responseStatus = -1
         var responseText: String? = null
 
         while (true) {
@@ -153,7 +154,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             when (tag) {
                 PduHeaders.MESSAGE_TYPE -> messageType = reader.readOctet()
                 PduHeaders.TRANSACTION_ID -> transactionId = reader.readTextString()
-                PduHeaders.MMS_VERSION -> reader.readOctet()
+                PduHeaders.MMS_VERSION -> version = reader.requireOctet()
                 PduHeaders.RESPONSE_STATUS -> responseStatus = reader.readOctet()
                 PduHeaders.RESPONSE_TEXT -> responseText = reader.readEncodedStringValue().text
                 PduHeaders.MESSAGE_ID -> messageId = reader.readTextString()
@@ -161,7 +162,9 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             }
         }
 
-        if (messageType != -1 && messageType != PduHeaders.MESSAGE_TYPE_SEND_CONF) {
+        require(version in 0x90..0x9f)
+        require(responseStatus in 0x80..0xff && !transactionId.isNullOrBlank())
+        if (messageType != PduHeaders.MESSAGE_TYPE_SEND_CONF) {
             error("Expected M-Send.conf (0x81), got 0x${messageType.toString(16)}")
         }
 
@@ -222,14 +225,19 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             }
         }
 
+        require(messageType == PduHeaders.MESSAGE_TYPE_RETRIEVE_CONF || messageType == PduHeaders.MESSAGE_TYPE_SEND_REQ)
+        require(retrieveStatus == PduHeaders.RETRIEVE_STATUS_OK)
+        require(topContentType.contains("multipart", ignoreCase = true))
         val parts = mutableListOf<ParsedMmsPart>()
-        if (topContentType.contains("multipart", ignoreCase = true) && reader.peekOctet() != -1) {
+        run {
             val partCount = reader.readUintvar()
+            require(partCount in 1..1024)
             for (index in 0 until partCount) {
-                if (reader.peekOctet() == -1) break
+                require(reader.peekOctet() != -1)
                 val headersLen = reader.readUintvar()
                 val dataLen = reader.readUintvar()
 
+                require(headersLen in 1..65536)
                 val headerStart = reader.bytesRead
                 val ctInfo = reader.readContentType()
                 var contentId: String? = null
@@ -237,23 +245,22 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
                 var partName: String? = ctInfo.name
 
                 while (reader.bytesRead - headerStart < headersLen) {
-                    val partHeaderTag = reader.readOctet()
-                    if (partHeaderTag == -1) break
+                    val partHeaderTag = reader.requireOctet()
                     when (partHeaderTag) {
                         PduHeaders.PART_HEADER_CONTENT_LOCATION -> {
                             contentLocation = reader.readTextString()
                         }
                         PduHeaders.PART_HEADER_CONTENT_ID -> {
-                            contentId = reader.readTextString()
+                            contentId = reader.readTextString().removePrefix("\"")
                         }
                         PduHeaders.PART_HEADER_CONTENT_DISPOSITION -> {
                             val dispPeek = reader.peekOctet()
                             if (dispPeek in 0..30 || dispPeek == 31) {
                                 val dLen = reader.readValueLength()
                                 val dStart = reader.bytesRead
-                                reader.readOctet() // disposition value
+                                reader.requireOctet() // disposition value
                                 while (reader.bytesRead - dStart < dLen) {
-                                    val pTag = reader.readOctet()
+                                    val pTag = reader.requireOctet()
                                     if (pTag == PduHeaders.PARAM_FILENAME || pTag == PduHeaders.PARAM_FILENAME_V14 ||
                                         pTag == PduHeaders.PARAM_NAME || pTag == PduHeaders.PARAM_NAME_V14
                                     ) {
@@ -279,6 +286,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
                 }
 
                 val remainingHeaderBytes = headersLen - (reader.bytesRead - headerStart)
+                require(remainingHeaderBytes >= 0)
                 if (remainingHeaderBytes > 0) {
                     reader.skipBytes(remainingHeaderBytes)
                 }
@@ -337,6 +345,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             }
         }
 
+        require(parts.isNotEmpty())
         ParsedMms(
             messageType = messageType,
             transactionId = transactionId,
@@ -395,7 +404,12 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
                 val clean = PduHeaders.normalizeAddress(recipient)
                 if (clean.isNotEmpty()) {
                     writer.writeOctet(PduHeaders.TO)
-                    writer.writeEncodedStringValue("$clean/TYPE=PLMN", PduHeaders.CHARSET_UTF_8)
+                    val address = if ('@' in clean) clean else {
+                        val number = clean.filterNot { it in " ()-." }
+                        require(number.matches(Regex("[+]?[0-9]+"))) { "Invalid MMS address" }
+                        "$number/TYPE=PLMN"
+                    }
+                    writer.writeEncodedStringValue(address, PduHeaders.CHARSET_UTF_8)
                 }
             }
 
@@ -440,7 +454,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
                     part.textBody != null -> writer.writeBytes(part.textBody.toByteArray(StandardCharsets.UTF_8))
                     part.stagedUri != null -> {
                         val stream = openPartStream(part.stagedUri, contentResolver)
-                            ?: error("Cannot open staged attachment stream: ${part.stagedUri}")
+                            ?: error("Cannot open staged attachment stream")
                         stream.use { input ->
                             val copied = writer.copyFrom(input)
                             if (copied != dataLength.toLong()) {
@@ -466,6 +480,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             name = part.fileName
         )
         w.writeOctet(PduHeaders.PART_HEADER_CONTENT_ID)
+        w.writeOctet(0x22) // WSP Quoted-string
         w.writeTextString(part.contentId)
         w.writeOctet(PduHeaders.PART_HEADER_CONTENT_LOCATION)
         w.writeTextString(part.fileName)
@@ -481,7 +496,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
             if (f.exists()) return f.length().toInt()
         }
         if (part.sizeBytes > 0L) return part.sizeBytes.toInt()
-        val cr = contentResolver ?: error("ContentResolver required for content:// URI $uri")
+        val cr = contentResolver ?: error("ContentResolver required for attachment")
         return cr.openAssetFileDescriptor(uri, "r")?.use { afd ->
             val len = afd.length
             if (len >= 0L) len.toInt() else -1
@@ -495,7 +510,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
                     total += r
                 }
                 total
-            } ?: error("Cannot determine size for $uri")
+            } ?: error("Cannot determine attachment size")
         }
     }
 
@@ -589,7 +604,7 @@ class DefaultMmsPduCodec @Inject constructor() : MmsPduCodec {
     }
 
     private fun sanitizeFileName(raw: String, mimeType: String): String {
-        val base = raw.substringAfterLast('/').replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "attachment" }
+        val base = raw.substringAfterLast('/').takeLast(150).replace(Regex("[^a-zA-Z0-9._-]"), "_").ifBlank { "attachment" }
         if (base.contains('.')) return base
         val ext = when (mimeType.lowercase()) {
             "image/jpeg", "image/jpg" -> ".jpg"

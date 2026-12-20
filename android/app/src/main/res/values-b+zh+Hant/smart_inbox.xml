@@ -1,0 +1,35 @@
+<resources>
+    <string name="inbox_total">總支出</string>
+    <string name="inbox_average">日均支出</string>
+    <string name="inbox_net">淨現金流</string>
+    <string name="inbox_highest">最高單筆支出</string>
+    <string name="inbox_summary">顯示支出摘要</string>
+    <string name="inbox_estimate">根據金融簡訊估算的支出和收入</string>
+    <string name="inbox_include">包含關鍵字</string>
+    <string name="inbox_exclude">排除關鍵字</string>
+    <string name="inbox_commas">用半形逗號分隔項目</string>
+    <string name="inbox_all">符合所有條件</string>
+    <string name="inbox_any">符合任一條件</string>
+    <string name="inbox_empty">此類別尚無訊息</string>
+    <string name="inbox_loading">正在整理訊息…</string>
+    <string name="inbox_category">變更類別</string>
+    <string name="inbox_uncategorized">未分類</string>
+    <string name="inbox_ignore">不計入總額</string>
+    <string name="inbox_expenses">估計支出</string>
+    <string name="inbox_income">收入</string>
+    <string name="inbox_out">流出</string>
+    <string name="inbox_previous">上一期間</string>
+    <string name="inbox_incomplete">部分交易無法識別</string>
+    <string name="inbox_none">此期間未偵測到支出</string>
+    <string name="inbox_currency">貨幣</string>
+    <string name="inbox_error">無法載入分頁</string>
+    <string name="inbox_incoming">流入</string>
+    <string name="inbox_fees">手續費</string>
+    <string name="inbox_refunds">退款</string>
+    <string name="inbox_transfers">轉帳</string>
+    <string name="inbox_withdrawals">提款</string>
+    <string name="inbox_reveal">顯示金額</string>
+    <string name="inbox_amount">金額</string>
+    <string name="inbox_internal">內部轉帳</string>
+    <string name="inbox_separate">單獨計算</string>
+</resources>

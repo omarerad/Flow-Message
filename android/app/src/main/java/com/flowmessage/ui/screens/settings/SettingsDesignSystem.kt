@@ -98,6 +98,8 @@ import com.flowmessage.ui.theme.GlassTier
 import com.flowmessage.ui.theme.LocalFlowTheme
 import com.flowmessage.ui.theme.accentForeground
 import com.flowmessage.ui.theme.glassAwareScrimAlpha
+import com.flowmessage.ui.theme.LocalHazeState
+import com.flowmessage.ui.theme.clearModalBackdropRegion
 import com.flowmessage.ui.theme.LocalGlassTier
 import com.flowmessage.ui.theme.LocalLiquidGlassStyle
 import com.flowmessage.ui.theme.LocalMotionConfig
@@ -651,6 +653,7 @@ fun SettingsSelectionModal(
     bottomContent: (@Composable () -> Unit)? = null,
     onHidden: (() -> Unit)? = null,
     respectStatusBar: Boolean = false,
+    isolateBackdrop: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val theme = LocalFlowTheme.current
@@ -688,6 +691,10 @@ fun SettingsSelectionModal(
                 settleDrag?.cancel()
                 if (visible) dragOffset = 0f
             }
+            val haze = LocalHazeState.current
+            val backdrop = if (isolateBackdrop && haze != null) {
+                clearModalBackdropRegion(sheetShape, haze)
+            } else Modifier
             ThemedMaterial(
                 variant = MaterialVariant.MODAL,
                 glassSheet = true,
@@ -696,6 +703,7 @@ fun SettingsSelectionModal(
                 modifier = Modifier
                     .fillMaxWidth()
                     .graphicsLayer { translationY = dragOffset }
+                    .then(backdrop)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
