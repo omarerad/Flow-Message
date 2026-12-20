@@ -325,7 +325,7 @@ class WallpaperRepositoryImpl @Inject constructor(
     }
 
     private fun wallpaperBlurFile(prefix: String, blur: WallpaperBlur): File =
-        File(context.filesDir, "${prefix}_${blur.cacheName}.jpg")
+        File(context.filesDir, "${prefix}_${blur.cacheName}.png")
 
     private fun matchesWallpaperBlur(rawUri: String?, file: File, key: String): Boolean {
         val uri = rawUri?.let(Uri::parse) ?: return false
@@ -345,7 +345,8 @@ class WallpaperRepositoryImpl @Inject constructor(
         return try {
             val output = cache.startWrite()
             try {
-                check(bitmap.compress(Bitmap.CompressFormat.JPEG, 88, output))
+                // Keep smooth color ramps free of JPEG blocks and chroma subsampling.
+                check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, output))
                 cache.finishWrite(output)
             } catch (error: Exception) {
                 cache.failWrite(output)

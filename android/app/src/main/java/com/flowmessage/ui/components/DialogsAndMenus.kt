@@ -948,7 +948,8 @@ fun OverflowMenuPopup(
         ) {
             AnchoredMenuSurface(
                 shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.width(menuWidth)
+                modifier = Modifier.width(menuWidth),
+                useSoftwareWallpaperBackdrop = theme.isWallpaperActive && android.os.Build.VERSION.SDK_INT == 30
             ) {
                 val iconTint = glassModalForeground(theme.accent)
                 val labelColor = glassModalForeground(if (theme.isDark) Color.White else Color(0xFF0F172A))

@@ -217,7 +217,8 @@ class MainActivity : AppCompatActivity() {
         try {
             saveSetting()
             if (!isFinishing && !isDestroyed) {
-                if (!systemNavigator.smoothRestart(restoreAppearance = true)) {
+                if (!systemNavigator.smoothRestart(restoreAppearance = true, activity = this)) {
+                    intent.putExtra(SystemNavigator.EXTRA_RESTORE_APPEARANCE, true)
                     recreate()
                 }
                 restartRequested = true

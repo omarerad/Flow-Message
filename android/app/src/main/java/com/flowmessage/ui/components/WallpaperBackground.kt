@@ -308,9 +308,10 @@ fun WallpaperBackground(
                     .background(overlayColor)
             )
         }
-        if (showsAcrylic) {
+        if (theme.isWallpaperActive && !renderAmbientBackdrop) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                drawRect(brush = acrylicGrain)
+                // Break up 8-bit color contours after the image and tint are composited.
+                drawRect(brush = acrylicGrain, alpha = if (showsAcrylic) 1f else 0.40f)
             }
         }
     }

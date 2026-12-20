@@ -67,12 +67,15 @@ enum class MaterialVariant {
 internal fun AnchoredMenuSurface(
     shape: Shape,
     modifier: Modifier = Modifier,
+    useSoftwareWallpaperBackdrop: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     val theme = LocalFlowTheme.current
     val opacity = LocalMenuOpacity.current
     val fade = if (opacity == null) Modifier else Modifier.graphicsLayer { alpha = opacity.value }
-    if (LocalGlassTier.current != GlassTier.OFF && theme.collectionColors == null && theme.style != SurfaceStyle.RETRO) {
+    if (!useSoftwareWallpaperBackdrop && LocalGlassTier.current != GlassTier.OFF &&
+        theme.collectionColors == null && theme.style != SurfaceStyle.RETRO
+    ) {
         ThemedMaterial(
             modifier = modifier.then(fade).clip(shape),
             variant = MaterialVariant.MODAL,
@@ -84,7 +87,7 @@ internal fun AnchoredMenuSurface(
         return
     }
     Box(
-        modifier = modifier.anchoredMenuBlur(shape, fade),
+        modifier = modifier.anchoredMenuBlur(shape, fade, useSoftwareWallpaperBackdrop),
         content = content
     )
 }

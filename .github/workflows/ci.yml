@@ -25,6 +25,52 @@ jobs:
       - name: Test, lint, and assemble the debug APK
         working-directory: android
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
-      - name: Build the unsigned release APK
+  wallpaper:
+    name: Wallpaper restart (API ${{ matrix.api }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 31]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build the wallpaper test APKs
         working-directory: android
-        run: ./gradlew --no-daemon assembleRelease
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+          ./gradlew --no-daemon -PtargetAbi=x86_64 assembleDebug assembleDebugAndroidTest
+      - name: Enable KVM
+        run: sudo chmod a+rw /dev/kvm
+      - name: Verify wallpaper and return to Appearance
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: python3 tools/check_wallpaper.py android/app/build/outputs/apk --api ${{ matrix.api }}
+
+  release:
+    name: Build the unsigned release APK
+    needs: [android, wallpaper]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+      - working-directory: android
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+          ./gradlew --no-daemon assembleRelease

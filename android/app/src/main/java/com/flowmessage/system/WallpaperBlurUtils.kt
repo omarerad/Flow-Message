@@ -20,8 +20,8 @@ internal enum class WallpaperBlur(
     private val smoothingDp: Float,
     val maxStackRadiusPx: Int
 ) {
-    BLUR(28f, 1.10f, "blur_v2", 12f, 4f, 25),
-    FROSTED(40f, 1.08f, "frosted_blur_v2", 16f, 6f, 40);
+    BLUR(28f, 1.10f, "blur_v3", 12f, 4f, 25),
+    FROSTED(40f, 1.08f, "frosted_blur_v3", 16f, 6f, 40);
 
     fun hardwareRadiusDp(sdkInt: Int): Float = when {
         sdkInt < 31 -> 0f
@@ -56,6 +56,9 @@ enum class WallpaperRenderMode(val usesSystemWallpaper: Boolean = false) {
     /** Render the live system wallpaper outside Compose via FLAG_SHOW_WALLPAPER + FLAG_BLUR_BEHIND (API 31+ with active cross-window blur). */
     WINDOW_CROSS_BLUR(usesSystemWallpaper = true),
 
+    /** Show the system-composited wallpaper under a readability tint on Android 11 and 12. */
+    WINDOW_TINT(usesSystemWallpaper = true),
+
     /** Render a backdrop using the system wallpaper's colors when its pixels cannot be blurred. */
     FROSTED_TINT_FALLBACK
 }
@@ -76,6 +79,7 @@ fun resolveWallpaperRenderMode(
         hasBitmap && supportsRenderEffect -> WallpaperRenderMode.HARDWARE_BITMAP_BLUR
         hasBitmap -> WallpaperRenderMode.SOFTWARE_BITMAP_BLUR
         supportsRenderEffect && isCrossWindowBlurEnabled -> WallpaperRenderMode.WINDOW_CROSS_BLUR
+        sdkInt in 30..32 -> WallpaperRenderMode.WINDOW_TINT
         else -> WallpaperRenderMode.FROSTED_TINT_FALLBACK
     }
 }

@@ -482,13 +482,18 @@ private val FrostedGlass = GlassMaterial(
 )
 
 @Composable
-internal fun Modifier.anchoredMenuBlur(shape: Shape, fade: Modifier): Modifier {
+internal fun Modifier.anchoredMenuBlur(
+    shape: Shape,
+    fade: Modifier,
+    useSoftwareWallpaperBackdrop: Boolean = false
+): Modifier {
     val theme = LocalFlowTheme.current
     val surface = (theme.collectionColors?.modal ?: theme.surfaceSolid).copy(alpha = 1f)
     val frosted = theme.style == SurfaceStyle.FROSTED_BLUR
     val supportsBlur = frosted || theme.style == SurfaceStyle.BLUR || theme.style == SurfaceStyle.MICA
     val haze = LocalHazeState.current
-    if (!supportsBlur || haze == null || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated) {
+    val canSample = Build.VERSION.SDK_INT >= 31 && LocalView.current.isHardwareAccelerated
+    if (!supportsBlur || haze == null || (!canSample && !useSoftwareWallpaperBackdrop)) {
         val panel = Modifier.clip(shape).background(surface).border(0.75.dp, theme.border, shape)
         val opacity = LocalMenuOpacity.current
         val panelOpacity = LocalMenuPanelOpacity.current
@@ -505,11 +510,11 @@ internal fun Modifier.anchoredMenuBlur(shape: Shape, fade: Modifier): Modifier {
 
     val wallpaperTint = theme.wallpaperDominantColor?.takeIf { theme.isWallpaperActive }
     val wash = wallpaperTint?.let { lerp(surface, it, 0.12f).copy(alpha = 1f) } ?: surface
-    val liveWallpaper = theme.wallpaperRenderMode.usesSystemWallpaper
-    // The OS already blurs live wallpaper. Exclude the sharp app content inside the menu
-    // so the color of that wallpaper can pass through the wash.
-    val region = if (liveWallpaper) clearModalBackdropRegion(shape, haze) else Modifier
-    val backdrop = if (liveWallpaper) Modifier else {
+    val showWallpaperThroughPanel = theme.wallpaperRenderMode.usesSystemWallpaper || useSoftwareWallpaperBackdrop
+    // The window or the root wallpaper layer already draws the backdrop. Clip
+    // the inbox content at the panel so the wallpaper shows through the tint.
+    val region = if (showWallpaperThroughPanel) clearModalBackdropRegion(shape, haze) else Modifier
+    val backdrop = if (showWallpaperThroughPanel) Modifier else {
         Modifier.background(wash).sampleGlassBackdrop(
             tier = GlassTier.BLUR,
             optics = GlassOptics(if (frosted) 60f else 38f, edgeWidthDp = 0f, bendDp = 0f),

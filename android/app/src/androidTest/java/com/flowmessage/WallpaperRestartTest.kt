@@ -3,10 +3,13 @@ package com.flowmessage
 import android.app.Instrumentation
 import android.app.UiAutomation
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.Rect
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -14,11 +17,13 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
 import com.flowmessage.data.model.SurfaceStyle
 import com.flowmessage.system.SystemNavigator
+import com.flowmessage.ui.screens.onboarding.OnboardingProgress
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlin.math.abs
 
 @RunWith(AndroidJUnit4::class)
 class WallpaperRestartTest {
@@ -28,7 +33,9 @@ class WallpaperRestartTest {
         val app = instrumentation.targetContext.applicationContext as FlowMessageApp
         val automation = instrumentation.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
         val wallpaperLabel = app.getString(R.string.appearance_wallpaper_background)
+        val systemWallpaperLabel = app.getString(R.string.appearance_wallpaper_system_active)
         val repository = app.settingsRepository
+        OnboardingProgress.open(app)?.complete(skipped = false)
         val previousSettings = runBlocking { repository.getSettings() }
         var activity: MainActivity? = null
 
@@ -38,6 +45,7 @@ class WallpaperRestartTest {
                     it.copy(
                         style = SurfaceStyle.MICA,
                         wallpaperBackground = false,
+                        useSystemWallpaper = true,
                         activeCustomThemeId = null,
                         collectionThemeId = null
                     )
@@ -47,6 +55,10 @@ class WallpaperRestartTest {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 .putExtra(SystemNavigator.EXTRA_RESTORE_APPEARANCE, true)
             activity = instrumentation.startActivitySync(openAppearance) as MainActivity
+            waitFor("Appearance before enabling wallpaper") {
+                findWallpaperSwitch(automation, wallpaperLabel, checked = false)
+            }
+            val withoutWallpaper = backgroundSamples(automation)
 
             for (enabled in listOf(true, false)) {
                 val direction = if (enabled) "on" else "off"
@@ -72,9 +84,77 @@ class WallpaperRestartTest {
                 waitFor("Wallpaper background switch after turning $direction") {
                     findWallpaperSwitch(automation, wallpaperLabel, checked = enabled)
                 }
+                if (enabled) {
+                    waitFor("Appearance showing the system wallpaper source") {
+                        accessibilityNodes(automation).firstOrNull {
+                            it.isVisibleToUser && it.text?.toString() == systemWallpaperLabel
+                        }
+                    }
+                }
+                waitFor("Wallpaper visibility after restarting with wallpaper $direction") {
+                    var showsWallpaper = false
+                    instrumentation.runOnMainSync {
+                        showsWallpaper = restarted.window.attributes.flags and
+                            WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER != 0
+                    }
+                    val changed = backgroundSamples(automation).zip(withoutWallpaper).count { (current, before) ->
+                        colorDistance(current, before) >= 36
+                    }
+                    Unit.takeIf { showsWallpaper == enabled && (changed >= 12) == enabled }
+                }
                 // An in-place recreation on the next toggle must not inherit the previous restart marker.
                 instrumentation.runOnMainSync {
                     restarted.intent.removeExtra(SystemNavigator.EXTRA_SMOOTH_RESTART)
+                }
+            }
+            if (android.os.Build.VERSION.SDK_INT in 30..32) {
+                runBlocking { repository.updateSettings { it.copy(wallpaperBackground = true) } }
+                val openInbox = Intent(app, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                activity = instrumentation.startActivitySync(openInbox) as MainActivity
+                val overflow = waitFor("Inbox overflow button") {
+                    visibleLabel(automation, app.getString(R.string.more_options))
+                }
+                waitFor("Fine dithering in the rendered wallpaper") {
+                    withScreenPixels(automation) { pixels ->
+                        val x = pixels.width * 2 / 100
+                        val y = pixels.height * 61 / 100
+                        val changes = (1..64).count { offset ->
+                            val left = Color.green(pixels.getPixel(x - 1, y + offset))
+                            val center = Color.green(pixels.getPixel(x, y + offset))
+                            val right = Color.green(pixels.getPixel(x + 1, y + offset))
+                            abs(center * 2 - left - right) >= 2
+                        }
+                        Unit.takeIf { changes >= 8 }
+                    }
+                }
+                clickSwitch(automation, overflow)
+                val menuOpenedAt = SystemClock.uptimeMillis()
+                val firstRow = waitFor("First overflow action") {
+                    visibleLabel(automation, app.getString(R.string.date_filter))
+                }
+                val nextRow = waitFor("Second overflow action") {
+                    visibleLabel(automation, app.getString(R.string.notes_reminders))
+                }
+                val thirdRow = waitFor("Third overflow action") {
+                    visibleLabel(automation, app.getString(R.string.menu_scheduled))
+                }
+                val lastRow = waitFor("Last overflow action") {
+                    visibleLabel(automation, app.getString(R.string.settings))
+                }
+                val rows = listOf(firstRow, nextRow, thirdRow, lastRow).map { Rect().also(it::getBoundsInScreen) }
+                waitFor("Wallpaper color visible through the tinted overflow panel") {
+                    // Opaque panels also transmit color while fading in. Check the settled surface.
+                    if (SystemClock.uptimeMillis() - menuOpenedAt < 600) return@waitFor null
+                    withScreenPixels(automation) { pixels ->
+                        val swatches = rows.take(3).zipWithNext().flatMap { (above, below) ->
+                            val y = (above.bottom + below.top) / 2
+                            listOf(8, 16, 24).map { offset -> pixels.getPixel(above.left + offset, y) }
+                        } + pixels.getPixel(rows.last().left + 8, rows.last().bottom + 4)
+                        // Dither contributes only a few levels. A solid panel cannot carry
+                        // the broader color variation of the wallpaper across these gaps.
+                        Unit.takeIf { swatches.any { colorDistance(it, swatches.first()) > 12 } }
+                    }
                 }
             }
         } finally {
@@ -84,11 +164,42 @@ class WallpaperRestartTest {
                     it.copy(
                         style = previousSettings.style,
                         wallpaperBackground = previousSettings.wallpaperBackground,
+                        useSystemWallpaper = previousSettings.useSystemWallpaper,
                         activeCustomThemeId = previousSettings.activeCustomThemeId,
                         collectionThemeId = previousSettings.collectionThemeId
                     )
                 }
             }
+        }
+    }
+
+    private fun visibleLabel(automation: UiAutomation, label: String) =
+        accessibilityNodes(automation).firstOrNull {
+            it.isVisibleToUser && (it.text?.toString() == label || it.contentDescription?.toString() == label)
+        }
+
+    private fun colorDistance(current: Int, before: Int) =
+        abs(Color.red(current) - Color.red(before)) +
+            abs(Color.green(current) - Color.green(before)) +
+            abs(Color.blue(current) - Color.blue(before))
+
+    private fun backgroundSamples(automation: UiAutomation): List<Int> = withScreenPixels(automation) { pixels ->
+        // Sample both gutters outside settings cards, system bars and switch animations.
+        (20..85 step 2).flatMap { y ->
+            listOf(1, 98).map { x -> pixels.getPixel(pixels.width * x / 100, pixels.height * y / 100) }
+        }
+    }
+
+    private fun <T> withScreenPixels(automation: UiAutomation, read: (Bitmap) -> T): T {
+        val screenshot = checkNotNull(automation.takeScreenshot())
+        val readable = if (screenshot.config == Bitmap.Config.HARDWARE) {
+            checkNotNull(screenshot.copy(Bitmap.Config.ARGB_8888, false))
+        } else screenshot
+        try {
+            return read(readable)
+        } finally {
+            if (readable !== screenshot) readable.recycle()
+            screenshot.recycle()
         }
     }
 
@@ -107,10 +218,7 @@ class WallpaperRestartTest {
         label: String,
         checked: Boolean
     ): AccessibilityNodeInfo? {
-        val root = automation.rootInActiveWindow ?: return null
-        val pending = ArrayDeque<AccessibilityNodeInfo>().apply { add(root) }
-        while (pending.isNotEmpty()) {
-            val node = pending.removeFirst()
+        for (node in accessibilityNodes(automation)) {
             if (node.contentDescription?.toString() == label || node.text?.toString() == label) {
                 // Older Android versions expose the switch label as a child of the checkable control.
                 var control: AccessibilityNodeInfo? = node
@@ -119,9 +227,18 @@ class WallpaperRestartTest {
                     return control
                 }
             }
-            repeat(node.childCount) { node.getChild(it)?.let(pending::addLast) }
         }
         return null
+    }
+
+    private fun accessibilityNodes(automation: UiAutomation) = sequence {
+        val root = automation.rootInActiveWindow ?: return@sequence
+        val pending = ArrayDeque<AccessibilityNodeInfo>().apply { add(root) }
+        while (pending.isNotEmpty()) {
+            val node = pending.removeFirst()
+            yield(node)
+            repeat(node.childCount) { node.getChild(it)?.let(pending::addLast) }
+        }
     }
 
     private fun clickSwitch(automation: UiAutomation, switch: AccessibilityNodeInfo) {

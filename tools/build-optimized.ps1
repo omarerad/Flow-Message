@@ -35,6 +35,12 @@ if (Test-Path $aar) {
 }
 Push-Location $project
 try {
+    $testFlags = @('testDebugUnitTest','assembleDebug','assembleDebugAndroidTest','-PtargetAbi=x86_64','--console=plain')
+    if ($Offline) { $testFlags += '--offline' }
+    & .\gradlew.bat @testFlags *> "$stage/wallpaper-gradle.log"
+    if ($LASTEXITCODE) { throw "Wallpaper test build failed. See $stage/wallpaper-gradle.log" }
+    & $python "$PSScriptRoot/check_wallpaper.py" "$project/app/build/outputs/apk"
+    if ($LASTEXITCODE) { throw 'Wallpaper regression check failed. Release build stopped.' }
     $flags = @('assembleRelease','-PflowSplitAbis=true','-PflowDistribution=github','-PinternalVoiceEvaluation=true','-Pandroid.enableMinifyInReleaseBuilds=true','-Pandroid.enableShrinkResourcesInReleaseBuilds=true','--console=plain')
     if ($Offline) { $flags += '--offline' }
     & .\gradlew.bat @flags *> "$stage/gradle.log"

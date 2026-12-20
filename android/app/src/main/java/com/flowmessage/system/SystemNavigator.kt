@@ -1,5 +1,6 @@
 package com.flowmessage.system
 
+import android.app.Activity
 import android.app.ActivityOptions
 import android.content.ComponentName
 import android.content.Context
@@ -135,7 +136,8 @@ class SystemNavigator @Inject constructor(
     fun smoothRestart(
         restoreAppearance: Boolean = false,
         restartToast: String? = null,
-        restoreCustomWallpaper: Boolean = false
+        restoreCustomWallpaper: Boolean = false,
+        activity: Activity? = null
     ): Boolean {
         return try {
             // Launcher aliases live in a separate task. Restart the task that owns the app window.
@@ -148,12 +150,13 @@ class SystemNavigator @Inject constructor(
                     putExtra(EXTRA_RESTART_TOAST, restartToast)
                 }
             }
+            val launchContext = activity ?: context
             val options = ActivityOptions.makeCustomAnimation(
-                context,
+                launchContext,
                 R.anim.smooth_restart_enter,
                 R.anim.smooth_restart_exit
             ).toBundle()
-            context.startActivity(restartIntent, options)
+            launchContext.startActivity(restartIntent, options)
             true
         } catch (_: Exception) {
             false

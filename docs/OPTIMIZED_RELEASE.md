@@ -6,7 +6,13 @@ Run this from the project root on the Windows signing machine.
 pwsh -NoProfile -File .\tools\build-optimized.ps1
 ```
 
-Use `-Offline` when Gradle, Sherpa and Zopfli are cached. For a new version, update versionName and versionCode in `android/app/build.gradle.kts` and add a matching version heading in `CHANGELOG.md`. The command builds the current working tree, including uncommitted changes. It does not publish, create tags or install on devices.
+Use `-Offline` when Gradle, Sherpa and Zopfli are cached. For a new version, update versionName and versionCode in `android/app/build.gradle.kts` and add a matching version heading in `CHANGELOG.md`. The command builds the current working tree, including uncommitted changes. It installs debug test builds on the QA emulators and leaves publishing and tagging to the release operator.
+
+## Inbox overflow over wallpaper
+
+The approved reference is the translucent Android 12 panel from the left side of the original comparison. The tinted panel must let the blurred wallpaper show through after its opening animation settles. Android 11 uses the same treatment over its software-rendered wallpaper. The opaque panel in the right side of the comparison was the regression.
+
+Keep the release-gated `WallpaperRestartTest` on Android 11 and 12. It checks for visible wallpaper through the settled overflow panel, and verifies that toggling Wallpaper background starts a fresh activity and returns to Appearance.
 
 ## Output
 
@@ -17,6 +23,7 @@ The original 1.4.0 build installed on the Redmi is in `releases/v1.4.0/final/`. 
 ## Local setup
 
 - PowerShell 7.2+, uv, Python 3.14, 7-Zip in Program Files, Android SDK build-tools 36.0.0, ANDROID_HOME and the project's JAVA_HOME. The first online build populates the local Zopfli 0.4.3 cache.
+- Have one booted x86_64 QA emulator for each of API 30 and API 31. The release build checks the visible wallpaper, the return to Appearance, wallpaper dithering, and the wallpaper visible through the tinted inbox overflow panel. The API 31 check disables window blur during the test and restores the setting afterward.
 - Keep the production keystore and DPAPI-protected password in the existing Windows user signing directory under LocalAppData/Axeon/Signing/com.axeon.flowmessage. Never put signing secrets in Git. The script pins the expected production certificate.
 - Keep SF Pro, MiSans and DotMatrix in android/app/src/main/assets/fonts. These local files are Git-ignored. A fresh clone needs those files restored from an authorized local source.
 - An initial online build resolves XZ for Java 1.10 and the pinned Sherpa 1.13.3 static Android AAR. For offline staging, run `android/gradlew.bat -p android :app:verifySherpa` online once to populate `android/app/build/voices/sherpa-static.aar`. The x86 split still needs libonnxruntime.so. ARM32, ARM64 and x86-64 link it into libsherpa-onnx-jni.so.

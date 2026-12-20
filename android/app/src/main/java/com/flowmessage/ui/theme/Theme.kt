@@ -649,6 +649,13 @@ fun resolveWallpaperOverlayColor(
         return surfaceSolid.copy(alpha = alpha)
     }
 
+    if (renderMode == WallpaperRenderMode.WINDOW_TINT) {
+        // The system image may have sharp, high-contrast details behind text.
+        val tint = if (isDark) Color.Black else Color.White
+        val alpha = if (isFrosted) 0.78f else 0.68f
+        return tint.copy(alpha = alpha)
+    }
+
     if (!isWallpaperActive) {
         return when {
             isMonochrome -> if (isDark) Color.Black.copy(alpha = 0.10f) else Color.White.copy(alpha = 0.12f)

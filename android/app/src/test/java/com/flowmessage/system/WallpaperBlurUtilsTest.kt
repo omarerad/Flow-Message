@@ -33,7 +33,7 @@ class WallpaperBlurUtilsTest {
 
     @Test
     fun `resolveWallpaperRenderMode selects hybrid mode per device capability and SDK 30 to 37`() {
-        // Android 11 (API 30): software blur when bitmap accessible, frosted fallback otherwise
+        // Android 11 uses software blur for accessible images and the system window otherwise.
         assertEquals(
             WallpaperRenderMode.SOFTWARE_BITMAP_BLUR,
             resolveWallpaperRenderMode(
@@ -44,7 +44,7 @@ class WallpaperBlurUtilsTest {
             )
         )
         assertEquals(
-            WallpaperRenderMode.FROSTED_TINT_FALLBACK,
+            WallpaperRenderMode.WINDOW_TINT,
             resolveWallpaperRenderMode(
                 isWallpaperActive = true,
                 hasBitmap = false,
@@ -53,8 +53,7 @@ class WallpaperBlurUtilsTest {
             )
         )
 
-        // Android 12 & 13 (API 31-33): hardware bitmap blur if readable/custom bitmap,
-        // cross-window blur only when genuinely enabled, frosted fallback otherwise
+        // Android 12 and 13 support hardware blur, subject to the actual window capability.
         for (sdk in listOf(31, 32, 33)) {
             assertEquals(
                 WallpaperRenderMode.HARDWARE_BITMAP_BLUR,
@@ -75,7 +74,7 @@ class WallpaperBlurUtilsTest {
                 )
             )
             assertEquals(
-                WallpaperRenderMode.FROSTED_TINT_FALLBACK,
+                if (sdk <= 32) WallpaperRenderMode.WINDOW_TINT else WallpaperRenderMode.FROSTED_TINT_FALLBACK,
                 resolveWallpaperRenderMode(
                     isWallpaperActive = true,
                     hasBitmap = false,
@@ -109,6 +108,7 @@ class WallpaperBlurUtilsTest {
         }
         assertFalse(WallpaperRenderMode.FROSTED_TINT_FALLBACK.usesSystemWallpaper)
         assertTrue(WallpaperRenderMode.WINDOW_CROSS_BLUR.usesSystemWallpaper)
+        assertTrue(WallpaperRenderMode.WINDOW_TINT.usesSystemWallpaper)
         assertFalse(WallpaperRenderMode.HARDWARE_BITMAP_BLUR.usesSystemWallpaper)
         assertFalse(WallpaperRenderMode.SOFTWARE_BITMAP_BLUR.usesSystemWallpaper)
         assertFalse(WallpaperRenderMode.NONE.usesSystemWallpaper)
